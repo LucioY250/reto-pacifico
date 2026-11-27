@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import type { Claim, Evaluation, ReviewEvent, RevisionStatus, Snapshot } from "@/lib/schema.ts";
-import { Lista, Pestanas, type Renglon } from "./Lista";
+import { Filas, FilasEnHoja, Hoja, Pestanas, type Fila } from "./Bloque";
 import { Etiqueta, Icono, Marca, type Tono } from "./ui";
 
 type Doc = { id: string; title: string; kind: string; pageCount: number };
@@ -17,6 +17,7 @@ type Result = {
 type Phase = { kind: "idle" } | { kind: "empty" } | { kind: "generating" } | { kind: "error"; message: string } | { kind: "ready" };
 type Tab = "alertas" | "evidencias" | "vista" | "compartir" | "revision";
 type Sub = "datos" | "evaluar" | "historial" | "retirar";
+type HojaAbierta = { tipo: "hecho"; id: string } | { tipo: "lista"; ids: string[] } | null;
 
 const ESTADO: Record<Claim["status"], { texto: string; tono: Tono }> = {
   verified: { texto: "Verificado", tono: "cubierto" },
@@ -40,7 +41,7 @@ async function call<T>(url: string, body?: unknown): Promise<T> {
   return data as T;
 }
 
-/** Gestión en una sola pantalla: elegir y generar a la izquierda; resultado por pestañas a la derecha. */
+/** Gestión: elegir y generar a la izquierda; revisar, previsualizar, compartir y evaluar a la derecha. */
 export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: boolean }) {
   const [selected, setSelected] = useState("");
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
@@ -48,7 +49,7 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
   const [view, setView] = useState<"elegir" | "resultado">("elegir");
   const [tab, setTab] = useState<Tab>("alertas");
   const [sub, setSub] = useState<Sub>("datos");
-  const [abierto, setAbierto] = useState<string | null>(null);
+  const [hoja, setHoja] = useState<HojaAbierta>(null);
   const [evaluando, setEvaluando] = useState("");
   const [note, setNote] = useState("");
 
@@ -63,7 +64,7 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
     setPhase({ kind: "generating" });
     setResult(null);
     setNote("");
-    setAbierto(null);
+    setHoja(null);
     const started = performance.now();
     try {
       const g = await call<{ documentId: string; revision: string; reused: boolean; timings: Timings }>("/api/generations", { documentId: selected });
@@ -134,39 +135,45 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
   const claims = result?.snapshot.claims ?? [];
   const alertas = claims.filter((c) => c.status !== "verified");
   const evaluaciones = (result?.events ?? []).flatMap((e) => (e.type === "evaluated" ? [e.evaluation] : []));
-  const fila = (c: Claim): Renglon => ({ id: c.id, titulo: c.label, resumen: `${SECCION[c.section]} · ${c.text}`, tono: ESTADO[c.status].tono, status: c.status });
-  const delPanel = tab === "alertas" ? alertas : claims;
-  const claim = delPanel.find((c) => c.id === abierto) ?? null;
-  const visible = claim ?? delPanel[0] ?? null;
+  const fila = (c: Claim): Fila => ({
+    id: c.id,
+    titulo: c.label,
+    dato: c.status === "conflict" ? "Discrepan" : c.status === "missing" ? "Falta" : (c.dato ?? null),
+    tono: ESTADO[c.status].tono,
+    status: c.status,
+    prioridad: c.status !== "verified" ? 0 : c.critical ? 1 : 2,
+  });
+  const hecho = hoja?.tipo === "hecho" ? claims.find((c) => c.id === hoja.id) : undefined;
 
   return (
     <div className="app gestion" data-view={view}>
-      <Marca />
+      <Marca derecha={<span className="nota">Gestión · prototipo</span>} />
       <main className="tablero">
         <aside className="lado">
           <h1>Generar guía de una póliza</h1>
-          <p className="nota">Elige una muestra pública. La guía se arma solo con datos localizados en el PDF y cada afirmación enlaza a su página.</p>
-          <form className="pila" onSubmit={generar}>
+          <form style={{ display: "grid", gap: "1rem" }} onSubmit={generar}>
             <fieldset>
               <legend>Documento de muestra</legend>
-              {documents.map((d) => (
-                <label key={d.id} className="opcion">
-                  <input type="radio" name="documentId" value={d.id} checked={selected === d.id} onChange={() => setSelected(d.id)} />
-                  <span>
-                    <strong>{d.title}</strong>
-                    <span className="nota" style={{ fontWeight: 400 }}>
-                      {d.kind} · {d.pageCount} páginas
+              <div className="opciones">
+                {documents.map((d) => (
+                  <label key={d.id} className="opcion">
+                    <input type="radio" name="documentId" value={d.id} checked={selected === d.id} onChange={() => setSelected(d.id)} />
+                    <span>
+                      <strong>{d.title}</strong>
+                      <span className="nota" style={{ fontWeight: 400 }}>
+                        {d.kind} · {d.pageCount} páginas
+                      </span>
                     </span>
-                  </span>
-                </label>
-              ))}
+                  </label>
+                ))}
+              </div>
             </fieldset>
-            <div className="fila">
+            <div className="fila-botones">
               <button className="btn" type="submit" disabled={phase.kind === "generating"}>
                 Generar guía
               </button>
               {result && (
-                <button className="btn secundario chico solo-movil" type="button" onClick={() => setView("resultado")}>
+                <button className="btn secundario solo-movil" type="button" onClick={() => setView("resultado")}>
                   Ver resultado
                 </button>
               )}
@@ -183,29 +190,30 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
               )}
             </div>
           </form>
+          <p className="nota">La guía se arma solo con datos localizados en el PDF; cada afirmación enlaza a su página.</p>
         </aside>
 
         {!result ? (
           <section className="principal vacio" aria-label="Resultado">
-            <p>Aquí verás la guía, sus alertas y la evidencia de cada afirmación.</p>
+            <p>Elige una póliza y genera su guía para revisarla aquí.</p>
           </section>
         ) : (
           <section className="principal" data-result={result.snapshot.documentId} aria-labelledby="t-revision">
             <div className="cabecera">
-              <div className="titulo">
-                <button type="button" className="volver solo-movil" onClick={() => setView("elegir")} aria-label="Cambiar de muestra">
-                  <Icono nombre="atras" size={16} />
+              <div className="linea">
+                <button type="button" className="cerrar solo-movil" onClick={() => setView("elegir")} aria-label="Cambiar de muestra">
+                  <Icono nombre="atras" size={18} />
                 </button>
                 <h2 id="t-revision">{result.document.title}</h2>
                 <Etiqueta tono={REVISION[result.status].tono}>{REVISION[result.status].texto}</Etiqueta>
               </div>
-              <div className="fila">
+              <div className="fila-botones">
                 {result.status === "demo" && (
                   <>
-                    <a className="btn chico" href={guidePath}>
+                    <a className="btn" href={guidePath}>
                       Abrir guía
                     </a>
-                    <button className="btn secundario chico" type="button" onClick={copiar}>
+                    <button className="btn secundario" type="button" onClick={copiar}>
                       Copiar enlace
                     </button>
                   </>
@@ -221,12 +229,10 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
             </div>
 
             <Pestanas
+              estilo="subrayado"
               nombre="Resultado"
               actual={tab}
-              onChange={(t) => {
-                setTab(t);
-                setAbierto(null);
-              }}
+              onChange={setTab}
               tabs={[
                 { id: "alertas", texto: "Alertas", n: alertas.length },
                 { id: "evidencias", texto: "Evidencias", n: claims.length },
@@ -236,61 +242,22 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
               ]}
             />
 
-            <div className={`cuerpo panel${tab === "revision" ? " con-sub" : ""}`} role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
+            <div className={`panel${tab === "revision" ? " con-sub" : ""}`} role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
               {(tab === "alertas" || tab === "evidencias") &&
-                (delPanel.length === 0 ? (
+                ((tab === "alertas" ? alertas : claims).length === 0 ? (
                   <p className="vacio">Sin datos pendientes en esta revisión.</p>
                 ) : (
-                  <div className="maestro" data-open={claim ? "true" : "false"}>
-                    <Lista key={tab} items={delPanel.map(fila)} actual={visible?.id ?? null} onSelect={setAbierto} nombre={tab === "alertas" ? "Datos pendientes y discrepancias" : "Panel de evidencias"} />
-                    {visible && (
-                      <article className={`detalle${visible.status !== "verified" ? " pendiente" : ""}`} data-detail={visible.id}>
-                        <button type="button" className="volver" onClick={() => setAbierto(null)}>
-                          <Icono nombre="atras" size={16} /> Volver a la lista
-                        </button>
-                        <Etiqueta tono={ESTADO[visible.status].tono}>{ESTADO[visible.status].texto}</Etiqueta>
-                        <h3>{visible.label}</h3>
-                        <p className="nota">
-                          {SECCION[visible.section]} · {visible.critical ? "dato crítico" : "dato complementario"}
-                          {visible.reason ? ` · ${visible.reason}` : ""}
-                        </p>
-                        <p>{visible.text}</p>
-                        <ul className="pila">
-                          {visible.evidence.map((e) => (
-                            <li key={e.id} className="nota">
-                              <a href={`${guidePath}/fuente/${e.id}`} aria-label={`p. ${e.page}: evidencia de «${visible.label}», página ${e.page}`}>
-                                p. {e.page}
-                                {e.printedLabel ? ` (impresa ${e.printedLabel})` : ""}
-                              </a>{" "}
-                              ·{" "}
-                              <a href={`/polizas/${result.document.file}#page=${e.page}`} aria-label={`original: PDF de «${visible.label}», página ${e.page}`}>
-                                original
-                              </a>
-                              {tab === "alertas" && <> · «{e.quote}»</>}
-                            </li>
-                          ))}
-                        </ul>
-                        {editable && (
-                          <button
-                            type="button"
-                            className="btn secundario chico"
-                            style={{ justifySelf: "start" }}
-                            onClick={() => {
-                              setEvaluando(visible.id);
-                              setTab("revision");
-                              setSub("evaluar");
-                            }}
-                          >
-                            Evaluar esta afirmación
-                          </button>
-                        )}
-                      </article>
-                    )}
-                  </div>
+                  <Filas
+                    key={tab}
+                    items={(tab === "alertas" ? alertas : claims).map(fila)}
+                    onOpen={(id) => setHoja({ tipo: "hecho", id })}
+                    onMas={(ids) => setHoja({ tipo: "lista", ids })}
+                    nombre={tab === "alertas" ? "Datos pendientes y discrepancias" : "Panel de evidencias"}
+                  />
                 ))}
 
               {tab === "vista" &&
-                (result.status === "demo" ? <iframe className="marco" src={guidePath} title={`Vista previa de la guía de ${result.document.title}`} /> : <p className="vacio">Esta revisión no tiene una guía que mostrar.</p>)}
+                (result.status === "demo" ? <iframe className="telefono" src={guidePath} title={`Vista previa de la guía de ${result.document.title}`} /> : <p className="vacio">Esta revisión no tiene una guía que mostrar.</p>)}
 
               {tab === "compartir" &&
                 (result.status !== "demo" ? (
@@ -300,18 +267,22 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
                 ) : (
                   <div className="canales">
                     <article className="canal" data-channel="email" aria-label="Vista previa de correo">
-                      <Etiqueta tono="contexto">Correo (vista previa)</Etiqueta>
-                      <p>
-                        <strong>Asunto:</strong> Tu guía de {result.document.title}
-                      </p>
-                      <p>Preparamos una guía de una pantalla con lo que cubre tu seguro, lo que no cubre y qué hacer si pasa algo.</p>
-                      <a href={guideUrl}>{guideUrl}</a>
+                      <Etiqueta tono="contexto">Correo · vista previa</Etiqueta>
+                      <div className="correo">
+                        <p>
+                          <strong>Asunto:</strong> Tu guía de {result.document.title}
+                        </p>
+                        <p>Preparamos una guía de una pantalla con lo que cubre tu seguro, lo que no cubre y qué hacer si pasa algo.</p>
+                        <a href={guideUrl}>{guideUrl}</a>
+                      </div>
                     </article>
                     <article className="canal" data-channel="whatsapp" aria-label="Vista previa de WhatsApp">
-                      <Etiqueta tono="contexto">WhatsApp (vista previa)</Etiqueta>
-                      <div className="burbuja">
-                        <p>Tu guía de {result.document.title}: qué cubre, qué no y qué hacer.</p>
-                        <a href={guideUrl}>{guideUrl}</a>
+                      <Etiqueta tono="contexto">WhatsApp · vista previa</Etiqueta>
+                      <div className="chat">
+                        <div className="burbuja">
+                          <p>Tu guía de {result.document.title}: qué cubre, qué no y qué hacer.</p>
+                          <a href={guideUrl}>{guideUrl}</a>
+                        </div>
                       </div>
                     </article>
                     <p className="nota" style={{ gridColumn: "1 / -1" }}>
@@ -323,7 +294,7 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
               {tab === "revision" && (
                 <>
                   <Pestanas
-                    sub
+                    estilo="segmento"
                     nombre="Revisión"
                     actual={sub}
                     onChange={setSub}
@@ -333,9 +304,9 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
                       ...(editable ? [{ id: "evaluar" as const, texto: "Evaluar" }, { id: "retirar" as const, texto: "Retirar" }] : []),
                     ]}
                   />
-                  <div className="caja" role="tabpanel" id={`panel-${sub}`} aria-labelledby={`tab-${sub}`}>
+                  <div className="contenedor-sub" role="tabpanel" id={`panel-${sub}`} aria-labelledby={`tab-${sub}`}>
                     {sub === "datos" && (
-                      <dl>
+                      <dl className="datos">
                         <div>
                           <dt>Revisión</dt>
                           <dd>
@@ -361,8 +332,8 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
                           </dd>
                         </div>
                         {result.snapshot.blocking.length > 0 && (
-                          <div className="aviso error">
-                            <dt>Bloqueada al generar</dt>
+                          <div>
+                            <dt>Bloqueos</dt>
                             {result.snapshot.blocking.map((b) => (
                               <dd key={b}>{b}</dd>
                             ))}
@@ -376,7 +347,7 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
                       <>
                         <p className="nota">Una evaluación registra lo que observó quien revisa. No es una aprobación de Legal ni de Cumplimiento.</p>
                         {evaluaciones.length === 0 && <p>Aún no hay evaluaciones de esta revisión.</p>}
-                        <ul className="pila">
+                        <ul style={{ display: "grid", gap: "0.5rem" }}>
                           {evaluaciones.map((e, i) => (
                             <li key={i} className={`aviso${e.severity === "critica" ? " error" : ""}`} data-evaluation={e.factId ?? "omision"}>
                               <strong>
@@ -421,8 +392,8 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
                           Motivo
                           <input type="text" name="reason" required minLength={3} maxLength={600} />
                         </label>
-                        <div className="fila ancho">
-                          <button className="btn chico" type="submit">
+                        <div className="fila-botones ancho">
+                          <button className="btn" type="submit">
                             Registrar evaluación
                           </button>
                         </div>
@@ -430,14 +401,14 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
                     )}
 
                     {sub === "retirar" && editable && (
-                      <form className="pila" onSubmit={retirar}>
+                      <form style={{ display: "grid", gap: "0.75rem" }} onSubmit={retirar}>
                         <p>Al retirar, el enlace ya compartido deja de mostrar la guía y pasa a mostrar un aviso. No se puede deshacer.</p>
                         <label>
                           Motivo del retiro
                           <input type="text" name="reason" required minLength={3} maxLength={300} />
                         </label>
-                        <div className="fila">
-                          <button className="btn chico" type="submit">
+                        <div className="fila-botones">
+                          <button className="btn" type="submit">
                             Retirar revisión
                           </button>
                         </div>
@@ -450,6 +421,56 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
           </section>
         )}
       </main>
+
+      <Hoja abierta={hoja !== null} titulo={hecho ? hecho.label : "Todas las afirmaciones"} onClose={() => setHoja(null)}>
+        {hoja?.tipo === "lista" && (
+          <FilasEnHoja nombre="Todas las afirmaciones" onOpen={(id) => setHoja({ tipo: "hecho", id })} items={claims.filter((c) => hoja.ids.includes(c.id)).map(fila)} />
+        )}
+        {hecho && result && (
+          <div className="hecho" data-detail={hecho.id}>
+            <div className="chips">
+              <Etiqueta tono={ESTADO[hecho.status].tono}>{ESTADO[hecho.status].texto}</Etiqueta>
+              {hecho.dato && <span className="etiqueta">{hecho.dato}</span>}
+            </div>
+            <p className="nota">
+              {SECCION[hecho.section]} · {hecho.critical ? "dato crítico" : "dato complementario"}
+              {hecho.reason ? ` · ${hecho.reason}` : ""}
+            </p>
+            <p>{hecho.text}</p>
+            <ul className="evidencias">
+              {hecho.evidence.map((e) => (
+                <li key={e.id}>
+                  <a href={`${guidePath}/fuente/${e.id}`} aria-label={`p. ${e.page}: evidencia de «${hecho.label}», página ${e.page}`}>
+                    p. {e.page}
+                    {e.printedLabel ? ` (impresa ${e.printedLabel})` : ""}
+                  </a>{" "}
+                  ·{" "}
+                  <a href={`/polizas/${result.document.file}#page=${e.page}`} aria-label={`original: PDF de «${hecho.label}», página ${e.page}`}>
+                    original
+                  </a>{" "}
+                  · «{e.quote}»
+                </li>
+              ))}
+            </ul>
+            {editable && (
+              <div className="fila-botones">
+                <button
+                  type="button"
+                  className="btn secundario"
+                  onClick={() => {
+                    setEvaluando(hecho.id);
+                    setHoja(null);
+                    setTab("revision");
+                    setSub("evaluar");
+                  }}
+                >
+                  Evaluar esta afirmación
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+      </Hoja>
     </div>
   );
 }

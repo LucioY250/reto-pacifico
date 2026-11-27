@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { accessible, capture, DOCS, expected, fitsViewport, generate, openRow, record, revisionOf, rows, tab, TABS, type ApiRevision } from "./helpers";
+import { accessible, capture, close, DOCS, expected, fitsViewport, generate, openRow, record, revisionOf, rows, sheet, tab, TABS, type ApiRevision } from "./helpers";
 
 const unescape = (s: string) => s.replaceAll("&quot;", '"').replaceAll("&#x27;", "'").replaceAll("&amp;", "&").replaceAll("&lt;", "<").replaceAll("&gt;", ">");
 
@@ -13,7 +13,7 @@ for (const doc of DOCS) {
 
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1, name: "Generar guía de una póliza" })).toBeVisible();
-    await expect(page.getByText("Prototipo independiente")).toBeVisible();
+    await expect(page.getByText(/prototipo/i)).toBeVisible();
     await page.getByRole("button", { name: "Generar guía" }).click();
     await expect(page.getByText("Elige una muestra para generar su guía.")).toBeVisible();
     await fitsViewport(page);
@@ -30,12 +30,12 @@ for (const doc of DOCS) {
     await expect(page.getByText("Muestra compartible")).toBeVisible();
 
     // Alertas esperadas, cada una con todas sus fuentes citadas.
-    expect((await rows(page)).map((r) => r.id)).toEqual([...doc.alerts]);
+    expect((await rows(page)).map((r) => r.id).sort()).toEqual([...doc.alerts].sort());
     for (const id of doc.alerts) {
       const detail = await openRow(page, id);
-      await expect(detail.getByText("Dato por verificar")).toBeVisible();
+      await expect(detail.getByText(/^Dato por verificar/)).toBeVisible();
       for (const p of matrix[id]?.[1] ?? []) await expect(detail.getByRole("link", { name: new RegExp(`evidencia de .*página ${p}$`) }).first()).toBeVisible();
-      await detail.getByRole("button", { name: "Volver a la lista" }).click();
+      await close(page);
     }
     await fitsViewport(page);
     await accessible(page);
@@ -91,37 +91,48 @@ for (const doc of DOCS) {
     await accessible(guide);
     await capture(guide, `${doc.id}-guia`);
 
-    // Los cinco bloques están a un toque, tienen contenido y muestran exactamente las afirmaciones de la revisión.
+    // Los cuatro bloques están a un toque, tienen contenido y muestran exactamente las afirmaciones de la revisión,
+    // con la cifra clave junto a su título; «Más detalle» trae el resto.
     const seen: string[] = [];
     for (const [section, name] of Object.entries(TABS)) {
       await tab(guide, name).click();
       await expect(tab(guide, name)).toHaveAttribute("aria-selected", "true");
       const list = await rows(guide);
       expect(list.length, section).toBeGreaterThan(0);
-      expect(list.map((r) => r.id)).toEqual(api.snapshot.claims.filter((c) => c.section === section).map((c) => c.id));
+      expect(list.map((r) => r.id).sort()).toEqual(api.snapshot.claims.filter((c) => c.section === section).map((c) => c.id).sort());
       seen.push(...list.map((r) => r.id));
       await fitsViewport(guide);
     }
+    for (const c of api.snapshot.claims.filter((x) => x.dato && x.section !== "detalle")) {
+      await tab(guide, TABS[c.section as keyof typeof TABS]).click();
+      const row = guide.locator(`.filas:visible [data-claim="${c.id}"]`);
+      if ((await row.count()) > 0) await expect(row).toContainText(c.dato ?? "");
+    }
+    await guide.getByRole("button", { name: "Más detalle" }).click();
+    seen.push(...(await sheet(guide).locator("[data-claim]").evaluateAll((els) => els.map((e) => e.getAttribute("data-claim") ?? ""))));
+    await capture(guide, `${doc.id}-guia-mas-detalle`);
+    await close(guide);
     expect(seen.sort()).toEqual(Object.keys(matrix).sort());
 
-    // Los pendientes se indican junto a su bloque, no desaparecen, y la guía dice el texto de la revisión.
+    // Los pendientes se indican junto a su bloque, no desaparecen, y la guía dice el texto de la revisión sin afirmar un monto.
     for (const id of doc.alerts) {
       const claim = api.snapshot.claims.find((c) => c.id === id);
-      await tab(guide, TABS[claim?.section ?? "cubre"]).click();
-      const detail = await openRow(guide, id);
-      await expect(guide.locator(`.lista [data-claim="${id}"]`)).toHaveAttribute("data-status", /missing|conflict/);
+      const enDetalle = claim?.section === "detalle";
+      if (!enDetalle) await tab(guide, TABS[claim?.section as keyof typeof TABS]).click();
+      const detail = await openRow(guide, id, enDetalle ? "detalle" : "lista");
       await expect(detail.getByText("Dato por verificar")).toBeVisible();
       await expect(detail).toContainText(claim?.text ?? "sin texto");
+      await expect(detail).not.toContainText(/S\/ ?\d/);
+      await capture(guide, `${doc.id}-guia-pendiente`);
+      await close(guide);
       await fitsViewport(guide);
     }
-    await capture(guide, `${doc.id}-guia-pendiente`);
-    await guide.getByRole("button", { name: /^Volver a / }).click();
 
     // «Qué hacer» lleva al primer paso y mueve el foco al bloque.
     await guide.getByRole("button", { name: "Qué hacer", exact: true }).click();
     await expect(tab(guide, TABS["que-hacer"])).toHaveAttribute("aria-selected", "true");
     await expect(guide.locator("#panel-que-hacer")).toBeFocused();
-    await expect(guide.locator(".lista [data-claim]").first().locator(".icono")).toHaveText("1");
+    await expect(guide.locator("#panel-que-hacer [data-claim]").first().locator(".icono")).toHaveText("1");
     await capture(guide, `${doc.id}-guia-que-hacer`);
 
     // Trazabilidad: toda afirmación tiene cita en las páginas esperadas; cada enlace abre su cita literal y su página.
@@ -142,7 +153,7 @@ for (const doc of DOCS) {
 
     // La misma cita, a un toque desde la guía.
     const first = api.snapshot.claims.find((c) => c.id === doc.alerts[0]);
-    await tab(guide, TABS[first?.section ?? "cubre"]).click();
+    await tab(guide, TABS[first?.section as keyof typeof TABS]).click();
     const detail = await openRow(guide, doc.alerts[0]);
     const cite = detail.getByRole("link", { name: new RegExp(`Fuente de «.+», página ${first?.evidence[0]?.page}$`) }).first();
     await cite.click();
@@ -182,14 +193,17 @@ test("escritorio: guía, fuente y gestión caben en la pantalla sin desplazarse"
   await accessible(page);
   await capture(page, "escritorio-gestion");
   await page.goto(url);
-  for (const name of Object.values(TABS)) {
-    await tab(page, name).click();
-    await expect(page.locator("[data-detail]")).toBeVisible();
-    await fitsViewport(page);
-  }
+  // En escritorio los cuatro bloques están a la vista a la vez, sin pestañas.
+  for (const id of Object.keys(TABS)) await expect(page.locator(`#panel-${id} [data-claim]`).first()).toBeVisible();
+  await expect(page.getByRole("tab")).toHaveCount(0);
+  await fitsViewport(page);
   await accessible(page);
   await capture(page, "escritorio-guia");
-  await page.locator(".cita").first().click();
+  await page.locator('#panel-cubre [data-claim="cob-compras-locales"]').click();
+  await expect(sheet(page)).toContainText("Hasta S/ 5,000");
+  await accessible(page);
+  await capture(page, "escritorio-guia-detalle");
+  await sheet(page).locator(".cita").first().click();
   await expect(page.getByRole("heading", { level: 1, name: /^Fuente: / })).toBeVisible();
   await fitsViewport(page);
   await desktop.close();

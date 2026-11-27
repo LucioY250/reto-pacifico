@@ -22,15 +22,15 @@ export default async function Page({ params }: Params) {
 
   return (
     <GuiaApp
+      docId={r.doc.id}
       title={r.doc.title}
       insurer={r.doc.insurer}
       fuente={r.doc.kind.split(" ")[0] ?? "Documento"}
       base={guideHref(doc, rev)}
       pdf={pdfHref(r.doc)}
       revision={r.snapshot.revision}
-      sha={r.snapshot.pdfSha256.slice(0, 12)}
       // Al navegador solo va lo que el asegurado ve: sin bloques internos ni motivos de las reglas.
-      claims={r.snapshot.claims.map(({ id, section, label, status, text, evidence }) => ({ id, section, label, status, text, evidence }))}
+      claims={r.snapshot.claims.map(({ id, section, label, status, text, evidence, dato, critical }) => ({ id, section, label, status, text, evidence, dato, critical }))}
     />
   );
 }

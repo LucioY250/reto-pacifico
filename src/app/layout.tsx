@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Nunito_Sans } from "next/font/google";
+import { Roboto } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 
-// Tipografía de licencia abierta, alojada con la app. No se usa Foco, la fuente propia del portal de Pacífico.
-const fuente = Nunito_Sans({ subsets: ["latin"], weight: ["400", "700", "800"], variable: "--fuente", display: "swap" });
+// Roboto, la tipografía de texto del portal de Pacífico, con licencia abierta. No se usa Foco.
+const fuente = Roboto({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--fuente", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "Póliza Clara", template: "%s · Póliza Clara" },

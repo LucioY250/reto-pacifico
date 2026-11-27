@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Locator, type Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -9,13 +9,14 @@ export const DOCS = [
   { id: "efectivo-protegido", title: "Efectivo Protegido", alerts: ["suma-asegurada", "cobertura-elegida", "zona", "horario", "plazo-tras-retiro", "vigencia", "prima", "prima-igv", "forma-pago"] },
 ] as const;
 
-export const TABS = { cubre: /^Cubre/, "no-cubre": /^No cubre/, condiciones: /^Condiciones/, "que-hacer": /^Qué hacer/, detalle: /^Más/ } as const;
-export type SectionId = keyof typeof TABS;
+/** Pestañas de la guía en móvil. «Más detalle» no es pestaña: se abre desde el pie. */
+export const TABS = { cubre: /^Cubre/, "no-cubre": /^No cubre/, condiciones: /^Condiciones/, "que-hacer": /^Qué hacer/ } as const;
+export type SectionId = keyof typeof TABS | "detalle";
 
 type Expected = Record<string, [string, number[], string[]]>;
 export const expected = async () => JSON.parse(await readFile("corpus/expected.json", "utf8")) as Record<string, Expected>;
 
-export type ApiRevision = { status: string; snapshot: { revision: string; claims: { id: string; section: SectionId; status: string; text: string; evidence: { id: string; page: number; quote: string }[] }[] } };
+export type ApiRevision = { status: string; snapshot: { revision: string; claims: { id: string; section: SectionId; status: string; text: string; dato?: string | null; evidence: { id: string; page: number; quote: string }[] }[] } };
 
 /** Con POLIZA_EVIDENCE=1 las pruebas dejan capturas y registros en evidence/ (`pnpm evidencia`). */
 const EVIDENCE = process.env.POLIZA_EVIDENCE === "1";
@@ -39,13 +40,15 @@ export async function fitsViewport(page: Page) {
   const overflow = await page.evaluate(() => {
     const root = document.documentElement;
     const clipped = (e: Element) => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1;
-    const ellipsis = (e: Element) => e.matches(".renglon strong, .renglon .resumen, .sr");
+    const ignorar = (e: Element) => e.matches(".titulo, .sr, iframe, [role=tabpanel] > h2") || e.closest("dialog") !== null;
+    const anchos = [...document.querySelectorAll("[role=tablist]")].filter((e) => e.scrollWidth > e.clientWidth + 1);
     return {
       pagina: [root.scrollWidth - root.clientWidth, root.scrollHeight - root.clientHeight].map((n) => Math.max(0, n)),
-      paneles: [...document.querySelectorAll(".app, .app *, .centro *")].filter((e) => getComputedStyle(e).overflow !== "visible" && !ellipsis(e) && e.tagName !== "IFRAME" && clipped(e)).map((e) => e.className || e.tagName),
+      paneles: [...document.querySelectorAll(".app *, .centro *")].filter((e) => getComputedStyle(e).overflow !== "visible" && !ignorar(e) && clipped(e)).map((e) => e.className || e.tagName),
+      pestanas: anchos.map((e) => e.getAttribute("aria-label")),
     };
   });
-  expect(overflow, "la pantalla exige desplazarse").toEqual({ pagina: [0, 0], paneles: [] });
+  expect(overflow, "la pantalla exige desplazarse").toEqual({ pagina: [0, 0], paneles: [], pestanas: [] });
 }
 
 export async function accessible(page: Page) {
@@ -53,32 +56,43 @@ export async function accessible(page: Page) {
   expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
 }
 
-/** Recorre las páginas de una lista y devuelve sus renglones en orden. */
-export async function rows(scope: Page | Locator) {
-  const out: { id: string; status: string }[] = [];
-  const first = scope.getByRole("button", { name: "Página anterior" });
-  while ((await first.count()) > 0 && (await first.isEnabled())) await first.click();
-  for (;;) {
-    out.push(...(await scope.locator(".lista [data-claim]").evaluateAll((els) => els.map((e) => ({ id: e.getAttribute("data-claim") ?? "", status: e.getAttribute("data-status") ?? "" })))));
-    const next = scope.getByRole("button", { name: "Página siguiente" });
-    if ((await next.count()) === 0 || !(await next.isEnabled())) return out;
-    await next.click();
-  }
+const visibleList = (page: Page) => page.locator(".filas:visible").first();
+export const sheet = (page: Page) => page.locator("dialog[open]");
+
+async function closeSheet(page: Page) {
+  await sheet(page).getByRole("button", { name: "Cerrar" }).click();
+  await expect(sheet(page)).toHaveCount(0);
 }
 
-/** Abre un renglón de la lista visible, pasando de página hasta encontrarlo. */
-export async function openRow(scope: Page | Locator, id: string) {
-  const row = scope.locator(`.lista [data-claim="${id}"]`);
-  await expect(scope.locator(".lista")).toBeVisible();
-  const first = scope.getByRole("button", { name: "Página anterior" });
-  while ((await first.count()) > 0 && (await first.isEnabled())) await first.click();
-  while ((await row.count()) === 0) await scope.getByRole("button", { name: "Página siguiente" }).click();
-  await row.click();
-  const detail = scope.locator(`[data-detail="${id}"]`);
+/** Filas de la lista visible, incluidas las que quedan en «Ver N más». */
+export async function rows(page: Page) {
+  const list = visibleList(page);
+  const read = (scope: ReturnType<Page["locator"]>) => scope.locator("[data-claim]").evaluateAll((els) => els.map((e) => ({ id: e.getAttribute("data-claim") ?? "", status: e.getAttribute("data-status") ?? "" })));
+  const out = await read(list);
+  const more = list.locator("[data-mas]");
+  if ((await more.count()) > 0) {
+    await more.click();
+    out.push(...(await read(sheet(page))));
+    await closeSheet(page);
+  }
+  return out;
+}
+
+/** Abre el detalle de una afirmación de la lista visible (o de «Más detalle») y devuelve la hoja. */
+export async function openRow(page: Page, id: string, desde: "lista" | "detalle" = "lista") {
+  if (desde === "detalle") await page.getByRole("button", { name: "Más detalle" }).click();
+  else {
+    const row = visibleList(page).locator(`[data-claim="${id}"]`);
+    if ((await row.count()) === 0) await visibleList(page).locator("[data-mas]").click();
+  }
+  const scope = (await sheet(page).count()) > 0 ? sheet(page) : visibleList(page);
+  await scope.locator(`[data-claim="${id}"]`).click();
+  const detail = sheet(page).locator(`[data-detail="${id}"]`);
   await expect(detail).toBeVisible();
   return detail;
 }
 
+export const close = closeSheet;
 export const tab = (page: Page, name: RegExp | string) => page.getByRole("tab", { name });
 
 /** Elige una muestra en gestión, genera y devuelve la URL de la guía y los segundos hasta verla. */

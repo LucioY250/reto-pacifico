@@ -66,6 +66,12 @@ for (const doc of docs) {
     await task.destroy();
   });
 
+  test(`${doc.id}: la cifra destacada de cada fila sale del texto de su afirmación`, () => {
+    for (const claim of snapshot.claims.filter((c) => c.dato)) {
+      for (const n of claim.dato?.match(/\d[\d,.]*/g) ?? []) assert.ok(claim.text.includes(n), `${claim.id}: «${claim.dato}» no está en el texto`);
+    }
+  });
+
   test(`${doc.id}: un dato pendiente nunca se afirma con un valor`, () => {
     for (const claim of snapshot.claims.filter((c) => c.status !== "verified")) {
       assert.doesNotMatch(claim.text, /S\/ ?\d|\d{2}\/\d{2}\/\d{4}|XXX/, `${claim.id} afirma un valor sin respaldo`);

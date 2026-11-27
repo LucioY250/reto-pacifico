@@ -36,9 +36,20 @@ Rutas: `/` es gestión; `/guia/{documento}/{revision}` es la guía del asegurado
 
 ## Interfaz
 
-Todo cabe en una pantalla; no hay que desplazarse. En la guía del asegurado los cinco bloques son pestañas (cubre, no cubre, condiciones, qué hacer, más), cada bloque es una lista que se pagina en lugar de desplazarse, y cada renglón abre su detalle con las citas. En escritorio lista y detalle van lado a lado; en móvil el detalle reemplaza la lista y la franja de título se contrae mientras lees. Gestión usa el mismo patrón: selector a la izquierda y pestañas de alertas, evidencias, vista previa, compartir y revisión a la derecha.
+Cuatro pantallas:
 
-La línea visual sigue la [guía visual](docs/GUIA-VISUAL.md): cian de Pacífico para la marca y la selección, magenta en cápsula solo para la acción principal, tarjetas de 12–16 px, etiquetas cápsula con icono y palabra. La tipografía es Nunito Sans (licencia abierta, alojada con la app); no se usa Foco ni el logotipo de Pacífico.
+| Pantalla | Ruta | Quién la usa |
+| - | - | - |
+| Gestión | `/` | El equipo que prepara la guía: elige la póliza, genera, revisa alertas y evidencias, ve la vista previa, comparte y evalúa o retira |
+| Guía del asegurado | `/guia/{documento}/{revision}` | El cliente, desde el enlace de correo o WhatsApp, sin iniciar sesión |
+| Fuente | `/guia/{documento}/{revision}/fuente/{cita}` | Cualquiera que toque una cita: el texto exacto del PDF y su página |
+| Aviso | la misma URL de la guía | Lo que se ve si la revisión fue retirada o está bloqueada |
+
+Todo cabe en una pantalla, sin desplazarse. En la guía, cada bloque (qué cubre, qué no cubre, condiciones, qué hacer) es una sola lista con separadores finos y la cifra clave al lado del título («Hasta S/ 5,000», «3 días», «Por verificar»). En escritorio se ven los cuatro bloques a la vez; en móvil son pestañas. Si un bloque no cabe, se muestran primero los datos pendientes y críticos y el resto queda en «Ver N más». Tocar una fila abre el detalle en una hoja inferior con sus citas.
+
+La línea visual sigue el portal de Pacífico: logotipo oficial (el SVG del encabezado de pacifico.com.pe), fondo blanco, títulos en cian, botón principal magenta en cápsula y tipografía Roboto. No se usa la fuente Foco.
+
+**Uso de la marca.** El logotipo de Pacífico se incluyó a pedido del usuario para presentar el prototipo en el reto. Los [términos de Pacífico](https://www.pacifico.com.pe/transparencia/terminos/) restringen el uso de sus signos distintivos sin autorización escrita, y la [guía visual](docs/GUIA-VISUAL.md) lo desaconsejaba. Antes de publicar el despliegue fuera del reto conviene confirmar esa autorización o volver a la marca propia.
 
 ## Cómo funciona
 

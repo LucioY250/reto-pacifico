@@ -46,10 +46,14 @@ export const Claim = z
     text: z.string().min(1),
     reason: z.string().nullable(),
     evidence: z.array(Evidence),
+    /** Cifra o plazo clave, para mostrar junto al título. Solo en hechos verificados. */
+    // Opcional para que las revisiones anteriores a este campo conserven su huella.
+    dato: z.string().min(1).max(32).nullable().optional(),
   })
   .refine((c) => c.status !== "conflict" || c.evidence.length >= 2, "Un conflicto conserva al menos dos fuentes")
   .refine((c) => c.status !== "verified" || c.evidence.length >= 1, "Un hecho verificado exige evidencia")
-  .refine((c) => c.status === "verified" || c.reason !== null, "Un dato pendiente explica por qué");
+  .refine((c) => c.status === "verified" || c.reason !== null, "Un dato pendiente explica por qué")
+  .refine((c) => c.status === "verified" || c.dato == null, "Un dato pendiente no muestra cifra");
 export type Claim = z.infer<typeof Claim>;
 
 export const Snapshot = z

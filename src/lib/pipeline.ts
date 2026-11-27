@@ -6,7 +6,7 @@ import { SPECS } from "./specs/index.ts";
 import { appendEvent, contentHashOf, getDocument, isReadOnly, readEvents, readPdf, readSnapshot, writeSnapshot } from "./store.ts";
 
 /** Versión de la plantilla de la guía. Un cambio de plantilla crea otra revisión. */
-export const TEMPLATE_VERSION = "2";
+export const TEMPLATE_VERSION = "3";
 
 const hex = (data: string | Uint8Array) => createHash("sha256").update(data).digest("hex");
 

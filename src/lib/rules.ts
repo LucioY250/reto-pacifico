@@ -3,7 +3,7 @@ import { joinBlocks, type Page, type PageText } from "./pdf.ts";
 import type { Claim, Evidence, Section } from "./schema.ts";
 
 /** Cambia cuando cambian las reglas o las especificaciones de hechos: forma parte de la clave de análisis. */
-export const RULES_VERSION = "2";
+export const RULES_VERSION = "3";
 
 export type Source = {
   page: number;
@@ -28,6 +28,8 @@ export type Spec = {
   /** Coherencia entre valores (por ejemplo aritmética). Devuelve el motivo del conflicto. */
   check?: (v: Record<string, string>) => string | null;
   text: (v: Record<string, string>) => string;
+  /** Cifra o plazo clave tomado de los valores leídos, para el título de la fila. */
+  dato?: (v: Record<string, string>) => string;
   /** Texto neutral cuando el dato queda pendiente o en conflicto. Nunca elige un valor. */
   pending?: string;
 };
@@ -96,7 +98,7 @@ export function evaluateSpec(spec: Spec, pages: Page[], revision: string): { cla
   const blocking: string[] = [];
   const located = spec.sources.map((s) => locate(s, pages));
   const evidence: Evidence[] = located.flatMap((l, i) => (l ? [{ id: evidenceId(revision, spec.id, i), ...l.evidence }] : []));
-  const base = { id: spec.id, section: spec.section, label: spec.label, critical: spec.critical, evidence };
+  const base = { id: spec.id, section: spec.section, label: spec.label, critical: spec.critical, evidence, dato: null };
   const pending = spec.pending ?? `${spec.label}: dato por verificar en el documento original.`;
 
   const lost = spec.sources.filter((_, i) => !located[i]).map((s) => s.page);
@@ -129,7 +131,7 @@ export function evaluateSpec(spec: Spec, pages: Page[], revision: string): { cla
   const incoherent = spec.check?.(values) ?? null;
   if (incoherent) return { claim: { ...base, status: "conflict", text: pending, reason: incoherent }, blocking };
 
-  return { claim: { ...base, status: "verified", text: spec.text(values), reason: null }, blocking };
+  return { claim: { ...base, status: "verified", text: spec.text(values), reason: null, dato: spec.dato?.(values) ?? null }, blocking };
 }
 
 export function parseSoles(raw: string): number {

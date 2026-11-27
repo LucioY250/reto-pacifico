@@ -19,45 +19,39 @@ export default async function Page({ params }: { params: Promise<{ doc: string; 
   const fuente = r.doc.kind.split(" ")[0];
 
   return (
-    <div className="app">
+    <div className="app" style={{ gridTemplateRows: "auto minmax(0, 1fr) auto" }}>
       <Marca />
-      <main className="contenido">
-      <div className="franja">
-        <div className="pila" style={{ gap: "0.375rem" }}>
-          <h1>Fuente: {claim.label}</h1>
-          <p className="solo-ancho">{claim.text}</p>
-        </div>
-      </div>
-      <div className="cuerpo">
-        <section className={`detalle fuente${claim.status !== "verified" ? " pendiente" : ""}`} id={e.id} aria-labelledby={`h-${e.id}`}>
-          {claim.status !== "verified" && <Etiqueta tono="pendiente">{claim.status === "conflict" ? "Las fuentes no coinciden: no elegimos ninguna" : "Dato por verificar"}</Etiqueta>}
+      <main className="fuente-main env">
+        <a className="enlace" href={guideHref(doc, rev)}>
+          <Icono nombre="atras" size={16} /> Volver a la guía de {r.doc.title}
+        </a>
+        <h1>Fuente: {claim.label}</h1>
+        {claim.status !== "verified" ? (
+          <Etiqueta tono="pendiente">{claim.status === "conflict" ? "Las fuentes no coinciden: no elegimos ninguna" : "Dato por verificar"}</Etiqueta>
+        ) : (
+          <p className="nota">Texto tal cual del PDF{e.printedLabel ? `; numeración impresa «${e.printedLabel}»` : ""}.</p>
+        )}
+        <section id={e.id} aria-labelledby={`h-${e.id}`} style={{ minHeight: 0, display: "grid", gridTemplateRows: "auto minmax(0, 1fr)", gap: "0.5rem" }}>
           <h2 id={`h-${e.id}`}>
             {fuente}, página {e.page}
           </h2>
           <blockquote data-quote>{e.quote}</blockquote>
-          {claim.evidence.length > 1 && (
-            <nav className="citas" aria-label="Todas las fuentes de esta afirmación">
-              {claim.evidence.map((x) => (
-                <a key={x.id} className="cita" href={`${guideHref(doc, rev)}/fuente/${x.id}`} aria-current={x.id === eid ? "true" : undefined} aria-label={`p. ${x.page}: fuente en la página ${x.page}`}>
-                  p. {x.page}
-                </a>
-              ))}
-            </nav>
-          )}
-          <p className="nota">
-            Texto tal cual del PDF{e.printedLabel ? `; numeración impresa «${e.printedLabel}»` : ""}.
-          </p>
+          <a className="sr" href={pdfHref(r.doc, e.page)} tabIndex={-1} aria-hidden="true">
+            p. {e.page}
+          </a>
         </section>
-      </div>
+        <div className="fila-botones">
+          <a className="btn" href={pdfHref(r.doc, e.page)}>
+            Abrir el PDF en la página {e.page}
+          </a>
+          {claim.evidence.length > 1 &&
+            claim.evidence.map((x) => (
+              <a key={x.id} className="cita" href={`${guideHref(doc, rev)}/fuente/${x.id}`} aria-current={x.id === eid ? "true" : undefined} aria-label={`p. ${x.page}: fuente en la página ${x.page}`}>
+                p. {x.page}
+              </a>
+            ))}
+        </div>
       </main>
-      <footer className="pie">
-        <a className="volver" href={guideHref(doc, rev)}>
-          <Icono nombre="atras" size={16} /> Volver a la guía de {r.doc.title}
-        </a>
-        <a href={pdfHref(r.doc, e.page)}>
-          Abrir el PDF en la página {e.page}
-        </a>
-      </footer>
     </div>
   );
 }

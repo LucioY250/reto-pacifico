@@ -210,6 +210,7 @@ export const efectivoProtegido: Spec[] = [
   },
   {
     id: "aviso",
+    dato: (v) => `${v.dias} días`,
     section: "que-hacer",
     label: "Aviso por escrito",
     critical: true,
@@ -235,6 +236,7 @@ export const efectivoProtegido: Spec[] = [
 
   {
     id: "pago",
+    dato: (v) => `${v.dias} días`,
     section: "detalle",
     label: "Plazo de pago",
     critical: false,
@@ -251,6 +253,7 @@ export const efectivoProtegido: Spec[] = [
   },
   {
     id: "arrepentimiento",
+    dato: (v) => `${v.dias} días`,
     section: "detalle",
     label: "Derecho de arrepentimiento",
     critical: false,

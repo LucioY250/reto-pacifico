@@ -21,6 +21,7 @@ const SINIESTRO = { page: 3, after: /AVISO DEL SINIESTRO Y PROCEDIMIENTO PARA SO
 export const proteccionTarjetasPlus: Spec[] = [
   {
     id: "cob-compras-locales",
+    dato: (v) => `Hasta ${soles(v.monto ?? "")}`,
     section: "cubre",
     label: "Compras no reconocidas en locales comerciales",
     critical: true,
@@ -29,6 +30,7 @@ export const proteccionTarjetasPlus: Spec[] = [
   },
   {
     id: "cob-compras-internet",
+    dato: (v) => `Hasta ${soles(v.monto ?? "")}`,
     section: "cubre",
     label: "Compras no reconocidas por internet",
     critical: true,
@@ -37,6 +39,7 @@ export const proteccionTarjetasPlus: Spec[] = [
   },
   {
     id: "cob-transferencias",
+    dato: (v) => `Hasta ${soles(v.monto ?? "")}`,
     section: "cubre",
     label: "Transferencias no reconocidas",
     critical: true,
@@ -45,6 +48,7 @@ export const proteccionTarjetasPlus: Spec[] = [
   },
   {
     id: "cob-retiros-forzados",
+    dato: (v) => `Hasta ${soles(v.monto ?? "")}`,
     section: "cubre",
     label: "Retiros forzados en cajeros",
     critical: true,
@@ -53,6 +57,7 @@ export const proteccionTarjetasPlus: Spec[] = [
   },
   {
     id: "cob-robo-efectivo",
+    dato: (v) => `Hasta ${soles(v.monto ?? "")}`,
     section: "cubre",
     label: "Robo del dinero retirado",
     critical: true,
@@ -170,6 +175,7 @@ export const proteccionTarjetasPlus: Spec[] = [
 
   {
     id: "un-evento-por-anio",
+    dato: () => "Un evento al año",
     section: "condiciones",
     label: "Un evento por año y por cobertura",
     critical: true,
@@ -178,6 +184,7 @@ export const proteccionTarjetasPlus: Spec[] = [
   },
   {
     id: "ventana-robo",
+    dato: (v) => `${v.horas} horas`,
     section: "condiciones",
     label: "Plazo cubierto en caso de robo",
     critical: true,
@@ -186,6 +193,7 @@ export const proteccionTarjetasPlus: Spec[] = [
   },
   {
     id: "ventana-hurto",
+    dato: (v) => `${v.horas} horas`,
     section: "condiciones",
     label: "Plazo cubierto en hurto, pérdida o cambiazo",
     critical: true,
@@ -194,6 +202,7 @@ export const proteccionTarjetasPlus: Spec[] = [
   },
   {
     id: "ventana-retiro",
+    dato: (v) => `${v.horas} horas`,
     section: "condiciones",
     label: "Plazo cubierto tras retirar dinero",
     critical: true,
@@ -202,6 +211,7 @@ export const proteccionTarjetasPlus: Spec[] = [
   },
   {
     id: "ventana-fraude",
+    dato: (v) => `${v.dias} días`,
     section: "condiciones",
     label: "Plazo cubierto en fraude por internet",
     critical: true,
@@ -263,6 +273,7 @@ export const proteccionTarjetasPlus: Spec[] = [
 
   {
     id: "bloqueo",
+    dato: () => "De inmediato",
     section: "que-hacer",
     label: "Bloqueo de la tarjeta",
     critical: true,
@@ -271,6 +282,7 @@ export const proteccionTarjetasPlus: Spec[] = [
   },
   {
     id: "aviso",
+    dato: (v) => `${v.dias} días`,
     section: "que-hacer",
     label: "Aviso del siniestro",
     critical: true,
@@ -283,6 +295,7 @@ export const proteccionTarjetasPlus: Spec[] = [
   },
   {
     id: "denuncia",
+    dato: (v) => `${v.horas} horas`,
     section: "que-hacer",
     label: "Denuncia policial",
     critical: true,
@@ -324,6 +337,7 @@ export const proteccionTarjetasPlus: Spec[] = [
   },
   {
     id: "respuesta",
+    dato: (v) => `${v.dias} días`,
     section: "detalle",
     label: "Plazo de respuesta de la aseguradora",
     critical: false,
@@ -335,6 +349,7 @@ export const proteccionTarjetasPlus: Spec[] = [
   },
   {
     id: "arrepentimiento",
+    dato: (v) => `${v.dias} días`,
     section: "detalle",
     label: "Derecho de arrepentimiento",
     critical: false,
@@ -346,6 +361,7 @@ export const proteccionTarjetasPlus: Spec[] = [
   },
   {
     id: "pago",
+    dato: (v) => `${v.dias} días`,
     section: "detalle",
     label: "Plazo de pago",
     critical: false,

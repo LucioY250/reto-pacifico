@@ -26,6 +26,7 @@ export const celuSeguro: Spec[] = [
   },
   {
     id: "indemnizacion",
+    dato: (v) => `Recibes ${soles(v.monto_indemnizacion ?? "")}`,
     section: "cubre",
     label: "Suma asegurada, deducible e indemnización",
     critical: true,
@@ -43,6 +44,7 @@ export const celuSeguro: Spec[] = [
   },
   {
     id: "una-sola-vez",
+    dato: () => "Una vez",
     section: "cubre",
     label: "Indemnización por única vez",
     critical: true,
@@ -126,6 +128,7 @@ export const celuSeguro: Spec[] = [
   },
   {
     id: "carencia",
+    dato: (v) => `${v.dias} días`,
     section: "condiciones",
     label: "Periodo de carencia",
     critical: true,
@@ -150,6 +153,7 @@ export const celuSeguro: Spec[] = [
   },
   {
     id: "prima",
+    dato: (v) => `${soles(v.monto_prima ?? "")} al mes`,
     section: "condiciones",
     label: "Prima mensual",
     critical: true,
@@ -195,6 +199,7 @@ export const celuSeguro: Spec[] = [
 
   {
     id: "aviso",
+    dato: (v) => `${v.dias} días`,
     section: "que-hacer",
     label: "Aviso a la aseguradora",
     critical: true,
@@ -207,6 +212,7 @@ export const celuSeguro: Spec[] = [
   },
   {
     id: "denuncia",
+    dato: (v) => `${v.dias} días`,
     section: "que-hacer",
     label: "Denuncia policial",
     critical: true,
@@ -255,6 +261,7 @@ export const celuSeguro: Spec[] = [
   },
   {
     id: "respuesta",
+    dato: (v) => `${v.dias} días`,
     section: "detalle",
     label: "Plazo de respuesta de la aseguradora",
     critical: false,
@@ -268,6 +275,7 @@ export const celuSeguro: Spec[] = [
   },
   {
     id: "pago",
+    dato: (v) => `${v.dias} días`,
     section: "detalle",
     label: "Plazo de pago",
     critical: false,
@@ -276,6 +284,7 @@ export const celuSeguro: Spec[] = [
   },
   {
     id: "renovacion",
+    dato: () => "Mensual",
     section: "detalle",
     label: "Renovación",
     critical: false,
@@ -317,6 +326,7 @@ export const celuSeguro: Spec[] = [
   },
   {
     id: "arrepentimiento",
+    dato: (v) => `${v.dias} días`,
     section: "detalle",
     label: "Derecho de arrepentimiento",
     critical: false,

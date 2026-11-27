@@ -1,25 +1,14 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 
-export function Marca({ href }: { href?: string }) {
-  const marca = (
-    <>
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M6 3h8l4 4v14H6z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-        <path d="M9 12.5l2 2 4-4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      <span>Póliza Clara</span>
-    </>
-  );
+export function Marca({ derecha }: { derecha?: ReactNode }) {
   return (
     <header className="barra">
-      {href ? (
-        <a className="wordmark" href={href}>
-          {marca}
-        </a>
-      ) : (
-        <span className="wordmark">{marca}</span>
-      )}
-      <span className="nota">Prototipo independiente</span>
+      <div className="env">
+        <Image className="logo" src="/marca/pacifico.svg" alt="Pacífico Seguros" width={181} height={39} priority unoptimized />
+        <span className="sello">Póliza Clara</span>
+        {derecha ?? <span className="nota">Prototipo</span>}
+      </div>
     </header>
   );
 }
@@ -31,14 +20,21 @@ const PATHS = {
   contexto: "M12 11v6m0-9.5v.5M12 21a9 9 0 100-18 9 9 0 000 18z",
   atras: "M15 5l-7 7 7 7",
   adelante: "M9 5l7 7-7 7",
+  mas: "M12 5v14M5 12h14",
+  pdf: "M7 3h7l4 4v14H7zM14 3v4h4M10 13h5M10 17h5",
+  lista: "M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01",
+  "celu-seguro": "M8.5 2.5h7a1.5 1.5 0 011.5 1.5v16a1.5 1.5 0 01-1.5 1.5h-7A1.5 1.5 0 017 20V4a1.5 1.5 0 011.5-1.5zM11 18.5h2",
+  "proteccion-tarjetas-plus": "M3.5 5.5h17a1 1 0 011 1v11a1 1 0 01-1 1h-17a1 1 0 01-1-1v-11a1 1 0 011-1zM2.5 9.5h19M6 14.5h4",
+  "efectivo-protegido": "M2.5 6.5h19v11h-19zM12 14.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM6 9.5v.01M18 14.5v.01",
 } as const;
 
+export type IconoNombre = keyof typeof PATHS;
 export type Tono = "cubierto" | "excluido" | "pendiente" | "contexto";
 
-export function Icono({ nombre, size = 18 }: { nombre: keyof typeof PATHS; size?: number }) {
+export function Icono({ nombre, size = 18 }: { nombre: string; size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={PATHS[nombre]} />
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={PATHS[nombre as IconoNombre] ?? PATHS.contexto} />
     </svg>
   );
 }
@@ -47,7 +43,7 @@ export function Icono({ nombre, size = 18 }: { nombre: keyof typeof PATHS; size?
 export function Etiqueta({ tono, children }: { tono: Tono; children: ReactNode }) {
   return (
     <span className={`etiqueta ${tono}`}>
-      <Icono nombre={tono} size={16} />
+      <Icono nombre={tono} size={15} />
       {children}
     </span>
   );
