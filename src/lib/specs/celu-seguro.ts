@@ -1,0 +1,280 @@
+import { parseSoles, soles, type Spec } from "../rules.ts";
+
+const FECHA = String.raw`\d{2}\/\d{2}\/\d{4}`;
+const EXCLUSIONES = { page: 5, after: /7\. EXCLUSIONES PACÍFICO SEGUROS no pagará la indemnización/, before: /8\. C ?ANALES DE ORIENTACIÓN/ };
+const SINIESTRO_P6 = { page: 6, after: /11\. AVISO Y PROCEDIMIENTO PARA SOLICITAR COBERTURA/ };
+
+export const celuSeguro: Spec[] = [
+  {
+    id: "riesgo-cubierto",
+    section: "cubre",
+    label: "Riesgo cubierto",
+    critical: true,
+    sources: [{ page: 5, after: /6\. RIESGO CUBIERTO/, before: /7\. EXCLUSIONES/, pattern: /Robo y\/o Asalto y\/o Hurto del equipo electrónico móvil del ASEGURADO\./ }],
+    text: () => "Cubre el robo, asalto o hurto de tu equipo móvil asegurado.",
+  },
+  {
+    id: "robo-y-hurto",
+    section: "cubre",
+    label: "Qué se entiende por robo y por hurto",
+    critical: false,
+    sources: [
+      { page: 5, after: /6\. RIESGO CUBIERTO/, before: /7\. EXCLUSIONES/, pattern: /Se entenderá que existe robo cuando haya apoderamiento ilegítimo del equipo asegurado, .*? empleando violencia contra el asegurado o amenazándolo/ },
+      { page: 5, after: /6\. RIESGO CUBIERTO/, before: /7\. EXCLUSIONES/, pattern: /Se entenderá que existe hurto cuando haya apoderamiento ilegítimo del equipo asegurado, .*? sin uso de violencia\./ },
+    ],
+    text: () => "Robo es cuando se llevan el equipo con violencia o amenaza; hurto, cuando se lo llevan sin violencia. Ambos están cubiertos.",
+  },
+  {
+    id: "indemnizacion",
+    section: "cubre",
+    label: "Suma asegurada, deducible e indemnización",
+    critical: true,
+    sources: [
+      { page: 2, pattern: /SUMA ASEGURADA (?<monto_suma>S\/ ?[\d.,]+)/ },
+      { page: 2, pattern: /\(\*\) Deducible: (?<pct>\d+)% restado de la Suma Asegurada\./ },
+      { page: 2, pattern: /MONTO DE INDEMNIZACIÓN\* (?<monto_indemnizacion>S\/ ?[\d.,]+)/ },
+    ],
+    check: (v) =>
+      Math.abs(parseSoles(v.monto_suma ?? "") * (1 - Number(v.pct) / 100) - parseSoles(v.monto_indemnizacion ?? "")) < 0.005
+        ? null
+        : "La indemnización indicada no equivale a la suma asegurada menos el deducible.",
+    text: (v) =>
+      `En el ejemplo de esta póliza la suma asegurada es ${soles(v.monto_suma ?? "")}. Se le resta un deducible de ${v.pct}%, por lo que la indemnización es ${soles(v.monto_indemnizacion ?? "")}.`,
+  },
+  {
+    id: "una-sola-vez",
+    section: "cubre",
+    label: "Indemnización por única vez",
+    critical: true,
+    sources: [{ page: 5, after: /9\. CONDICIONES/, before: /10\. EFECTOS/, pattern: /solamente otorgará la indemnización por una única vez ante el robo o hurto del equipo electrónico móvil asegurado/ }],
+    text: () => "La indemnización se paga una sola vez.",
+  },
+
+  {
+    id: "excl-perdida",
+    section: "no-cubre",
+    label: "Pérdida o extravío",
+    critical: true,
+    sources: [
+      { ...EXCLUSIONES, pattern: /a\) Pérdida o extravío del Equipo Asegurado\./ },
+      { page: 8, after: /Artículo 5° EXCLUSIONES/, before: /Artículo 6°/, pattern: /a\) Pérdida o extravío del Equipo Asegurado\./ },
+    ],
+    text: () => "No cubre la pérdida ni el extravío del equipo.",
+  },
+  {
+    id: "excl-accesorios",
+    section: "no-cubre",
+    label: "Accesorios por separado",
+    critical: true,
+    sources: [{ ...EXCLUSIONES, pattern: /c\) Robo, asalto o hurto de los accesorios en forma aislada del Equipo Asegurado\./ }],
+    text: () => "No cubre el robo o hurto de accesorios por separado del equipo.",
+  },
+  {
+    id: "excl-terceros",
+    section: "no-cubre",
+    label: "Equipo usado por otra persona sin autorización",
+    critical: true,
+    sources: [{ ...EXCLUSIONES, pattern: /f\) Hechos que se produzcan durante la utilización o custodia del Equipo Asegurado por personas distintas al ASEGURADO, y que no hayan sido autorizadas por éste\./ }],
+    text: () => "No cubre hechos ocurridos mientras otra persona usaba o guardaba el equipo sin tu autorización.",
+  },
+  {
+    id: "excl-complicidad",
+    section: "no-cubre",
+    label: "Complicidad del asegurado",
+    critical: false,
+    sources: [{ ...EXCLUSIONES, pattern: /b\) Cuando el delito de robo, asalto o hurto haya sido instigado o cometido por o en complicidad del ASEGURADO con cualquier persona\./ }],
+    text: () => "No cubre si el robo o hurto fue instigado o cometido por ti, o en complicidad contigo.",
+  },
+  {
+    id: "excl-carga",
+    section: "no-cubre",
+    label: "Equipo transportado como carga",
+    critical: false,
+    sources: [{ ...EXCLUSIONES, pattern: /e\) Cuando el Equipo Asegurado es transportado en calidad de carga en posesión de terceros .*? Esta exclusión no alcanza los siniestros que puedan producirse cuando el Equipo Asegurado es transportado por EL ASEGURADO en ocasión de un viaje en alguno de los medios descritos\./ }],
+    text: () => "No cubre el equipo enviado como carga en poder de terceros (por ejemplo mudanza o correo) en aeronaves o embarcaciones. Esta exclusión no aplica si lo llevas tú en un viaje.",
+  },
+  {
+    id: "excl-confiscacion",
+    section: "no-cubre",
+    label: "Confiscación o decomiso",
+    critical: false,
+    sources: [{ ...EXCLUSIONES, pattern: /d\) Confiscación, incautación o decomiso u otras acciones, legítimas o no de la autoridad o de quien se la arrogue\./ }],
+    text: () => "No cubre la confiscación, incautación o decomiso por una autoridad o por quien se atribuya serlo.",
+  },
+  {
+    id: "excl-tumulto",
+    section: "no-cubre",
+    label: "Tumulto, vandalismo y terrorismo",
+    critical: false,
+    sources: [{ ...EXCLUSIONES, pattern: /g\) Tumulto popular, huelga, cierre patronal, motín y conmoción civil; daño malicioso, vandalismo, asonada, sabotaje y terrorismo\./ }],
+    text: () => "No cubre hechos ocurridos en tumulto popular, huelga, motín o conmoción civil, ni por vandalismo, sabotaje o terrorismo.",
+  },
+
+  {
+    id: "vigencia",
+    section: "condiciones",
+    label: "Vigencia del seguro",
+    critical: true,
+    sources: [
+      { page: 1, pattern: new RegExp(`Fecha de vigencia: (?<inicio>${FECHA}) - (?<fin>${FECHA})`) },
+      { page: 2, pattern: new RegExp(`VIGENCIA (?<inicio>${FECHA}) al (?<fin>${FECHA})`) },
+      { page: 4, after: /3\. VIGENCIA DEL SEGURO:/, pattern: new RegExp(`Inicio de vigencia: (?<inicio>${FECHA}) Fin de la vigencia: (?<fin>${FECHA})`) },
+    ],
+    agree: ["inicio", "fin"],
+    text: (v) => `El seguro está vigente del ${v.inicio} al ${v.fin}.`,
+    pending: "La vigencia no coincide entre tres páginas del documento. No afirmamos una fecha de inicio ni de fin: verifica el documento original o consulta a la aseguradora.",
+  },
+  {
+    id: "carencia",
+    section: "condiciones",
+    label: "Periodo de carencia",
+    critical: true,
+    sources: [
+      { page: 3, pattern: /Periodo de carencia: (?<dias>\d+) días/ },
+      { page: 5, after: /9\. CONDICIONES/, before: /10\. EFECTOS/, pattern: /siempre que el robo o hurto ocurra después de finalizado el periodo de carencia\./ },
+    ],
+    text: (v) => `Hay un periodo de carencia de ${v.dias} días. Solo se indemniza un robo o hurto ocurrido después de que termine.`,
+  },
+  {
+    id: "carencia-desde",
+    section: "condiciones",
+    label: "Desde cuándo se cuenta la carencia",
+    critical: true,
+    sources: [
+      { page: 3, pattern: /Periodo de carencia: \d+ días a partir de la (?<desde>fecha de inicio de vigencia) del seguro\./ },
+      { page: 7, after: /Artículo 3° PERÍODO DE CARENCIA/, before: /Artículo 4°/, pattern: /contado desde la (?<desde>fecha de contratación) de la póliza/ },
+    ],
+    agree: ["desde"],
+    text: (v) => `La carencia se cuenta desde la ${v.desde}.`,
+    pending: "El documento cuenta la carencia desde dos momentos distintos: el inicio de vigencia (condiciones particulares) y la fecha de contratación (condiciones generales). Además, el inicio de vigencia no coincide entre páginas. No calculamos cuándo termina tu carencia.",
+  },
+  {
+    id: "prima",
+    section: "condiciones",
+    label: "Prima mensual",
+    critical: true,
+    sources: [
+      { page: 2, pattern: /PRIMA COMERCIAL (?<monto_sin_igv>S\/ ?[\d.,]+)/ },
+      { page: 2, pattern: /PRIMA COMERCIAL \+ IGV (?<monto_prima>S\/ ?[\d.,]+) FORMA DE PAGO Mensual con cargo recurrente/ },
+      { page: 4, after: /4\. MONTO, FORMA Y LUGAR DE PAGO DE LA PRIMA/, pattern: /Monto: (?<monto_prima>S\/ ?[\d.,]+) \(mensual\)/ },
+    ],
+    agree: ["monto_prima"],
+    text: (v) => `La prima es de ${soles(v.monto_prima ?? "")} al mes con IGV (${soles(v.monto_sin_igv ?? "")} sin IGV), con cargo recurrente. Es lo que pagas por el seguro.`,
+  },
+  {
+    id: "propietario",
+    section: "condiciones",
+    label: "Propiedad del equipo",
+    critical: false,
+    sources: [{ page: 5, after: /9\. CONDICIONES/, before: /10\. EFECTOS/, pattern: /El ASEGURADO debe ser propietario del equipo electrónico móvil asegurado\./ }],
+    text: () => "Debes ser propietario del equipo asegurado.",
+  },
+  {
+    id: "territorio",
+    section: "condiciones",
+    label: "Dónde aplica",
+    critical: false,
+    sources: [
+      { page: 3, pattern: /Zona de Cobertura: NACIONAL \(PERÚ\)/ },
+      { page: 16, after: /Artículo 21° ÁMBITO TERRITORIAL DE LA COBERTURA/, before: /Artículo 22°/, pattern: /sólo es exigible por siniestros ocurridos dentro del territorio peruano/ },
+    ],
+    text: () => "Aplica a hechos ocurridos dentro del Perú.",
+  },
+
+  {
+    id: "aviso",
+    section: "que-hacer",
+    label: "Aviso a la aseguradora",
+    critical: true,
+    sources: [
+      { ...SINIESTRO_P6, pattern: /El siniestro debe ser comunicado a PACIFICO SEGUROS, .*? tan pronto como se tenga conocimiento de la ocurrencia y dentro de un plazo no mayor de tres \((?<dias>\d+)\) días\./ },
+      { page: 12, after: /13\.1\) Aviso del Siniestro/, pattern: /tan pronto como se tenga conocimiento de la ocurrencia y dentro de un plazo no mayor de tres \((?<dias>\d+)\) días\./ },
+    ],
+    agree: ["dias"],
+    text: (v) => `Avisa a Pacífico Seguros apenas te enteres del hecho y dentro de un plazo no mayor de ${v.dias} días.`,
+  },
+  {
+    id: "denuncia",
+    section: "que-hacer",
+    label: "Denuncia policial",
+    critical: true,
+    sources: [
+      { ...SINIESTRO_P6, pattern: /c\. Denuncia policial del robo o hurto, efectuada en el plazo máximo de tres \((?<dias>\d+)\) días de ocurrido el siniestro\./ },
+      { page: 13, pattern: /c\. Denuncia policial del robo o hurto, efectuada en el plazo máximo de tres \((?<dias>\d+)\) días de ocurrido el siniestro\./ },
+    ],
+    agree: ["dias"],
+    text: (v) => `Haz la denuncia policial dentro de los ${v.dias} días de ocurrido el robo o hurto. Ojo: el aviso a la aseguradora parte de cuando te enteras; la denuncia, de cuando ocurre el hecho.`,
+  },
+  {
+    id: "documentos",
+    section: "que-hacer",
+    label: "Documentos a presentar",
+    critical: false,
+    sources: [
+      { ...SINIESTRO_P6, pattern: /el ASEGURADO deberá de acercarse, a las oficinas del COMERCIALIZADOR y\/o de PACÍFICO SEGUROS y presentar los siguientes documentos en originales o copias legalizadas/ },
+      { ...SINIESTRO_P6, pattern: /a\. Documento Nacional de Identidad \/ Carnet de Extranjería\. b\. Completar la solicitud de cobertura\./ },
+    ],
+    text: () => "Acércate a las oficinas del comercializador o de Pacífico Seguros con tu documento de identidad o carné de extranjería, la solicitud de cobertura completa y la denuncia policial, en original o copia legalizada.",
+  },
+  {
+    id: "poligrafo",
+    section: "que-hacer",
+    label: "Prueba poligráfica",
+    critical: false,
+    sources: [{ ...SINIESTRO_P6, pattern: /d\. Someterse a una prueba poligráfica que tendrá por finalidad establecer la veracidad de los hechos relatados/ }],
+    text: () => "Pueden pedirte una prueba poligráfica para verificar lo que relataste.",
+  },
+  {
+    id: "contacto",
+    section: "que-hacer",
+    label: "Canal de orientación",
+    critical: false,
+    sources: [{ page: 5, after: /8\. C ?ANALES DE ORIENTACIÓN/, before: /9\. CONDICIONES/, pattern: /al teléfono (?<telefono>513-5000) o a través de la aplicación Mi Espacio Pacífico/ }],
+    text: (v) => `Si tienes dudas sobre el procedimiento, llama a Pacífico Seguros al ${v.telefono} o usa la aplicación Mi Espacio Pacífico.`,
+  },
+
+  {
+    id: "aviso-tardio",
+    section: "detalle",
+    label: "Aviso fuera de plazo",
+    critical: false,
+    sources: [{ page: 5, after: /8\. C ?ANALES DE ORIENTACIÓN/, before: /9\. CONDICIONES/, pattern: /No hay reducción de la indemnización por aviso extemporáneo\./ }],
+    text: () => "El documento indica que no hay reducción de la indemnización por aviso extemporáneo.",
+  },
+  {
+    id: "respuesta",
+    section: "detalle",
+    label: "Plazo de respuesta de la aseguradora",
+    critical: false,
+    sources: [{ ...SINIESTRO_P6, pattern: /los treinta \((?<dias>\d+)\) días calendario que tiene para pronunciarse sobre el consentimiento o rechazo de la solicitud de cobertura/ }],
+    text: (v) => `Pacífico Seguros tiene ${v.dias} días calendario para pronunciarse sobre la solicitud de cobertura.`,
+  },
+  {
+    id: "pago",
+    section: "detalle",
+    label: "Plazo de pago",
+    critical: false,
+    sources: [{ page: 8, after: /Artículo 7° INDEMNIZACIÓN/, before: /Artículo 8°/, pattern: /Consentido el SINIESTRO, PACÍFICO SEGUROS tiene un plazo de treinta \((?<dias>\d+)\) días calendario para pagar la indemnización/ }],
+    text: (v) => `Aceptado el siniestro, la aseguradora tiene ${v.dias} días calendario para pagar la indemnización.`,
+  },
+  {
+    id: "renovacion",
+    section: "detalle",
+    label: "Renovación",
+    critical: false,
+    sources: [{ page: 3, pattern: /Forma de Renovación: mensual automática\./ }],
+    text: () => "El seguro se renueva de forma automática cada mes.",
+  },
+  {
+    id: "arrepentimiento",
+    section: "detalle",
+    label: "Derecho de arrepentimiento",
+    critical: false,
+    sources: [
+      { page: 4, after: /5\. ALCANCES DEL DERECHO DE ARREPENTIMIENTO/, pattern: /En la oferta de seguros efectuada fuera del local de PACÍFICO SEGUROS .*? mecanismos a distancia/ },
+      { page: 4, after: /5\. ALCANCES DEL DERECHO DE ARREPENTIMIENTO/, pattern: /sin expresión de causa ni penalidad alguna dentro de los quince \((?<dias>\d+)\) días calendarios siguientes a la fecha de recepción de la póliza o certificado de seguro/ },
+      { page: 4, after: /5\. ALCANCES DEL DERECHO DE ARREPENTIMIENTO/, pattern: /podrá hacer uso del derecho de arrepentimiento en tanto no haya utilizado ninguna de las coberturas/ },
+    ],
+    text: (v) => `Si contrataste a distancia o fuera del local de la aseguradora, puedes dejar sin efecto el seguro sin penalidad dentro de los ${v.dias} días calendario siguientes a recibir la póliza, mientras no hayas usado ninguna cobertura.`,
+  },
+];
