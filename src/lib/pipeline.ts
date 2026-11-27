@@ -3,7 +3,7 @@ import { extractPages, PARSER_VERSION, type Page } from "./pdf.ts";
 import { evaluateSpec, RULES_VERSION } from "./rules.ts";
 import { revisionStatus, SCHEMA_VERSION, Snapshot, type CorpusDocument, type RevisionStatus } from "./schema.ts";
 import { SPECS } from "./specs/index.ts";
-import { appendEvent, getDocument, isReadOnly, readEvents, readPdf, readSnapshot, writeSnapshot } from "./store.ts";
+import { appendEvent, contentHashOf, getDocument, isReadOnly, readEvents, readPdf, readSnapshot, writeSnapshot } from "./store.ts";
 
 /** Versión de la plantilla de la guía. Un cambio de plantilla crea otra revisión. */
 export const TEMPLATE_VERSION = "1";
@@ -45,7 +45,7 @@ export function buildSnapshot(doc: CorpusDocument, pages: Page[]): Snapshot {
     claims: results.map((r) => r.claim),
     blocking,
   } as const;
-  return Snapshot.parse({ ...body, contentHash: hex(JSON.stringify(body)) });
+  return Snapshot.parse({ ...body, contentHash: contentHashOf(body) });
 }
 
 export type Generation = {
@@ -87,16 +87,19 @@ export async function generate(documentId: string): Promise<Generation> {
   const snapshot = buildSnapshot(doc, pages);
   const rulesMs = ms(t2);
 
-  const existing = await readSnapshot(doc.id, snapshot.revision);
-  if (existing && existing.contentHash !== snapshot.contentHash) {
-    throw new GenerationError("not_persisted", "La revisión guardada no coincide con el resultado de este análisis.");
-  }
+  let existing = await readSnapshot(doc.id, snapshot.revision);
+  let created = false;
   if (!existing) {
     if (isReadOnly()) throw new GenerationError("not_persisted", "Esta revisión no está preparada en el despliegue y aquí no se puede guardar.");
-    await writeSnapshot(snapshot);
+    created = await writeSnapshot(snapshot);
+    // Si otra solicitud la guardó primero, se compara contra la suya.
+    if (!created) existing = await readSnapshot(doc.id, snapshot.revision);
+  }
+  if (existing && existing.contentHash !== snapshot.contentHash) {
+    throw new GenerationError("not_persisted", "La revisión guardada no coincide con el resultado de este análisis.");
   }
   if (!isReadOnly()) await appendEvent({ type: "generated", at: new Date().toISOString(), documentId: doc.id, revision: snapshot.revision, actor: "sistema" });
 
   const status = revisionStatus(snapshot, await readEvents());
-  return { documentId: doc.id, revision: snapshot.revision, status, reused: Boolean(existing), timings: { hashMs, extractMs, rulesMs, totalMs: ms(t0) }, pages: pages.length };
+  return { documentId: doc.id, revision: snapshot.revision, status, reused: !created, timings: { hashMs, extractMs, rulesMs, totalMs: ms(t0) }, pages: pages.length };
 }
