@@ -1,0 +1,25 @@
+tests/unit/modelo.test.ts
+  s_e95a7f9b6be024::t_a8210f82e837c1 7,98-106
+  s_e95a7f9b6be024::t_e173ce54465d97 107
+src/lib/modelo.ts
+  s_e95a7f9b6be024::t_a8210f82e837c1 288-295
+  s_e95a7f9b6be024::t_15f60ed701ac22 16-17
+src/lib/pipeline.ts
+  s_e95a7f9b6be024::t_15f60ed701ac22 4,25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "40936e1ca3e9aa15da5bfee533e40ce0ec2885ea",
+  "prompts": {},
+  "sessions": {
+    "s_e95a7f9b6be024": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5077db31-ba00-43dd-a596-bef4a0b4c842",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    }
+  }
+}
