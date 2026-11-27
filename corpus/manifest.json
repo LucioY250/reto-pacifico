@@ -1,0 +1,37 @@
+{
+  "documents": [
+    {
+      "id": "celu-seguro",
+      "title": "Celu Seguro",
+      "kind": "Póliza con condiciones particulares, resumen y condiciones generales",
+      "insurer": "Pacífico Seguros",
+      "file": "celu-seguro.pdf",
+      "sha256": "da3c0100dbaaf883dfc96dd4b314afec83f58d5950ad5759c79db1c64dedaeb5",
+      "pageCount": 17,
+      "sourceUrl": "https://www.pacifico.com.pe/documents/28730/148557479/POLIZA%2BCELU%2BSEGURO.pdf/38df724d-9c5a-0c3a-3e1367173c7e",
+      "sourceNote": "Binario entregado por el usuario el 27/11/2026. La URL del PRD respondió 404 desde la VM, así que la correspondencia URL–archivo no se pudo comprobar."
+    },
+    {
+      "id": "proteccion-tarjetas-plus",
+      "title": "Protección de Tarjetas Plus",
+      "kind": "Certificado de seguro y resumen informativo",
+      "insurer": "Pacífico Seguros",
+      "file": "proteccion-tarjetas-plus.pdf",
+      "sha256": "2042741cc37f31278ba667326b65200856f9f0f0af969ff161de698d1093d0fa",
+      "pageCount": 8,
+      "sourceUrl": "https://www.pacifico.com.pe/documents/28730/88332729/Poliza-Certificado%2BPT.pdf/726238fd-ad3f-5239-c253-cbc31f9ad57c",
+      "sourceNote": "Certificado alojado por Pacífico, descargado y verificado por hash el 27/11/2026. No es el PDF de viabcp.com que cita el PRD: esa URL respondió 403 desde la VM y no se comparó."
+    },
+    {
+      "id": "efectivo-protegido",
+      "title": "Efectivo Protegido",
+      "kind": "Póliza simplificada de microseguro (modelo sin completar)",
+      "insurer": "Pacífico Seguros",
+      "file": "efectivo-protegido.pdf",
+      "sha256": "67d52a4c3c6a047ae13f0abf41fb08cd64a3433411abdd310273d7f540299ad5",
+      "pageCount": 10,
+      "sourceUrl": "https://www.pacifico.com.pe/data/asset/blt24798eb1677d8ed4/6b05cdfb44ab1c660cd8a149/POLIZA_SIMPLIFICADA_-_Efectivo_Protegido.pdf",
+      "sourceNote": "Descargado de la URL del PRD y verificado por hash el 27/11/2026."
+    }
+  ]
+}
