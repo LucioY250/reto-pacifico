@@ -1,0 +1,20 @@
+README.md
+  s_e95a7f9b6be024::t_a1c488ffaf4d8f 1-181
+  s_e95a7f9b6be024::t_eede97dea909cd 182-239
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8d4b4ef2f2a7805403acc3771f9097b18a94c72e",
+  "prompts": {},
+  "sessions": {
+    "s_e95a7f9b6be024": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5077db31-ba00-43dd-a596-bef4a0b4c842",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    }
+  }
+}
