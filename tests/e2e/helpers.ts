@@ -97,7 +97,7 @@ export const tab = (page: Page, name: RegExp | string) => page.getByRole("tab", 
 
 /** Elige una muestra en gestión, genera y devuelve la URL de la guía y los segundos hasta verla. */
 export async function generate(page: Page, title: string) {
-  await page.goto("/");
+  await page.goto("/gestion");
   await page.getByRole("radio", { name: new RegExp(`^${title}`) }).check();
   const started = Date.now();
   await page.getByRole("button", { name: "Generar guía" }).click();
@@ -107,4 +107,12 @@ export async function generate(page: Page, title: string) {
   return { url: new URL(href ?? "", page.url()).toString(), seconds };
 }
 
-export const revisionOf = (url: string) => url.split("/").pop() ?? "";
+export const revisionOf = (url: string) => new URL(url, "http://x").pathname.split("/").pop() ?? "";
+
+/** ID de la afirmación cuyo título coincide: las guías generadas con IA no tienen IDs fijos. */
+export async function claimId(page: Page, doc: string, rev: string, etiqueta: RegExp) {
+  const api = (await (await page.request.get(`/api/revisions/${doc}/${rev}`)).json()) as { snapshot: { claims: { id: string; label: string; text: string; status: string }[] } };
+  const c = api.snapshot.claims.find((x) => x.status === "verified" && (etiqueta.test(x.label) || etiqueta.test(x.text)));
+  if (!c) throw new Error(`Sin afirmación ${etiqueta} en ${doc}`);
+  return c.id;
+}

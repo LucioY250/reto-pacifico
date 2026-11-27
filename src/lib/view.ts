@@ -18,10 +18,11 @@ export async function currentRevision(documentId: string): Promise<string | null
   const generated = (await readEvents()).filter((e) => e.type === "generated" && e.documentId === documentId).reverse();
   for (const e of generated) {
     const r = await loadRevision(documentId, e.revision);
-    if (r?.status === "demo") return e.revision;
+    // Solo guías generadas con IA: la referencia escrita con reglas no se ofrece como resultado.
+    if (r?.status === "demo" && r.snapshot.versions.model) return e.revision;
   }
   return null;
 }
 
-export const pdfHref = (doc: CorpusDocument, page?: number) => `/polizas/${doc.file}${page ? `#page=${page}` : ""}`;
+export const pdfHref = (doc: CorpusDocument, page?: number) => `${doc.origen === "carga" ? `/api/documents/${doc.id}/pdf` : `/polizas/${doc.file}`}${page ? `#page=${page}` : ""}`;
 export const guideHref = (documentId: string, revision: string) => `/guia/${documentId}/${revision}`;

@@ -1,11 +1,14 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 export function Marca({ derecha }: { derecha?: ReactNode }) {
   return (
     <header className="barra">
       <div className="env">
-        <Image className="logo" src="/marca/pacifico.svg" alt="Pacífico Seguros" width={181} height={39} priority unoptimized />
+        <Link href="/" aria-label="Póliza Clara, inicio">
+          <Image className="logo" src="/marca/pacifico.svg" alt="Pacífico Seguros" width={181} height={39} priority unoptimized />
+        </Link>
         <span className="sello">Póliza Clara</span>
         {derecha ?? <span className="nota">Prototipo</span>}
       </div>

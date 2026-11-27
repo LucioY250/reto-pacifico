@@ -23,6 +23,7 @@ export default defineConfig({
     url: `http://localhost:${PORT}/api/documents`,
     reuseExistingServer: false,
     timeout: 180_000,
-    env: { POLIZA_DATA_DIR: ".e2e/data", POLIZA_CORPUS_DIR: ".e2e/polizas" },
+    // Las pruebas reproducen respuestas grabadas del modelo: no gastan ni dependen de la red.
+    env: { POLIZA_DATA_DIR: ".e2e/data", POLIZA_CORPUS_DIR: ".e2e/polizas", POLIZA_MODELO: "fixture" },
   },
 });

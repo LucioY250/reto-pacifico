@@ -1,7 +1,7 @@
 import { expect, test, type Browser } from "@playwright/test";
 import { appendFile, copyFile, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { capture, fitsViewport, generate, openRow, revisionOf, tab, type ApiRevision } from "./helpers";
+import { capture, claimId, fitsViewport, generate, openRow, revisionOf, tab, type ApiRevision } from "./helpers";
 
 const mobile = (browser: Browser) => browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
 const NO_GUIDE = ["Qué cubre", "Qué no cubre", "Ejemplo de una póliza pública"];
@@ -43,7 +43,8 @@ test("una cita o revisión de otro documento no se resuelve", async ({ page, req
   const tarjetas = (await generate(page, "Protección de Tarjetas Plus")).url;
   const tarjetasRev = revisionOf(tarjetas);
   await tab(page, /^Evidencias/).click();
-  const detail = await openRow(page, "cob-compras-locales");
+  const compras = await claimId(page, "proteccion-tarjetas-plus", tarjetasRev, /compras no reconocidas en (locales|tienda)/i);
+  const detail = await openRow(page, compras);
   const evidence = await detail.locator('a[href*="/fuente/"]').first().getAttribute("href");
   const eid = evidence?.split("/").pop();
 
@@ -53,7 +54,7 @@ test("una cita o revisión de otro documento no se resuelve", async ({ page, req
   expect((await request.get(`/api/revisions/celu-seguro/${tarjetasRev}`)).status()).toBe(404);
   expect((await request.get("/guia/celu-seguro/r0000000000")).status()).toBe(404);
 
-  const evaluation = { factId: "cob-compras-locales", severity: "menor", before: null, after: null, evidence: "p. 1", reason: "prueba" };
+  const evaluation = { factId: compras, severity: "menor", before: null, after: null, evidence: "p. 1", reason: "prueba" };
   expect((await request.post(`/api/revisions/celu-seguro/${revisionOf(celu)}/evaluations`, { data: evaluation })).status()).toBe(422);
 
   await page.goto("/guia/celu-seguro/r0000000000");
@@ -82,17 +83,18 @@ test("evaluar una omisión con factId nulo no bloquea ni aprueba", async ({ page
 test("discrepancia bloqueante: la revisión compartida deja de mostrarse como válida, también desde el enlace directo y tras recargar", async ({ page, browser, request }) => {
   const { url } = await generate(page, "Protección de Tarjetas Plus");
   const api = (await (await request.get(`/api/revisions/proteccion-tarjetas-plus/${revisionOf(url)}`)).json()) as ApiRevision;
-  const evidence = `${url}/fuente/${api.snapshot.claims.find((c) => c.id === "cob-transferencias")?.evidence[0]?.id}`;
+  const transferencias = await claimId(page, "proteccion-tarjetas-plus", revisionOf(url), /^Transferencias no reconocidas/i);
+  const evidence = `${url}/fuente/${api.snapshot.claims.find((c) => c.id === transferencias)?.evidence[0]?.id}`;
   const other = await mobile(browser);
   const shared = await other.newPage();
   await shared.goto(url);
-  await expect(shared.getByRole("tab", { name: /^Cubre/ })).toBeVisible();
+  await expect(shared.locator('[data-respuesta="cubre"]')).toBeVisible();
   expect((await request.get(evidence)).status()).toBe(200);
 
   await tab(page, /^Evidencias/).click();
-  const detail = await openRow(page, "cob-transferencias");
+  const detail = await openRow(page, transferencias);
   await detail.getByRole("button", { name: "Evaluar esta afirmación" }).click();
-  await expect(page.getByLabel("Qué se evalúa")).toHaveValue("cob-transferencias");
+  await expect(page.getByLabel("Qué se evalúa")).toHaveValue(transferencias);
   await page.getByLabel("Gravedad").selectOption("critica");
   await page.getByLabel("Qué debería decir la guía").fill("No afirmar la cobertura hasta resolver las causas con Legal.");
   await page.getByLabel("Evidencia (página y cita del documento)").fill("p. 1 incluye hurto; p. 6 no lo menciona.");
@@ -101,7 +103,7 @@ test("discrepancia bloqueante: la revisión compartida deja de mostrarse como v�
 
   await expect(page.getByText("Evaluación crítica registrada: la revisión quedó bloqueada.")).toBeVisible();
   await expect(page.getByText("Bloqueada: no se puede compartir")).toBeVisible();
-  await expect(page.locator('[data-evaluation="cob-transferencias"]')).toContainText("Error crítico");
+  await expect(page.locator(`[data-evaluation="${transferencias}"]`)).toContainText("Error crítico");
   await expect(page.getByRole("link", { name: "Abrir guía" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Copiar enlace" })).toHaveCount(0);
   await expect(tab(page, /^Evaluar/)).toHaveCount(0);
@@ -130,7 +132,7 @@ test("discrepancia bloqueante: la revisión compartida deja de mostrarse como v�
   await expect(shared.getByRole("heading", { level: 1, name: "Aún no hay una guía disponible de Protección de Tarjetas Plus" })).toBeVisible();
 
   // Regenerar no la desbloquea: el mismo PDF y las mismas versiones dan la misma revisión.
-  await page.goto("/");
+  await page.goto("/gestion");
   await page.getByRole("radio", { name: /^Protección de Tarjetas Plus/ }).check();
   await page.getByRole("button", { name: "Generar guía" }).click();
   await expect(page.getByText("Bloqueada: no se puede compartir")).toBeVisible();
@@ -146,7 +148,7 @@ test("retirada: el enlace compartido muestra un aviso y no se sustituye en silen
   const other = await mobile(browser);
   const shared = await other.newPage();
   await shared.goto(url);
-  await expect(shared.getByRole("tab", { name: /^Cubre/ })).toBeVisible();
+  await expect(shared.locator('[data-respuesta="cubre"]')).toBeVisible();
 
   await tab(page, /^Revisión/).click();
   await tab(page, /^Retirar/).click();
@@ -178,7 +180,7 @@ test("ni la interfaz ni los artefactos exponen datos identificatorios o secretos
   const texts: Record<string, string> = {};
   // Celu sigue compartible; las otras dos quedaron bloqueada y retirada, y sus avisos tampoco deben filtrar nada.
   for (const [id, title] of [["celu-seguro", "Celu Seguro"], ["proteccion-tarjetas-plus", "Protección de Tarjetas Plus"], ["efectivo-protegido", "Efectivo Protegido"]] as const) {
-    await page.goto("/");
+    await page.goto("/gestion");
     await page.getByRole("radio", { name: new RegExp(`^${title}`) }).check();
     await page.getByRole("button", { name: "Generar guía" }).click();
     await expect(page.locator("[data-result]")).toHaveAttribute("data-result", id);
