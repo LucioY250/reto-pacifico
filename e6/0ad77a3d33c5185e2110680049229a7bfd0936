@@ -1,0 +1,45 @@
+package.json
+  s_e95a7f9b6be024::t_8537b57a9f2356 36-37
+  s_e95a7f9b6be024::t_91dea9ec668296 26-35
+  s_e95a7f9b6be024::t_c28df4f61da8fb 25
+  s_e95a7f9b6be024::t_96c8da65c6ef13 1-24,38-39
+next.config.ts
+  s_e95a7f9b6be024::t_c28df4f61da8fb 1-12
+.gitignore
+  s_e95a7f9b6be024::t_cf15fad62f0639 10
+  s_e95a7f9b6be024::t_c28df4f61da8fb 1-9
+  s_1b6a661fe0b65c::t_2e912a09f8532a 11
+tsconfig.json
+  s_e95a7f9b6be024::t_91dea9ec668296 4-8,24-35,37-48
+  s_e95a7f9b6be024::t_c28df4f61da8fb 1-3,9-23,36,49
+eslint.config.mjs
+  s_e95a7f9b6be024::t_c28df4f61da8fb 1-17
+.npmrc
+  s_e95a7f9b6be024::t_c28df4f61da8fb 1
+pnpm-lock.yaml
+  s_e95a7f9b6be024::t_119348ad3479b9 1-4067
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e60ad77a3d33c5185e2110680049229a7bfd0936",
+  "prompts": {},
+  "sessions": {
+    "s_1b6a661fe0b65c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3099d54d-04c3-4bcd-86a0-47e83a758790",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    },
+    "s_e95a7f9b6be024": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5077db31-ba00-43dd-a596-bef4a0b4c842",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    }
+  }
+}
