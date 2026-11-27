@@ -1,0 +1,273 @@
+{
+  "celu-seguro": {
+    "riesgo-cubierto": [
+      "p. 5 → /guia/celu-seguro/r8ef0f43037/fuente/e95c167910e"
+    ],
+    "robo-y-hurto": [
+      "p. 5 → /guia/celu-seguro/r8ef0f43037/fuente/e25765a3c11",
+      "p. 5 → /guia/celu-seguro/r8ef0f43037/fuente/ebd17637cf8"
+    ],
+    "indemnizacion": [
+      "p. 2 → /guia/celu-seguro/r8ef0f43037/fuente/e076f79b0c2",
+      "p. 2 → /guia/celu-seguro/r8ef0f43037/fuente/e6ca3a8eb85",
+      "p. 2 → /guia/celu-seguro/r8ef0f43037/fuente/ee577a475a4"
+    ],
+    "una-sola-vez": [
+      "p. 5 → /guia/celu-seguro/r8ef0f43037/fuente/e94aa138bfa"
+    ],
+    "excl-perdida": [
+      "p. 5 → /guia/celu-seguro/r8ef0f43037/fuente/ed34bfba0ba",
+      "p. 8 → /guia/celu-seguro/r8ef0f43037/fuente/e88e083e09a"
+    ],
+    "excl-accesorios": [
+      "p. 5 → /guia/celu-seguro/r8ef0f43037/fuente/e0ccde7f286"
+    ],
+    "excl-terceros": [
+      "p. 5 → /guia/celu-seguro/r8ef0f43037/fuente/e17c50daaff"
+    ],
+    "excl-complicidad": [
+      "p. 5 → /guia/celu-seguro/r8ef0f43037/fuente/e877429a7d7"
+    ],
+    "excl-carga": [
+      "p. 5 → /guia/celu-seguro/r8ef0f43037/fuente/e5a602e0845"
+    ],
+    "excl-confiscacion": [
+      "p. 5 → /guia/celu-seguro/r8ef0f43037/fuente/e60cfeab37a"
+    ],
+    "excl-tumulto": [
+      "p. 5 → /guia/celu-seguro/r8ef0f43037/fuente/e923842311a"
+    ],
+    "vigencia": [
+      "p. 1 → /guia/celu-seguro/r8ef0f43037/fuente/e8289ef8554",
+      "p. 2 → /guia/celu-seguro/r8ef0f43037/fuente/ee51af5f0bf",
+      "p. 4 → /guia/celu-seguro/r8ef0f43037/fuente/ec714805c59"
+    ],
+    "carencia": [
+      "p. 3 → /guia/celu-seguro/r8ef0f43037/fuente/ea6f99db38d",
+      "p. 5 → /guia/celu-seguro/r8ef0f43037/fuente/e131a20c047"
+    ],
+    "carencia-desde": [
+      "p. 3 → /guia/celu-seguro/r8ef0f43037/fuente/e59e389532c",
+      "p. 7 → /guia/celu-seguro/r8ef0f43037/fuente/e6920a9364b"
+    ],
+    "prima": [
+      "p. 2 → /guia/celu-seguro/r8ef0f43037/fuente/e2bc1157c08",
+      "p. 2 → /guia/celu-seguro/r8ef0f43037/fuente/ed9a24e9b35",
+      "p. 4 → /guia/celu-seguro/r8ef0f43037/fuente/e5eb9d94e4e"
+    ],
+    "propietario": [
+      "p. 5 → /guia/celu-seguro/r8ef0f43037/fuente/ef41fb2b96d"
+    ],
+    "territorio": [
+      "p. 3 → /guia/celu-seguro/r8ef0f43037/fuente/eedf1aaa5b0",
+      "p. 16 → /guia/celu-seguro/r8ef0f43037/fuente/e7b6f7faac5"
+    ],
+    "aviso": [
+      "p. 6 → /guia/celu-seguro/r8ef0f43037/fuente/ec7149c02a4",
+      "p. 12 → /guia/celu-seguro/r8ef0f43037/fuente/e3b57f07f4c"
+    ],
+    "denuncia": [
+      "p. 6 → /guia/celu-seguro/r8ef0f43037/fuente/ecb03d6ec57",
+      "p. 13 → /guia/celu-seguro/r8ef0f43037/fuente/ebc7800ac23"
+    ],
+    "documentos": [
+      "p. 6 → /guia/celu-seguro/r8ef0f43037/fuente/ee9c92b081f",
+      "p. 6 → /guia/celu-seguro/r8ef0f43037/fuente/ed7e7bb35f0"
+    ],
+    "poligrafo": [
+      "p. 6 → /guia/celu-seguro/r8ef0f43037/fuente/ecf4aba69c9"
+    ],
+    "contacto": [
+      "p. 5 → /guia/celu-seguro/r8ef0f43037/fuente/e37e2619722"
+    ],
+    "aviso-tardio": [
+      "p. 5 → /guia/celu-seguro/r8ef0f43037/fuente/ef06f663d79"
+    ],
+    "respuesta": [
+      "p. 6 → /guia/celu-seguro/r8ef0f43037/fuente/efaec420ebd"
+    ],
+    "pago": [
+      "p. 8 → /guia/celu-seguro/r8ef0f43037/fuente/ef30455a6c3"
+    ],
+    "renovacion": [
+      "p. 3 → /guia/celu-seguro/r8ef0f43037/fuente/ede00455f7f"
+    ],
+    "arrepentimiento": [
+      "p. 4 → /guia/celu-seguro/r8ef0f43037/fuente/e6f0deb764d",
+      "p. 4 → /guia/celu-seguro/r8ef0f43037/fuente/e5e5670877a",
+      "p. 4 → /guia/celu-seguro/r8ef0f43037/fuente/e4184424a11"
+    ]
+  },
+  "proteccion-tarjetas-plus": {
+    "cob-compras-locales": [
+      "p. 1 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/e1a57619cc6"
+    ],
+    "cob-compras-internet": [
+      "p. 1 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/e95cb5d0e92"
+    ],
+    "cob-transferencias": [
+      "p. 1 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/e27284cd6e3"
+    ],
+    "cob-retiros-forzados": [
+      "p. 1 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/e96ca0ad91f"
+    ],
+    "cob-robo-efectivo": [
+      "p. 1 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/e268220d565"
+    ],
+    "excl-clonacion": [
+      "p. 2 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/e5f2296eb12"
+    ],
+    "excl-hurto-efectivo": [
+      "p. 2 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/e265e517b47"
+    ],
+    "excl-antes": [
+      "p. 2 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/e90bc2edd0b"
+    ],
+    "excl-otras-entidades": [
+      "p. 2 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/e0c1b9ba6ec"
+    ],
+    "excl-allegados": [
+      "p. 2 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/e8b9af0e994"
+    ],
+    "excl-reembolsado": [
+      "p. 2 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/ea22fd1dc8b"
+    ],
+    "excl-adicionales": [
+      "p. 2 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/eab5857ce73"
+    ],
+    "excl-alcohol": [
+      "p. 3 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/e22c07dcebb"
+    ],
+    "un-evento-por-anio": [
+      "p. 2 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/ea6ae248790"
+    ],
+    "ventana-robo": [
+      "p. 2 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/e0840408ca8"
+    ],
+    "ventana-hurto": [
+      "p. 2 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/e0e511a7891"
+    ],
+    "ventana-retiro": [
+      "p. 2 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/ec4fad13339"
+    ],
+    "ventana-fraude": [
+      "p. 2 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/edb34559173"
+    ],
+    "transferencias-causas": [
+      "p. 1 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/e515f62a718",
+      "p. 6 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/ecabd2ba812"
+    ],
+    "prima": [
+      "p. 1 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/e931aa53f5e"
+    ],
+    "fecha-inicio": [
+      "p. 1 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/ec84541c9b6"
+    ],
+    "inicio-cobertura": [
+      "p. 2 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/eb543fcb9ac"
+    ],
+    "bloqueo": [
+      "p. 3 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/e58fc2d7829"
+    ],
+    "aviso": [
+      "p. 3 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/ed00a75ddce",
+      "p. 6 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/eff35e69901"
+    ],
+    "denuncia": [
+      "p. 3 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/ec7b143ec96",
+      "p. 7 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/ea5103fc826"
+    ],
+    "documentos": [
+      "p. 3 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/e1b88824cc2",
+      "p. 3 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/ebef464817b",
+      "p. 3 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/efbd74c4582"
+    ],
+    "poligrafo": [
+      "p. 1 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/e8711214380"
+    ],
+    "sin-plazo-documentos": [
+      "p. 3 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/e9e59db0869"
+    ],
+    "respuesta": [
+      "p. 5 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/e26b7f85ce3",
+      "p. 5 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/ec5dc9c9535"
+    ],
+    "arrepentimiento": [
+      "p. 3 → /guia/proteccion-tarjetas-plus/r345d2911be/fuente/ef4dec7ed24"
+    ]
+  },
+  "efectivo-protegido": {
+    "materia-asegurada": [
+      "p. 2 → /guia/efectivo-protegido/reb89627a3b/fuente/e0a28a90e47"
+    ],
+    "suma-asegurada": [
+      "p. 2 → /guia/efectivo-protegido/reb89627a3b/fuente/ef72b15b39b"
+    ],
+    "cobertura-elegida": [
+      "p. 2 → /guia/efectivo-protegido/reb89627a3b/fuente/e3e6fb0989f",
+      "p. 6 → /guia/efectivo-protegido/reb89627a3b/fuente/ebc7fa89469",
+      "p. 6 → /guia/efectivo-protegido/reb89627a3b/fuente/e5ff8280f14"
+    ],
+    "excl-otros-objetos": [
+      "p. 6 → /guia/efectivo-protegido/reb89627a3b/fuente/edbd479acf2"
+    ],
+    "excl-horario": [
+      "p. 6 → /guia/efectivo-protegido/reb89627a3b/fuente/e80c7be0a59"
+    ],
+    "excl-vehiculo": [
+      "p. 6 → /guia/efectivo-protegido/reb89627a3b/fuente/e1234cf9b28"
+    ],
+    "excl-autor": [
+      "p. 6 → /guia/efectivo-protegido/reb89627a3b/fuente/eaa5756be64"
+    ],
+    "excl-catastrofes": [
+      "p. 6 → /guia/efectivo-protegido/reb89627a3b/fuente/e552a67e3b1",
+      "p. 7 → /guia/efectivo-protegido/reb89627a3b/fuente/eaddf3aad90"
+    ],
+    "zona": [
+      "p. 2 → /guia/efectivo-protegido/reb89627a3b/fuente/e3a84953d53"
+    ],
+    "horario": [
+      "p. 2 → /guia/efectivo-protegido/reb89627a3b/fuente/e4141a4bdd4"
+    ],
+    "plazo-tras-retiro": [
+      "p. 6 → /guia/efectivo-protegido/reb89627a3b/fuente/e45edc07a27"
+    ],
+    "vigencia": [
+      "p. 2 → /guia/efectivo-protegido/reb89627a3b/fuente/edee1d56490",
+      "p. 2 → /guia/efectivo-protegido/reb89627a3b/fuente/e480ca7749e"
+    ],
+    "prima": [
+      "p. 2 → /guia/efectivo-protegido/reb89627a3b/fuente/e3dc6e293a6",
+      "p. 3 → /guia/efectivo-protegido/reb89627a3b/fuente/ed977165c53"
+    ],
+    "prima-igv": [
+      "p. 3 → /guia/efectivo-protegido/reb89627a3b/fuente/ee79c0d5753"
+    ],
+    "forma-pago": [
+      "p. 3 → /guia/efectivo-protegido/reb89627a3b/fuente/e3a42947c99"
+    ],
+    "moneda-extranjera": [
+      "p. 6 → /guia/efectivo-protegido/reb89627a3b/fuente/e528b0e0742"
+    ],
+    "denuncia": [
+      "p. 9 → /guia/efectivo-protegido/reb89627a3b/fuente/e76ea58cd05"
+    ],
+    "aviso": [
+      "p. 9 → /guia/efectivo-protegido/reb89627a3b/fuente/e0da41d80ae"
+    ],
+    "declaracion": [
+      "p. 9 → /guia/efectivo-protegido/reb89627a3b/fuente/e66c6e9ba5c"
+    ],
+    "poligrafo": [
+      "p. 9 → /guia/efectivo-protegido/reb89627a3b/fuente/e8a40461475"
+    ],
+    "pago": [
+      "p. 9 → /guia/efectivo-protegido/reb89627a3b/fuente/edf53db32c7"
+    ],
+    "arrepentimiento": [
+      "p. 10 → /guia/efectivo-protegido/reb89627a3b/fuente/ef3921571b3",
+      "p. 10 → /guia/efectivo-protegido/reb89627a3b/fuente/eefa34eaee5"
+    ]
+  }
+}

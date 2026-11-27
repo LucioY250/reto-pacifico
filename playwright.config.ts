@@ -1,0 +1,28 @@
+import { defineConfig } from "@playwright/test";
+
+const PORT = 3210;
+
+// El servidor de pruebas arranca con almacén vacío y una copia del corpus: cada corrida genera desde cero.
+export default defineConfig({
+  testDir: "tests/e2e",
+  fullyParallel: false,
+  workers: 1,
+  forbidOnly: Boolean(process.env.CI),
+  reporter: [["list"]],
+  timeout: 60_000,
+  use: {
+    baseURL: `http://localhost:${PORT}`,
+    viewport: { width: 360, height: 740 },
+    isMobile: true,
+    hasTouch: true,
+    locale: "es-PE",
+    trace: "retain-on-failure",
+  },
+  webServer: {
+    command: `rm -rf .e2e && mkdir -p .e2e/data && cp -r public/polizas .e2e/polizas && pnpm build && pnpm start -p ${PORT}`,
+    url: `http://localhost:${PORT}/api/documents`,
+    reuseExistingServer: false,
+    timeout: 180_000,
+    env: { POLIZA_DATA_DIR: ".e2e/data", POLIZA_CORPUS_DIR: ".e2e/polizas" },
+  },
+});

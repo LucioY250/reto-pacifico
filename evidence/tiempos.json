@@ -1,0 +1,17 @@
+{
+  "celu-seguro": {
+    "segundosHastaVerLaGuia": 0.88,
+    "detalleServidor": "0.5 s hasta ver el resultado · servidor 373.2 ms (lectura 345.8 ms, reglas 21 ms)",
+    "condiciones": "next start local, Chromium headless 360 px, almacén vacío"
+  },
+  "proteccion-tarjetas-plus": {
+    "segundosHastaVerLaGuia": 0.24,
+    "detalleServidor": "0.1 s hasta ver el resultado · servidor 77.2 ms (lectura 73.3 ms, reglas 2.6 ms)",
+    "condiciones": "next start local, Chromium headless 360 px, almacén vacío"
+  },
+  "efectivo-protegido": {
+    "segundosHastaVerLaGuia": 0.14,
+    "detalleServidor": "0.1 s hasta ver el resultado · servidor 63.3 ms (lectura 60.4 ms, reglas 1.5 ms)",
+    "condiciones": "next start local, Chromium headless 360 px, almacén vacío"
+  }
+}
