@@ -13,6 +13,8 @@ import type { Claim, Evidence, Section } from "./schema.ts";
 // gpt-5.4-mini por defecto: en la comparación con gpt-6-luna cubrió más datos críticos (evidence/comparacion-modelos.json).
 export const MODELO = process.env.POLIZA_MODELO_IA ?? "gpt-5.4-mini-2026-03-17";
 export const PROMPT_VERSION = "5";
+/** Versión de las reglas de aceptación de propuestas del modelo. Un cambio crea otra revisión. */
+export const VERIFICADOR_VERSION = "2";
 /** USD por millón de tokens, tarifas publicadas por OpenAI consultadas el 27/11/2026. Sin tarifa conocida, el costo queda en 0. */
 const PRECIOS: Record<string, { entrada: number; salida: number }> = {
   "gpt-6-luna": { entrada: 0.1, salida: 0.5 },
@@ -283,7 +285,14 @@ export function verificarPropuesta(propuesta: Propuesta, pages: Page[], revision
     usados.add(id);
     const r = aceptar(h, id, pages, revision);
     if (esClaim(r)) claims.push(r);
-    else descartados.push(r);
+    else {
+      descartados.push(r);
+      // Un dato crítico que no se pudo verificar no desaparece: queda como pendiente, sin afirmar su valor.
+      if (h.critico) {
+        const titulo = /\d/.test(r.etiqueta) ? "este dato" : `«${r.etiqueta}»`;
+        claims.push({ id, section: h.seccion as Section, label: r.etiqueta, critical: true, status: "missing", text: `No se pudo confirmar ${titulo} con una cita del documento. Revísalo en el PDF original.`, reason: r.motivo, dato: null, origen: "ia", evidence: [] });
+      }
+    }
   }
   const frase = (seccion: "cubre" | "no-cubre" | "que-hacer", titulo: string, f: Propuesta["resumen"]["cubre"]) => {
     const r = aceptar({ seccion, etiqueta: titulo, texto: f.texto, dato: null, critico: true, estado: "verificado", motivo: null, fuentes: f.fuentes }, `resumen-${seccion}`, pages, revision);

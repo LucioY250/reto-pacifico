@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { extractPages, PARSER_VERSION, type Page } from "./pdf.ts";
 import { leerDocumento, OCR_VERSION, type LecturaPagina } from "./lectura.ts";
-import { cotejar, leerConModelo, ModeloNoConfigurado, MODELO, PROMPT_VERSION, verificarPropuesta } from "./modelo.ts";
+import { cotejar, leerConModelo, ModeloNoConfigurado, MODELO, PROMPT_VERSION, VERIFICADOR_VERSION, verificarPropuesta } from "./modelo.ts";
 import { evaluateSpec, RULES_VERSION } from "./rules.ts";
 import { revisionStatus, SCHEMA_VERSION, Snapshot, type Claim, type CorpusDocument, type RevisionStatus } from "./schema.ts";
 import { SPECS } from "./specs/index.ts";
@@ -22,7 +22,7 @@ export class GenerationError extends Error {
 
 /** Idempotencia: huella del PDF + versiones de esquema, lector, reglas y plantilla, y del modelo y prompt si se usan. */
 export function analysisKey(pdfSha256: string, modelo: string | null = null): string {
-  const lectura = modelo ? `ocr=${OCR_VERSION()}|modelo=${modelo}|prompt=${PROMPT_VERSION}` : "modelo=ninguno";
+  const lectura = modelo ? `ocr=${OCR_VERSION()}|modelo=${modelo}|prompt=${PROMPT_VERSION}|verificador=${VERIFICADOR_VERSION}` : "modelo=ninguno";
   return `${pdfSha256}|esquema=${SCHEMA_VERSION}|lector=${PARSER_VERSION}|reglas=${RULES_VERSION}|plantilla=${TEMPLATE_VERSION}|${lectura}`;
 }
 

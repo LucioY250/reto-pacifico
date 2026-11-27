@@ -4,7 +4,7 @@ import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { aceptar, cotejar, type Propuesta } from "../../src/lib/modelo.ts";
+import { aceptar, cotejar, verificarPropuesta, type Propuesta } from "../../src/lib/modelo.ts";
 import { joinBlocks, type Page } from "../../src/lib/pdf.ts";
 import type { Claim } from "../../src/lib/schema.ts";
 
@@ -94,4 +94,14 @@ test("sin clave del modelo la generación falla y no guarda ni muestra una guía
   await assert.rejects(generate("celu-seguro"), (e: unknown) => e instanceof GenerationError && e.code === "not_configured");
   const { readEvents } = await import("../../src/lib/store.ts");
   assert.deepEqual(await readEvents(), []);
+});
+
+test("un dato crítico que no se pudo verificar queda como pendiente, sin su cifra", () => {
+  const frase = { texto: "Cubre el robo del equipo.", fuentes: [{ bloques: ["p1-b0"], cita: "SUMA ASEGURADA S/ 3000" }] };
+  const v = verificarPropuesta({ resumen: { cubre: frase, noCubre: frase, queHacer: frase }, hechos: [hecho({ etiqueta: "Suma asegurada", texto: "La suma asegurada es S/ 9,999." }), hecho({ etiqueta: "Dato menor", critico: false, texto: "Algo de S/ 7,777." })] }, pages, "r0000000000");
+  const pendiente = v.claims.find((c) => c.label === "Suma asegurada");
+  assert.equal(pendiente?.status, "missing");
+  assert.doesNotMatch(pendiente?.text ?? "", /\d/);
+  assert.equal(v.claims.some((c) => c.label === "Dato menor"), false);
+  assert.equal(v.descartados.length, 2);
 });
