@@ -1,0 +1,41 @@
+evidence/citas.json
+  s_e95a7f9b6be024::t_8537b57a9f2356 1-273
+evidence/matriz-esperado-observado.md
+  s_e95a7f9b6be024::t_ddb8345911d3b9 1-85
+tests/e2e/02-negativos.spec.ts
+  s_e95a7f9b6be024::t_2f866aa629508d 116-119,121-122
+  s_e95a7f9b6be024::t_cf15fad62f0639 1-115,120,123-174
+corpus/expected.json
+  s_e95a7f9b6be024::t_ddb8345911d3b9 1-88
+playwright.config.ts
+  s_e95a7f9b6be024::t_cf15fad62f0639 1-28
+tests/e2e/01-recorrido.spec.ts
+  s_e95a7f9b6be024::t_8537b57a9f2356 106
+  s_e95a7f9b6be024::t_2f866aa629508d 97
+  s_e95a7f9b6be024::t_cf15fad62f0639 1-96,98-105,107-136
+tests/e2e/helpers.ts
+  s_e95a7f9b6be024::t_cf15fad62f0639 1-52
+tests/unit/rules.test.ts
+  s_e95a7f9b6be024::t_ddb8345911d3b9 1-88,90-96
+  s_e95a7f9b6be024::t_cf15fad62f0639 89
+evidence/tiempos.json
+  s_e95a7f9b6be024::t_8537b57a9f2356 1-17
+tests/unit/pipeline.test.ts
+  s_e95a7f9b6be024::t_ddb8345911d3b9 1-77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0b6ddc25f6b20f15373e8cf09f5ad186e1b24619",
+  "prompts": {},
+  "sessions": {
+    "s_e95a7f9b6be024": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5077db31-ba00-43dd-a596-bef4a0b4c842",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    }
+  }
+}
