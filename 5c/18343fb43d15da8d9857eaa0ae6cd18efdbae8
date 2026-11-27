@@ -1,0 +1,61 @@
+src/app/api/documents/[id]/pdf/route.ts
+  s_e95a7f9b6be024::t_16cd8d5a5e21f7 1-15
+src/app/api/documents/route.ts
+  s_e95a7f9b6be024::t_16cd8d5a5e21f7 1-4,6,10,13-79
+src/app/gestion/page.tsx
+  s_e95a7f9b6be024::t_16cd8d5a5e21f7 7
+tests/e2e/01-recorrido.spec.ts
+  s_e95a7f9b6be024::t_63d094d37d0720 1-14,16-21,23-24,26-36,38-49,51-79,81-99,101-112,114-121,123-127,130-132
+  s_e95a7f9b6be024::t_8ba463caa79aa1 22
+playwright.config.ts
+  s_e95a7f9b6be024::t_5bd61b2e0a6a91 26-27
+src/app/guia/[doc]/[rev]/page.tsx
+  s_e95a7f9b6be024::t_9b8e21b64005e8 29
+  s_e95a7f9b6be024::t_cebc4394b09894 4,9,17,19,23-24,27,35-38
+src/components/ui.tsx
+  s_e95a7f9b6be024::t_4f69c0b3973e91 2,9,11
+  s_e95a7f9b6be024::t_cebc4394b09894 10
+src/app/globals.css
+  s_e95a7f9b6be024::t_cebc4394b09894 287-332
+  s_e95a7f9b6be024::t_9b8e21b64005e8 333-336
+  s_e95a7f9b6be024::t_e60747df640c13 337-346
+tests/e2e/helpers.ts
+  s_e95a7f9b6be024::t_5bd61b2e0a6a91 100,110-113,116,118
+  s_e95a7f9b6be024::t_a38fdbcbc80674 114-115
+  s_e95a7f9b6be024::t_44b60192a46e12 117
+src/components/Guia.tsx
+  s_e95a7f9b6be024::t_9b8e21b64005e8 6,50-65,67
+  s_e95a7f9b6be024::t_58b20258db9593 2
+  s_e95a7f9b6be024::t_cebc4394b09894 1,3-5,7-49,66,68-80,82-84,88-113,124-181
+  s_e95a7f9b6be024::t_e60747df640c13 81,85-87,114-123
+tests/e2e/02-negativos.spec.ts
+  s_e95a7f9b6be024::t_5bd61b2e0a6a91 4,47,57,87,95,97,106,135,183
+  s_e95a7f9b6be024::t_e60747df640c13 91,151
+  s_e95a7f9b6be024::t_a38fdbcbc80674 46,86
+src/lib/view.ts
+  s_e95a7f9b6be024::t_16cd8d5a5e21f7 27
+  s_e95a7f9b6be024::t_23834d1143e5c0 21-22
+src/components/Inicio.tsx
+  s_e95a7f9b6be024::t_9b8e21b64005e8 11-12,20-21,32,37-47,51,85-93,95-106
+  s_e95a7f9b6be024::t_4f69c0b3973e91 3,132
+  s_e95a7f9b6be024::t_99636bbfe2fa19 1-2,5-10,13-15,17-19,22-31,33-36,48-50,52,54-84,94,107-131,133-137
+  s_e95a7f9b6be024::t_4e4ea7e4ce1ad9 4,16,53
+src/app/page.tsx
+  s_e95a7f9b6be024::t_d3e0920b2c357b 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5c18343fb43d15da8d9857eaa0ae6cd18efdbae8",
+  "prompts": {},
+  "sessions": {
+    "s_e95a7f9b6be024": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5077db31-ba00-43dd-a596-bef4a0b4c842",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    }
+  }
+}
