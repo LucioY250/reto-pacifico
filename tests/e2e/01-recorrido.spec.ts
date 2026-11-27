@@ -72,6 +72,7 @@ for (const doc of DOCS) {
       await expect(guide.getByRole("heading", { level: 2, name: heading })).toBeVisible();
       expect(await guide.locator(`#${section} [data-claim]`).count()).toBeGreaterThan(0);
     }
+    await guide.getByText("Ver más detalle").click();
     for (const id of doc.alerts) {
       const item = guide.locator(`[data-claim="${id}"]`);
       await expect(item).toHaveAttribute("data-status", /missing|conflict/);
@@ -88,6 +89,8 @@ for (const doc of DOCS) {
     await expect(guide.locator("#que-hacer [data-claim]").first()).toContainText("Paso 1");
 
     // Trazabilidad: toda afirmación tiene cita; cada cita abre su página y muestra el fragmento del PDF.
+    const snapshot = ((await (await clean.request.get(`/api/revisions/${doc.id}/${revision}`)).json()) as { snapshot: { claims: { id: string; evidence: { id: string; page: number; quote: string }[] }[] } }).snapshot;
+    const unescape = (s: string) => s.replaceAll("&quot;", '"').replaceAll("&#x27;", "'").replaceAll("&amp;", "&").replaceAll("&lt;", "<").replaceAll("&gt;", ">");
     const claims = await guide.locator("[data-claim]").evaluateAll((els) => els.map((e) => ({ id: e.getAttribute("data-claim"), links: [...e.querySelectorAll(".citas a")].map((a) => ({ href: a.getAttribute("href"), name: a.getAttribute("aria-label") })) })));
     const audit: Record<string, string[]> = {};
     for (const claim of claims) {
@@ -95,9 +98,15 @@ for (const doc of DOCS) {
       expect(claim.links.length, `${claim.id}: citas`).toBe(pages.length);
       for (const [i, link] of claim.links.entries()) {
         expect(link.name).toMatch(new RegExp(`^Fuente de «.+»: \\p{L}+, página ${pages[i]}$`, "u"));
+        // La fuente enlazada es la primera sección de la página y trae su cita literal y su página.
+        const eid = (link.href ?? "").split("/").pop() ?? "";
+        const evidence = snapshot.claims.find((c) => c.id === claim.id)?.evidence.find((e) => e.id === eid);
+        expect(evidence?.page, `${claim.id}: página de ${eid}`).toBe(pages[i]);
         const html = await (await clean.request.get(link.href ?? "")).text();
-        expect(html).toContain(`#page=${pages[i]}`);
-        expect(html).toMatch(new RegExp(`página(?:<!-- -->)? ?(?:<!-- -->)?${pages[i]}<`));
+        const section = /<section[^>]*id="(e[0-9a-f]{10})"[\s\S]*?<\/section>/.exec(html);
+        expect(section?.[1]).toBe(eid);
+        expect(section?.[0]).toContain(`#page=${pages[i]}`);
+        expect(unescape(section?.[0] ?? "")).toContain(evidence?.quote ?? "sin cita");
         (audit[claim.id ?? ""] ??= []).push(`p. ${pages[i]} → ${link.href}`);
       }
     }

@@ -1,0 +1,940 @@
+{
+  "schemaVersion": "1",
+  "documentId": "celu-seguro",
+  "revision": "r67107c2e72",
+  "pdfSha256": "da3c0100dbaaf883dfc96dd4b314afec83f58d5950ad5759c79db1c64dedaeb5",
+  "pageCount": 17,
+  "versions": {
+    "schema": "1",
+    "parser": "pdfjs-6.5.438+bloques-1",
+    "rules": "2",
+    "template": "2",
+    "model": null
+  },
+  "analysisKey": "da3c0100dbaaf883dfc96dd4b314afec83f58d5950ad5759c79db1c64dedaeb5|esquema=1|lector=pdfjs-6.5.438+bloques-1|reglas=2|plantilla=2|modelo=ninguno",
+  "claims": [
+    {
+      "id": "riesgo-cubierto",
+      "section": "cubre",
+      "label": "Riesgo cubierto",
+      "critical": true,
+      "status": "verified",
+      "text": "Cubre el robo, asalto o hurto de tu equipo móvil asegurado.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e94633da11e",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b3"
+          ],
+          "quote": "Robo y/o Asalto y/o Hurto del equipo electrónico móvil del ASEGURADO."
+        }
+      ]
+    },
+    {
+      "id": "robo-y-hurto",
+      "section": "cubre",
+      "label": "Qué se entiende por robo y por hurto",
+      "critical": false,
+      "status": "verified",
+      "text": "Robo es cuando se llevan el equipo con violencia o amenaza; hurto, cuando se lo llevan sin violencia. Ambos están cubiertos.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e96fb2938ad",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b4",
+            "p5-b5",
+            "p5-b6"
+          ],
+          "quote": "Se entenderá que existe robo cuando haya apoderamiento ilegítimo del equipo asegurado, para aprovecharse de él, sustrayéndolo del lugar en que se encuentra, empleando violencia contra el asegurado o amenazándolo"
+        },
+        {
+          "id": "ef404c0913b",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b7",
+            "p5-b8",
+            "p5-b9"
+          ],
+          "quote": "Se entenderá que existe hurto cuando haya apoderamiento ilegítimo del equipo asegurado, para aprovecharse de él, sustrayéndolo del lugar en que se encuentra sin uso de violencia."
+        }
+      ]
+    },
+    {
+      "id": "indemnizacion",
+      "section": "cubre",
+      "label": "Suma asegurada, deducible e indemnización",
+      "critical": true,
+      "status": "verified",
+      "text": "En el ejemplo de esta póliza la suma asegurada es S/ 3,000. Se le resta un deducible de 35%, por lo que la indemnización es S/ 1,950.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ebec329441d",
+          "page": 2,
+          "printedLabel": "2 de 17",
+          "blockIds": [
+            "p2-b16",
+            "p2-b17"
+          ],
+          "quote": "SUMA ASEGURADA S/ 3000"
+        },
+        {
+          "id": "e6f9f55e15a",
+          "page": 2,
+          "printedLabel": "2 de 17",
+          "blockIds": [
+            "p2-b23"
+          ],
+          "quote": "(*) Deducible: 35% restado de la Suma Asegurada."
+        },
+        {
+          "id": "e964bdc1148",
+          "page": 2,
+          "printedLabel": "2 de 17",
+          "blockIds": [
+            "p2-b18",
+            "p2-b19"
+          ],
+          "quote": "MONTO DE INDEMNIZACIÓN* S/ 1950"
+        }
+      ]
+    },
+    {
+      "id": "una-sola-vez",
+      "section": "cubre",
+      "label": "Indemnización por única vez",
+      "critical": true,
+      "status": "verified",
+      "text": "La indemnización se paga una sola vez.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ea5b45895fa",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b40",
+            "p5-b41"
+          ],
+          "quote": "solamente otorgará la indemnización por una única vez ante el robo o hurto del equipo electrónico móvil asegurado"
+        }
+      ]
+    },
+    {
+      "id": "excl-perdida",
+      "section": "no-cubre",
+      "label": "Pérdida o extravío",
+      "critical": true,
+      "status": "verified",
+      "text": "No cubre la pérdida ni el extravío del equipo.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e94d739a903",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b14"
+          ],
+          "quote": "a) Pérdida o extravío del Equipo Asegurado."
+        },
+        {
+          "id": "e9e9cd14e63",
+          "page": 8,
+          "printedLabel": "8 de 17",
+          "blockIds": [
+            "p8-b3"
+          ],
+          "quote": "a) Pérdida o extravío del Equipo Asegurado."
+        }
+      ]
+    },
+    {
+      "id": "excl-accesorios",
+      "section": "no-cubre",
+      "label": "Accesorios por separado",
+      "critical": true,
+      "status": "verified",
+      "text": "No cubre el robo o hurto de accesorios por separado del equipo.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ea697ae7af0",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b17"
+          ],
+          "quote": "c) Robo, asalto o hurto de los accesorios en forma aislada del Equipo Asegurado."
+        }
+      ]
+    },
+    {
+      "id": "excl-terceros",
+      "section": "no-cubre",
+      "label": "Equipo usado por otra persona sin autorización",
+      "critical": true,
+      "status": "verified",
+      "text": "No cubre hechos ocurridos mientras otra persona usaba o guardaba el equipo sin tu autorización.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e64eb20761a",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b26",
+            "p5-b27",
+            "p5-b28"
+          ],
+          "quote": "f) Hechos que se produzcan durante la utilización o custodia del Equipo Asegurado por personas distintas al ASEGURADO, y que no hayan sido autorizadas por éste."
+        }
+      ]
+    },
+    {
+      "id": "excl-complicidad",
+      "section": "no-cubre",
+      "label": "Complicidad del asegurado",
+      "critical": false,
+      "status": "verified",
+      "text": "No cubre si el robo o hurto fue instigado o cometido por ti, o en complicidad contigo.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e636c26b81e",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b15",
+            "p5-b16"
+          ],
+          "quote": "b) Cuando el delito de robo, asalto o hurto haya sido instigado o cometido por o en complicidad del ASEGURADO con cualquier persona."
+        }
+      ]
+    },
+    {
+      "id": "excl-carga",
+      "section": "no-cubre",
+      "label": "Equipo transportado como carga",
+      "critical": false,
+      "status": "verified",
+      "text": "No cubre el equipo enviado como carga en poder de terceros (por ejemplo mudanza o correo) en aeronaves o embarcaciones. Esta exclusión no aplica si lo llevas tú en un viaje.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e6032866a5d",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b20",
+            "p5-b21",
+            "p5-b22",
+            "p5-b23",
+            "p5-b24",
+            "p5-b25"
+          ],
+          "quote": "e) Cuando el Equipo Asegurado es transportado en calidad de carga en posesión de terceros (Ejemplo: mudanza, correo, etc.) a bordo de aeronaves, naves, o cualquier tipo de embarcaciones grandes o menores. Esta exclusión no alcanza los siniestros que puedan producirse cuando el Equipo Asegurado es transportado por EL ASEGURADO en ocasión de un viaje en alguno de los medios descritos."
+        }
+      ]
+    },
+    {
+      "id": "excl-confiscacion",
+      "section": "no-cubre",
+      "label": "Confiscación o decomiso",
+      "critical": false,
+      "status": "verified",
+      "text": "No cubre la confiscación, incautación o decomiso por una autoridad o por quien se atribuya serlo.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e753d41544e",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b18",
+            "p5-b19"
+          ],
+          "quote": "d) Confiscación, incautación o decomiso u otras acciones, legítimas o no de la autoridad o de quien se la arrogue."
+        }
+      ]
+    },
+    {
+      "id": "excl-tumulto",
+      "section": "no-cubre",
+      "label": "Tumulto, vandalismo y terrorismo",
+      "critical": false,
+      "status": "verified",
+      "text": "No cubre hechos ocurridos en tumulto popular, huelga, cierre patronal, motín o conmoción civil, ni por daño malicioso, vandalismo, asonada, sabotaje o terrorismo.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ece39fbe5d2",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b29",
+            "p5-b30"
+          ],
+          "quote": "g) Tumulto popular, huelga, cierre patronal, motín y conmoción civil; daño malicioso, vandalismo, asonada, sabotaje y terrorismo."
+        }
+      ]
+    },
+    {
+      "id": "vigencia",
+      "section": "condiciones",
+      "label": "Vigencia del seguro",
+      "critical": true,
+      "status": "conflict",
+      "text": "La vigencia no coincide entre tres páginas del documento. No afirmamos una fecha de inicio ni de fin: verifica el documento original o consulta a la aseguradora.",
+      "reason": "Las fuentes no coinciden en: inicio, fin.",
+      "evidence": [
+        {
+          "id": "e94bbd163b6",
+          "page": 1,
+          "printedLabel": "1 de 17",
+          "blockIds": [
+            "p1-b4"
+          ],
+          "quote": "Fecha de vigencia: 21/02/2024 - 21/02/2024"
+        },
+        {
+          "id": "ef5796f1236",
+          "page": 2,
+          "printedLabel": "2 de 17",
+          "blockIds": [
+            "p2-b6",
+            "p2-b7"
+          ],
+          "quote": "VIGENCIA 21/02/2024 al 21/03/2024"
+        },
+        {
+          "id": "e906ae746f5",
+          "page": 4,
+          "printedLabel": "4 de 17",
+          "blockIds": [
+            "p4-b15",
+            "p4-b16"
+          ],
+          "quote": "Inicio de vigencia: 21/02/2023 Fin de la vigencia: 21/03/2023"
+        }
+      ]
+    },
+    {
+      "id": "carencia",
+      "section": "condiciones",
+      "label": "Periodo de carencia",
+      "critical": true,
+      "status": "verified",
+      "text": "Hay un periodo de carencia de 25 días. Solo se indemniza un robo o hurto ocurrido después de que termine.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ebbe0ff0110",
+          "page": 3,
+          "printedLabel": "3 de 17",
+          "blockIds": [
+            "p3-b27"
+          ],
+          "quote": "Periodo de carencia: 25 días"
+        },
+        {
+          "id": "e13ce85af7d",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b41",
+            "p5-b42"
+          ],
+          "quote": "siempre que el robo o hurto ocurra después de finalizado el periodo de carencia."
+        }
+      ]
+    },
+    {
+      "id": "carencia-desde",
+      "section": "condiciones",
+      "label": "Desde cuándo se cuenta la carencia",
+      "critical": true,
+      "status": "conflict",
+      "text": "El documento cuenta la carencia desde dos momentos distintos: el inicio de vigencia (condiciones particulares) y la fecha de contratación (condiciones generales). Además, el inicio de vigencia no coincide entre páginas. No calculamos cuándo termina tu carencia.",
+      "reason": "Las fuentes no coinciden en: desde.",
+      "evidence": [
+        {
+          "id": "eb161842811",
+          "page": 3,
+          "printedLabel": "3 de 17",
+          "blockIds": [
+            "p3-b27"
+          ],
+          "quote": "Periodo de carencia: 25 días a partir de la fecha de inicio de vigencia del seguro."
+        },
+        {
+          "id": "e1c6afea5c3",
+          "page": 7,
+          "printedLabel": "7 de 17",
+          "blockIds": [
+            "p7-b39"
+          ],
+          "quote": "contado desde la fecha de contratación de la póliza"
+        }
+      ]
+    },
+    {
+      "id": "prima",
+      "section": "condiciones",
+      "label": "Prima mensual",
+      "critical": true,
+      "status": "verified",
+      "text": "La prima es de S/ 38.90 al mes con IGV (S/ 32.97 sin IGV), con cargo recurrente. Es lo que pagas por el seguro.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "eb3cd004a50",
+          "page": 2,
+          "printedLabel": "2 de 17",
+          "blockIds": [
+            "p2-b24",
+            "p2-b25"
+          ],
+          "quote": "PRIMA COMERCIAL S/ 32.97"
+        },
+        {
+          "id": "e585d19fed4",
+          "page": 2,
+          "printedLabel": "2 de 17",
+          "blockIds": [
+            "p2-b26",
+            "p2-b27",
+            "p2-b28",
+            "p2-b29"
+          ],
+          "quote": "PRIMA COMERCIAL + IGV S/ 38.90 FORMA DE PAGO Mensual con cargo recurrente"
+        },
+        {
+          "id": "e9b09478b90",
+          "page": 4,
+          "printedLabel": "4 de 17",
+          "blockIds": [
+            "p4-b18"
+          ],
+          "quote": "Monto: S/ 38.90 (mensual)"
+        }
+      ]
+    },
+    {
+      "id": "falta-de-pago",
+      "section": "condiciones",
+      "label": "Si no se paga la prima",
+      "critical": true,
+      "status": "verified",
+      "text": "Si la prima no se paga a tiempo, la cobertura se suspende a partir de la comunicación que te envíe la aseguradora, una vez pasados 30 días desde el vencimiento, salvo que se haya pactado un plazo adicional. No se cubren los siniestros ocurridos mientras esté suspendida. A los 90 días del impago, si la aseguradora no reclamó el pago, el contrato se extingue.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "eba8b8f0fd6",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b45",
+            "p5-b46",
+            "p5-b47",
+            "p5-b48"
+          ],
+          "quote": "Si la prima no es pagada dentro del plazo convenido, la cobertura del seguro se suspende automáticamente a partir de la comunicación que le envíe PACÍFICO SEGUROS, una vez transcurrido treinta (30) días desde la fecha de vencimiento de la obligación, salvo que se haya pactado un plazo adicional para el pago."
+        },
+        {
+          "id": "e22929a821f",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b49",
+            "p5-b50"
+          ],
+          "quote": "PACÍFICO SEGUROS no es responsable por los siniestros ocurridos durante el periodo en que la cobertura se mantiene suspendida."
+        },
+        {
+          "id": "ef4030e1d7f",
+          "page": 6,
+          "printedLabel": "6 de 17",
+          "blockIds": [
+            "p6-b0",
+            "p6-b1",
+            "p6-b2"
+          ],
+          "quote": "Transcurridos noventa (90) días desde la fecha de incumplimiento en el pago de la prima sin que PACÍFICO SEGUROS haya procedido a reclamar su pago, se entiende que el contrato se extingue"
+        }
+      ]
+    },
+    {
+      "id": "propietario",
+      "section": "condiciones",
+      "label": "Propiedad del equipo",
+      "critical": false,
+      "status": "verified",
+      "text": "Debes ser propietario del equipo asegurado.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e0501ab238f",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b43"
+          ],
+          "quote": "El ASEGURADO debe ser propietario del equipo electrónico móvil asegurado."
+        }
+      ]
+    },
+    {
+      "id": "territorio",
+      "section": "condiciones",
+      "label": "Dónde aplica",
+      "critical": false,
+      "status": "verified",
+      "text": "Aplica a hechos ocurridos dentro del Perú.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e81d0488fa9",
+          "page": 3,
+          "printedLabel": "3 de 17",
+          "blockIds": [
+            "p3-b23"
+          ],
+          "quote": "Zona de Cobertura: NACIONAL (PERÚ)"
+        },
+        {
+          "id": "e36a441b79c",
+          "page": 16,
+          "printedLabel": "16 de 17",
+          "blockIds": [
+            "p16-b23"
+          ],
+          "quote": "sólo es exigible por siniestros ocurridos dentro del territorio peruano"
+        }
+      ]
+    },
+    {
+      "id": "aviso",
+      "section": "que-hacer",
+      "label": "Aviso a la aseguradora",
+      "critical": true,
+      "status": "verified",
+      "text": "Avisa a Pacífico Seguros apenas te enteres del hecho y dentro de un plazo no mayor de 3 días.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ee80893515c",
+          "page": 6,
+          "printedLabel": "6 de 17",
+          "blockIds": [
+            "p6-b13",
+            "p6-b14",
+            "p6-b15",
+            "p6-b16"
+          ],
+          "quote": "El siniestro debe ser comunicado a PACIFICO SEGUROS, por cualquiera de los medios de comunicación pactados por el CONTRATANTE, el ASEGURADO, o el BENEFICIARIO, según corresponda tan pronto como se tenga conocimiento de la ocurrencia y dentro de un plazo no mayor de tres (3) días."
+        },
+        {
+          "id": "ee7317fd61b",
+          "page": 12,
+          "printedLabel": "12 de 17",
+          "blockIds": [
+            "p12-b45",
+            "p12-b46"
+          ],
+          "quote": "tan pronto como se tenga conocimiento de la ocurrencia y dentro de un plazo no mayor de tres (3) días."
+        }
+      ]
+    },
+    {
+      "id": "denuncia",
+      "section": "que-hacer",
+      "label": "Denuncia policial",
+      "critical": true,
+      "status": "verified",
+      "text": "Haz la denuncia policial dentro de los 3 días de ocurrido el robo o hurto. El documento no precisa desde cuándo se cuentan los días del aviso a la aseguradora; para la denuncia sí: desde que ocurre el hecho.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e191671b968",
+          "page": 6,
+          "printedLabel": "6 de 17",
+          "blockIds": [
+            "p6-b47",
+            "p6-b48",
+            "p6-b49"
+          ],
+          "quote": "c. Denuncia policial del robo o hurto, efectuada en el plazo máximo de tres (3) días de ocurrido el siniestro."
+        },
+        {
+          "id": "e669888fe4f",
+          "page": 13,
+          "printedLabel": "13 de 17",
+          "blockIds": [
+            "p13-b18",
+            "p13-b19",
+            "p13-b20"
+          ],
+          "quote": "c. Denuncia policial del robo o hurto, efectuada en el plazo máximo de tres (3) días de ocurrido el siniestro."
+        }
+      ]
+    },
+    {
+      "id": "documentos",
+      "section": "que-hacer",
+      "label": "Documentos a presentar",
+      "critical": false,
+      "status": "verified",
+      "text": "Acércate a las oficinas del comercializador o de Pacífico Seguros con tu documento de identidad o carné de extranjería, la solicitud de cobertura completa y la denuncia policial, en original o copia legalizada.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e7d10018517",
+          "page": 6,
+          "printedLabel": "6 de 17",
+          "blockIds": [
+            "p6-b39",
+            "p6-b40",
+            "p6-b41"
+          ],
+          "quote": "el ASEGURADO deberá de acercarse, a las oficinas del COMERCIALIZADOR y/o de PACÍFICO SEGUROS y presentar los siguientes documentos en originales o copias legalizadas"
+        },
+        {
+          "id": "e261c74d4e9",
+          "page": 6,
+          "printedLabel": "6 de 17",
+          "blockIds": [
+            "p6-b43",
+            "p6-b44",
+            "p6-b45",
+            "p6-b46"
+          ],
+          "quote": "a. Documento Nacional de Identidad / Carnet de Extranjería. b. Completar la solicitud de cobertura."
+        }
+      ]
+    },
+    {
+      "id": "poligrafo",
+      "section": "que-hacer",
+      "label": "Prueba poligráfica",
+      "critical": false,
+      "status": "verified",
+      "text": "Pueden pedirte una prueba poligráfica para verificar lo que relataste.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e34ba21d47a",
+          "page": 6,
+          "printedLabel": "6 de 17",
+          "blockIds": [
+            "p6-b50",
+            "p6-b51",
+            "p6-b52"
+          ],
+          "quote": "d. Someterse a una prueba poligráfica que tendrá por finalidad establecer la veracidad de los hechos relatados"
+        }
+      ]
+    },
+    {
+      "id": "contacto",
+      "section": "que-hacer",
+      "label": "Canal de orientación",
+      "critical": false,
+      "status": "verified",
+      "text": "Si tienes dudas sobre el procedimiento, llama a Pacífico Seguros al 513-5000 o usa la aplicación Mi Espacio Pacífico.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e32bcfd6adb",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b35"
+          ],
+          "quote": "al teléfono 513-5000 o a través de la aplicación Mi Espacio Pacífico"
+        }
+      ]
+    },
+    {
+      "id": "aviso-tardio",
+      "section": "detalle",
+      "label": "Aviso fuera de plazo",
+      "critical": false,
+      "status": "verified",
+      "text": "El documento indica que no hay reducción de la indemnización por aviso extemporáneo.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e0d419a18c4",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b37"
+          ],
+          "quote": "No hay reducción de la indemnización por aviso extemporáneo."
+        }
+      ]
+    },
+    {
+      "id": "respuesta",
+      "section": "detalle",
+      "label": "Plazo de respuesta de la aseguradora",
+      "critical": false,
+      "status": "verified",
+      "text": "Pacífico Seguros tiene 30 días calendario para pronunciarse sobre la solicitud de cobertura. Si no lo hace, el siniestro se entiende consentido, salvo que haya pedido un plazo adicional. Esto no aplica mientras no presentes la documentación completa.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e5975f5e5d8",
+          "page": 6,
+          "printedLabel": "6 de 17",
+          "blockIds": [
+            "p6-b27",
+            "p6-b28",
+            "p6-b29"
+          ],
+          "quote": "los treinta (30) días calendario que tiene para pronunciarse sobre el consentimiento o rechazo de la solicitud de cobertura"
+        },
+        {
+          "id": "eb385ec1a4d",
+          "page": 6,
+          "printedLabel": "6 de 17",
+          "blockIds": [
+            "p6-b23",
+            "p6-b24"
+          ],
+          "quote": "Mientras no se presente la documentación completa, no podrá aplicarse la presunción del siniestro consentido."
+        },
+        {
+          "id": "eaab349dbbb",
+          "page": 13,
+          "printedLabel": "13 de 17",
+          "blockIds": [
+            "p13-b34",
+            "p13-b35",
+            "p13-b36"
+          ],
+          "quote": "Si PACÍFICO SEGUROS no se pronuncia dentro del plazo de los treinta (30) días calendarios antes indicados se entenderá que el SINIESTRO ha quedado consentido, salvo que haya requerido un plazo adicional"
+        }
+      ]
+    },
+    {
+      "id": "pago",
+      "section": "detalle",
+      "label": "Plazo de pago",
+      "critical": false,
+      "status": "verified",
+      "text": "Aceptado el siniestro, la aseguradora tiene 30 días calendario para pagar la indemnización.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e6e0a2c8497",
+          "page": 8,
+          "printedLabel": "8 de 17",
+          "blockIds": [
+            "p8-b33",
+            "p8-b34"
+          ],
+          "quote": "Consentido el SINIESTRO, PACÍFICO SEGUROS tiene un plazo de treinta (30) días calendario para pagar la indemnización"
+        }
+      ]
+    },
+    {
+      "id": "renovacion",
+      "section": "detalle",
+      "label": "Renovación",
+      "critical": false,
+      "status": "verified",
+      "text": "El seguro se renueva de forma automática cada mes, salvo que tú o la aseguradora comuniquen por escrito lo contrario con al menos 30 días de anticipación al vencimiento. Al renovar, la aseguradora puede proponer nuevas condiciones, incluido un aumento de prima o de deducible, avisando por escrito con 45 días calendario de anticipación; si no las rechazas, se entienden aceptadas.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ef750771b11",
+          "page": 3,
+          "printedLabel": "3 de 17",
+          "blockIds": [
+            "p3-b25"
+          ],
+          "quote": "Forma de Renovación: mensual automática."
+        },
+        {
+          "id": "eb93991a795",
+          "page": 11,
+          "printedLabel": "11 de 17",
+          "blockIds": [
+            "p11-b37",
+            "p11-b38",
+            "p11-b39"
+          ],
+          "quote": "salvo que alguna de las partes manifieste su decisión en contrario por escrito, con al menos treinta (30) días antes al vencimiento"
+        },
+        {
+          "id": "eede80bc8a4",
+          "page": 11,
+          "printedLabel": "11 de 17",
+          "blockIds": [
+            "p11-b46",
+            "p11-b47",
+            "p11-b48"
+          ],
+          "quote": "bajo los nuevos términos y condiciones que podría proponer PACÍFICO SEGUROS, que pueden incluir el aumento de primas y/o de deducibles"
+        },
+        {
+          "id": "ed91c3701b6",
+          "page": 11,
+          "printedLabel": "11 de 17",
+          "blockIds": [
+            "p11-b51",
+            "p11-b52"
+          ],
+          "quote": "con una anticipación de cuarenta y cinco (45) días calendario al término de la vigencia de la Póliza"
+        },
+        {
+          "id": "e63d248f829",
+          "page": 12,
+          "printedLabel": "12 de 17",
+          "blockIds": [
+            "p12-b2",
+            "p12-b3"
+          ],
+          "quote": "En caso contrario se entienden aceptadas las nuevas condiciones propuestas por PACIFICO SEGUROS."
+        }
+      ]
+    },
+    {
+      "id": "termino",
+      "section": "detalle",
+      "label": "Cuándo termina la cobertura",
+      "critical": false,
+      "status": "verified",
+      "text": "La cobertura termina cuando se paga el total de la indemnización o cuando vence el plazo de la póliza.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e9e1d20ef76",
+          "page": 8,
+          "printedLabel": "8 de 17",
+          "blockIds": [
+            "p8-b21",
+            "p8-b22",
+            "p8-b23"
+          ],
+          "quote": "El término de la cobertura se producirá por: a. Pago del total de la indemnización establecida en estas Condiciones Generales. b. Vencimiento del plazo establecido en la Póliza."
+        }
+      ]
+    },
+    {
+      "id": "cancelacion",
+      "section": "detalle",
+      "label": "Cancelar el seguro",
+      "critical": false,
+      "status": "verified",
+      "text": "Puedes pedir la resolución del contrato sin expresar causa. Te devuelven la prima del periodo no cubierto, sin penalidades, dentro de los 30 días calendario de producida la resolución.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e198992afd6",
+          "page": 9,
+          "printedLabel": "9 de 17",
+          "blockIds": [
+            "p9-b43",
+            "p9-b44"
+          ],
+          "quote": "de manera unilateral y sin expresión de causa podrán solicitar la resolución del contrato"
+        },
+        {
+          "id": "ec04ba8ce7b",
+          "page": 10,
+          "printedLabel": "10 de 17",
+          "blockIds": [
+            "p10-b4",
+            "p10-b5",
+            "p10-b6",
+            "p10-b7"
+          ],
+          "quote": "tendrá derecho a que se le devuelva la prima cobrada por el periodo no cubierto, sin que se le aplique penalidades ni cobros adicionales, lo que se realizará dentro del plazo de treinta (30) días calendario de producida la resolución"
+        }
+      ]
+    },
+    {
+      "id": "otros-seguros",
+      "section": "detalle",
+      "label": "Si tienes otro seguro sobre el mismo equipo",
+      "critical": false,
+      "status": "verified",
+      "text": "Si existe otro seguro sobre el mismo equipo y riesgo, la aseguradora solo paga en proporción a la cantidad que ella asegura.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ef10cc75700",
+          "page": 16,
+          "printedLabel": "16 de 17",
+          "blockIds": [
+            "p16-b36",
+            "p16-b37",
+            "p16-b38"
+          ],
+          "quote": "LA COMPAÑÍA sólo estará obligada a pagar por los daños y/o las pérdidas proporcionalmente a la cantidad asegurada por ella"
+        }
+      ]
+    },
+    {
+      "id": "arrepentimiento",
+      "section": "detalle",
+      "label": "Derecho de arrepentimiento",
+      "critical": false,
+      "status": "verified",
+      "text": "Si contrataste a distancia o fuera del local de la aseguradora, puedes dejar sin efecto el seguro sin penalidad dentro de los 15 días calendario siguientes a recibir la póliza, mientras no hayas usado ninguna cobertura.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ec5a0d1ada9",
+          "page": 4,
+          "printedLabel": "4 de 17",
+          "blockIds": [
+            "p4-b27",
+            "p4-b28",
+            "p4-b29",
+            "p4-b30"
+          ],
+          "quote": "En la oferta de seguros efectuada fuera del local de PACÍFICO SEGUROS o sin que medie la intermediación de un corredor de seguros o de un promotor de seguros o cuando se realice la comercialización a través de mecanismos a distancia"
+        },
+        {
+          "id": "e9a2fcb1dfd",
+          "page": 4,
+          "printedLabel": "4 de 17",
+          "blockIds": [
+            "p4-b32",
+            "p4-b33",
+            "p4-b34"
+          ],
+          "quote": "sin expresión de causa ni penalidad alguna dentro de los quince (15) días calendarios siguientes a la fecha de recepción de la póliza o certificado de seguro"
+        },
+        {
+          "id": "ed787c7a35c",
+          "page": 4,
+          "printedLabel": "4 de 17",
+          "blockIds": [
+            "p4-b46",
+            "p4-b47",
+            "p4-b48",
+            "p4-b49",
+            "p4-b50",
+            "p4-b51",
+            "p4-b52"
+          ],
+          "quote": "podrá hacer uso del derecho de arrepentimiento en tanto no haya utilizado ninguna de las coberturas"
+        }
+      ]
+    }
+  ],
+  "blocking": [],
+  "contentHash": "e2b79b72751e336cb62f5c6f2423269711b4b985ed03a4b18dcd8fff8af5c69f"
+}

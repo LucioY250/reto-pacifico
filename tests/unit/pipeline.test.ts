@@ -53,9 +53,14 @@ for (const doc of docs) {
     for (const claim of snapshot.claims) {
       for (const e of claim.evidence) {
         const content = await (await pdf.getPage(e.page)).getTextContent();
-        const page = new Set(words(content.items.map((i) => ("str" in i ? i.str : "")).join(" ")));
-        const absent = words(e.quote).filter((w) => !page.has(w));
-        assert.deepEqual(absent, [], `${claim.id}: la cita no está en la página ${e.page}`);
+        const raw = words(content.items.map((i) => ("str" in i ? i.str : "")).join(" "));
+        const page = new Set(raw);
+        const quote = words(e.quote);
+        assert.deepEqual(quote.filter((w) => !page.has(w)), [], `${claim.id}: la cita no está en la página ${e.page}`);
+        // Contigüidad: los tríos de palabras de la cita aparecen seguidos en el texto crudo, salvo en los saltos de columna o de fila.
+        const trios = new Set(raw.map((_, i) => raw.slice(i, i + 3).join(" ")));
+        const seguidos = quote.slice(0, -2).filter((_, i) => trios.has(quote.slice(i, i + 3).join(" "))).length;
+        assert.ok(quote.length < 3 || seguidos / (quote.length - 2) >= 0.8, `${claim.id}: la cita de la página ${e.page} no es un fragmento contiguo (${seguidos}/${quote.length - 2})`);
       }
     }
     await task.destroy();

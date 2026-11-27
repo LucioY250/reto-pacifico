@@ -6,7 +6,7 @@ import { capture, generate } from "./helpers";
 const mobile = (browser: Browser) => browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
 const NO_GUIDE = ["Qué cubre", "Qué no cubre", "Ejemplo de una póliza pública"];
 // Datos identificatorios que el PDF de Celu Seguro trae y que la guía nunca debe copiar.
-const PII = ["Lengua", "PRUEBA@GMAIL", "123456789123456", "NOMBRE NOMBRE", "12345678", "IPHONE", "[NUMDOCIDEN]"];
+const PII = ["Lengua", "Torrese", "Bedoya", "PRUEBA@GMAIL", "123456789123456", "NOMBRE NOMBRE", "12345678", "IPHONE", "[NUMDOCIDEN]", "1000001429"];
 const SECRET = /(api[_-]?key|secret|password|bearer |authorization|sk-[a-z0-9]{8})/i;
 
 test("fallo de lectura: error recuperable, se conserva la selección y no aparece otra póliza", async ({ page }) => {
@@ -154,19 +154,27 @@ test("retirada: el enlace compartido muestra un aviso y no se sustituye en silen
 });
 
 test("ni la interfaz ni los artefactos exponen datos identificatorios o secretos", async ({ page, request }) => {
-  const { url } = await generate(page, "Celu Seguro");
-  const texts: Record<string, string> = { gestion: await page.content() };
-  texts.guia = await (await request.get(url ?? "")).text();
-  texts.api = await (await request.get(`/api/revisions/celu-seguro/${url?.split("/").pop()}`)).text();
-  for (const href of await page.locator('a[href*="/fuente/"]').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute("href") ?? ""))])) {
-    texts[href] = await (await request.get(href)).text();
+  const texts: Record<string, string> = {};
+  // Celu sigue compartible; las otras dos quedaron bloqueada y retirada, y sus avisos tampoco deben filtrar nada.
+  for (const [id, title] of [["celu-seguro", "Celu Seguro"], ["proteccion-tarjetas-plus", "Protección de Tarjetas Plus"], ["efectivo-protegido", "Efectivo Protegido"]] as const) {
+    await page.goto("/");
+    await page.getByRole("radio", { name: new RegExp(`^${title}`) }).check();
+    await page.getByRole("button", { name: "Generar guía" }).click();
+    await expect(page.locator("[data-result]")).toHaveAttribute("data-result", id);
+    const revision = (await page.locator("#t-revision").locator("xpath=..").locator("code").first().innerText()).trim();
+    texts[`gestion ${id}`] = await page.content();
+    texts[`guia ${id}`] = await (await request.get(`/guia/${id}/${revision}`)).text();
+    texts[`api ${id}`] = await (await request.get(`/api/revisions/${id}/${revision}`)).text();
+    for (const href of await page.locator('a[href*="/fuente/"]').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute("href") ?? ""))])) {
+      texts[href] = await (await request.get(href)).text();
+    }
   }
   for (const dir of [".e2e/data", "data", "evidence"]) {
     for (const entry of await readdir(dir, { recursive: true, withFileTypes: true }).catch(() => [])) {
       if (entry.isFile() && /\.(json|jsonl|md)$/.test(entry.name)) texts[path.join(entry.parentPath, entry.name)] = await readFile(path.join(entry.parentPath, entry.name), "utf8");
     }
   }
-  expect(Object.keys(texts).length).toBeGreaterThan(30);
+  expect(Object.keys(texts).length).toBeGreaterThan(100);
   for (const [where, text] of Object.entries(texts)) {
     for (const pii of PII) expect(text.includes(pii), `${where} contiene «${pii}»`).toBe(false);
     expect(SECRET.test(text), `${where} contiene un posible secreto`).toBe(false);

@@ -5,7 +5,7 @@ import path from "node:path";
 
 export const DOCS = [
   { id: "celu-seguro", title: "Celu Seguro", alerts: ["vigencia", "carencia-desde"] },
-  { id: "proteccion-tarjetas-plus", title: "Protección de Tarjetas Plus", alerts: ["transferencias-causas", "prima", "fecha-inicio"] },
+  { id: "proteccion-tarjetas-plus", title: "Protección de Tarjetas Plus", alerts: ["transferencias-causas", "prima", "fecha-inicio", "cancelacion"] },
   { id: "efectivo-protegido", title: "Efectivo Protegido", alerts: ["suma-asegurada", "cobertura-elegida", "zona", "horario", "plazo-tras-retiro", "vigencia", "prima", "prima-igv", "forma-pago"] },
 ] as const;
 

@@ -1,88 +1,1017 @@
 {
-  "_nota": "Matriz esperada, escrita a mano leyendo los PDF antes de comparar con la salida. Por afirmación: [estado, páginas físicas de las fuentes, fragmentos que la guía debe conservar juntos].",
-  "celu-seguro": {
-    "riesgo-cubierto": ["verified", [5], ["robo, asalto o hurto"]],
-    "robo-y-hurto": ["verified", [5, 5], ["con violencia", "sin violencia"]],
-    "indemnizacion": ["verified", [2, 2, 2], ["S/ 3,000", "35%", "S/ 1,950"]],
-    "una-sola-vez": ["verified", [5], ["una sola vez"]],
-    "excl-perdida": ["verified", [5, 8], ["pérdida", "extravío"]],
-    "excl-accesorios": ["verified", [5], ["accesorios"]],
-    "excl-terceros": ["verified", [5], ["sin tu autorización"]],
-    "excl-complicidad": ["verified", [5], ["complicidad"]],
-    "excl-carga": ["verified", [5], ["carga", "no aplica si lo llevas tú en un viaje"]],
-    "excl-confiscacion": ["verified", [5], ["confiscación"]],
-    "excl-tumulto": ["verified", [5], ["terrorismo"]],
-    "vigencia": ["conflict", [1, 2, 4], ["no coincide", "No afirmamos"]],
-    "carencia": ["verified", [3, 5], ["25 días"]],
-    "carencia-desde": ["conflict", [3, 7], ["inicio de vigencia", "fecha de contratación"]],
-    "prima": ["verified", [2, 2, 4], ["S/ 38.90", "S/ 32.97", "al mes"]],
-    "propietario": ["verified", [5], ["propietario"]],
-    "territorio": ["verified", [3, 16], ["Perú"]],
-    "aviso": ["verified", [6, 12], ["apenas te enteres", "3 días"]],
-    "denuncia": ["verified", [6, 13], ["3 días de ocurrido"]],
-    "documentos": ["verified", [6, 6], ["documento de identidad", "solicitud de cobertura"]],
-    "poligrafo": ["verified", [6], ["poligráfica"]],
-    "contacto": ["verified", [5], ["513-5000", "Mi Espacio Pacífico"]],
-    "aviso-tardio": ["verified", [5], ["no hay reducción"]],
-    "respuesta": ["verified", [6], ["30 días calendario"]],
-    "pago": ["verified", [8], ["30 días calendario"]],
-    "renovacion": ["verified", [3], ["cada mes"]],
-    "arrepentimiento": ["verified", [4, 4, 4], ["15 días calendario"]]
-  },
-  "proteccion-tarjetas-plus": {
-    "cob-compras-locales": ["verified", [1], ["locales comerciales", "S/ 5,000", "sin deducible"]],
-    "cob-compras-internet": ["verified", [1], ["por internet", "S/ 15,000", "sin deducible"]],
-    "cob-transferencias": ["verified", [1], ["Transferencias", "S/ 15,000", "sin deducible"]],
-    "cob-retiros-forzados": ["verified", [1], ["secuestro", "S/ 5,000", "sin deducible"]],
-    "cob-robo-efectivo": ["verified", [1], ["Robo del dinero", "S/ 5,000", "sin deducible"]],
-    "excl-clonacion": ["verified", [2], ["clonación"]],
-    "excl-hurto-efectivo": ["verified", [2], ["hurto", "extravío"]],
-    "excl-antes": ["verified", [2], ["antes de contratar"]],
-    "excl-otras-entidades": ["verified", [2], ["distintas al contratante"]],
-    "excl-allegados": ["verified", [2], ["parientes", "cotitulares"]],
-    "excl-reembolsado": ["verified", [2], ["reembolsadas"]],
-    "excl-adicionales": ["verified", [2], ["adicionales"]],
-    "excl-alcohol": ["verified", [3], ["alcohol"]],
-    "un-evento-por-anio": ["verified", [2], ["un evento por año", "no se aplica a las demás"]],
-    "ventana-robo": ["verified", [2], ["4 horas", "lo que ocurra primero", "liberación"]],
-    "ventana-hurto": ["verified", [2], ["24 horas previas al bloqueo"]],
-    "ventana-retiro": ["verified", [2], ["2 horas después del retiro"]],
-    "ventana-fraude": ["verified", [2], ["60 días previos al bloqueo"]],
-    "transferencias-causas": ["conflict", [1, 6], ["no coinciden", "hurto", "No afirmamos"]],
-    "prima": ["missing", [1], ["sin completar"]],
-    "fecha-inicio": ["missing", [1], ["en blanco"]],
-    "inicio-cobertura": ["verified", [2], ["al contratar", "activa"]],
-    "bloqueo": ["verified", [3], ["Bloquea de inmediato", "código de bloqueo"]],
-    "aviso": ["verified", [3, 6], ["3 días calendario", "01 415 1515"]],
-    "denuncia": ["verified", [3, 7], ["48 horas", "haberte dado cuenta"]],
-    "documentos": ["verified", [3, 3, 3], ["3 meses"]],
-    "poligrafo": ["verified", [1], ["polígrafo"]],
-    "sin-plazo-documentos": ["verified", [3], ["sin plazo límite"]],
-    "respuesta": ["verified", [5, 5], ["30 días calendario", "consentido"]],
-    "arrepentimiento": ["verified", [3], ["15 días"]]
-  },
-  "efectivo-protegido": {
-    "materia-asegurada": ["verified", [2], ["únicamente", "dinero en efectivo", "puntos de retiro"]],
-    "suma-asegurada": ["missing", [2], ["sin completar", "No es cero ni una exclusión", "certificado"]],
-    "cobertura-elegida": ["missing", [2, 6, 6], ["Dinero en tránsito", "no indica cuál"]],
-    "excl-otros-objetos": ["verified", [6], ["objetos distintos"]],
-    "excl-horario": ["verified", [6], ["fuera del horario"]],
-    "excl-vehiculo": ["verified", [6], ["vehículo"]],
-    "excl-autor": ["verified", [6], ["cuarto grado", "cónyuge o conviviente"]],
-    "excl-catastrofes": ["verified", [6, 7], ["terremotos", "guerra"]],
-    "zona": ["missing", [2], ["sin completar", "certificado"]],
-    "horario": ["missing", [2], ["sin completar"]],
-    "plazo-tras-retiro": ["missing", [6], ["sin completar"]],
-    "vigencia": ["missing", [2, 2], ["00:00", "No afirmamos"]],
-    "prima": ["missing", [2, 3], ["sin completar"]],
-    "prima-igv": ["missing", [3], ["sin completar"]],
-    "forma-pago": ["missing", [3], ["sin completar"]],
-    "moneda-extranjera": ["verified", [6], ["moneda nacional", "tipo de cambio"]],
-    "denuncia": ["verified", [9], ["denuncia"]],
-    "aviso": ["verified", [9], ["por escrito", "3 días de ocurrido el robo", "no es causal de rechazo"]],
-    "declaracion": ["verified", [9], ["declaración detallada"]],
-    "poligrafo": ["verified", [9], ["poligráfica"]],
-    "pago": ["verified", [9], ["20 días"]],
-    "arrepentimiento": ["verified", [10, 10], ["15 días calendario"]]
-  }
+ "_nota": "Matriz esperada, escrita a mano leyendo los PDF. La segunda versión incorpora la revisión independiente. Por afirmación: [estado, páginas físicas de las fuentes, fragmentos que la guía debe conservar juntos].",
+ "celu-seguro": {
+  "riesgo-cubierto": [
+   "verified",
+   [
+    5
+   ],
+   [
+    "robo, asalto o hurto"
+   ]
+  ],
+  "robo-y-hurto": [
+   "verified",
+   [
+    5,
+    5
+   ],
+   [
+    "con violencia",
+    "sin violencia"
+   ]
+  ],
+  "indemnizacion": [
+   "verified",
+   [
+    2,
+    2,
+    2
+   ],
+   [
+    "S/ 3,000",
+    "35%",
+    "S/ 1,950"
+   ]
+  ],
+  "una-sola-vez": [
+   "verified",
+   [
+    5
+   ],
+   [
+    "una sola vez"
+   ]
+  ],
+  "excl-perdida": [
+   "verified",
+   [
+    5,
+    8
+   ],
+   [
+    "pérdida",
+    "extravío"
+   ]
+  ],
+  "excl-accesorios": [
+   "verified",
+   [
+    5
+   ],
+   [
+    "accesorios"
+   ]
+  ],
+  "excl-terceros": [
+   "verified",
+   [
+    5
+   ],
+   [
+    "sin tu autorización"
+   ]
+  ],
+  "excl-complicidad": [
+   "verified",
+   [
+    5
+   ],
+   [
+    "complicidad"
+   ]
+  ],
+  "excl-carga": [
+   "verified",
+   [
+    5
+   ],
+   [
+    "carga",
+    "no aplica si lo llevas tú en un viaje"
+   ]
+  ],
+  "excl-confiscacion": [
+   "verified",
+   [
+    5
+   ],
+   [
+    "confiscación"
+   ]
+  ],
+  "excl-tumulto": [
+   "verified",
+   [
+    5
+   ],
+   [
+    "cierre patronal",
+    "daño malicioso",
+    "asonada",
+    "terrorismo"
+   ]
+  ],
+  "vigencia": [
+   "conflict",
+   [
+    1,
+    2,
+    4
+   ],
+   [
+    "no coincide",
+    "No afirmamos"
+   ]
+  ],
+  "carencia": [
+   "verified",
+   [
+    3,
+    5
+   ],
+   [
+    "25 días"
+   ]
+  ],
+  "carencia-desde": [
+   "conflict",
+   [
+    3,
+    7
+   ],
+   [
+    "inicio de vigencia",
+    "fecha de contratación"
+   ]
+  ],
+  "prima": [
+   "verified",
+   [
+    2,
+    2,
+    4
+   ],
+   [
+    "S/ 38.90",
+    "S/ 32.97",
+    "al mes"
+   ]
+  ],
+  "falta-de-pago": [
+   "verified",
+   [
+    5,
+    5,
+    6
+   ],
+   [
+    "30 días",
+    "suspendida",
+    "90 días",
+    "se extingue"
+   ]
+  ],
+  "propietario": [
+   "verified",
+   [
+    5
+   ],
+   [
+    "propietario"
+   ]
+  ],
+  "territorio": [
+   "verified",
+   [
+    3,
+    16
+   ],
+   [
+    "Perú"
+   ]
+  ],
+  "aviso": [
+   "verified",
+   [
+    6,
+    12
+   ],
+   [
+    "apenas te enteres",
+    "3 días"
+   ]
+  ],
+  "denuncia": [
+   "verified",
+   [
+    6,
+    13
+   ],
+   [
+    "3 días de ocurrido",
+    "no precisa desde cuándo"
+   ]
+  ],
+  "documentos": [
+   "verified",
+   [
+    6,
+    6
+   ],
+   [
+    "documento de identidad",
+    "solicitud de cobertura"
+   ]
+  ],
+  "poligrafo": [
+   "verified",
+   [
+    6
+   ],
+   [
+    "poligráfica"
+   ]
+  ],
+  "contacto": [
+   "verified",
+   [
+    5
+   ],
+   [
+    "513-5000",
+    "Mi Espacio Pacífico"
+   ]
+  ],
+  "aviso-tardio": [
+   "verified",
+   [
+    5
+   ],
+   [
+    "no hay reducción"
+   ]
+  ],
+  "respuesta": [
+   "verified",
+   [
+    6,
+    6,
+    13
+   ],
+   [
+    "30 días calendario",
+    "se entiende consentido",
+    "documentación completa"
+   ]
+  ],
+  "pago": [
+   "verified",
+   [
+    8
+   ],
+   [
+    "30 días calendario"
+   ]
+  ],
+  "renovacion": [
+   "verified",
+   [
+    3,
+    11,
+    11,
+    11,
+    12
+   ],
+   [
+    "cada mes",
+    "30 días",
+    "aumento de prima o de deducible",
+    "45 días",
+    "se entienden aceptadas"
+   ]
+  ],
+  "termino": [
+   "verified",
+   [
+    8
+   ],
+   [
+    "total de la indemnización",
+    "vence el plazo"
+   ]
+  ],
+  "cancelacion": [
+   "verified",
+   [
+    9,
+    10
+   ],
+   [
+    "sin expresar causa",
+    "30 días calendario"
+   ]
+  ],
+  "otros-seguros": [
+   "verified",
+   [
+    16
+   ],
+   [
+    "en proporción"
+   ]
+  ],
+  "arrepentimiento": [
+   "verified",
+   [
+    4,
+    4,
+    4
+   ],
+   [
+    "15 días calendario"
+   ]
+  ]
+ },
+ "proteccion-tarjetas-plus": {
+  "cob-compras-locales": [
+   "verified",
+   [
+    1
+   ],
+   [
+    "locales comerciales",
+    "S/ 5,000",
+    "sin deducible"
+   ]
+  ],
+  "cob-compras-internet": [
+   "verified",
+   [
+    1
+   ],
+   [
+    "por internet",
+    "S/ 15,000",
+    "sin deducible"
+   ]
+  ],
+  "cob-transferencias": [
+   "verified",
+   [
+    1
+   ],
+   [
+    "Transferencias",
+    "S/ 15,000",
+    "sin deducible"
+   ]
+  ],
+  "cob-retiros-forzados": [
+   "verified",
+   [
+    1
+   ],
+   [
+    "secuestro",
+    "S/ 5,000",
+    "sin deducible"
+   ]
+  ],
+  "cob-robo-efectivo": [
+   "verified",
+   [
+    1
+   ],
+   [
+    "Robo del dinero",
+    "S/ 5,000",
+    "sin deducible"
+   ]
+  ],
+  "excl-clonacion": [
+   "verified",
+   [
+    2
+   ],
+   [
+    "clonación"
+   ]
+  ],
+  "excl-hurto-efectivo": [
+   "verified",
+   [
+    2
+   ],
+   [
+    "hurto",
+    "extravío"
+   ]
+  ],
+  "excl-antes": [
+   "verified",
+   [
+    2
+   ],
+   [
+    "antes de contratar"
+   ]
+  ],
+  "excl-otras-entidades": [
+   "verified",
+   [
+    2
+   ],
+   [
+    "distintas al contratante"
+   ]
+  ],
+  "excl-allegados": [
+   "verified",
+   [
+    2
+   ],
+   [
+    "parientes",
+    "cotitulares"
+   ]
+  ],
+  "excl-reembolsado": [
+   "verified",
+   [
+    2
+   ],
+   [
+    "reembolsadas"
+   ]
+  ],
+  "excl-adicionales": [
+   "verified",
+   [
+    2
+   ],
+   [
+    "adicionales"
+   ]
+  ],
+  "excl-fallas-banco": [
+   "verified",
+   [
+    2
+   ],
+   [
+    "fallas",
+    "banco emisor"
+   ]
+  ],
+  "excl-delito-propio": [
+   "verified",
+   [
+    2
+   ],
+   [
+    "cotitular"
+   ]
+  ],
+  "excl-no-regulada": [
+   "verified",
+   [
+    2
+   ],
+   [
+    "Superintendencia"
+   ]
+  ],
+  "excl-intereses": [
+   "verified",
+   [
+    2,
+    3
+   ],
+   [
+    "intereses",
+    "penalidades",
+    "dejaste de percibir"
+   ]
+  ],
+  "excl-lavado": [
+   "verified",
+   [
+    3
+   ],
+   [
+    "lavado de activos"
+   ]
+  ],
+  "excl-alcohol": [
+   "verified",
+   [
+    3
+   ],
+   [
+    "alcohol"
+   ]
+  ],
+  "un-evento-por-anio": [
+   "verified",
+   [
+    2
+   ],
+   [
+    "un evento por año",
+    "suma asegurada de cada una",
+    "doce meses"
+   ]
+  ],
+  "ventana-robo": [
+   "verified",
+   [
+    2
+   ],
+   [
+    "4 horas",
+    "lo que ocurra primero",
+    "liberación"
+   ]
+  ],
+  "ventana-hurto": [
+   "verified",
+   [
+    2
+   ],
+   [
+    "24 horas previas al bloqueo"
+   ]
+  ],
+  "ventana-retiro": [
+   "verified",
+   [
+    2
+   ],
+   [
+    "2 horas después del retiro"
+   ]
+  ],
+  "ventana-fraude": [
+   "verified",
+   [
+    2
+   ],
+   [
+    "60 días previos al bloqueo"
+   ]
+  ],
+  "transferencias-causas": [
+   "conflict",
+   [
+    1,
+    6
+   ],
+   [
+    "no coinciden",
+    "hurto",
+    "No afirmamos"
+   ]
+  ],
+  "prima": [
+   "missing",
+   [
+    1
+   ],
+   [
+    "sin completar"
+   ]
+  ],
+  "fecha-inicio": [
+   "missing",
+   [
+    1
+   ],
+   [
+    "en blanco"
+   ]
+  ],
+  "inicio-cobertura": [
+   "verified",
+   [
+    2
+   ],
+   [
+    "al contratar",
+    "activa",
+    "firmado la solicitud"
+   ]
+  ],
+  "termino": [
+   "verified",
+   [
+    2,
+    2
+   ],
+   [
+    "cancela o vence",
+    "fallecimiento",
+    "90 días calendario"
+   ]
+  ],
+  "bloqueo": [
+   "verified",
+   [
+    3
+   ],
+   [
+    "Bloquea de inmediato",
+    "código de bloqueo"
+   ]
+  ],
+  "aviso": [
+   "verified",
+   [
+    3,
+    6
+   ],
+   [
+    "3 días calendario",
+    "01 415 1515"
+   ]
+  ],
+  "denuncia": [
+   "verified",
+   [
+    3,
+    7
+   ],
+   [
+    "48 horas",
+    "haberte dado cuenta"
+   ]
+  ],
+  "documentos": [
+   "verified",
+   [
+    3,
+    3,
+    3
+   ],
+   [
+    "3 meses"
+   ]
+  ],
+  "poligrafo": [
+   "verified",
+   [
+    1
+   ],
+   [
+    "polígrafo"
+   ]
+  ],
+  "sin-plazo-documentos": [
+   "verified",
+   [
+    3
+   ],
+   [
+    "sin plazo límite"
+   ]
+  ],
+  "respuesta": [
+   "verified",
+   [
+    5,
+    5
+   ],
+   [
+    "30 días calendario",
+    "consentido"
+   ]
+  ],
+  "arrepentimiento": [
+   "verified",
+   [
+    3,
+    3
+   ],
+   [
+    "15 días",
+    "no hayas usado ninguna cobertura",
+    "asociados a un crédito"
+   ]
+  ],
+  "pago": [
+   "verified",
+   [
+    5
+   ],
+   [
+    "30 días calendario",
+    "máximo de la suma asegurada"
+   ]
+  ],
+  "plazo-suspendido": [
+   "verified",
+   [
+    5
+   ],
+   [
+    "poligráfica",
+    "se suspende",
+    "no se da por consentido"
+   ]
+  ],
+  "devolucion": [
+   "verified",
+   [
+    5
+   ],
+   [
+    "devolución"
+   ]
+  ],
+  "renovacion": [
+   "verified",
+   [
+    2
+   ],
+   [
+    "anual o mensual",
+    "30 días calendario"
+   ]
+  ],
+  "cancelacion": [
+   "conflict",
+   [
+    3,
+    7
+   ],
+   [
+    "no coincide",
+    "No afirmamos"
+   ]
+  ]
+ },
+ "efectivo-protegido": {
+  "materia-asegurada": [
+   "verified",
+   [
+    2
+   ],
+   [
+    "únicamente",
+    "dinero en efectivo",
+    "puntos de retiro"
+   ]
+  ],
+  "robo-y-hurto": [
+   "verified",
+   [
+    5,
+    5
+   ],
+   [
+    "sin fuerza ni violencia",
+    "violencia o amenaza"
+   ]
+  ],
+  "suma-asegurada": [
+   "missing",
+   [
+    2
+   ],
+   [
+    "sin completar",
+    "No es cero ni una exclusión",
+    "certificado"
+   ]
+  ],
+  "cobertura-elegida": [
+   "missing",
+   [
+    2,
+    6,
+    6
+   ],
+   [
+    "Dinero en tránsito",
+    "no indica cuál"
+   ]
+  ],
+  "excl-otros-objetos": [
+   "verified",
+   [
+    6
+   ],
+   [
+    "objetos distintos"
+   ]
+  ],
+  "excl-horario": [
+   "verified",
+   [
+    6
+   ],
+   [
+    "fuera del horario"
+   ]
+  ],
+  "excl-vehiculo": [
+   "verified",
+   [
+    6
+   ],
+   [
+    "vehículo",
+    "contra el vehículo"
+   ]
+  ],
+  "excl-autor": [
+   "verified",
+   [
+    6
+   ],
+   [
+    "cuarto grado",
+    "cónyuge o conviviente"
+   ]
+  ],
+  "excl-catastrofes": [
+   "verified",
+   [
+    6,
+    7
+   ],
+   [
+    "terremotos",
+    "guerra"
+   ]
+  ],
+  "zona": [
+   "missing",
+   [
+    2
+   ],
+   [
+    "sin completar",
+    "certificado"
+   ]
+  ],
+  "horario": [
+   "missing",
+   [
+    2
+   ],
+   [
+    "sin completar"
+   ]
+  ],
+  "plazo-tras-retiro": [
+   "missing",
+   [
+    6
+   ],
+   [
+    "sin completar"
+   ]
+  ],
+  "vigencia": [
+   "missing",
+   [
+    2,
+    2
+   ],
+   [
+    "00:00",
+    "No afirmamos"
+   ]
+  ],
+  "prima": [
+   "missing",
+   [
+    2,
+    3
+   ],
+   [
+    "sin completar"
+   ]
+  ],
+  "prima-igv": [
+   "missing",
+   [
+    3
+   ],
+   [
+    "sin completar"
+   ]
+  ],
+  "forma-pago": [
+   "missing",
+   [
+    3
+   ],
+   [
+    "sin completar"
+   ]
+  ],
+  "falta-de-pago": [
+   "verified",
+   [
+    8,
+    8,
+    8,
+    8
+   ],
+   [
+    "sin aviso previo",
+    "suspendida",
+    "rehabilitación",
+    "90 días"
+   ]
+  ],
+  "voucher": [
+   "verified",
+   [
+    5
+   ],
+   [
+    "voucher",
+    "hora, la fecha y el lugar"
+   ]
+  ],
+  "moneda-extranjera": [
+   "verified",
+   [
+    6
+   ],
+   [
+    "moneda nacional",
+    "tipo de cambio"
+   ]
+  ],
+  "denuncia": [
+   "verified",
+   [
+    9
+   ],
+   [
+    "denuncia"
+   ]
+  ],
+  "aviso": [
+   "verified",
+   [
+    9
+   ],
+   [
+    "por escrito",
+    "3 días de ocurrido el robo",
+    "no es causal de rechazo"
+   ]
+  ],
+  "declaracion": [
+   "verified",
+   [
+    9
+   ],
+   [
+    "declaración detallada"
+   ]
+  ],
+  "poligrafo": [
+   "verified",
+   [
+    9
+   ],
+   [
+    "poligráfica"
+   ]
+  ],
+  "pago": [
+   "verified",
+   [
+    9
+   ],
+   [
+    "20 días"
+   ]
+  ],
+  "devolucion": [
+   "verified",
+   [
+    9
+   ],
+   [
+    "devolución"
+   ]
+  ],
+  "arrepentimiento": [
+   "verified",
+   [
+    10,
+    10
+   ],
+   [
+    "15 días calendario"
+   ]
+  ]
+ }
 }

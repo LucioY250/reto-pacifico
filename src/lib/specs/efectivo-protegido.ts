@@ -15,6 +15,17 @@ export const efectivoProtegido: Spec[] = [
     text: () => "Cubre únicamente el hurto, robo o asalto del dinero en efectivo de tu propiedad que retiraste en uno de los puntos de retiro pactados, hasta el límite de la suma asegurada y durante el periodo de cobertura contratado.",
   },
   {
+    id: "robo-y-hurto",
+    section: "cubre",
+    label: "Qué se entiende por hurto y por robo",
+    critical: false,
+    sources: [
+      { page: 5, pattern: /Hurto: acto cometido por cualquier persona o personas para apoderarse ilícitamente del dinero retirado .*? en contra de su voluntad, pero sin uso de la fuerza o violencia/ },
+      { page: 5, pattern: /Robo ?: Aquel delito que consiste en el apoderamiento ilegítimo de un bien mueble .*? empleando violencia contra la persona o amenazándola con un peligro inminente para su vida o integridad física\./ },
+    ],
+    text: () => "Hurto es cuando se llevan el dinero contra tu voluntad pero sin fuerza ni violencia; robo, cuando emplean violencia o amenaza.",
+  },
+  {
     id: "suma-asegurada",
     section: "cubre",
     label: "Suma asegurada",
@@ -61,7 +72,7 @@ export const efectivoProtegido: Spec[] = [
     label: "Dinero dejado en tu vehículo",
     critical: true,
     sources: [{ ...EXCLUSIONES, pattern: /c\. Cuando el dinero se halle en el interior de un vehículo del ASEGURADO y éste no se encontraba dentro de él y el robo se produce al vehículo trayendo como consecuencia el robo del dinero\./ }],
-    text: () => "No cubre el dinero que estaba dentro de tu vehículo cuando tú no estabas en él y roban el vehículo.",
+    text: () => "No cubre el dinero que estaba dentro de tu vehículo si tú no estabas en él y el robo se comete contra el vehículo, llevándose con ello el dinero.",
   },
   {
     id: "excl-autor",
@@ -160,6 +171,27 @@ export const efectivoProtegido: Spec[] = [
     pending: `La forma y el plazo de pago no figuran en este modelo: el campo está sin completar. ${CERTIFICADO}`,
   },
   {
+    id: "falta-de-pago",
+    section: "condiciones",
+    label: "Si no se paga la prima",
+    critical: true,
+    sources: [
+      { page: 8, after: /Artículo 8° Incumplimiento del pago de la prima/, before: /Artículo 9°/, pattern: /El incumplimiento de pago de la prima determina la suspensión automática de la cobertura, sin necesidad de comunicación previa, desde la fecha de vencimiento de la obligación, siempre y cuando no se haya convenido un plazo adicional para el pago/ },
+      { page: 8, after: /Artículo 8° Incumplimiento del pago de la prima/, before: /Artículo 9°/, pattern: /PACIFICO no será responsable por los siniestros ocurridos durante el periodo en que la cobertura se encuentre suspendida\./ },
+      { page: 8, after: /Artículo 8° Incumplimiento del pago de la prima/, before: /Artículo 9°/, pattern: /La cobertura podrá rehabilitarse en caso de suspensión automática, para lo cual el Contratante deberá solicitarlo a PACIFICO por escrito .*? previo pago de la prima pactada/ },
+      { page: 8, after: /Artículo 9° Resolución automática/, before: /Artículo 10°/, pattern: /hayan transcurrido (?<dias>\d+) \(noventa días\) desde la fecha en que se produjo el incumplimiento, la cobertura del contrato quedará resuelta automáticamente\./ },
+    ],
+    text: (v) => `Si la prima no se paga, la cobertura se suspende automáticamente desde el vencimiento, sin aviso previo, salvo que se haya convenido un plazo adicional. No se cubren los siniestros ocurridos mientras esté suspendida. Puedes pedir por escrito la rehabilitación pagando la prima. A los ${v.dias} días del incumplimiento la cobertura queda resuelta.`,
+  },
+  {
+    id: "voucher",
+    section: "condiciones",
+    label: "Voucher del retiro",
+    critical: false,
+    sources: [{ page: 5, pattern: /Voucher: Documento emitido por y\/o en el Punto de emisión que acredita la hora, fecha y lugar dónde se ha realizado el retiro del dinero en efectivo materia de cobertura/ }],
+    text: () => "El voucher del retiro es el documento que acredita la hora, la fecha y el lugar del retiro cubierto.",
+  },
+  {
     id: "moneda-extranjera",
     section: "condiciones",
     label: "Dinero en moneda extranjera",
@@ -208,6 +240,14 @@ export const efectivoProtegido: Spec[] = [
     critical: false,
     sources: [{ page: 9, after: /Artículo 12° Pago de la indemnización/, before: /Artículo 13°/, pattern: /PACIFICO pagará la indemnización dentro del plazo máximo de veinte \((?<dias>\d+)\) días contados desde la fecha en que recibió la información y\/o la documentación completa/ }],
     text: (v) => `Si el siniestro está amparado, Pacífico paga la indemnización en un máximo de ${v.dias} días desde que recibe la información o documentación completa.`,
+  },
+  {
+    id: "devolucion",
+    section: "detalle",
+    label: "Devolución de lo pagado",
+    critical: false,
+    sources: [{ page: 9, before: /Artículo 12° Pago de la indemnización/, pattern: /Si después de haber pagado la indemnización se concluyera, por cualquier razón, que el siniestro no tiene cobertura, PACÍFICO podrá solicitarle la devolución de las sumas pagadas\./ }],
+    text: () => "Si después de pagarte se concluye que el siniestro no tenía cobertura, Pacífico puede pedirte la devolución de lo pagado.",
   },
   {
     id: "arrepentimiento",

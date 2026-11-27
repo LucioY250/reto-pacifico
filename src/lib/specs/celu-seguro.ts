@@ -107,7 +107,7 @@ export const celuSeguro: Spec[] = [
     label: "Tumulto, vandalismo y terrorismo",
     critical: false,
     sources: [{ ...EXCLUSIONES, pattern: /g\) Tumulto popular, huelga, cierre patronal, motín y conmoción civil; daño malicioso, vandalismo, asonada, sabotaje y terrorismo\./ }],
-    text: () => "No cubre hechos ocurridos en tumulto popular, huelga, motín o conmoción civil, ni por vandalismo, sabotaje o terrorismo.",
+    text: () => "No cubre hechos ocurridos en tumulto popular, huelga, cierre patronal, motín o conmoción civil, ni por daño malicioso, vandalismo, asonada, sabotaje o terrorismo.",
   },
 
   {
@@ -162,6 +162,18 @@ export const celuSeguro: Spec[] = [
     text: (v) => `La prima es de ${soles(v.monto_prima ?? "")} al mes con IGV (${soles(v.monto_sin_igv ?? "")} sin IGV), con cargo recurrente. Es lo que pagas por el seguro.`,
   },
   {
+    id: "falta-de-pago",
+    section: "condiciones",
+    label: "Si no se paga la prima",
+    critical: true,
+    sources: [
+      { page: 5, after: /10\. EFECTOS POR INCUMPLIMIENTO DE PAGO/, pattern: /Si la prima no es pagada dentro del plazo convenido, la cobertura del seguro se suspende automáticamente a partir de la comunicación que le envíe PACÍFICO SEGUROS, una vez transcurrido treinta \((?<dias>\d+)\) días desde la fecha de vencimiento de la obligación, salvo que se haya pactado un plazo adicional para el pago\./ },
+      { page: 5, after: /10\. EFECTOS POR INCUMPLIMIENTO DE PAGO/, pattern: /PACÍFICO SEGUROS no es responsable por los siniestros ocurridos durante el periodo en que la cobertura se mantiene suspendida\./ },
+      { page: 6, before: /11\. AVISO Y PROCEDIMIENTO/, pattern: /Transcurridos noventa \((?<dias_extincion>\d+)\) días desde la fecha de incumplimiento en el pago de la prima sin que PACÍFICO SEGUROS haya procedido a reclamar su pago, se entiende que el contrato se extingue/ },
+    ],
+    text: (v) => `Si la prima no se paga a tiempo, la cobertura se suspende a partir de la comunicación que te envíe la aseguradora, una vez pasados ${v.dias} días desde el vencimiento, salvo que se haya pactado un plazo adicional. No se cubren los siniestros ocurridos mientras esté suspendida. A los ${v.dias_extincion} días del impago, si la aseguradora no reclamó el pago, el contrato se extingue.`,
+  },
+  {
     id: "propietario",
     section: "condiciones",
     label: "Propiedad del equipo",
@@ -203,7 +215,7 @@ export const celuSeguro: Spec[] = [
       { page: 13, pattern: /c\. Denuncia policial del robo o hurto, efectuada en el plazo máximo de tres \((?<dias>\d+)\) días de ocurrido el siniestro\./ },
     ],
     agree: ["dias"],
-    text: (v) => `Haz la denuncia policial dentro de los ${v.dias} días de ocurrido el robo o hurto. Ojo: el aviso a la aseguradora parte de cuando te enteras; la denuncia, de cuando ocurre el hecho.`,
+    text: (v) => `Haz la denuncia policial dentro de los ${v.dias} días de ocurrido el robo o hurto. El documento no precisa desde cuándo se cuentan los días del aviso a la aseguradora; para la denuncia sí: desde que ocurre el hecho.`,
   },
   {
     id: "documentos",
@@ -246,8 +258,13 @@ export const celuSeguro: Spec[] = [
     section: "detalle",
     label: "Plazo de respuesta de la aseguradora",
     critical: false,
-    sources: [{ ...SINIESTRO_P6, pattern: /los treinta \((?<dias>\d+)\) días calendario que tiene para pronunciarse sobre el consentimiento o rechazo de la solicitud de cobertura/ }],
-    text: (v) => `Pacífico Seguros tiene ${v.dias} días calendario para pronunciarse sobre la solicitud de cobertura.`,
+    sources: [
+      { ...SINIESTRO_P6, pattern: /los treinta \((?<dias>\d+)\) días calendario que tiene para pronunciarse sobre el consentimiento o rechazo de la solicitud de cobertura/ },
+      { ...SINIESTRO_P6, pattern: /Mientras no se presente la documentación completa, no podrá aplicarse la presunción del siniestro consentido\./ },
+      { page: 13, pattern: /Si PACÍFICO SEGUROS no se pronuncia dentro del plazo de los treinta \((?<dias>\d+)\) días calendarios antes indicados se entenderá que el SINIESTRO ha quedado consentido, salvo que haya requerido un plazo adicional/ },
+    ],
+    agree: ["dias"],
+    text: (v) => `Pacífico Seguros tiene ${v.dias} días calendario para pronunciarse sobre la solicitud de cobertura. Si no lo hace, el siniestro se entiende consentido, salvo que haya pedido un plazo adicional. Esto no aplica mientras no presentes la documentación completa.`,
   },
   {
     id: "pago",
@@ -262,8 +279,41 @@ export const celuSeguro: Spec[] = [
     section: "detalle",
     label: "Renovación",
     critical: false,
-    sources: [{ page: 3, pattern: /Forma de Renovación: mensual automática\./ }],
-    text: () => "El seguro se renueva de forma automática cada mes.",
+    sources: [
+      { page: 3, pattern: /Forma de Renovación: mensual automática\./ },
+      { page: 11, after: /Artículo 11° VIGENCIA DE LA POLIZA/, pattern: /salvo que alguna de las partes manifieste su decisión en contrario por escrito, con al menos treinta \((?<dias>\d+)\) días antes al vencimiento/ },
+      { page: 11, after: /Artículo 11° VIGENCIA DE LA POLIZA/, pattern: /bajo los nuevos términos y condiciones que podría proponer PACÍFICO SEGUROS, que pueden incluir el aumento de primas y\/o de deducibles/ },
+      { page: 11, after: /Artículo 11° VIGENCIA DE LA POLIZA/, pattern: /con una anticipación de cuarenta y cinco \((?<dias_aviso>\d+)\) días calendario al término de la vigencia de la Póliza/ },
+      { page: 12, pattern: /En caso contrario se entienden aceptadas las nuevas condiciones propuestas por PACIFICO SEGUROS\./ },
+    ],
+    text: (v) => `El seguro se renueva de forma automática cada mes, salvo que tú o la aseguradora comuniquen por escrito lo contrario con al menos ${v.dias} días de anticipación al vencimiento. Al renovar, la aseguradora puede proponer nuevas condiciones, incluido un aumento de prima o de deducible, avisando por escrito con ${v.dias_aviso} días calendario de anticipación; si no las rechazas, se entienden aceptadas.`,
+  },
+  {
+    id: "termino",
+    section: "detalle",
+    label: "Cuándo termina la cobertura",
+    critical: false,
+    sources: [{ page: 8, after: /Artículo 6° TERMINACIÓN DE LA COBERTURA/, before: /Artículo 7°/, pattern: /El término de la cobertura se producirá por: a\. Pago del total de la indemnización establecida en estas Condiciones Generales\. b\. Vencimiento del plazo establecido en la Póliza\./ }],
+    text: () => "La cobertura termina cuando se paga el total de la indemnización o cuando vence el plazo de la póliza.",
+  },
+  {
+    id: "cancelacion",
+    section: "detalle",
+    label: "Cancelar el seguro",
+    critical: false,
+    sources: [
+      { page: 9, after: /1\. SIN EXPRESIÓN DE CAUSA/, pattern: /de manera unilateral y sin expresión de causa podrán solicitar la resolución del contrato/ },
+      { page: 10, before: /2\. POR INCUMPLIMIENTO DE OBLIGACIONES/, pattern: /tendrá derecho a que se le devuelva la prima cobrada por el periodo no cubierto, sin que se le aplique penalidades ni cobros adicionales, lo que se realizará dentro del plazo de treinta \((?<dias>\d+)\) días calendario de producida la resolución/ },
+    ],
+    text: (v) => `Puedes pedir la resolución del contrato sin expresar causa. Te devuelven la prima del periodo no cubierto, sin penalidades, dentro de los ${v.dias} días calendario de producida la resolución.`,
+  },
+  {
+    id: "otros-seguros",
+    section: "detalle",
+    label: "Si tienes otro seguro sobre el mismo equipo",
+    critical: false,
+    sources: [{ page: 16, after: /Artículo 22° DECLARACIÓN DE OTROS SEGUROS/, before: /Artículo 23°/, pattern: /LA COMPAÑÍA sólo estará obligada a pagar por los daños y\/o las pérdidas proporcionalmente a la cantidad asegurada por ella/ }],
+    text: () => "Si existe otro seguro sobre el mismo equipo y riesgo, la aseguradora solo paga en proporción a la cantidad que ella asegura.",
   },
   {
     id: "arrepentimiento",

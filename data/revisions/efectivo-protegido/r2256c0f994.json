@@ -1,0 +1,708 @@
+{
+  "schemaVersion": "1",
+  "documentId": "efectivo-protegido",
+  "revision": "r2256c0f994",
+  "pdfSha256": "67d52a4c3c6a047ae13f0abf41fb08cd64a3433411abdd310273d7f540299ad5",
+  "pageCount": 10,
+  "versions": {
+    "schema": "1",
+    "parser": "pdfjs-6.5.438+bloques-1",
+    "rules": "2",
+    "template": "2",
+    "model": null
+  },
+  "analysisKey": "67d52a4c3c6a047ae13f0abf41fb08cd64a3433411abdd310273d7f540299ad5|esquema=1|lector=pdfjs-6.5.438+bloques-1|reglas=2|plantilla=2|modelo=ninguno",
+  "claims": [
+    {
+      "id": "materia-asegurada",
+      "section": "cubre",
+      "label": "Qué cubre",
+      "critical": true,
+      "status": "verified",
+      "text": "Cubre únicamente el hurto, robo o asalto del dinero en efectivo de tu propiedad que retiraste en uno de los puntos de retiro pactados, hasta el límite de la suma asegurada y durante el periodo de cobertura contratado.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e40c04c94d7",
+          "page": 2,
+          "printedLabel": null,
+          "blockIds": [
+            "p2-b10",
+            "p2-b11",
+            "p2-b12",
+            "p2-b13",
+            "p2-b14"
+          ],
+          "quote": "Este microseguro cubre únicamente el hurto, robo y/o asalto del dinero en efectivo que sea de propiedad del contratante y/o asegurado, según corresponda y que haya sido retirado por éste de alguno de los puntos de retiro pactados en las condiciones particulares o solicitud-certificado hasta el límite de la suma asegurada y por el periodo de cobertura contratada"
+        }
+      ]
+    },
+    {
+      "id": "robo-y-hurto",
+      "section": "cubre",
+      "label": "Qué se entiende por hurto y por robo",
+      "critical": false,
+      "status": "verified",
+      "text": "Hurto es cuando se llevan el dinero contra tu voluntad pero sin fuerza ni violencia; robo, cuando emplean violencia o amenaza.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "edb144f0949",
+          "page": 5,
+          "printedLabel": null,
+          "blockIds": [
+            "p5-b19",
+            "p5-b20",
+            "p5-b21",
+            "p5-b22"
+          ],
+          "quote": "Hurto: acto cometido por cualquier persona o personas para apoderarse ilícitamente del dinero retirado de la entidad bancaria o financiera o punto de retiro perteneciente al ASEGURADO, en contra de su voluntad, pero sin uso de la fuerza o violencia"
+        },
+        {
+          "id": "e02428b4a1d",
+          "page": 5,
+          "printedLabel": null,
+          "blockIds": [
+            "p5-b35",
+            "p5-b36",
+            "p5-b37",
+            "p5-b38"
+          ],
+          "quote": "Robo: Aquel delito que consiste en el apoderamiento ilegítimo de un bien mueble total o parcialmente ajeno, para aprovecharse de él, sustrayéndolo del lugar en que se encuentra empleando violencia contra la persona o amenazándola con un peligro inminente para su vida o integridad física."
+        }
+      ]
+    },
+    {
+      "id": "suma-asegurada",
+      "section": "cubre",
+      "label": "Suma asegurada",
+      "critical": true,
+      "status": "missing",
+      "text": "La suma asegurada no figura en este modelo de póliza: el campo está sin completar. No es cero ni una exclusión. Revísalo en tu certificado o en tus condiciones particulares.",
+      "reason": "El documento trae este campo sin completar.",
+      "evidence": [
+        {
+          "id": "e02ac4b9f8c",
+          "page": 2,
+          "printedLabel": null,
+          "blockIds": [
+            "p2-b24",
+            "p2-b25",
+            "p2-b26"
+          ],
+          "quote": "Suma asegurada XXX Vigencia del Seguro"
+        }
+      ]
+    },
+    {
+      "id": "cobertura-elegida",
+      "section": "cubre",
+      "label": "Cobertura contratada",
+      "critical": true,
+      "status": "missing",
+      "text": "El documento prevé dos coberturas, «Hurto, robo y/o asalto» y «Dinero en tránsito», y puedes tener una o ambas. Este modelo no indica cuál está marcada. Revísalo en tu certificado o en tus condiciones particulares.",
+      "reason": "El documento trae este campo sin completar.",
+      "evidence": [
+        {
+          "id": "e57cd33596a",
+          "page": 2,
+          "printedLabel": null,
+          "blockIds": [
+            "p2-b21",
+            "p2-b22",
+            "p2-b23",
+            "p2-b24"
+          ],
+          "quote": "Cobertura (s) (marcar con una “x” la cobertura que requiere) XXX XXX Suma asegurada"
+        },
+        {
+          "id": "e9de07b61bb",
+          "page": 6,
+          "printedLabel": null,
+          "blockIds": [
+            "p6-b9",
+            "p6-b10",
+            "p6-b11"
+          ],
+          "quote": "El asegurado podrá estar cubierto por alguna o ambas de las siguientes coberturas, siempre que se especifiquen en su póliza simplificada o en la solicitud -certificado: 3.1 Hurto, Robo y/o Asalto."
+        },
+        {
+          "id": "e3e8d3ee8d8",
+          "page": 6,
+          "printedLabel": null,
+          "blockIds": [
+            "p6-b15",
+            "p6-b16",
+            "p6-b17",
+            "p6-b18"
+          ],
+          "quote": "3.2 Dinero en tránsito Esta cobertura se brinda para cubrir el hurto, robo y/o asalto del dinero en efectivo de propiedad del Asegurado, que se traslade desde un punto de inicio hasta el punto de destino pactado"
+        }
+      ]
+    },
+    {
+      "id": "excl-otros-objetos",
+      "section": "no-cubre",
+      "label": "Otros objetos",
+      "critical": true,
+      "status": "verified",
+      "text": "No cubre el robo de objetos distintos al dinero en efectivo asegurado.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "eaa89d882ad",
+          "page": 6,
+          "printedLabel": null,
+          "blockIds": [
+            "p6-b22",
+            "p6-b23"
+          ],
+          "quote": "a. Robo de cualquier objeto distinto al bien asegurado."
+        }
+      ]
+    },
+    {
+      "id": "excl-horario",
+      "section": "no-cubre",
+      "label": "Fuera del horario de cobertura",
+      "critical": true,
+      "status": "verified",
+      "text": "No cubre siniestros ocurridos fuera del horario de cobertura señalado en tu póliza o solicitud-certificado.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e7585e9b57b",
+          "page": 6,
+          "printedLabel": null,
+          "blockIds": [
+            "p6-b24",
+            "p6-b25",
+            "p6-b26"
+          ],
+          "quote": "b. Los siniestros que se hayan producido fuera del horario de cobertura señalado en la póliza simplificada o en la solicitud- certificado."
+        }
+      ]
+    },
+    {
+      "id": "excl-vehiculo",
+      "section": "no-cubre",
+      "label": "Dinero dejado en tu vehículo",
+      "critical": true,
+      "status": "verified",
+      "text": "No cubre el dinero que estaba dentro de tu vehículo si tú no estabas en él y el robo se comete contra el vehículo, llevándose con ello el dinero.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ee9bc967db0",
+          "page": 6,
+          "printedLabel": null,
+          "blockIds": [
+            "p6-b27",
+            "p6-b28",
+            "p6-b29",
+            "p6-b30"
+          ],
+          "quote": "c. Cuando el dinero se halle en el interior de un vehículo del ASEGURADO y éste no se encontraba dentro de él y el robo se produce al vehículo trayendo como consecuencia el robo del dinero."
+        }
+      ]
+    },
+    {
+      "id": "excl-autor",
+      "section": "no-cubre",
+      "label": "Participación tuya o de allegados",
+      "critical": false,
+      "status": "verified",
+      "text": "No cubre si participan como autor, cómplice o encubridor: tú, un pariente tuyo hasta el cuarto grado, tu cónyuge o conviviente, o, según el texto del documento, «cualquier persona que no sea considerada como dependiente laboral» tuyo.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ee8ed672319",
+          "page": 6,
+          "printedLabel": null,
+          "blockIds": [
+            "p6-b31",
+            "p6-b32",
+            "p6-b33",
+            "p6-b34",
+            "p6-b35",
+            "p6-b36"
+          ],
+          "quote": "d. Cuando participe en calidad de autor, cómplice o encubridor: a) El propio ASEGURADO; y/o, b) Cualquier pariente del ASEGURADO, hasta el cuarto grado de consanguinidad o afinidad; y/o, c) Él o la cónyuge o conviviente del ASEGURADO, d) cualquier persona que no sea considerada como dependiente laboral del ASEGURADO."
+        }
+      ]
+    },
+    {
+      "id": "excl-catastrofes",
+      "section": "no-cubre",
+      "label": "Desastres, guerra y conmoción civil",
+      "critical": false,
+      "status": "verified",
+      "text": "No cubre el robo cometido aprovechando incendios, explosiones, terremotos, inundaciones u otros fenómenos de la naturaleza, ni guerra, rebelión, motín, conmoción civil, huelga o movimientos subversivos.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e7649e6ef35",
+          "page": 6,
+          "printedLabel": null,
+          "blockIds": [
+            "p6-b37",
+            "p6-b38",
+            "p6-b39",
+            "p6-b40",
+            "p6-b41"
+          ],
+          "quote": "e. Cuando el Robo sea ejecutado al amparo de situaciones creadas por: Incendio, explosión, terremoto, temblor, erupción volcánica, tifón, huracán, tornado, ciclón, fuego subterráneo, inundación, rayo u otra convulsión de la naturaleza; guerra internacional, civil o actos perpetrados por fuerzas extranjeras,"
+        },
+        {
+          "id": "eee656e794e",
+          "page": 7,
+          "printedLabel": null,
+          "blockIds": [
+            "p7-b0",
+            "p7-b1",
+            "p7-b2"
+          ],
+          "quote": "hostilidades u operaciones bélicas, rebelión, sedición, usurpación y retención ilegal de mando; o asonada, motín o conmoción civil o popular, huelga, conflictos colectivos de trabajo o suspensión de labores y movimientos subversivos."
+        }
+      ]
+    },
+    {
+      "id": "zona",
+      "section": "condiciones",
+      "label": "Zona de cobertura",
+      "critical": true,
+      "status": "missing",
+      "text": "La zona de cobertura no figura en este modelo de póliza: el campo está sin completar. Revísalo en tu certificado o en tus condiciones particulares.",
+      "reason": "El documento trae este campo sin completar.",
+      "evidence": [
+        {
+          "id": "e929542423e",
+          "page": 2,
+          "printedLabel": null,
+          "blockIds": [
+            "p2-b16",
+            "p2-b17",
+            "p2-b18"
+          ],
+          "quote": "Zona de cobertura del microseguro XXX Radio urbano y horario"
+        }
+      ]
+    },
+    {
+      "id": "horario",
+      "section": "condiciones",
+      "label": "Radio urbano y horario",
+      "critical": true,
+      "status": "missing",
+      "text": "El radio urbano y el horario de cobertura no figuran en este modelo: los campos están sin completar. Importan porque no se cubre lo ocurrido fuera del horario. Revísalo en tu certificado o en tus condiciones particulares.",
+      "reason": "El documento trae este campo sin completar.",
+      "evidence": [
+        {
+          "id": "ec9d423006f",
+          "page": 2,
+          "printedLabel": null,
+          "blockIds": [
+            "p2-b18",
+            "p2-b19",
+            "p2-b20",
+            "p2-b21"
+          ],
+          "quote": "Radio urbano y horario XXX XXX Cobertura (s)"
+        }
+      ]
+    },
+    {
+      "id": "plazo-tras-retiro",
+      "section": "condiciones",
+      "label": "Horas cubiertas después del retiro",
+      "critical": true,
+      "status": "missing",
+      "text": "El documento cubre un número de horas después del retiro, pero en este modelo ese número está sin completar. Revísalo en tu certificado o en tus condiciones particulares.",
+      "reason": "El documento trae este campo sin completar.",
+      "evidence": [
+        {
+          "id": "ed6d0502701",
+          "page": 6,
+          "printedLabel": null,
+          "blockIds": [
+            "p6-b3",
+            "p6-b4",
+            "p6-b5"
+          ],
+          "quote": "dentro de las xx (xx) horas siguientes al momento de haber realizado dicho retiro en efectivo, salvo disposición diferente en las Condiciones Particulares, Póliza-Simplificada o Solicitud Certificado."
+        }
+      ]
+    },
+    {
+      "id": "vigencia",
+      "section": "condiciones",
+      "label": "Vigencia",
+      "critical": true,
+      "status": "missing",
+      "text": "La vigencia se cuenta desde la hora del retiro que figura en el voucher, pero en este modelo las horas de inicio y de fin aparecen como «00:00». No afirmamos cuánto dura. Revísalo en tu certificado o en tus condiciones particulares.",
+      "reason": "El documento trae este campo sin completar.",
+      "evidence": [
+        {
+          "id": "ee3d18d1f90",
+          "page": 2,
+          "printedLabel": null,
+          "blockIds": [
+            "p2-b27",
+            "p2-b28"
+          ],
+          "quote": "Hora y fecha de inicio: 00:00 horas a partir de la hora del retiro del dinero en efectivo que aparece en el voucher"
+        },
+        {
+          "id": "ef43c535e1c",
+          "page": 2,
+          "printedLabel": null,
+          "blockIds": [
+            "p2-b30"
+          ],
+          "quote": "Fin de vigencia: 00:00 horas de realizado el retiro en el punto de retiro."
+        }
+      ]
+    },
+    {
+      "id": "prima",
+      "section": "condiciones",
+      "label": "Prima comercial",
+      "critical": true,
+      "status": "missing",
+      "text": "La prima comercial no figura en este modelo: el campo está sin completar. Revísalo en tu certificado o en tus condiciones particulares.",
+      "reason": "El documento trae este campo sin completar.",
+      "evidence": [
+        {
+          "id": "ecb22f83f40",
+          "page": 2,
+          "printedLabel": null,
+          "blockIds": [
+            "p2-b31"
+          ],
+          "quote": "Prima comercial:"
+        },
+        {
+          "id": "e6b13d4b069",
+          "page": 3,
+          "printedLabel": null,
+          "blockIds": [
+            "p3-b0"
+          ],
+          "quote": "XXX"
+        }
+      ]
+    },
+    {
+      "id": "prima-igv",
+      "section": "condiciones",
+      "label": "Prima comercial con IGV",
+      "critical": true,
+      "status": "missing",
+      "text": "La prima con IGV no figura en este modelo: el campo está sin completar. Revísalo en tu certificado o en tus condiciones particulares.",
+      "reason": "El documento trae este campo sin completar.",
+      "evidence": [
+        {
+          "id": "e746c7c4736",
+          "page": 3,
+          "printedLabel": null,
+          "blockIds": [
+            "p3-b1",
+            "p3-b2",
+            "p3-b3"
+          ],
+          "quote": "Prima comercial + IGV XXX Forma y plazo de pago"
+        }
+      ]
+    },
+    {
+      "id": "forma-pago",
+      "section": "condiciones",
+      "label": "Forma y plazo de pago",
+      "critical": true,
+      "status": "missing",
+      "text": "La forma y el plazo de pago no figuran en este modelo: el campo está sin completar. Revísalo en tu certificado o en tus condiciones particulares.",
+      "reason": "El documento trae este campo sin completar.",
+      "evidence": [
+        {
+          "id": "ef69c8e8239",
+          "page": 3,
+          "printedLabel": null,
+          "blockIds": [
+            "p3-b3",
+            "p3-b4",
+            "p3-b5"
+          ],
+          "quote": "Forma y plazo de pago XXX La prima comercial incluye:"
+        }
+      ]
+    },
+    {
+      "id": "falta-de-pago",
+      "section": "condiciones",
+      "label": "Si no se paga la prima",
+      "critical": true,
+      "status": "verified",
+      "text": "Si la prima no se paga, la cobertura se suspende automáticamente desde el vencimiento, sin aviso previo, salvo que se haya convenido un plazo adicional. No se cubren los siniestros ocurridos mientras esté suspendida. Puedes pedir por escrito la rehabilitación pagando la prima. A los 90 días del incumplimiento la cobertura queda resuelta.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e2292b4c667",
+          "page": 8,
+          "printedLabel": null,
+          "blockIds": [
+            "p8-b3",
+            "p8-b4",
+            "p8-b5"
+          ],
+          "quote": "El incumplimiento de pago de la prima determina la suspensión automática de la cobertura, sin necesidad de comunicación previa, desde la fecha de vencimiento de la obligación, siempre y cuando no se haya convenido un plazo adicional para el pago"
+        },
+        {
+          "id": "ed8c25aa8ad",
+          "page": 8,
+          "printedLabel": null,
+          "blockIds": [
+            "p8-b8",
+            "p8-b9"
+          ],
+          "quote": "PACIFICO no será responsable por los siniestros ocurridos durante el periodo en que la cobertura se encuentre suspendida."
+        },
+        {
+          "id": "e746f4ab548",
+          "page": 8,
+          "printedLabel": null,
+          "blockIds": [
+            "p8-b10",
+            "p8-b11",
+            "p8-b12"
+          ],
+          "quote": "La cobertura podrá rehabilitarse en caso de suspensión automática, para lo cual el Contratante deberá solicitarlo a PACIFICO por escrito por cualquiera de los medios de comunicación pactados previo pago de la prima pactada"
+        },
+        {
+          "id": "e1ada7fe8ab",
+          "page": 8,
+          "printedLabel": null,
+          "blockIds": [
+            "p8-b16",
+            "p8-b17",
+            "p8-b18"
+          ],
+          "quote": "hayan transcurrido 90 (noventa días) desde la fecha en que se produjo el incumplimiento, la cobertura del contrato quedará resuelta automáticamente."
+        }
+      ]
+    },
+    {
+      "id": "voucher",
+      "section": "condiciones",
+      "label": "Voucher del retiro",
+      "critical": false,
+      "status": "verified",
+      "text": "El voucher del retiro es el documento que acredita la hora, la fecha y el lugar del retiro cubierto.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ef8487d2f04",
+          "page": 5,
+          "printedLabel": null,
+          "blockIds": [
+            "p5-b51",
+            "p5-b52",
+            "p5-b53"
+          ],
+          "quote": "Voucher: Documento emitido por y/o en el Punto de emisión que acredita la hora, fecha y lugar dónde se ha realizado el retiro del dinero en efectivo materia de cobertura"
+        }
+      ]
+    },
+    {
+      "id": "moneda-extranjera",
+      "section": "condiciones",
+      "label": "Dinero en moneda extranjera",
+      "critical": false,
+      "status": "verified",
+      "text": "Si el dinero era moneda extranjera, la indemnización se paga en moneda nacional al tipo de cambio de la fecha del siniestro.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e0db88f0035",
+          "page": 6,
+          "printedLabel": null,
+          "blockIds": [
+            "p6-b5",
+            "p6-b6",
+            "p6-b7",
+            "p6-b8"
+          ],
+          "quote": "Si el dinero materia de hurto, robo y/o asalto fuera en moneda extranjera, el pago de la indemnización se realizará en moneda nacional, al tipo de cambio en la fecha del siniestro."
+        }
+      ]
+    },
+    {
+      "id": "denuncia",
+      "section": "que-hacer",
+      "label": "Denuncia policial",
+      "critical": true,
+      "status": "verified",
+      "text": "Presenta la denuncia ante la autoridad policial.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e4ea2f29f86",
+          "page": 9,
+          "printedLabel": null,
+          "blockIds": [
+            "p9-b1"
+          ],
+          "quote": "1. Presentar la denuncia ante la autoridad policial correspondiente."
+        }
+      ]
+    },
+    {
+      "id": "aviso",
+      "section": "que-hacer",
+      "label": "Aviso por escrito",
+      "critical": true,
+      "status": "verified",
+      "text": "Informa por escrito al comercializador o a Pacífico apenas te enteres y dentro de un plazo no mayor de 3 días de ocurrido el robo. Pasarte del plazo no es causal de rechazo si pruebas que no fue tu culpa o que hubo caso fortuito, fuerza mayor o imposibilidad de hecho.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e5514e58e04",
+          "page": 9,
+          "printedLabel": null,
+          "blockIds": [
+            "p9-b2",
+            "p9-b3",
+            "p9-b4",
+            "p9-b5",
+            "p9-b6",
+            "p9-b7"
+          ],
+          "quote": "2. Informar por escrito al COMERCIALIZADOR o a PACIFICO tan pronto como tenga conocimiento de la ocurrencia del siniestro y dentro de un plazo no mayor de tres (3) días de ocurrido el robo. El incumplimiento del plazo señalado no constituye causal de rechazo del siniestro, si el asegurado o beneficiario prueba su falta de culpa o que en el incumplimiento medió caso fortuito, fuerza mayor o imposibilidad de hecho."
+        }
+      ]
+    },
+    {
+      "id": "declaracion",
+      "section": "que-hacer",
+      "label": "Declaración de la pérdida",
+      "critical": false,
+      "status": "verified",
+      "text": "Presenta una declaración detallada de la pérdida.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ecf92d5a512",
+          "page": 9,
+          "printedLabel": null,
+          "blockIds": [
+            "p9-b8"
+          ],
+          "quote": "3. Presentar una declaración detallada de la pérdida."
+        }
+      ]
+    },
+    {
+      "id": "poligrafo",
+      "section": "que-hacer",
+      "label": "Prueba poligráfica",
+      "critical": false,
+      "status": "verified",
+      "text": "Si Pacífico lo requiere, deberás someterte a una prueba poligráfica.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e0a47221f7d",
+          "page": 9,
+          "printedLabel": null,
+          "blockIds": [
+            "p9-b9",
+            "p9-b10",
+            "p9-b11"
+          ],
+          "quote": "4. Someterse a una prueba poligráfica que tendrá por finalidad establecer la veracidad de los hechos relatados con respecto del siniestro, en el caso que PACIFICO lo requiera."
+        }
+      ]
+    },
+    {
+      "id": "pago",
+      "section": "detalle",
+      "label": "Plazo de pago",
+      "critical": false,
+      "status": "verified",
+      "text": "Si el siniestro está amparado, Pacífico paga la indemnización en un máximo de 20 días desde que recibe la información o documentación completa.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ecf8050478f",
+          "page": 9,
+          "printedLabel": null,
+          "blockIds": [
+            "p9-b32",
+            "p9-b33",
+            "p9-b34"
+          ],
+          "quote": "PACIFICO pagará la indemnización dentro del plazo máximo de veinte (20) días contados desde la fecha en que recibió la información y/o la documentación completa"
+        }
+      ]
+    },
+    {
+      "id": "devolucion",
+      "section": "detalle",
+      "label": "Devolución de lo pagado",
+      "critical": false,
+      "status": "verified",
+      "text": "Si después de pagarte se concluye que el siniestro no tenía cobertura, Pacífico puede pedirte la devolución de lo pagado.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e3ed8295e62",
+          "page": 9,
+          "printedLabel": null,
+          "blockIds": [
+            "p9-b24",
+            "p9-b25",
+            "p9-b26"
+          ],
+          "quote": "Si después de haber pagado la indemnización se concluyera, por cualquier razón, que el siniestro no tiene cobertura, PACÍFICO podrá solicitarle la devolución de las sumas pagadas."
+        }
+      ]
+    },
+    {
+      "id": "arrepentimiento",
+      "section": "detalle",
+      "label": "Derecho de arrepentimiento",
+      "critical": false,
+      "status": "verified",
+      "text": "Si contrataste a distancia o fuera del local de la aseguradora, puedes dejar sin efecto el seguro sin penalidad dentro de los 15 días calendario siguientes a recibir la póliza, mientras no hayas usado ninguna cobertura.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ef3c3b285bd",
+          "page": 10,
+          "printedLabel": null,
+          "blockIds": [
+            "p10-b18",
+            "p10-b19",
+            "p10-b20",
+            "p10-b21",
+            "p10-b22",
+            "p10-b23",
+            "p10-b24"
+          ],
+          "quote": "En la oferta de seguros efectuada fuera del local de PACÍFICO o sin que medie la intermediación de un corredor de seguros o de un promotor de seguros o cuando se realice la comercialización a través de mecanismos a distancia, el CONTRATANTE y el ASEGURADO tienen derecho de arrepentimiento, en cuyo caso podrá resolver el presente contrato, sin expresión de causa ni penalidad alguna dentro de los quince (15) días calendarios siguientes a la fecha de recepción de la póliza simplificada o de la solicitud-certificado"
+        },
+        {
+          "id": "e51991cc482",
+          "page": 10,
+          "printedLabel": null,
+          "blockIds": [
+            "p10-b33",
+            "p10-b34"
+          ],
+          "quote": "podrán hacer uso del derecho de arrepentimiento en tanto no haya utilizado ninguna de las coberturas"
+        }
+      ]
+    }
+  ],
+  "blocking": [],
+  "contentHash": "3dc852fd7af664c4557266f904c96a540a6dffec4e7514860c631e269e086e1d"
+}

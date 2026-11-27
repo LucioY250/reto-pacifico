@@ -121,7 +121,7 @@ export default async function Page({ params }: Params) {
       </section>
 
       <footer className="pila nota">
-        <p>Esta guía resume un documento público de muestra; ante cualquier diferencia prevalece el documento original. No reemplaza a tu póliza ni es una comunicación de {r.doc.insurer}.</p>
+        <p>Esta guía resume un documento público de muestra y no reproduce todas sus cláusulas (por ejemplo nulidad, modificaciones o solución de controversias); ante cualquier diferencia prevalece el documento original. No reemplaza a tu póliza ni es una comunicación de {r.doc.insurer}.</p>
         <p>
           Revisión <code>{r.snapshot.revision}</code> · documento <code>{r.snapshot.pdfSha256.slice(0, 12)}</code>
         </p>

@@ -3,7 +3,7 @@ import { joinBlocks, type Page, type PageText } from "./pdf.ts";
 import type { Claim, Evidence, Section } from "./schema.ts";
 
 /** Cambia cuando cambian las reglas o las especificaciones de hechos: forma parte de la clave de análisis. */
-export const RULES_VERSION = "1";
+export const RULES_VERSION = "2";
 
 export type Source = {
   page: number;
