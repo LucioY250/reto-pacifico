@@ -1,0 +1,54 @@
+data/revisions/celu-seguro/r67107c2e72.json
+  s_e95a7f9b6be024::t_9143e18ba3615a 1-940
+tests/e2e/02-negativos.spec.ts
+  s_e95a7f9b6be024::t_ae66b5b080831c 9,157-170,177
+src/lib/specs/celu-seguro.ts
+  s_e95a7f9b6be024::t_9143e18ba3615a 110,164-175,218,261-267,282-316
+evidence/matriz-esperado-observado.md
+  s_e95a7f9b6be024::t_ae66b5b080831c 17,22,26,31,33-36,50-54,56,64-65,73-78,80,85,95-96,103
+src/app/guia/[doc]/[rev]/page.tsx
+  s_e95a7f9b6be024::t_ae66b5b080831c 124
+corpus/expected.json
+  s_e95a7f9b6be024::t_ae66b5b080831c 2-1017
+evidence/tiempos.json
+  s_e95a7f9b6be024::t_36d9bc71bae909 3-4,8-9,13-14
+data/revisions/efectivo-protegido/r2256c0f994.json
+  s_e95a7f9b6be024::t_9143e18ba3615a 1-708
+data/events.jsonl
+  s_e95a7f9b6be024::t_9143e18ba3615a 12-14
+  s_e95a7f9b6be024::t_daaa8662d896ae 4-11
+tests/e2e/01-recorrido.spec.ts
+  s_e95a7f9b6be024::t_ae66b5b080831c 75,92-93,101-104,106-109
+tests/unit/pipeline.test.ts
+  s_e95a7f9b6be024::t_ae66b5b080831c 56-63
+src/lib/pipeline.ts
+  s_e95a7f9b6be024::t_9143e18ba3615a 9
+data/revisions/proteccion-tarjetas-plus/r2d02745146.json
+  s_e95a7f9b6be024::t_9143e18ba3615a 1-1091
+src/lib/rules.ts
+  s_e95a7f9b6be024::t_9143e18ba3615a 6
+tests/e2e/helpers.ts
+  s_e95a7f9b6be024::t_ae66b5b080831c 8
+src/lib/specs/proteccion-tarjetas-plus.ts
+  s_e95a7f9b6be024::t_9143e18ba3615a 119-161,177,239,249-261,341-390
+src/lib/specs/efectivo-protegido.ts
+  s_e95a7f9b6be024::t_9143e18ba3615a 17-27,75,173-193,244-251
+evidence/citas.json
+  s_e95a7f9b6be024::t_36d9bc71bae909 4,7-8,11-13,16,19-20,23,26,29,32,35,38,41-43,46-47,50-51,54-61,64,67-68,71-72,75-76,79-80,83,86,89,92-94,97,100-114,117-119,124,127,130,133,136,139,142,145,148,151,154,157-173,176,179,182,185,188,191,194-195,198,201,204-208,211,214-215,218-219,222-224,227,230,233-234,237-254,259-263,266,269-271,274,277,280,283,286-287,290,293,296,299-300,303-304,307,310-319,322,325,328,331,334,337-340,343-344
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0be92a51cccf342d2b634cc8b29784d58bb2dc1e",
+  "prompts": {},
+  "sessions": {
+    "s_e95a7f9b6be024": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5077db31-ba00-43dd-a596-bef4a0b4c842",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    }
+  }
+}
