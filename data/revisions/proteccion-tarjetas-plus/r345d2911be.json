@@ -1,0 +1,783 @@
+{
+  "schemaVersion": "1",
+  "documentId": "proteccion-tarjetas-plus",
+  "revision": "r345d2911be",
+  "pdfSha256": "2042741cc37f31278ba667326b65200856f9f0f0af969ff161de698d1093d0fa",
+  "pageCount": 8,
+  "versions": {
+    "schema": "1",
+    "parser": "pdfjs-6.5.438+bloques-1",
+    "rules": "1",
+    "template": "1",
+    "model": null
+  },
+  "analysisKey": "2042741cc37f31278ba667326b65200856f9f0f0af969ff161de698d1093d0fa|esquema=1|lector=pdfjs-6.5.438+bloques-1|reglas=1|plantilla=1|modelo=ninguno",
+  "claims": [
+    {
+      "id": "cob-compras-locales",
+      "section": "cubre",
+      "label": "Compras no reconocidas en locales comerciales",
+      "critical": true,
+      "status": "verified",
+      "text": "Compras que no reconoces en locales comerciales del Perú con tus tarjetas BCP, por robo, hurto, pérdida o cambiazo de la tarjeta, o por secuestro: hasta S/ 5,000, sin deducible.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e1a57619cc6",
+          "page": 1,
+          "printedLabel": "1/7",
+          "blockIds": [
+            "p1-b27",
+            "p1-b28",
+            "p1-b31",
+            "p1-b32",
+            "p1-b29",
+            "p1-b30"
+          ],
+          "quote": "Compras no reconocidas por el asegurado en locales comerciales ubicados dentro del territorio nacional utilizando sus tarjetas de crédito y/o débito emitidas por el BANCO DE CRÉDITO DEL PERÚ como consecuencia del: (I) robo, hurto, pérdida o cambiazo de las tarjetas o; (II) secuestro del asegurado. S/ 5,000 Sin deducible"
+        }
+      ]
+    },
+    {
+      "id": "cob-compras-internet",
+      "section": "cubre",
+      "label": "Compras no reconocidas por internet",
+      "critical": true,
+      "status": "verified",
+      "text": "Compras por internet que no reconoces con tus tarjetas BCP, por robo, hurto, pérdida o cambiazo de la tarjeta o secuestro dentro del Perú, o por fraude por internet: hasta S/ 15,000, sin deducible.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e95cb5d0e92",
+          "page": 1,
+          "printedLabel": "1/7",
+          "blockIds": [
+            "p1-b33",
+            "p1-b34",
+            "p1-b37",
+            "p1-b38",
+            "p1-b35",
+            "p1-b36"
+          ],
+          "quote": "Compras no reconocidas por el asegurado por internet utilizando sus tarjetas de crédito y/o débito emitidas por el BANCO DE CRÉDITO DEL PERÚ como consecuencia del: (I) robo, hurto, pérdida o cambiazo de las tarjetas dentro del territorio nacional; o (II) secuestro del asegurado dentro del territorio nacional o; (III) por fraude por internet. S/ 15,000 Sin deducible"
+        }
+      ]
+    },
+    {
+      "id": "cob-transferencias",
+      "section": "cubre",
+      "label": "Transferencias no reconocidas",
+      "critical": true,
+      "status": "verified",
+      "text": "Transferencias que no reconoces por canales virtuales del BCP, incluidas sus aplicaciones para celular: hasta S/ 15,000, sin deducible. Las causas cubiertas tienen un dato por verificar (ver condiciones).",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e27284cd6e3",
+          "page": 1,
+          "printedLabel": "1/7",
+          "blockIds": [
+            "p1-b39",
+            "p1-b40",
+            "p1-b41",
+            "p1-b44",
+            "p1-b45",
+            "p1-b42",
+            "p1-b43"
+          ],
+          "quote": "Transferencias no reconocidas por el asegurado a través de canales virtuales incluidas las aplicaciones de teléfonos celulares válidos y proporcionados a su favor por el BANCO DE CRÉDITO DEL PERÚ como consecuencia del (I) robo, hurto, pérdida o cambiazo de las tarjetas dentro del territorio nacional; o (II) secuestro del asegurado dentro del territorio nacional o; (III) por fraude por internet. S/ 15,000 Sin deducible"
+        }
+      ]
+    },
+    {
+      "id": "cob-retiros-forzados",
+      "section": "cubre",
+      "label": "Retiros forzados en cajeros",
+      "critical": true,
+      "status": "verified",
+      "text": "Retiros en cajeros automáticos que no reconoces, hechos con uso forzado de tus tarjetas o del dispositivo asociado a tus cuentas a consecuencia de un secuestro en el Perú: hasta S/ 5,000, sin deducible.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e96ca0ad91f",
+          "page": 1,
+          "printedLabel": "1/7",
+          "blockIds": [
+            "p1-b46",
+            "p1-b47",
+            "p1-b50",
+            "p1-b51",
+            "p1-b48",
+            "p1-b49"
+          ],
+          "quote": "Retiros de dinero no reconocidos por el asegurado en cajeros automáticos (ATM) a consecuencia del uso forzado de sus tarjetas de Crédito o Débito y/o dispositivo asociado a su(s) cuenta(s) en los canales virtuales, emitidas por el BANCO DE CRÉDITO DEL PERÚ como consecuencia de secuestro ocurrido dentro del territorio nacional. S/ 5,000 Sin deducible"
+        }
+      ]
+    },
+    {
+      "id": "cob-robo-efectivo",
+      "section": "cubre",
+      "label": "Robo del dinero retirado",
+      "critical": true,
+      "status": "verified",
+      "text": "Robo del dinero que retiraste de un cajero automático o agente con tus tarjetas BCP, dentro del Perú: hasta S/ 5,000, sin deducible.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e268220d565",
+          "page": 1,
+          "printedLabel": "1/7",
+          "blockIds": [
+            "p1-b52",
+            "p1-b55",
+            "p1-b53",
+            "p1-b54"
+          ],
+          "quote": "Robo de dinero retirado de cajeros automáticos (ATM) o agente con sus tarjetas emitidas a su favor por el BANCO DE CRÉDITO DEL PERÚ ocurrido dentro del territorio nacional. S/ 5,000 Sin deducible"
+        }
+      ]
+    },
+    {
+      "id": "excl-clonacion",
+      "section": "no-cubre",
+      "label": "Clonación o falsificación de la tarjeta",
+      "critical": true,
+      "status": "verified",
+      "text": "No cubre la clonación, falsificación o adulteración del plástico o de la banda magnética de la tarjeta.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e5f2296eb12",
+          "page": 2,
+          "printedLabel": "2/7",
+          "blockIds": [
+            "p2-b61",
+            "p2-b62",
+            "p2-b63"
+          ],
+          "quote": "1. Clonación de la tarjeta, falsificación y/o adulteración del plástico y/o banda magnética de las tarjetas de crédito o débito."
+        }
+      ]
+    },
+    {
+      "id": "excl-hurto-efectivo",
+      "section": "no-cubre",
+      "label": "Hurto o extravío del dinero retirado",
+      "critical": true,
+      "status": "verified",
+      "text": "No cubre el hurto ni el extravío del dinero que retiraste de un cajero automático o cajero corresponsal. Para el dinero retirado solo se cubre el robo.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e265e517b47",
+          "page": 2,
+          "printedLabel": "2/7",
+          "blockIds": [
+            "p2-b110",
+            "p2-b111",
+            "p2-b112"
+          ],
+          "quote": "10. Hurto o extravío del dinero retirado del Cajero Automático (ATM) y de un Cajero Corresponsal debidamente autorizado."
+        }
+      ]
+    },
+    {
+      "id": "excl-antes",
+      "section": "no-cubre",
+      "label": "Eventos anteriores a la contratación",
+      "critical": true,
+      "status": "verified",
+      "text": "No cubre eventos no reconocidos ocurridos antes de contratar el seguro.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e90bc2edd0b",
+          "page": 2,
+          "printedLabel": "2/7",
+          "blockIds": [
+            "p2-b66",
+            "p2-b67"
+          ],
+          "quote": "3. Cualquier evento no reconocido de la tarjeta que se produzca antes de la contratación del seguro."
+        }
+      ]
+    },
+    {
+      "id": "excl-otras-entidades",
+      "section": "no-cubre",
+      "label": "Tarjetas de otras entidades",
+      "critical": true,
+      "status": "verified",
+      "text": "No cubre tarjetas de entidades financieras distintas al contratante de la póliza.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e0c1b9ba6ec",
+          "page": 2,
+          "printedLabel": "2/7",
+          "blockIds": [
+            "p2-b108",
+            "p2-b109"
+          ],
+          "quote": "9. Tarjetas de otras entidades financieras diferentes al contratante de la presente póliza."
+        }
+      ]
+    },
+    {
+      "id": "excl-allegados",
+      "section": "no-cubre",
+      "label": "Uso fraudulento por ti o tus allegados",
+      "critical": false,
+      "status": "verified",
+      "text": "No cubre el uso fraudulento de la tarjeta o la cuenta por ti, tus parientes, personas que dependan de ti o que trabajen contigo y a quienes reveles tus claves, ni por cotitulares o tenedores de tarjetas adicionales.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e8b9af0e994",
+          "page": 2,
+          "printedLabel": "2/7",
+          "blockIds": [
+            "p2-b73",
+            "p2-b74",
+            "p2-b75",
+            "p2-b76",
+            "p2-b77",
+            "p2-b78",
+            "p2-b79",
+            "p2-b80",
+            "p2-b81",
+            "p2-b82",
+            "p2-b83",
+            "p2-b84",
+            "p2-b85",
+            "p2-b86",
+            "p2-b87",
+            "p2-b88",
+            "p2-b89",
+            "p2-b90"
+          ],
+          "quote": "5. Uso fraudulento de la Tarjeta de Crédito o Tarjeta de Débito o de la cuenta por parte del ASEGURADO o alguno de sus parientes, ascendientes o descendientes sin limitación de grado, y/o en general, parientes consanguíneos, por adopción o por afinidad o de las personas que civilmente dependan de él, así como de las personas que con él trabajan habitualmente a quienes por razones de su relación laboral revele los códigos, claves y/o número de identificación personal. Asimismo, el uso fraudulento de la Tarjeta de Débito o Tarjeta de Crédito por parte de los cotitulares y/o tenedores de tarjetas adicionales."
+        }
+      ]
+    },
+    {
+      "id": "excl-reembolsado",
+      "section": "no-cubre",
+      "label": "Pérdidas reembolsadas por otra entidad",
+      "critical": false,
+      "status": "verified",
+      "text": "No cubre pérdidas que puedas cobrar a otra institución emisora, ni operaciones ya reversadas, abonadas, reembolsadas o cubiertas por el banco u otra entidad.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ea22fd1dc8b",
+          "page": 2,
+          "printedLabel": "2/7",
+          "blockIds": [
+            "p2-b68",
+            "p2-b69",
+            "p2-b70",
+            "p2-b71",
+            "p2-b72"
+          ],
+          "quote": "4. Las pérdidas en que legalmente USTED pueda cobrar u obtener reembolso de otra institución emisora o aquellas transacciones, cargos o consumos reversados, abonados, reembolsados o cubiertos por la entidad del sistema financiero emisora o por cualquier otra entidad."
+        }
+      ]
+    },
+    {
+      "id": "excl-adicionales",
+      "section": "no-cubre",
+      "label": "Tarjetas adicionales sin tu nombre",
+      "critical": false,
+      "status": "verified",
+      "text": "No cubre tarjetas adicionales cuyo plástico no lleve tu nombre.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "eab5857ce73",
+          "page": 2,
+          "printedLabel": "2/7",
+          "blockIds": [
+            "p2-b64",
+            "p2-b65"
+          ],
+          "quote": "2. Tarjetas adicionales cuyo plástico no tenga el nombre del ASEGURADO."
+        }
+      ]
+    },
+    {
+      "id": "excl-alcohol",
+      "section": "no-cubre",
+      "label": "Bajo efectos de alcohol o drogas",
+      "critical": false,
+      "status": "verified",
+      "text": "No cubre siniestros ocurridos cuando estabas bajo influencia de narcóticos o drogas, o habías ingerido alcohol voluntariamente.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e22c07dcebb",
+          "page": 3,
+          "printedLabel": "3/7",
+          "blockIds": [
+            "p3-b1",
+            "p3-b2",
+            "p3-b3"
+          ],
+          "quote": "12. Los siniestros que se produzcan cuando USTED esté bajo influencia de cualquier narcótico, droga o haya ingerido alcohol de manera voluntaria."
+        }
+      ]
+    },
+    {
+      "id": "un-evento-por-anio",
+      "section": "condiciones",
+      "label": "Un evento por año y por cobertura",
+      "critical": true,
+      "status": "verified",
+      "text": "Cada cobertura paga un evento por año, hasta su propio límite. El límite de una cobertura no se aplica a las demás. El año son doce meses consecutivos desde que contrataste.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ea6ae248790",
+          "page": 2,
+          "printedLabel": "2/7",
+          "blockIds": [
+            "p2-b0",
+            "p2-b1",
+            "p2-b2",
+            "p2-b3",
+            "p2-b4",
+            "p2-b5",
+            "p2-b6"
+          ],
+          "quote": "Las presentes coberturas están limitadas a un evento por año hasta el límite de la suma asegurada por cada una de ellas, según se indica en las Condiciones Particulares de la póliza o el Certificado de Seguro. Para efectos del presente seguro por año se considera al periodo de doce meses consecutivos contabilizados desde el momento del inicio de contratación del seguro."
+        }
+      ]
+    },
+    {
+      "id": "ventana-robo",
+      "section": "condiciones",
+      "label": "Plazo cubierto en caso de robo",
+      "critical": true,
+      "status": "verified",
+      "text": "Robo: cubre hasta 4 horas después de ocurrido o hasta que bloquees la tarjeta, lo que ocurra primero. En caso de secuestro, el plazo se cuenta desde tu liberación.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e0840408ca8",
+          "page": 2,
+          "printedLabel": "2/7",
+          "blockIds": [
+            "p2-b7",
+            "p2-b8",
+            "p2-b9",
+            "p2-b10",
+            "p2-b11"
+          ],
+          "quote": "Las coberturas por robo tendrán un máximo de 4 horas después de ocurrido el siniestro o hasta el momento del bloqueo de la Tarjeta de Débito y/o Tarjeta de Crédito, lo que ocurra primero. En caso de secuestro, el lapso se contabilizará una vez liberado el ASEGURADO."
+        }
+      ]
+    },
+    {
+      "id": "ventana-hurto",
+      "section": "condiciones",
+      "label": "Plazo cubierto en hurto, pérdida o cambiazo",
+      "critical": true,
+      "status": "verified",
+      "text": "Hurto, pérdida o cambiazo: cubre como máximo las 24 horas previas al bloqueo de la tarjeta.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e0e511a7891",
+          "page": 2,
+          "printedLabel": "2/7",
+          "blockIds": [
+            "p2-b12",
+            "p2-b13"
+          ],
+          "quote": "Las coberturas de hurto, pérdida y cambiazo tendrán un límite máximo de 24 horas previas al bloqueo."
+        }
+      ]
+    },
+    {
+      "id": "ventana-retiro",
+      "section": "condiciones",
+      "label": "Plazo cubierto tras retirar dinero",
+      "critical": true,
+      "status": "verified",
+      "text": "Robo del dinero retirado de un cajero o agente: cubre hasta 2 horas después del retiro.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ec4fad13339",
+          "page": 2,
+          "printedLabel": "2/7",
+          "blockIds": [
+            "p2-b14",
+            "p2-b15",
+            "p2-b16"
+          ],
+          "quote": "En caso de robo de dinero retirado del cajero automático (ATM) o Agente, tendrá cobertura por un máximo de 2 horas posterior al retiro del dinero."
+        }
+      ]
+    },
+    {
+      "id": "ventana-fraude",
+      "section": "condiciones",
+      "label": "Plazo cubierto en fraude por internet",
+      "critical": true,
+      "status": "verified",
+      "text": "Fraude por internet: cubre como máximo los 60 días previos al bloqueo de la tarjeta.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "edb34559173",
+          "page": 2,
+          "printedLabel": "2/7",
+          "blockIds": [
+            "p2-b16",
+            "p2-b17",
+            "p2-b18"
+          ],
+          "quote": "La cobertura de fraude por internet, tendrá un límite de 60 días previos al bloqueo de la Tarjeta de Débito y/o Tarjeta de Crédito."
+        }
+      ]
+    },
+    {
+      "id": "transferencias-causas",
+      "section": "condiciones",
+      "label": "Causas cubiertas en transferencias",
+      "critical": true,
+      "status": "conflict",
+      "text": "Las causas cubiertas en transferencias no coinciden entre el certificado y su resumen informativo: el certificado menciona el hurto y el resumen no. No afirmamos si el hurto está cubierto en transferencias: verifica el documento original o consulta a la aseguradora.",
+      "reason": "Las fuentes no coinciden en: causas.",
+      "evidence": [
+        {
+          "id": "e515f62a718",
+          "page": 1,
+          "printedLabel": "1/7",
+          "blockIds": [
+            "p1-b41",
+            "p1-b44",
+            "p1-b45"
+          ],
+          "quote": "como consecuencia del (I) robo, hurto, pérdida o cambiazo de las tarjetas dentro del territorio nacional; o (II) secuestro del asegurado dentro del territorio nacional o; (III) por fraude por internet."
+        },
+        {
+          "id": "ecabd2ba812",
+          "page": 6,
+          "printedLabel": "5/7",
+          "blockIds": [
+            "p6-b71",
+            "p6-b72",
+            "p6-b73"
+          ],
+          "quote": "como consecuencia del (i) robo, secuestro, pérdida o cambiazo dentro del territorio nacional; o (ii) fraude por internet."
+        }
+      ]
+    },
+    {
+      "id": "prima",
+      "section": "condiciones",
+      "label": "Prima",
+      "critical": true,
+      "status": "missing",
+      "text": "La prima no figura en este certificado de muestra: el campo está sin completar. Revísala en tu propio certificado.",
+      "reason": "El documento trae este campo sin completar.",
+      "evidence": [
+        {
+          "id": "e931aa53f5e",
+          "page": 1,
+          "printedLabel": "1/7",
+          "blockIds": [
+            "p1-b17"
+          ],
+          "quote": "Prima Comercial (Incluye IGV): [MTOCUOTA]"
+        }
+      ]
+    },
+    {
+      "id": "fecha-inicio",
+      "section": "condiciones",
+      "label": "Fecha de inicio",
+      "critical": true,
+      "status": "missing",
+      "text": "La fecha de inicio aparece en blanco en este certificado de muestra. Revísala en tu propio certificado.",
+      "reason": "El documento trae este campo sin completar.",
+      "evidence": [
+        {
+          "id": "ec84541c9b6",
+          "page": 1,
+          "printedLabel": "1/7",
+          "blockIds": [
+            "p1-b22",
+            "p1-b23"
+          ],
+          "quote": "Fecha de inicio: SUMAS"
+        }
+      ]
+    },
+    {
+      "id": "inicio-cobertura",
+      "section": "condiciones",
+      "label": "Inicio de la cobertura",
+      "critical": false,
+      "status": "verified",
+      "text": "La cobertura se inicia al contratar, siempre que la tarjeta esté activa.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "eb543fcb9ac",
+          "page": 2,
+          "printedLabel": "2/7",
+          "blockIds": [
+            "p2-b41",
+            "p2-b42",
+            "p2-b43"
+          ],
+          "quote": "INICIO DE LA COBERTURA: La cobertura del seguro se iniciará en el momento de la contratación, siempre y cuando la tarjeta se encuentre activa"
+        }
+      ]
+    },
+    {
+      "id": "bloqueo",
+      "section": "que-hacer",
+      "label": "Bloqueo de la tarjeta",
+      "critical": true,
+      "status": "verified",
+      "text": "Bloquea de inmediato la tarjeta llamando a la central telefónica del banco emisor y pide el código de bloqueo.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e58fc2d7829",
+          "page": 3,
+          "printedLabel": "3/7",
+          "blockIds": [
+            "p3-b111",
+            "p3-b112",
+            "p3-b113",
+            "p3-b114"
+          ],
+          "quote": "a. Bloquear de inmediato la Tarjeta de Crédito y/o Débito mediante llamada a la central telefónica de la entidad del sistema financiero emisora, y obtener el código de bloqueo correspondiente."
+        }
+      ]
+    },
+    {
+      "id": "aviso",
+      "section": "que-hacer",
+      "label": "Aviso del siniestro",
+      "critical": true,
+      "status": "verified",
+      "text": "Avisa del siniestro apenas te enteres y dentro de un plazo no mayor de 3 días calendario, por la central telefónica de Pacífico Seguros (Central de Emergencia y Asistencia, 01 415 1515) o del BCP.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ed00a75ddce",
+          "page": 3,
+          "printedLabel": "3/7",
+          "blockIds": [
+            "p3-b82",
+            "p3-b83",
+            "p3-b84",
+            "p3-b85",
+            "p3-b86"
+          ],
+          "quote": "deberá dar aviso del siniestro a través de la central telefónica de PACÍFICO SEGUROS y/o del BANCO DE CRÉDITO DEL PERÚ dentro del menor plazo posible como tenga conocimiento de la ocurrencia y dentro de un plazo no mayor de tres (3) días calendarios."
+        },
+        {
+          "id": "eff35e69901",
+          "page": 6,
+          "printedLabel": "5/7",
+          "blockIds": [
+            "p6-b20",
+            "p6-b21",
+            "p6-b22",
+            "p6-b23",
+            "p6-b24",
+            "p6-b25"
+          ],
+          "quote": "llamando a la Central de Emergencia y Asistencia al 01 415 1515 o personalmente en las oficinas de PACIFICO SEGUROS y/o de la ENTIDAD DEL SISTEMA FINANCIERO emisora dentro del menor plazo posible como tenga conocimiento de la ocurrencia y dentro de un plazo no mayor de tres (3) días calendarios."
+        }
+      ]
+    },
+    {
+      "id": "denuncia",
+      "section": "que-hacer",
+      "label": "Denuncia policial",
+      "critical": true,
+      "status": "verified",
+      "text": "Haz la denuncia policial en el distrito donde ocurrieron los hechos, dentro de las 48 horas posteriores al siniestro o a haberte dado cuenta.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ec7b143ec96",
+          "page": 3,
+          "printedLabel": "3/7",
+          "blockIds": [
+            "p3-b100",
+            "p3-b101",
+            "p3-b102",
+            "p3-b103"
+          ],
+          "quote": "b. Denuncia Policial en original o copia certificada emitida en el distrito donde se produjeron los hechos en un plazo máximo de 48 horas posteriores al siniestro o de haberse percatado del hecho."
+        },
+        {
+          "id": "ea5103fc826",
+          "page": 7,
+          "printedLabel": "6/7",
+          "blockIds": [
+            "p7-b90",
+            "p7-b91",
+            "p7-b92"
+          ],
+          "quote": "b. Denuncia Policial en original o copia certificada emitida en el distrito donde se produjeron los hechos en un plazo máximo de 48 horas posteriores al siniestro o de haberse percatado del hecho."
+        }
+      ]
+    },
+    {
+      "id": "documentos",
+      "section": "que-hacer",
+      "label": "Documentos a presentar",
+      "critical": false,
+      "status": "verified",
+      "text": "Presenta en las oficinas de Pacífico Seguros, del BCP o del comercializador: el reporte de siniestro firmado, la denuncia policial y el estado de cuenta de los últimos 3 meses de la cuenta o tarjeta afectada, en original o copia certificada por notario.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e1b88824cc2",
+          "page": 3,
+          "printedLabel": "3/7",
+          "blockIds": [
+            "p3-b88",
+            "p3-b89",
+            "p3-b90"
+          ],
+          "quote": "deberá presentar en las oficinas de PACIFICO SEGUROS o en las oficinas del BANCO DE CRÉDITO DEL PERÚ o COMERCIALIZADOR"
+        },
+        {
+          "id": "ebef464817b",
+          "page": 3,
+          "printedLabel": "3/7",
+          "blockIds": [
+            "p3-b95",
+            "p3-b96"
+          ],
+          "quote": "a. Reporte de informe de siniestros debidamente suscrito y/o autorizado por el CONTRATANTE o ASEGURADO"
+        },
+        {
+          "id": "efbd74c4582",
+          "page": 3,
+          "printedLabel": "3/7",
+          "blockIds": [
+            "p3-b106",
+            "p3-b107",
+            "p3-b108"
+          ],
+          "quote": "c. Estado de cuenta de los últimos tres (3) meses anteriores al siniestro de la cuenta bancaria o Tarjeta de Crédito o Débito, afectada por el siniestro."
+        }
+      ]
+    },
+    {
+      "id": "poligrafo",
+      "section": "que-hacer",
+      "label": "Prueba de polígrafo",
+      "critical": false,
+      "status": "verified",
+      "text": "La solicitud de cobertura podría requerir una prueba de polígrafo.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e8711214380",
+          "page": 1,
+          "printedLabel": "1/7",
+          "blockIds": [
+            "p1-b56"
+          ],
+          "quote": "LA SOLICITUD DE COBERTURA PODRÍA ESTAR SUJETA A REQUERIR UNA PRUEBA DE POLÍGRAFO"
+        }
+      ]
+    },
+    {
+      "id": "sin-plazo-documentos",
+      "section": "detalle",
+      "label": "Plazo para presentar documentos",
+      "critical": false,
+      "status": "verified",
+      "text": "Puedes presentar los documentos en cualquier momento, sin plazo límite específico, pero antes del plazo de prescripción.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e9e59db0869",
+          "page": 3,
+          "printedLabel": "3/7",
+          "blockIds": [
+            "p3-b115",
+            "p3-b116",
+            "p3-b117"
+          ],
+          "quote": "b. Usted podrá presentar los documentos en cualquier momento, sin plazo límite específico, pero antes del plazo de prescripción liberatoria"
+        }
+      ]
+    },
+    {
+      "id": "respuesta",
+      "section": "detalle",
+      "label": "Plazo de respuesta de la aseguradora",
+      "critical": false,
+      "status": "verified",
+      "text": "Presentada la documentación, Pacífico Seguros tiene 30 días calendario para aprobar o rechazar el siniestro; si no responde, se da por consentido.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e26b7f85ce3",
+          "page": 5,
+          "printedLabel": "4/7",
+          "blockIds": [
+            "p5-b38",
+            "p5-b39"
+          ],
+          "quote": "Una vez presentada la documentación, PACIFICO SEGUROS tendrá un plazo de treinta (30) días calendario para aprobar o"
+        },
+        {
+          "id": "ec5dc9c9535",
+          "page": 5,
+          "printedLabel": "4/7",
+          "blockIds": [
+            "p5-b49",
+            "p5-b50"
+          ],
+          "quote": "rechazar el siniestro, en caso contrario se dará el siniestro por consentido."
+        }
+      ]
+    },
+    {
+      "id": "arrepentimiento",
+      "section": "detalle",
+      "label": "Derecho de arrepentimiento",
+      "critical": false,
+      "status": "verified",
+      "text": "Si contrataste por un comercializador, por banca seguros o a distancia, puedes arrepentirte dentro de los 15 días de recibir la póliza o el certificado, sin penalidad. El documento exceptúa los seguros asociados a un crédito.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ef4dec7ed24",
+          "page": 3,
+          "printedLabel": "3/7",
+          "blockIds": [
+            "p3-b8",
+            "p3-b9",
+            "p3-b10",
+            "p3-b11",
+            "p3-b12",
+            "p3-b13",
+            "p3-b14",
+            "p3-b15",
+            "p3-b16"
+          ],
+          "quote": "Si el seguro fuera contratado a través de un comercializador o de la banca seguros (con excepción de los seguros asociados a un crédito) o por PACÍFICO SEGUROS, utilizando sistemas de comercialización a distancia, el CONTRATANTE y/o ASEGURADO, según corresponda tiene derecho a arrepentirse de su contratación, lo cual debe ejercerlo dentro del plazo de 15 días de haber recibido la Póliza de Seguro o el presente Certificado de Seguro. No se cobra penalidad alguna."
+        }
+      ]
+    }
+  ],
+  "blocking": [],
+  "contentHash": "a78d7e89f59b2e5c7e805a071fba59743d048ba90df5a1ebf3baae54b21a293b"
+}
