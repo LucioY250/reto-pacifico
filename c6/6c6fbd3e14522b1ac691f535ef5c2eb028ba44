@@ -1,0 +1,50 @@
+src/components/Bloqueada.tsx
+  s_e95a7f9b6be024::t_60eaa783ef6678 1-27
+src/components/Aviso.tsx
+  s_e95a7f9b6be024::t_7762743eb692be 1-15
+src/app/api/revisions/[doc]/[rev]/withdraw/route.ts
+  s_e95a7f9b6be024::t_3ef6f27a156f8e 1-23
+src/app/not-found.tsx
+  s_e95a7f9b6be024::t_7762743eb692be 1-10
+src/app/layout.tsx
+  s_e95a7f9b6be024::t_7762743eb692be 1-19
+src/app/api/revisions/[doc]/[rev]/evaluations/route.ts
+  s_e95a7f9b6be024::t_3ef6f27a156f8e 1-24
+src/app/globals.css
+  s_e95a7f9b6be024::t_7762743eb692be 1-116
+src/components/Gestion.tsx
+  s_e95a7f9b6be024::t_2f866aa629508d 145-150
+  s_e95a7f9b6be024::t_91dea9ec668296 1-144,151-389
+src/app/api/documents/route.ts
+  s_e95a7f9b6be024::t_3ef6f27a156f8e 1-8
+src/app/guia/[doc]/page.tsx
+  s_e95a7f9b6be024::t_7762743eb692be 1-23
+src/app/guia/[doc]/[rev]/fuente/[eid]/page.tsx
+  s_e95a7f9b6be024::t_60eaa783ef6678 1-56
+src/app/page.tsx
+  s_e95a7f9b6be024::t_91dea9ec668296 1-19
+src/app/api/generations/route.ts
+  s_e95a7f9b6be024::t_3ef6f27a156f8e 1-24
+src/app/api/revisions/[doc]/[rev]/route.ts
+  s_e95a7f9b6be024::t_3ef6f27a156f8e 1-16
+src/app/guia/[doc]/[rev]/page.tsx
+  s_e95a7f9b6be024::t_60eaa783ef6678 1-131
+src/components/ui.tsx
+  s_e95a7f9b6be024::t_7762743eb692be 1-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c66c6fbd3e14522b1ac691f535ef5c2eb028ba44",
+  "prompts": {},
+  "sessions": {
+    "s_e95a7f9b6be024": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5077db31-ba00-43dd-a596-bef4a0b4c842",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    }
+  }
+}
