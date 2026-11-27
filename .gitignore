@@ -9,3 +9,4 @@ playwright-report/
 .omc/
 .e2e/
 .fe-verify/
+.preview/
