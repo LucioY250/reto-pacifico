@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { RevisionNoDisponible } from "@/components/Bloqueada";
-import { Etiqueta, Marca } from "@/components/ui";
+import { Etiqueta, Icono, Marca } from "@/components/ui";
 import { currentRevision, guideHref, loadRevision, pdfHref } from "@/lib/view.ts";
 
 export const dynamic = "force-dynamic";
@@ -13,44 +13,51 @@ export default async function Page({ params }: { params: Promise<{ doc: string; 
   const r = await loadRevision(doc, rev);
   if (!r) notFound();
   const claim = r.snapshot.claims.find((c) => c.evidence.some((e) => e.id === eid));
-  if (!claim) notFound();
+  const e = claim?.evidence.find((x) => x.id === eid);
+  if (!claim || !e) notFound();
   if (r.status !== "demo") return <RevisionNoDisponible r={r} vigente={await currentRevision(doc)} />;
   const fuente = r.doc.kind.split(" ")[0];
-  const sources = [...claim.evidence].sort((a, b) => Number(b.id === eid) - Number(a.id === eid));
 
   return (
-    <main className="pagina">
+    <div className="app">
       <Marca />
-      <div className="pila">
-        <p>
-          <a href={`${guideHref(doc, rev)}#${claim.section}`}>Volver a la guía de {r.doc.title}</a>
-        </p>
-        <h1>Fuente: {claim.label}</h1>
-        {claim.status !== "verified" && <Etiqueta tono="pendiente">Dato por verificar</Etiqueta>}
-        <p>
-          <strong>Lo que dice la guía:</strong> {claim.text}
-        </p>
-        {claim.status === "conflict" && <p className="aviso">Estas fuentes no coinciden entre sí. Las mostramos todas y no elegimos ninguna.</p>}
+      <main className="contenido">
+      <div className="franja">
+        <div className="pila" style={{ gap: "0.375rem" }}>
+          <h1>Fuente: {claim.label}</h1>
+          <p className="solo-ancho">{claim.text}</p>
+        </div>
       </div>
-
-      {sources.map((e) => (
-        <section key={e.id} className="tarjeta" id={e.id} aria-labelledby={`h-${e.id}`}>
+      <div className="cuerpo">
+        <section className={`detalle fuente${claim.status !== "verified" ? " pendiente" : ""}`} id={e.id} aria-labelledby={`h-${e.id}`}>
+          {claim.status !== "verified" && <Etiqueta tono="pendiente">{claim.status === "conflict" ? "Las fuentes no coinciden: no elegimos ninguna" : "Dato por verificar"}</Etiqueta>}
           <h2 id={`h-${e.id}`}>
             {fuente}, página {e.page}
           </h2>
-          {e.printedLabel && <p className="nota">Numeración impresa en el documento: «{e.printedLabel}».</p>}
           <blockquote data-quote>{e.quote}</blockquote>
-          <div className="fila">
-            <a className="btn secundario" href={pdfHref(r.doc, e.page)} aria-label={`Abrir el PDF original en la página ${e.page}`}>
-              Abrir el PDF en la página {e.page}
-            </a>
-          </div>
+          {claim.evidence.length > 1 && (
+            <nav className="citas" aria-label="Todas las fuentes de esta afirmación">
+              {claim.evidence.map((x) => (
+                <a key={x.id} className="cita" href={`${guideHref(doc, rev)}/fuente/${x.id}`} aria-current={x.id === eid ? "true" : undefined} aria-label={`p. ${x.page}: fuente en la página ${x.page}`}>
+                  p. {x.page}
+                </a>
+              ))}
+            </nav>
+          )}
+          <p className="nota">
+            Texto tal cual del PDF{e.printedLabel ? `; numeración impresa «${e.printedLabel}»` : ""}.
+          </p>
         </section>
-      ))}
-
-      <p className="nota">
-        Texto tomado tal cual del PDF. Si tu lector no salta a la página indicada, búscala por su número. Revisión <code>{rev}</code>.
-      </p>
-    </main>
+      </div>
+      </main>
+      <footer className="pie">
+        <a className="volver" href={guideHref(doc, rev)}>
+          <Icono nombre="atras" size={16} /> Volver a la guía de {r.doc.title}
+        </a>
+        <a href={pdfHref(r.doc, e.page)}>
+          Abrir el PDF en la página {e.page}
+        </a>
+      </footer>
+    </div>
   );
 }

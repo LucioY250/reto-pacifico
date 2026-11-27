@@ -5,11 +5,15 @@ type Props = { titulo: string; children: React.ReactNode };
 /** Pantalla para enlaces que no muestran una guía válida: inexistente, bloqueada o retirada. */
 export function PaginaAviso({ titulo, children }: Props) {
   return (
-    <main className="pagina">
+    <div className="centro">
       <Marca />
-      <Etiqueta tono="pendiente">Guía no disponible</Etiqueta>
-      <h1>{titulo}</h1>
-      <div className="pila">{children}</div>
-    </main>
+      <main>
+        <div className="tarjeta">
+          <Etiqueta tono="pendiente">Guía no disponible</Etiqueta>
+          <h1>{titulo}</h1>
+          {children}
+        </div>
+      </main>
+    </div>
   );
 }

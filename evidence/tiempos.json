@@ -1,17 +1,17 @@
 {
   "celu-seguro": {
-    "segundosHastaVerLaGuia": 0.35,
-    "detalleServidor": "0.3 s hasta ver el resultado · servidor 224.2 ms (lectura 207 ms, reglas 13.3 ms)",
+    "segundosHastaVerLaGuia": 0.33,
+    "detalleServidor": "0.3 s hasta ver el resultado · servidor 224.2 ms (lectura 206.3 ms, reglas 13.8 ms)",
     "condiciones": "next start local, Chromium headless 360 px, almacén vacío"
   },
   "proteccion-tarjetas-plus": {
-    "segundosHastaVerLaGuia": 0.25,
-    "detalleServidor": "0.1 s hasta ver el resultado · servidor 82.1 ms (lectura 76.2 ms, reglas 4.3 ms)",
+    "segundosHastaVerLaGuia": 0.23,
+    "detalleServidor": "0.1 s hasta ver el resultado · servidor 131.5 ms (lectura 122.2 ms, reglas 6.7 ms)",
     "condiciones": "next start local, Chromium headless 360 px, almacén vacío"
   },
   "efectivo-protegido": {
-    "segundosHastaVerLaGuia": 0.25,
-    "detalleServidor": "0.1 s hasta ver el resultado · servidor 78.6 ms (lectura 69.1 ms, reglas 4.3 ms)",
+    "segundosHastaVerLaGuia": 0.12,
+    "detalleServidor": "0.1 s hasta ver el resultado · servidor 50 ms (lectura 45.8 ms, reglas 2.6 ms)",
     "condiciones": "next start local, Chromium headless 360 px, almacén vacío"
   }
 }

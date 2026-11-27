@@ -34,6 +34,12 @@ Otros comandos:
 
 Rutas: `/` es gestión; `/guia/{documento}/{revision}` es la guía del asegurado; `/guia/{documento}` solo redirige a la revisión compartible vigente.
 
+## Interfaz
+
+Todo cabe en una pantalla; no hay que desplazarse. En la guía del asegurado los cinco bloques son pestañas (cubre, no cubre, condiciones, qué hacer, más), cada bloque es una lista que se pagina en lugar de desplazarse, y cada renglón abre su detalle con las citas. En escritorio lista y detalle van lado a lado; en móvil el detalle reemplaza la lista y la franja de título se contrae mientras lees. Gestión usa el mismo patrón: selector a la izquierda y pestañas de alertas, evidencias, vista previa, compartir y revisión a la derecha.
+
+La línea visual sigue la [guía visual](docs/GUIA-VISUAL.md): cian de Pacífico para la marca y la selección, magenta en cápsula solo para la acción principal, tarjetas de 12–16 px, etiquetas cápsula con icono y palabra. La tipografía es Nunito Sans (licencia abierta, alojada con la app); no se usa Foco ni el logotipo de Pacífico.
+
 ## Cómo funciona
 
 1. **Catálogo cerrado.** `corpus/manifest.json` fija los tres PDF con URL, SHA-256 y número de páginas. La API solo acepta un ID del catálogo, nunca un archivo ni una URL.
@@ -116,13 +122,14 @@ Todo se ejecutó en local sobre `next start`, con Chromium sin interfaz a 360 ×
 | `pnpm typecheck` | Sin errores |
 | `pnpm test:unit` | 26 de 26 |
 | `pnpm build` | Correcto, sin avisos |
-| `pnpm test:e2e` | 11 de 11 |
-| `fe-verify` (5 rutas, móvil y escritorio) | PASS, 20 comprobaciones |
+| `pnpm test:e2e` | 12 de 12 |
+| `fe-verify` (4 rutas, móvil y escritorio) | PASS |
+| Detector de diseño de Impeccable | Sin hallazgos |
 
 | Requisito | Qué se comprobó | Dónde |
 | - | - | - |
 | R01 | 3 de 3 muestras: elegir, generar, revisar y abrir la URL directa desde otra sesión sin estado; recargar conserva la revisión | `tests/e2e/01-recorrido.spec.ts`, `evidence/capturas/*-gestion.png` y `*-guia.png` |
-| R02 | Los cuatro bloques con contenido, «Qué hacer» mueve el foco al bloque, detalle y PDF a un toque, sin desplazamiento horizontal a 360 ni a 320 px | Mismo archivo |
+| R02 | Los cuatro bloques con contenido, «Qué hacer» mueve el foco al bloque, detalle y PDF a un toque. Ninguna pantalla exige desplazarse a 360 × 740, 320 × 640 ni 1440 × 900: la prueba mide la página y cada panel | Mismo archivo |
 | R03 | 98 afirmaciones (31 + 41 + 26) coinciden en estado, páginas y datos con la matriz esperada. La revisión independiente encontró 2 errores críticos y 3 omisiones en la primera versión; están corregidos (ver [Revisión independiente](#revisión-independiente)) | [`evidence/matriz-esperado-observado.md`](evidence/matriz-esperado-observado.md) |
 | R04 | Todas las afirmaciones tienen cita; cada enlace abre su fuente con la cita literal y el número de página; cada cita existe como fragmento en esa página física del PDF | `evidence/citas.json`, `tests/unit/pipeline.test.ts` |
 | R05 | Conflicto de vigencia en Celu, faltantes en Efectivo y límites por fila en Tarjetas | `evidence/capturas/celu-seguro-fuente.png` y la matriz |

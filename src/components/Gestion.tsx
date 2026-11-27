@@ -2,7 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import type { Claim, Evaluation, ReviewEvent, RevisionStatus, Snapshot } from "@/lib/schema.ts";
-import { Etiqueta, type Tono } from "./ui";
+import { Lista, Pestanas, type Renglon } from "./Lista";
+import { Etiqueta, Icono, Marca, type Tono } from "./ui";
 
 type Doc = { id: string; title: string; kind: string; pageCount: number };
 type Timings = { hashMs: number; extractMs: number; rulesMs: number; totalMs: number };
@@ -14,6 +15,8 @@ type Result = {
   generation: { reused: boolean; timings: Timings; seconds: number };
 };
 type Phase = { kind: "idle" } | { kind: "empty" } | { kind: "generating" } | { kind: "error"; message: string } | { kind: "ready" };
+type Tab = "alertas" | "evidencias" | "vista" | "compartir" | "revision";
+type Sub = "datos" | "evaluar" | "historial" | "retirar";
 
 const ESTADO: Record<Claim["status"], { texto: string; tono: Tono }> = {
   verified: { texto: "Verificado", tono: "cubierto" },
@@ -37,15 +40,22 @@ async function call<T>(url: string, body?: unknown): Promise<T> {
   return data as T;
 }
 
+/** Gestión en una sola pantalla: elegir y generar a la izquierda; resultado por pestañas a la derecha. */
 export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: boolean }) {
   const [selected, setSelected] = useState("");
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const [result, setResult] = useState<Result | null>(null);
+  const [view, setView] = useState<"elegir" | "resultado">("elegir");
+  const [tab, setTab] = useState<Tab>("alertas");
+  const [sub, setSub] = useState<Sub>("datos");
+  const [abierto, setAbierto] = useState<string | null>(null);
+  const [evaluando, setEvaluando] = useState("");
   const [note, setNote] = useState("");
 
   const guidePath = result ? `/guia/${result.snapshot.documentId}/${result.snapshot.revision}` : "";
   const guideUrl = result ? `${window.location.origin}${guidePath}` : "";
   const api = result ? `/api/revisions/${result.snapshot.documentId}/${result.snapshot.revision}` : "";
+  const editable = !readOnly && result?.status === "demo";
 
   async function generar(e: FormEvent) {
     e.preventDefault();
@@ -53,6 +63,7 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
     setPhase({ kind: "generating" });
     setResult(null);
     setNote("");
+    setAbierto(null);
     const started = performance.now();
     try {
       const g = await call<{ documentId: string; revision: string; reused: boolean; timings: Timings }>("/api/generations", { documentId: selected });
@@ -61,6 +72,9 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
       const r = await call<Omit<Result, "generation">>(`/api/revisions/${g.documentId}/${g.revision}`);
       setResult({ ...r, generation: { reused: g.reused, timings: g.timings, seconds: Math.round((performance.now() - started) / 100) / 10 } });
       setPhase({ kind: "ready" });
+      setTab("alertas");
+      setSub("datos");
+      setView("resultado");
     } catch (err) {
       setPhase({ kind: "error", message: err instanceof Error ? err.message : "No se pudo leer esta muestra. Intenta de nuevo." });
     }
@@ -73,10 +87,11 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
     setNote(mensaje);
   }
 
-  async function evaluar(e: FormEvent<HTMLFormElement>, claim: Claim | null) {
+  async function evaluar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const f = new FormData(form);
+    const claim = result?.snapshot.claims.find((c) => c.id === f.get("factId")) ?? null;
     const evaluation: Evaluation = {
       factId: claim?.id ?? null,
       severity: f.get("severity") === "critica" ? "critica" : "menor",
@@ -88,6 +103,8 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
     try {
       await call(`${api}/evaluations`, evaluation);
       form.reset();
+      setEvaluando("");
+      setSub("historial");
       await refrescar(evaluation.severity === "critica" ? "Evaluación crítica registrada: la revisión quedó bloqueada." : "Evaluación registrada.");
     } catch (err) {
       setNote(err instanceof Error ? err.message : "No se pudo registrar la evaluación.");
@@ -98,6 +115,7 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
     e.preventDefault();
     try {
       await call(`${api}/withdraw`, { reason: String(new FormData(e.currentTarget).get("reason") ?? "").trim() });
+      setSub("datos");
       await refrescar("Revisión retirada: el enlace compartido ahora muestra un aviso.");
     } catch (err) {
       setNote(err instanceof Error ? err.message : "No se pudo retirar la revisión.");
@@ -113,277 +131,325 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
     }
   }
 
-  const alertas = result?.snapshot.claims.filter((c) => c.status !== "verified") ?? [];
-  const evaluaciones = result?.events.filter((e) => e.type === "evaluated") ?? [];
+  const claims = result?.snapshot.claims ?? [];
+  const alertas = claims.filter((c) => c.status !== "verified");
+  const evaluaciones = (result?.events ?? []).flatMap((e) => (e.type === "evaluated" ? [e.evaluation] : []));
+  const fila = (c: Claim): Renglon => ({ id: c.id, titulo: c.label, resumen: `${SECCION[c.section]} · ${c.text}`, tono: ESTADO[c.status].tono, status: c.status });
+  const delPanel = tab === "alertas" ? alertas : claims;
+  const claim = delPanel.find((c) => c.id === abierto) ?? null;
+  const visible = claim ?? delPanel[0] ?? null;
 
   return (
-    <>
-      <form className="pila" onSubmit={generar}>
-        <fieldset>
-          <legend>Documento de muestra</legend>
-          {documents.map((d) => (
-            <label key={d.id} className="opcion">
-              <input type="radio" name="documentId" value={d.id} checked={selected === d.id} onChange={() => setSelected(d.id)} />
-              <span>
-                {d.title}
-                <span className="nota" style={{ display: "block", fontWeight: 400 }}>
-                  {d.kind} · muestra pública · {d.pageCount} páginas
-                </span>
-              </span>
-            </label>
-          ))}
-        </fieldset>
-        <div className="fila">
-          <button className="btn" type="submit" disabled={phase.kind === "generating"}>
-            Generar guía
-          </button>
-        </div>
-        <div aria-live="polite" role="status">
-          {phase.kind === "empty" && <p className="aviso">Elige una muestra para generar su guía.</p>}
-          {phase.kind === "generating" && <p className="aviso">Generando la guía…</p>}
-          {phase.kind === "error" && <p className="aviso error">{phase.message}</p>}
-          {phase.kind === "ready" && result && result.status === "demo" && <p className="aviso ok">Guía de {result.document.title} lista.</p>}
-          {phase.kind === "ready" && result && result.status !== "demo" && (
-            <p className="aviso error">
-              La revisión de {result.document.title} está {result.status === "withdrawn" ? "retirada" : "bloqueada"}: no hay una guía que compartir.
-            </p>
-          )}
-        </div>
-      </form>
-
-      {result && (
-        <div className="pila" data-result={result.snapshot.documentId}>
-          <section className="tarjeta" aria-labelledby="t-revision">
-            <h2 id="t-revision">Revisión de {result.document.title}</h2>
-            <Etiqueta tono={REVISION[result.status].tono}>{REVISION[result.status].texto}</Etiqueta>
-            <dl>
-              <div>
-                <dt>Revisión</dt>
-                <dd>
-                  <code>{result.snapshot.revision}</code> {result.generation.reused ? "(ya existía: mismo PDF y mismas versiones)" : "(nueva)"}
-                </dd>
-              </div>
-              <div>
-                <dt>PDF (SHA-256)</dt>
-                <dd>
-                  <code>{result.snapshot.pdfSha256.slice(0, 16)}…</code>
-                </dd>
-              </div>
-              <div>
-                <dt>Tiempo</dt>
-                <dd data-seconds={result.generation.seconds}>
-                  {result.generation.seconds} s hasta ver el resultado · servidor {result.generation.timings.totalMs} ms (lectura {result.generation.timings.extractMs} ms, reglas {result.generation.timings.rulesMs} ms)
-                </dd>
-              </div>
-              <div>
-                <dt>Versiones</dt>
-                <dd>
-                  lector {result.snapshot.versions.parser} · reglas {result.snapshot.versions.rules} · plantilla {result.snapshot.versions.template} · sin modelo de IA
-                </dd>
-              </div>
-              <div>
-                <dt>Origen</dt>
-                <dd>
-                  {result.document.sourceNote} <a href={result.document.sourceUrl}>URL de referencia</a>
-                </dd>
-              </div>
-            </dl>
-            {result.snapshot.blocking.length > 0 && (
-              <div className="aviso error">
-                <strong>Bloqueada al generar:</strong>
-                <ul>
-                  {result.snapshot.blocking.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            {result.status === "demo" && (
-              <div className="fila">
-                <a className="btn" href={guidePath}>
-                  Abrir guía del asegurado
-                </a>
-                <button className="btn secundario" type="button" onClick={copiar}>
-                  Copiar enlace
+    <div className="app gestion" data-view={view}>
+      <Marca />
+      <main className="tablero">
+        <aside className="lado">
+          <h1>Generar guía de una póliza</h1>
+          <p className="nota">Elige una muestra pública. La guía se arma solo con datos localizados en el PDF y cada afirmación enlaza a su página.</p>
+          <form className="pila" onSubmit={generar}>
+            <fieldset>
+              <legend>Documento de muestra</legend>
+              {documents.map((d) => (
+                <label key={d.id} className="opcion">
+                  <input type="radio" name="documentId" value={d.id} checked={selected === d.id} onChange={() => setSelected(d.id)} />
+                  <span>
+                    <strong>{d.title}</strong>
+                    <span className="nota" style={{ fontWeight: 400 }}>
+                      {d.kind} · {d.pageCount} páginas
+                    </span>
+                  </span>
+                </label>
+              ))}
+            </fieldset>
+            <div className="fila">
+              <button className="btn" type="submit" disabled={phase.kind === "generating"}>
+                Generar guía
+              </button>
+              {result && (
+                <button className="btn secundario chico solo-movil" type="button" onClick={() => setView("resultado")}>
+                  Ver resultado
                 </button>
-              </div>
-            )}
-            <p aria-live="polite" role="status" className="nota" data-note>
-              {note}
-            </p>
+              )}
+            </div>
+            <div aria-live="polite" role="status">
+              {phase.kind === "empty" && <p className="aviso">Elige una muestra para generar su guía.</p>}
+              {phase.kind === "generating" && <p className="aviso">Generando la guía…</p>}
+              {phase.kind === "error" && <p className="aviso error">{phase.message}</p>}
+              {phase.kind === "ready" && result && result.status === "demo" && <p className="aviso ok">Guía de {result.document.title} lista.</p>}
+              {phase.kind === "ready" && result && result.status !== "demo" && (
+                <p className="aviso error">
+                  La revisión de {result.document.title} está {result.status === "withdrawn" ? "retirada" : "bloqueada"}: no hay una guía que compartir.
+                </p>
+              )}
+            </div>
+          </form>
+        </aside>
+
+        {!result ? (
+          <section className="principal vacio" aria-label="Resultado">
+            <p>Aquí verás la guía, sus alertas y la evidencia de cada afirmación.</p>
           </section>
-
-          <section className="tarjeta" aria-labelledby="t-alertas">
-            <h2 id="t-alertas">Datos pendientes y discrepancias ({alertas.length})</h2>
-            {alertas.length === 0 ? (
-              <p>Sin datos pendientes en esta revisión.</p>
-            ) : (
-              <ul className="pila">
-                {alertas.map((c) => (
-                  <li key={c.id} className="aviso" data-alert={c.id}>
-                    <strong>
-                      {c.label}: {c.status === "conflict" ? "las fuentes discrepan" : "falta en el documento"}
-                    </strong>
-                    <span>{c.text}</span>
-                    {c.evidence.map((e) => (
-                      <span key={e.id}>
-                        p. {e.page}: «{e.quote}»
-                      </span>
-                    ))}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-
-          <div className="dos">
-            <section className="pila" aria-labelledby="t-preview">
-              <h2 id="t-preview">Vista previa del asegurado</h2>
-              <iframe className="marco" src={guidePath} title={`Vista previa de la guía de ${result.document.title}`} />
-            </section>
-
-            <section className="tarjeta" aria-labelledby="t-evidencia">
-              <h2 id="t-evidencia">Panel de evidencias ({result.snapshot.claims.length} afirmaciones)</h2>
-              <div>
-                {result.snapshot.claims.map((c) => (
-                  <article key={c.id} className="evidencia" data-claim={c.id}>
-                    <p className="nota">
-                      {SECCION[c.section]} · {c.critical ? "dato crítico" : "dato complementario"}
-                    </p>
-                    <h3>{c.label}</h3>
-                    <Etiqueta tono={ESTADO[c.status].tono}>{ESTADO[c.status].texto}</Etiqueta>
-                    <p>{c.text}</p>
-                    {c.reason && <p className="nota">{c.reason}</p>}
-                    <p className="citas">
-                      {c.evidence.map((e) => (
-                        <span key={e.id}>
-                          <a href={`${guidePath}/fuente/${e.id}`} aria-label={`Evidencia de «${c.label}», página ${e.page}`}>
-                            p. {e.page}
-                            {e.printedLabel ? ` (impresa ${e.printedLabel})` : ""}
-                          </a>{" "}
-                          ·{" "}
-                          <a href={`/polizas/${result.document.file}#page=${e.page}`} aria-label={`PDF original de «${c.label}», página ${e.page}`}>
-                            original
-                          </a>
-                        </span>
-                      ))}
-                    </p>
-                    {!readOnly && result.status === "demo" && <FormularioEvaluacion claim={c} onSubmit={evaluar} />}
-                  </article>
-                ))}
+        ) : (
+          <section className="principal" data-result={result.snapshot.documentId} aria-labelledby="t-revision">
+            <div className="cabecera">
+              <div className="titulo">
+                <button type="button" className="volver solo-movil" onClick={() => setView("elegir")} aria-label="Cambiar de muestra">
+                  <Icono nombre="atras" size={16} />
+                </button>
+                <h2 id="t-revision">{result.document.title}</h2>
+                <Etiqueta tono={REVISION[result.status].tono}>{REVISION[result.status].texto}</Etiqueta>
               </div>
-            </section>
-          </div>
-
-          <section className="tarjeta" aria-labelledby="t-evaluacion">
-            <h2 id="t-evaluacion">Evaluación y retiro</h2>
-            <p className="nota">Una evaluación registra lo que observó quien revisa. No es una aprobación de Legal ni de Cumplimiento.</p>
-            {readOnly && <p className="aviso">Este despliegue es de solo lectura: la evaluación y el retiro se ejecutan en una instalación local (ver README).</p>}
-            {evaluaciones.length > 0 && (
-              <ul className="pila">
-                {evaluaciones.map((e, i) =>
-                  e.type === "evaluated" ? (
-                    <li key={i} className={`aviso${e.evaluation.severity === "critica" ? " error" : ""}`} data-evaluation={e.evaluation.factId ?? "omision"}>
-                      <strong>
-                        {e.evaluation.severity === "critica" ? "Error crítico" : "Observación"} · {e.evaluation.factId ?? "omisión"}
-                      </strong>
-                      {e.evaluation.before && <span>Antes: {e.evaluation.before}</span>}
-                      {e.evaluation.after && <span>Después propuesto: {e.evaluation.after}</span>}
-                      <span>Evidencia: {e.evaluation.evidence}</span>
-                      <span>Motivo: {e.evaluation.reason}</span>
-                    </li>
-                  ) : null,
+              <div className="fila">
+                {result.status === "demo" && (
+                  <>
+                    <a className="btn chico" href={guidePath}>
+                      Abrir guía
+                    </a>
+                    <button className="btn secundario chico" type="button" onClick={copiar}>
+                      Copiar enlace
+                    </button>
+                  </>
                 )}
-              </ul>
-            )}
-            {!readOnly && result.status === "demo" && (
-              <>
-                <FormularioEvaluacion claim={null} onSubmit={evaluar} />
-                <details>
-                  <summary>Retirar esta revisión</summary>
-                  <form className="pila" onSubmit={retirar}>
-                    <label>
-                      Motivo del retiro
-                      <input type="text" name="reason" required minLength={3} maxLength={300} />
-                    </label>
-                    <div className="fila">
-                      <button className="btn secundario" type="submit">
-                        Retirar revisión
-                      </button>
-                    </div>
-                  </form>
-                </details>
-              </>
-            )}
-          </section>
+                <span aria-live="polite" role="status" className="nota" data-note>
+                  {note || (
+                    <span className="solo-ancho">
+                      Revisión <code data-revision>{result.snapshot.revision}</code> · {result.generation.seconds} s
+                    </span>
+                  )}
+                </span>
+              </div>
+            </div>
 
-          <section className="tarjeta" aria-labelledby="t-compartir">
-            <h2 id="t-compartir">Compartir: vistas previas</h2>
-            {result.status !== "demo" ? (
-              <p className="aviso error">Esta revisión no se puede compartir.</p>
-            ) : (
-              <>
-                <p className="nota">Simulación. No se envía nada ni se piden correos o teléfonos. Ambos canales llevan a la misma revisión.</p>
-                <div className="dos">
-                  <article className="canal" data-channel="email" aria-label="Vista previa de correo">
-                    <Etiqueta tono="contexto">Correo (vista previa)</Etiqueta>
-                    <p>
-                      <strong>Asunto:</strong> Tu guía de {result.document.title}
-                    </p>
-                    <p>Hola. Preparamos una guía de una página con lo que cubre tu seguro, lo que no cubre y qué hacer si pasa algo.</p>
-                    <p>
-                      <a href={guideUrl}>{guideUrl}</a>
-                    </p>
-                  </article>
-                  <article className="canal" data-channel="whatsapp" aria-label="Vista previa de WhatsApp">
-                    <Etiqueta tono="contexto">WhatsApp (vista previa)</Etiqueta>
-                    <div className="burbuja">
-                      <p>Tu guía de {result.document.title}: qué cubre, qué no y qué hacer.</p>
+            <Pestanas
+              nombre="Resultado"
+              actual={tab}
+              onChange={(t) => {
+                setTab(t);
+                setAbierto(null);
+              }}
+              tabs={[
+                { id: "alertas", texto: "Alertas", n: alertas.length },
+                { id: "evidencias", texto: "Evidencias", n: claims.length },
+                { id: "vista", texto: "Vista" },
+                { id: "compartir", texto: "Compartir" },
+                { id: "revision", texto: "Revisión", n: evaluaciones.length || undefined },
+              ]}
+            />
+
+            <div className={`cuerpo panel${tab === "revision" ? " con-sub" : ""}`} role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
+              {(tab === "alertas" || tab === "evidencias") &&
+                (delPanel.length === 0 ? (
+                  <p className="vacio">Sin datos pendientes en esta revisión.</p>
+                ) : (
+                  <div className="maestro" data-open={claim ? "true" : "false"}>
+                    <Lista key={tab} items={delPanel.map(fila)} actual={visible?.id ?? null} onSelect={setAbierto} nombre={tab === "alertas" ? "Datos pendientes y discrepancias" : "Panel de evidencias"} />
+                    {visible && (
+                      <article className={`detalle${visible.status !== "verified" ? " pendiente" : ""}`} data-detail={visible.id}>
+                        <button type="button" className="volver" onClick={() => setAbierto(null)}>
+                          <Icono nombre="atras" size={16} /> Volver a la lista
+                        </button>
+                        <Etiqueta tono={ESTADO[visible.status].tono}>{ESTADO[visible.status].texto}</Etiqueta>
+                        <h3>{visible.label}</h3>
+                        <p className="nota">
+                          {SECCION[visible.section]} · {visible.critical ? "dato crítico" : "dato complementario"}
+                          {visible.reason ? ` · ${visible.reason}` : ""}
+                        </p>
+                        <p>{visible.text}</p>
+                        <ul className="pila">
+                          {visible.evidence.map((e) => (
+                            <li key={e.id} className="nota">
+                              <a href={`${guidePath}/fuente/${e.id}`} aria-label={`p. ${e.page}: evidencia de «${visible.label}», página ${e.page}`}>
+                                p. {e.page}
+                                {e.printedLabel ? ` (impresa ${e.printedLabel})` : ""}
+                              </a>{" "}
+                              ·{" "}
+                              <a href={`/polizas/${result.document.file}#page=${e.page}`} aria-label={`original: PDF de «${visible.label}», página ${e.page}`}>
+                                original
+                              </a>
+                              {tab === "alertas" && <> · «{e.quote}»</>}
+                            </li>
+                          ))}
+                        </ul>
+                        {editable && (
+                          <button
+                            type="button"
+                            className="btn secundario chico"
+                            style={{ justifySelf: "start" }}
+                            onClick={() => {
+                              setEvaluando(visible.id);
+                              setTab("revision");
+                              setSub("evaluar");
+                            }}
+                          >
+                            Evaluar esta afirmación
+                          </button>
+                        )}
+                      </article>
+                    )}
+                  </div>
+                ))}
+
+              {tab === "vista" &&
+                (result.status === "demo" ? <iframe className="marco" src={guidePath} title={`Vista previa de la guía de ${result.document.title}`} /> : <p className="vacio">Esta revisión no tiene una guía que mostrar.</p>)}
+
+              {tab === "compartir" &&
+                (result.status !== "demo" ? (
+                  <p className="aviso error" style={{ alignSelf: "start" }}>
+                    Esta revisión no se puede compartir.
+                  </p>
+                ) : (
+                  <div className="canales">
+                    <article className="canal" data-channel="email" aria-label="Vista previa de correo">
+                      <Etiqueta tono="contexto">Correo (vista previa)</Etiqueta>
                       <p>
-                        <a href={guideUrl}>{guideUrl}</a>
+                        <strong>Asunto:</strong> Tu guía de {result.document.title}
                       </p>
-                    </div>
-                  </article>
-                </div>
-              </>
-            )}
-          </section>
-        </div>
-      )}
-    </>
-  );
-}
+                      <p>Preparamos una guía de una pantalla con lo que cubre tu seguro, lo que no cubre y qué hacer si pasa algo.</p>
+                      <a href={guideUrl}>{guideUrl}</a>
+                    </article>
+                    <article className="canal" data-channel="whatsapp" aria-label="Vista previa de WhatsApp">
+                      <Etiqueta tono="contexto">WhatsApp (vista previa)</Etiqueta>
+                      <div className="burbuja">
+                        <p>Tu guía de {result.document.title}: qué cubre, qué no y qué hacer.</p>
+                        <a href={guideUrl}>{guideUrl}</a>
+                      </div>
+                    </article>
+                    <p className="nota" style={{ gridColumn: "1 / -1" }}>
+                      Simulación: no se envía nada ni se piden correos o teléfonos. Ambos canales llevan a la misma revisión.
+                    </p>
+                  </div>
+                ))}
 
-function FormularioEvaluacion({ claim, onSubmit }: { claim: Claim | null; onSubmit: (e: FormEvent<HTMLFormElement>, claim: Claim | null) => void }) {
-  return (
-    <details>
-      <summary>{claim ? "Evaluar esta afirmación" : "Registrar una omisión"}</summary>
-      <form className="pila" onSubmit={(e) => onSubmit(e, claim)}>
-        <label>
-          Gravedad
-          <select name="severity" defaultValue="menor">
-            <option value="menor">Observación menor</option>
-            <option value="critica">Error crítico: bloquea la revisión</option>
-          </select>
-        </label>
-        <label>
-          {claim ? "Texto propuesto (después)" : "Qué debería decir la guía"}
-          <textarea name="after" rows={2} maxLength={600} />
-        </label>
-        <label>
-          Evidencia (página y cita del documento)
-          <input type="text" name="evidence" required minLength={3} maxLength={300} />
-        </label>
-        <label>
-          Motivo
-          <input type="text" name="reason" required minLength={3} maxLength={600} />
-        </label>
-        <div className="fila">
-          <button className="btn secundario" type="submit">
-            Registrar evaluación
-          </button>
-        </div>
-      </form>
-    </details>
+              {tab === "revision" && (
+                <>
+                  <Pestanas
+                    sub
+                    nombre="Revisión"
+                    actual={sub}
+                    onChange={setSub}
+                    tabs={[
+                      { id: "datos", texto: "Datos" },
+                      { id: "historial", texto: "Historial", n: evaluaciones.length },
+                      ...(editable ? [{ id: "evaluar" as const, texto: "Evaluar" }, { id: "retirar" as const, texto: "Retirar" }] : []),
+                    ]}
+                  />
+                  <div className="caja" role="tabpanel" id={`panel-${sub}`} aria-labelledby={`tab-${sub}`}>
+                    {sub === "datos" && (
+                      <dl>
+                        <div>
+                          <dt>Revisión</dt>
+                          <dd>
+                            <code>{result.snapshot.revision}</code> {result.generation.reused ? "(ya existía: mismo PDF y mismas versiones)" : "(nueva)"} · PDF <code>{result.snapshot.pdfSha256.slice(0, 16)}…</code>
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>Tiempo</dt>
+                          <dd data-seconds={result.generation.seconds}>
+                            {result.generation.seconds} s hasta ver el resultado · servidor {result.generation.timings.totalMs} ms (lectura {result.generation.timings.extractMs} ms, reglas {result.generation.timings.rulesMs} ms)
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>Versiones</dt>
+                          <dd>
+                            lector {result.snapshot.versions.parser} · reglas {result.snapshot.versions.rules} · plantilla {result.snapshot.versions.template} · sin modelo de IA
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>Origen</dt>
+                          <dd>
+                            {result.document.sourceNote} <a href={result.document.sourceUrl}>URL de referencia</a>
+                          </dd>
+                        </div>
+                        {result.snapshot.blocking.length > 0 && (
+                          <div className="aviso error">
+                            <dt>Bloqueada al generar</dt>
+                            {result.snapshot.blocking.map((b) => (
+                              <dd key={b}>{b}</dd>
+                            ))}
+                          </div>
+                        )}
+                        {readOnly && <p className="aviso">Este despliegue es de solo lectura: la evaluación y el retiro se ejecutan en una instalación local.</p>}
+                      </dl>
+                    )}
+
+                    {sub === "historial" && (
+                      <>
+                        <p className="nota">Una evaluación registra lo que observó quien revisa. No es una aprobación de Legal ni de Cumplimiento.</p>
+                        {evaluaciones.length === 0 && <p>Aún no hay evaluaciones de esta revisión.</p>}
+                        <ul className="pila">
+                          {evaluaciones.map((e, i) => (
+                            <li key={i} className={`aviso${e.severity === "critica" ? " error" : ""}`} data-evaluation={e.factId ?? "omision"}>
+                              <strong>
+                                {e.severity === "critica" ? "Error crítico" : "Observación"} · {e.factId ?? "omisión"}
+                              </strong>
+                              {e.after && <> · Propuesto: {e.after}</>} · Evidencia: {e.evidence} · Motivo: {e.reason}
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+
+                    {sub === "evaluar" && editable && (
+                      <form className="formulario" onSubmit={evaluar}>
+                        <label>
+                          Qué se evalúa
+                          <select name="factId" value={evaluando} onChange={(e) => setEvaluando(e.target.value)}>
+                            <option value="">Una omisión: algo que la guía no dice</option>
+                            {claims.map((c) => (
+                              <option key={c.id} value={c.id}>
+                                {c.label}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                        <label>
+                          Gravedad
+                          <select name="severity" defaultValue="menor">
+                            <option value="menor">Observación menor</option>
+                            <option value="critica">Error crítico: bloquea la revisión</option>
+                          </select>
+                        </label>
+                        <label className="ancho">
+                          Qué debería decir la guía
+                          <textarea name="after" rows={1} maxLength={600} />
+                        </label>
+                        <label>
+                          Evidencia (página y cita del documento)
+                          <input type="text" name="evidence" required minLength={3} maxLength={300} />
+                        </label>
+                        <label>
+                          Motivo
+                          <input type="text" name="reason" required minLength={3} maxLength={600} />
+                        </label>
+                        <div className="fila ancho">
+                          <button className="btn chico" type="submit">
+                            Registrar evaluación
+                          </button>
+                        </div>
+                      </form>
+                    )}
+
+                    {sub === "retirar" && editable && (
+                      <form className="pila" onSubmit={retirar}>
+                        <p>Al retirar, el enlace ya compartido deja de mostrar la guía y pasa a mostrar un aviso. No se puede deshacer.</p>
+                        <label>
+                          Motivo del retiro
+                          <input type="text" name="reason" required minLength={3} maxLength={300} />
+                        </label>
+                        <div className="fila">
+                          <button className="btn chico" type="submit">
+                            Retirar revisión
+                          </button>
+                        </div>
+                      </form>
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
+          </section>
+        )}
+      </main>
+    </div>
   );
 }
