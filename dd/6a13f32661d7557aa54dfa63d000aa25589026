@@ -1,0 +1,70 @@
+tests/e2e/02-negativos.spec.ts
+  s_e95a7f9b6be024::t_67881b1dcda001 4,8,17,24,31,42-47,57,62,68-75,77,84-85,88-100,105-107,109-113,119,121,123,127-128,137-139,148-149,151-152,157,161,165,167,171,185-189,191-194
+src/components/Lista.tsx
+  s_e95a7f9b6be024::t_2af57253d6eeab 3,16-17,22
+  s_e95a7f9b6be024::t_4db330f323517a 20-21
+  s_e95a7f9b6be024::t_45f1ea8c89b574 72
+  s_e95a7f9b6be024::t_d6fe4c55af37e4 1-2,4-15,18-19,23-71,73-79
+tests/e2e/helpers.ts
+  s_e95a7f9b6be024::t_67881b1dcda001 2,12-14,18-19,26,37-48,56-71,73-83,90,92-93,95-96
+  s_e95a7f9b6be024::t_4db330f323517a 72
+src/components/Gestion.tsx
+  s_e95a7f9b6be024::t_8785f841c609e4 5-6,18-19,43,48-52,58,66,75-77,90,94,106-107,118,134-140,143-144,146-186,188-200,203-205,207-214,216,218-219,221-237,239-260,262-265,267-289,292-293,295-318,320,323-335,337-373,375-390,392-413,415-451,453
+  s_e95a7f9b6be024::t_9bab5b6c2e5cd9 215,217
+  s_e95a7f9b6be024::t_e8fa5f154085b8 206,414
+  s_e95a7f9b6be024::t_3ad848212b50c4 145,261,266,336,452
+tests/e2e/01-recorrido.spec.ts
+  s_e95a7f9b6be024::t_3ad848212b50c4 37,147,154
+  s_e95a7f9b6be024::t_ad63fdec9ee7db 118
+  s_e95a7f9b6be024::t_67881b1dcda001 2-4,19,23,25-26,32-36,38,40,42-62,65-66,68-70,78,89-92,94-103,105-107,109-115,117,121-127,129-133,135-138,143-146,148,150-151,165-167,169,174-197,202
+src/components/ui.tsx
+  s_e95a7f9b6be024::t_d6fe4c55af37e4 4-12,14,17,20,22,30,32-33,36-44,50
+src/app/guia/[doc]/[rev]/fuente/[eid]/page.tsx
+  s_e95a7f9b6be024::t_ef2aade9cdddfd 28,31-32,48
+  s_e95a7f9b6be024::t_d37830ad21df25 4,16-17,22,25-27,29,33,38-40,42-47,49,52-56,58-61
+  s_e95a7f9b6be024::t_3ad848212b50c4 24,41,51,57
+src/components/Aviso.tsx
+  s_e95a7f9b6be024::t_d37830ad21df25 8,10-17
+src/app/page.tsx
+  s_e95a7f9b6be024::t_8785f841c609e4 8
+evidence/tiempos.json
+  s_e95a7f9b6be024::t_64fa56c8a72bac 3-4,8-9,13-14
+src/app/guia/[doc]/[rev]/page.tsx
+  s_e95a7f9b6be024::t_d37830ad21df25 4-5,24-34
+src/app/layout.tsx
+  s_e95a7f9b6be024::t_d6fe4c55af37e4 2,6-8,19
+src/app/globals.css
+  s_e95a7f9b6be024::t_67881b1dcda001 221
+  s_e95a7f9b6be024::t_d6fe4c55af37e4 2,4-8,10,12,16-17,24-26,28,31-32,37,39-40,42-55,57-59,61,68-70,73-76,78,82-84,86-91,93,96-98,105-113,115-126,128-136,149-166,170-174,176,180-185,187-196,198-211,214-219,222-224
+  s_e95a7f9b6be024::t_5feb76dcfa4b76 127
+  s_e95a7f9b6be024::t_9bab5b6c2e5cd9 137-142,148
+  s_e95a7f9b6be024::t_3ad848212b50c4 65
+  s_e95a7f9b6be024::t_7cfcf195c54464 143-147
+  s_e95a7f9b6be024::t_45f1ea8c89b574 3,71
+  s_e95a7f9b6be024::t_e8fa5f154085b8 62-64,66-67,77,114,212-213,220
+  s_e95a7f9b6be024::t_ef2aade9cdddfd 167-169
+src/components/GuiaApp.tsx
+  s_e95a7f9b6be024::t_3ad848212b50c4 60,105,116-117
+  s_e95a7f9b6be024::t_d37830ad21df25 1-57,59,61-64,68-80,82-104,106-115,118-121,127-131
+  s_e95a7f9b6be024::t_9bab5b6c2e5cd9 65-67,122-126
+  s_e95a7f9b6be024::t_e8fa5f154085b8 81
+  s_e95a7f9b6be024::t_7cfcf195c54464 58
+README.md
+  s_e95a7f9b6be024::t_8a7239ff2f56eb 37-42,125-127,132
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dd6a13f32661d7557aa54dfa63d000aa25589026",
+  "prompts": {},
+  "sessions": {
+    "s_e95a7f9b6be024": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5077db31-ba00-43dd-a596-bef4a0b4c842",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    }
+  }
+}
