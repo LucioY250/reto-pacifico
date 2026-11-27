@@ -1,0 +1,51 @@
+src/lib/view.ts
+  s_e95a7f9b6be024::t_3ef6f27a156f8e 1-27
+src/lib/rules.ts
+  s_e95a7f9b6be024::t_06e2f501758145 1-43,45-85,89-143
+  s_e95a7f9b6be024::t_84af4383a343ec 44,86-88
+src/lib/specs/efectivo-protegido.ts
+  s_e95a7f9b6be024::t_9b2d1e0de762e7 1-223
+src/lib/store.ts
+  s_e95a7f9b6be024::t_acbdb85806884a 6-23
+  s_e95a7f9b6be024::t_7b4b5cfd0214b8 1-5,24-69
+scripts/paginas.ts
+  s_e95a7f9b6be024::t_e820f1b50eac3b 1-10
+src/lib/schema.ts
+  s_e95a7f9b6be024::t_9673e6073e8ed5 1-110
+src/lib/http.ts
+  s_e95a7f9b6be024::t_3ef6f27a156f8e 1-12
+src/lib/pdf.ts
+  s_e95a7f9b6be024::t_9752de2f4c4836 1-27,46,49-60,62-72,74-76,85-88,90,92-103,105-107,109-110
+  s_e95a7f9b6be024::t_973344a40ffbc8 28-45,47-48,61,73
+  s_e95a7f9b6be024::t_e1a0e7f9f18cc7 89,91,108
+  s_e95a7f9b6be024::t_84af4383a343ec 77-84,104
+src/lib/specs/index.ts
+  s_e95a7f9b6be024::t_9b2d1e0de762e7 1-11
+src/lib/specs/celu-seguro.ts
+  s_e95a7f9b6be024::t_4714d324e68344 162,194,206,250,273-278
+  s_e95a7f9b6be024::t_9a1a75185a2d03 1-161,163-193,195-205,207-249,251-272,279-280
+src/lib/specs/proteccion-tarjetas-plus.ts
+  s_e95a7f9b6be024::t_4714d324e68344 1-92,94-275,280-286,289-290
+  s_e95a7f9b6be024::t_973344a40ffbc8 276-279
+  s_e95a7f9b6be024::t_9b2d1e0de762e7 93,287-288
+scripts/generar.ts
+  s_e95a7f9b6be024::t_fc016c1ec43a34 1-14
+src/lib/pipeline.ts
+  s_e95a7f9b6be024::t_f4808adb2cdeaf 1-102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fb88502cc0822350d2768619d60ce9a457de5b84",
+  "prompts": {},
+  "sessions": {
+    "s_e95a7f9b6be024": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5077db31-ba00-43dd-a596-bef4a0b4c842",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    }
+  }
+}
