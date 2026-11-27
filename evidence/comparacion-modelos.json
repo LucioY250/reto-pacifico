@@ -1,0 +1,155 @@
+{
+  "fecha": "2026-11-27T22:09:18.413Z",
+  "filas": [
+    {
+      "modelo": "gpt-6-luna",
+      "documento": "celu-seguro",
+      "segundos": 30.4,
+      "tokensEntrada": 17580,
+      "tokensSalida": 5116,
+      "costoUsd": 0.0043,
+      "propuestos": 21,
+      "aceptados": 20,
+      "descartados": 1,
+      "alertasDelVerificador": 1,
+      "resumenVerificado": 3,
+      "criticosCubiertos": "9/11",
+      "criticosOmitidos": [
+        "Riesgo cubierto",
+        "Si no se paga la prima"
+      ],
+      "motivosDescarte": [
+        "Carencia y único pago: Afirma un valor que no coincide entre páginas según el verificador («Desde cuándo se cuenta la carencia»)."
+      ]
+    },
+    {
+      "modelo": "gpt-6-luna",
+      "documento": "proteccion-tarjetas-plus",
+      "segundos": 27.9,
+      "tokensEntrada": 13039,
+      "tokensSalida": 4893,
+      "costoUsd": 0.0038,
+      "propuestos": 23,
+      "aceptados": 15,
+      "descartados": 9,
+      "alertasDelVerificador": 4,
+      "resumenVerificado": 2,
+      "criticosCubiertos": "14/20",
+      "criticosOmitidos": [
+        "Compras no reconocidas en locales comerciales",
+        "Compras no reconocidas por internet",
+        "Transferencias no reconocidas",
+        "Retiros forzados en cajeros",
+        "Robo del dinero retirado",
+        "Cuándo termina la cobertura"
+      ],
+      "motivosDescarte": [
+        "Compras en locales: Sin cita verificable (la cita no aparece tal cual en la página 1).",
+        "Compras por internet: Sin cita verificable (la cita no aparece tal cual en la página 1).",
+        "Transferencias virtuales: Sin cita verificable (la cita no aparece tal cual en la página 1).",
+        "Retiros forzados en cajero: Sin cita verificable (la cita no aparece tal cual en la página 1).",
+        "Robo de dinero retirado: Sin cita verificable (la cita no aparece tal cual en la página 1).",
+        "Prima y extinción por falta de pago: Cifra sin respaldo en las citas: 90.",
+        "Evaluación y pago: Sin cita verificable (la cita no aparece tal cual en la página 5).",
+        "Qué cubre: Sin cita verificable (la cita no aparece tal cual en la página 1).",
+        "Cancelación y devolución: Afirma un valor que no coincide entre páginas según el verificador («Cancelar el seguro»)."
+      ]
+    },
+    {
+      "modelo": "gpt-6-luna",
+      "documento": "efectivo-protegido",
+      "segundos": 21.6,
+      "tokensEntrada": 8465,
+      "tokensSalida": 3673,
+      "costoUsd": 0.0027,
+      "propuestos": 18,
+      "aceptados": 16,
+      "descartados": 2,
+      "alertasDelVerificador": 5,
+      "resumenVerificado": 3,
+      "criticosCubiertos": "4/7",
+      "criticosOmitidos": [
+        "Qué cubre",
+        "Denuncia policial",
+        "Aviso por escrito"
+      ],
+      "motivosDescarte": [
+        "Avisar del siniestro: Cifra sin respaldo en las citas: 3.",
+        "Solicitud de copia de póliza: Sin cita verificable (la cita no aparece en el documento)."
+      ]
+    },
+    {
+      "modelo": "gpt-5.4-mini-2026-03-17",
+      "documento": "celu-seguro",
+      "segundos": 15.9,
+      "tokensEntrada": 17580,
+      "tokensSalida": 3794,
+      "costoUsd": 0.0303,
+      "propuestos": 24,
+      "aceptados": 21,
+      "descartados": 4,
+      "alertasDelVerificador": 2,
+      "resumenVerificado": 2,
+      "criticosCubiertos": "10/11",
+      "criticosOmitidos": [
+        "Si no se paga la prima"
+      ],
+      "motivosDescarte": [
+        "Falta de pago: Sin cita verificable (la cita no aparece tal cual en la página 12).",
+        "Vigencia y renovación: Afirma un valor que no coincide entre páginas según el verificador («Vigencia del seguro»).",
+        "Carencia: Afirma un valor que no coincide entre páginas según el verificador («Desde cuándo se cuenta la carencia»).",
+        "Qué cubre: Afirma un valor que no coincide entre páginas según el verificador («Desde cuándo se cuenta la carencia»)."
+      ]
+    },
+    {
+      "modelo": "gpt-5.4-mini-2026-03-17",
+      "documento": "proteccion-tarjetas-plus",
+      "segundos": 18.2,
+      "tokensEntrada": 13039,
+      "tokensSalida": 4460,
+      "costoUsd": 0.0298,
+      "propuestos": 23,
+      "aceptados": 19,
+      "descartados": 6,
+      "alertasDelVerificador": 4,
+      "resumenVerificado": 1,
+      "criticosCubiertos": "14/20",
+      "criticosOmitidos": [
+        "Transferencias no reconocidas",
+        "Robo del dinero retirado",
+        "Hurto o extravío del dinero retirado",
+        "Tarjetas de otras entidades",
+        "Intereses y penalidades",
+        "Un evento por año y por cobertura"
+      ],
+      "motivosDescarte": [
+        "Robo de dinero retirado: Sin cita verificable (la cita no aparece tal cual en la página 1).",
+        "Límite por evento y año: Cifra sin respaldo en las citas: 1.",
+        "Qué cubre: Sin cita verificable (la cita no aparece tal cual en la página 1).",
+        "Qué no cubre: Sin cita verificable (la cita no aparece tal cual en la página 2, 3).",
+        "Transferencias virtuales no reconocidas: Afirma un valor que no coincide entre páginas según el verificador («Causas cubiertas en transferencias»).",
+        "Resolución sin causa: Afirma un valor que no coincide entre páginas según el verificador («Cancelar el seguro»)."
+      ]
+    },
+    {
+      "modelo": "gpt-5.4-mini-2026-03-17",
+      "documento": "efectivo-protegido",
+      "segundos": 14.9,
+      "tokensEntrada": 8465,
+      "tokensSalida": 3495,
+      "costoUsd": 0.0221,
+      "propuestos": 21,
+      "aceptados": 18,
+      "descartados": 3,
+      "alertasDelVerificador": 8,
+      "resumenVerificado": 3,
+      "criticosCubiertos": "7/7",
+      "criticosOmitidos": [],
+      "motivosDescarte": [
+        "Cobertura por dinero en tránsito: Sin cita verificable (la cita no aparece tal cual en la página 6).",
+        "Prima y forma de pago: Sin cita verificable (la cita no aparece tal cual en la página 3).",
+        "Plazo para copia de póliza: Sin cita verificable (la cita no aparece tal cual en la página 3)."
+      ]
+    }
+  ]
+}

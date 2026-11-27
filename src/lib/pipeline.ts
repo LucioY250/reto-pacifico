@@ -1,7 +1,9 @@
 import { createHash } from "node:crypto";
 import { extractPages, PARSER_VERSION, type Page } from "./pdf.ts";
+import { leerDocumento, OCR_VERSION, type LecturaPagina } from "./lectura.ts";
+import { cotejar, leerConModelo, ModeloNoConfigurado, MODELO, PROMPT_VERSION, verificarPropuesta } from "./modelo.ts";
 import { evaluateSpec, RULES_VERSION } from "./rules.ts";
-import { revisionStatus, SCHEMA_VERSION, Snapshot, type CorpusDocument, type RevisionStatus } from "./schema.ts";
+import { revisionStatus, SCHEMA_VERSION, Snapshot, type Claim, type CorpusDocument, type RevisionStatus } from "./schema.ts";
 import { SPECS } from "./specs/index.ts";
 import { appendEvent, contentHashOf, getDocument, isReadOnly, readEvents, readPdf, readSnapshot, writeSnapshot } from "./store.ts";
 
@@ -11,41 +13,70 @@ export const TEMPLATE_VERSION = "3";
 const hex = (data: string | Uint8Array) => createHash("sha256").update(data).digest("hex");
 
 export class GenerationError extends Error {
-  code: "unknown_document" | "unreadable" | "not_persisted";
+  code: "unknown_document" | "unreadable" | "not_persisted" | "not_configured" | "model_failed";
   constructor(code: GenerationError["code"], message: string) {
     super(message);
     this.code = code;
   }
 }
 
-/** Idempotencia: huella del PDF + versiones de esquema, lector, reglas y plantilla. Sin modelo ni prompt. */
-export function analysisKey(pdfSha256: string): string {
-  return `${pdfSha256}|esquema=${SCHEMA_VERSION}|lector=${PARSER_VERSION}|reglas=${RULES_VERSION}|plantilla=${TEMPLATE_VERSION}|modelo=ninguno`;
+/** Idempotencia: huella del PDF + versiones de esquema, lector, reglas y plantilla, y del modelo y prompt si se usan. */
+export function analysisKey(pdfSha256: string, modelo: string | null = null): string {
+  const lectura = modelo ? `ocr=${OCR_VERSION()}|modelo=${modelo}|prompt=${PROMPT_VERSION}` : "modelo=ninguno";
+  return `${pdfSha256}|esquema=${SCHEMA_VERSION}|lector=${PARSER_VERSION}|reglas=${RULES_VERSION}|plantilla=${TEMPLATE_VERSION}|${lectura}`;
+}
+
+const modeloEnUso = () => (process.env.POLIZA_MODELO === "fixture" ? "respuesta-grabada" : MODELO);
+
+function sellar(doc: CorpusDocument, pages: Page[], key: string, claims: Claim[], blocking: string[], extra: Pick<Snapshot, "extraccion" | "resumen" | "lectura"> & { model: string | null }): Snapshot {
+  if (pages.length !== doc.pageCount) blocking.push(`El PDF tiene ${pages.length} páginas y el registro declara ${doc.pageCount}.`);
+  if (claims.length === 0) blocking.push("No quedó ningún hecho verificable.");
+  const body: Omit<Snapshot, "contentHash"> = {
+    schemaVersion: SCHEMA_VERSION,
+    documentId: doc.id,
+    revision: revisionOf(key),
+    pdfSha256: doc.sha256,
+    pageCount: doc.pageCount,
+    versions: { schema: SCHEMA_VERSION, parser: PARSER_VERSION, rules: RULES_VERSION, template: TEMPLATE_VERSION, model: extra.model },
+    analysisKey: key,
+    ...(extra.extraccion ? { extraccion: extra.extraccion } : {}),
+    ...(extra.resumen ? { resumen: extra.resumen } : {}),
+    ...(extra.lectura ? { lectura: extra.lectura } : {}),
+    claims,
+    blocking,
+  };
+  return Snapshot.parse({ ...body, contentHash: contentHashOf(body) });
 }
 
 export const revisionOf = (key: string) => "r" + hex(key).slice(0, 10);
 
-/** Función pura: mismas páginas y versiones producen el mismo snapshot. */
+/**
+ * Guía de referencia escrita con reglas por documento. No es el resultado de «Generar guía»:
+ * sirve de verificador (discrepancias y faltantes conocidos) y de respuesta esperada en las pruebas.
+ */
 export function buildSnapshot(doc: CorpusDocument, pages: Page[]): Snapshot {
   const specs = SPECS[doc.id];
   if (!specs) throw new GenerationError("unknown_document", `No hay reglas para ${doc.id}.`);
   const key = analysisKey(doc.sha256);
-  const revision = revisionOf(key);
-  const results = specs.map((s) => evaluateSpec(s, pages, revision));
-  const blocking = results.flatMap((r) => r.blocking);
-  if (pages.length !== doc.pageCount) blocking.push(`El PDF tiene ${pages.length} páginas y el corpus declara ${doc.pageCount}.`);
-  const body = {
-    schemaVersion: SCHEMA_VERSION,
-    documentId: doc.id,
-    revision,
-    pdfSha256: doc.sha256,
-    pageCount: doc.pageCount,
-    versions: { schema: SCHEMA_VERSION, parser: PARSER_VERSION, rules: RULES_VERSION, template: TEMPLATE_VERSION, model: null },
-    analysisKey: key,
-    claims: results.map((r) => r.claim),
-    blocking,
-  } as const;
-  return Snapshot.parse({ ...body, contentHash: contentHashOf(body) });
+  const results = specs.map((s) => evaluateSpec(s, pages, revisionOf(key)));
+  return sellar(doc, pages, key, results.map((r) => r.claim), results.flatMap((r) => r.blocking), { model: null });
+}
+
+/** Una página que no se pudo leer es un dato pendiente visible: la guía no afirma nada a partir de ella. */
+function paginasSinLeer(lectura: LecturaPagina[]): Claim[] {
+  return lectura
+    .filter((l) => !l.ok)
+    .map((l) => ({
+      id: `pagina-${l.page}-sin-leer`,
+      section: "detalle" as const,
+      label: `Página ${l.page} sin leer`,
+      critical: true,
+      status: "missing" as const,
+      text: `No se pudo leer la página ${l.page}, así que la guía no afirma nada a partir de ella. Revísala en el PDF original.`,
+      reason: l.motivo,
+      origen: "lector" as const,
+      evidence: [],
+    }));
 }
 
 export type Generation = {
@@ -84,7 +115,40 @@ export async function generate(documentId: string): Promise<Generation> {
   const extractMs = ms(t1);
 
   const t2 = performance.now();
-  const snapshot = buildSnapshot(doc, pages);
+  let snapshot: Snapshot;
+  {
+    // Si este PDF ya se analizó con el mismo modelo, prompt y versiones, se reutiliza: no se vuelve a llamar al modelo.
+    const key = analysisKey(doc.sha256, modeloEnUso());
+    const previa = await readSnapshot(doc.id, revisionOf(key));
+    if (previa) snapshot = previa;
+    else {
+      if (isReadOnly()) throw new GenerationError("not_persisted", "Este despliegue no puede guardar análisis nuevos.");
+      // Cada página por su ruta: texto nativo, OCR o tabla con estructura. Las que no se pudieron leer quedan vacías.
+      const leido = await leerDocumento(data, pages, doc.file);
+      let lectura;
+      try {
+        // Si ninguna página tiene texto, no se llama al modelo: no hay nada que redactar con respaldo.
+        lectura = leido.pages.every((p) => p.blocks.length === 0)
+          ? { propuesta: { resumen: { cubre: { texto: "-", fuentes: [] }, noCubre: { texto: "-", fuentes: [] }, queHacer: { texto: "-", fuentes: [] } }, hechos: [] }, tokensEntrada: 0, tokensSalida: 0, costoUsd: 0, segundos: 0, modelo: "no llamado" }
+          : await leerConModelo(doc.sha256, leido.pages);
+      } catch (e) {
+        if (e instanceof ModeloNoConfigurado) throw new GenerationError("not_configured", "La lectura con IA no está configurada en este despliegue.");
+        console.error("modelo", e instanceof Error ? e.name : "error");
+        throw new GenerationError("model_failed", "La lectura con IA no respondió bien.");
+      }
+      let v = verificarPropuesta(lectura.propuesta, leido.pages, revisionOf(key));
+      if (SPECS[doc.id]) v = cotejar(v, buildSnapshot(doc, pages).claims, revisionOf(key));
+      const { claims, descartados, resumen } = v;
+      claims.push(...paginasSinLeer(leido.lectura));
+      const { tokensEntrada, tokensSalida, costoUsd, segundos, modelo } = lectura;
+      snapshot = sellar(doc, pages, key, claims, [], {
+        model: modelo,
+        resumen,
+        lectura: leido.lectura,
+        extraccion: { modelo, prompt: PROMPT_VERSION, tokensEntrada, tokensSalida, costoUsd, segundos, descartados },
+      });
+    }
+  }
   const rulesMs = ms(t2);
 
   let existing = await readSnapshot(doc.id, snapshot.revision);

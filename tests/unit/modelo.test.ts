@@ -1,0 +1,97 @@
+// Reglas de aceptación de lo que propone el modelo: lo que el E2E no aísla.
+import assert from "node:assert/strict";
+import { mkdtemp } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { test } from "node:test";
+import { aceptar, cotejar, type Propuesta } from "../../src/lib/modelo.ts";
+import { joinBlocks, type Page } from "../../src/lib/pdf.ts";
+import type { Claim } from "../../src/lib/schema.ts";
+
+const pagina = (n: number, ...lineas: string[]): Page => {
+  const blocks = lineas.map((text, i) => ({ id: `p${n}-b${i}`, page: n, x: 50, y: 700 - i * 14, w: 300, text }));
+  return { page: n, width: 595, printedLabel: null, blocks, ...joinBlocks(blocks) };
+};
+const pages = [pagina(1, "SUMA ASEGURADA S/ 3000", "Deducible: 35% restado de la Suma Asegurada.", "Nombre: Jorge Pérez DNI 12345678"), pagina(2, "Vigencia: 21/02/2024", "Prima comercial: XXX")];
+type Hecho = Propuesta["hechos"][number];
+const hecho = (h: Partial<Hecho>): Hecho => ({ seccion: "cubre", etiqueta: "Suma asegurada", texto: "La suma asegurada es S/ 3,000.", dato: "S/ 3,000", critico: true, estado: "verificado", motivo: null, fuentes: [{ bloques: ["p1-b0"], cita: "SUMA ASEGURADA S/ 3000" }], ...h });
+const esClaim = (x: ReturnType<typeof aceptar>): x is Claim => "id" in x;
+
+test("acepta una frase cuya cifra está en la cita literal", () => {
+  const r = aceptar(hecho({}), "suma", pages, "r0000000000");
+  assert.ok(esClaim(r));
+  assert.equal(r.status, "verified");
+  assert.equal(r.evidence[0]?.page, 1);
+  assert.equal(r.dato, "S/ 3,000");
+});
+
+test("descarta una cifra que no está en ninguna cita", () => {
+  const r = aceptar(hecho({ texto: "La suma asegurada es S/ 5,000." }), "suma", pages, "r0000000000");
+  assert.ok(!esClaim(r) && r.motivo.includes("5000"));
+});
+
+test("descarta una cita que no aparece tal cual; un bloque inexistente solo sirve si la cita está literal en el documento", () => {
+  assert.ok(!esClaim(aceptar(hecho({ fuentes: [{ bloques: ["p1-b0"], cita: "SUMA ASEGURADA S/ 5000" }] }), "x", pages, "r0000000000")));
+  assert.ok(!esClaim(aceptar(hecho({ fuentes: [{ bloques: ["p9-b0"], cita: "SUMA ASEGURADA S/ 5000" }] }), "x", pages, "r0000000000")));
+  const ubicada = aceptar(hecho({ fuentes: [{ bloques: ["p9-b0"], cita: "SUMA ASEGURADA S/ 3000" }] }), "x", pages, "r0000000000");
+  assert.ok(esClaim(ubicada));
+  assert.deepEqual(ubicada.evidence.map((e) => [e.page, e.blockIds]), [[1, ["p1-b0"]]]);
+});
+
+test("descarta citas con datos personales", () => {
+  const r = aceptar(hecho({ texto: "Figura un nombre.", dato: null, fuentes: [{ bloques: ["p1-b2"], cita: "Nombre: Jorge Pérez DNI 12345678" }] }), "x", pages, "r0000000000");
+  assert.ok(!esClaim(r));
+});
+
+test("un dato pendiente no puede afirmar un monto ni una fecha", () => {
+  const conValor = aceptar(hecho({ estado: "falta", texto: "La prima es S/ 3,000.", motivo: "Sin completar", fuentes: [{ bloques: ["p1-b0"], cita: "SUMA ASEGURADA S/ 3000" }] }), "x", pages, "r0000000000");
+  assert.ok(!esClaim(conValor));
+  const neutro = aceptar(hecho({ estado: "falta", texto: "La prima no figura en este documento.", dato: "XXX", motivo: "Campo sin completar", fuentes: [{ bloques: ["p2-b1"], cita: "Prima comercial: XXX" }] }), "x", pages, "r0000000000");
+  assert.ok(esClaim(neutro));
+  assert.equal(neutro.status, "missing");
+  assert.equal(neutro.dato, null);
+});
+
+test("un conflicto con una sola fuente queda como faltante, no como verificado", () => {
+  const r = aceptar(hecho({ estado: "conflicto", texto: "La vigencia no coincide.", dato: null, motivo: "Discrepa", fuentes: [{ bloques: ["p2-b0"], cita: "Vigencia: 21/02/2024" }] }), "x", pages, "r0000000000");
+  assert.ok(esClaim(r));
+  assert.equal(r.status, "missing");
+});
+
+test("acepta una cita de tabla en el orden en que el modelo lista los bloques", () => {
+  const tabla = [pagina(1, "Compras no reconocidas", "S/ 5,000 Sin deducible", "en locales comerciales.")];
+  const r = aceptar(hecho({ texto: "Compras no reconocidas en locales comerciales: hasta S/ 5,000.", dato: null, fuentes: [{ bloques: ["p1-b0", "p1-b2", "p1-b1"], cita: "Compras no reconocidas en locales comerciales. S/ 5,000" }] }), "x", tabla, "r0000000000");
+  assert.ok(esClaim(r));
+});
+
+test("el verificador descarta un valor en disputa y añade la alerta que el modelo omitió", () => {
+  const regla: Claim = {
+    id: "vigencia",
+    section: "condiciones",
+    label: "Vigencia del seguro",
+    critical: true,
+    status: "conflict",
+    text: "La vigencia no coincide entre páginas.",
+    reason: "Las fuentes no coinciden.",
+    evidence: [
+      { id: "e0000000001", page: 2, printedLabel: null, blockIds: ["p2-b0"], quote: "Vigencia: 21/02/2024" },
+      { id: "e0000000002", page: 4, printedLabel: null, blockIds: ["p4-b0"], quote: "Inicio de vigencia: 21/02/2023" },
+    ],
+  };
+  const afirma = aceptar(hecho({ seccion: "condiciones", etiqueta: "Vigencia", texto: "Estás cubierto desde el 21/02/2024.", dato: null, fuentes: [{ bloques: ["p2-b0"], cita: "Vigencia: 21/02/2024" }] }), "vig", pages, "r0000000000");
+  assert.ok(esClaim(afirma));
+  const v = cotejar({ resumen: { cubre: null, "no-cubre": null, "que-hacer": null }, claims: [afirma], descartados: [] }, [regla], "r0000000000");
+  assert.equal(v.claims.some((c) => c.id === "vig"), false);
+  assert.equal(v.claims.find((c) => c.id === "verificador-vigencia")?.status, "conflict");
+  assert.ok(v.descartados.some((d) => d.etiqueta === "Vigencia"));
+});
+
+test("sin clave del modelo la generación falla y no guarda ni muestra una guía curada", async () => {
+  process.env.POLIZA_DATA_DIR = await mkdtemp(path.join(tmpdir(), "pc-"));
+  delete process.env.OPENAI_API_KEY;
+  delete process.env.POLIZA_MODELO;
+  const { generate, GenerationError } = await import("../../src/lib/pipeline.ts");
+  await assert.rejects(generate("celu-seguro"), (e: unknown) => e instanceof GenerationError && e.code === "not_configured");
+  const { readEvents } = await import("../../src/lib/store.ts");
+  assert.deepEqual(await readEvents(), []);
+});

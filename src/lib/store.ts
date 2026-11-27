@@ -1,16 +1,137 @@
-import { createHash } from "node:crypto";
-import { appendFile, link, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { createHash, randomBytes } from "node:crypto";
+import { appendFile, link, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { Manifest, ReviewEvent, Snapshot, type CorpusDocument } from "./schema.ts";
+import { get, list, put } from "@vercel/blob";
+import { CorpusDocument, Manifest, ReviewEvent, Snapshot } from "./schema.ts";
 
-// ponytail: almacén en archivos JSON versionados; pasar a PostgreSQL (modelo del ADR) cuando haya base disponible.
-const dataDir = () => process.env.POLIZA_DATA_DIR ?? path.join(/*turbopackIgnore: true*/ process.cwd(), "data");
+/**
+ * Dos capas: la base son los datos versionados en el repositorio (solo lectura en el despliegue);
+ * la capa de trabajo guarda lo nuevo (cargas, revisiones, eventos) en disco local o en Vercel Blob privado.
+ */
+interface Capa {
+  leer(clave: string): Promise<Uint8Array | null>;
+  /** Crea sin sobrescribir. Devuelve false si ya existía. */
+  crear(clave: string, datos: Uint8Array | string): Promise<boolean>;
+  listar(prefijo: string): Promise<string[]>;
+  agregarEvento(linea: string): Promise<void>;
+  leerEventos(): Promise<string[]>;
+}
+
+const noExiste = (e: unknown) => (e as NodeJS.ErrnoException).code === "ENOENT";
+
+class Disco implements Capa {
+  private raiz: string;
+  constructor(raiz: string) {
+    this.raiz = raiz;
+  }
+  private ruta(clave: string) {
+    return path.join(this.raiz, clave);
+  }
+  async leer(clave: string) {
+    try {
+      return new Uint8Array(await readFile(this.ruta(clave)));
+    } catch (e) {
+      if (noExiste(e)) return null;
+      throw e;
+    }
+  }
+  async crear(clave: string, datos: Uint8Array | string) {
+    const destino = this.ruta(clave);
+    const tmp = `${destino}.${process.pid}.${randomBytes(4).toString("hex")}.tmp`;
+    await mkdir(path.dirname(destino), { recursive: true });
+    await writeFile(tmp, datos);
+    try {
+      await link(tmp, destino);
+      return true;
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code === "EEXIST") return false;
+      throw e;
+    } finally {
+      await rm(tmp, { force: true });
+    }
+  }
+  async listar(prefijo: string) {
+    try {
+      return (await readdir(this.ruta(prefijo))).map((n) => `${prefijo}${n}`);
+    } catch (e) {
+      if (noExiste(e)) return [];
+      throw e;
+    }
+  }
+  async agregarEvento(linea: string) {
+    await mkdir(this.raiz, { recursive: true });
+    await appendFile(this.ruta("events.jsonl"), linea + "\n");
+  }
+  async leerEventos() {
+    const datos = await this.leer("events.jsonl");
+    return datos ? new TextDecoder().decode(datos).split("\n").filter(Boolean) : [];
+  }
+}
+
+const PREFIJO_BLOB = "poliza-clara/";
+
+/** Vercel Blob privado: los PDF cargados no tienen URL pública. Cada evento es un objeto propio para no reescribir. */
+class Blob implements Capa {
+  async leer(clave: string) {
+    const r = await get(PREFIJO_BLOB + clave, { access: "private", useCache: false });
+    if (!r || !r.stream) return null;
+    return new Uint8Array(await new Response(r.stream).arrayBuffer());
+  }
+  async crear(clave: string, datos: Uint8Array | string) {
+    if (await this.leer(clave)) return false;
+    try {
+      await put(PREFIJO_BLOB + clave, typeof datos === "string" ? datos : Buffer.from(datos), { access: "private", addRandomSuffix: false, allowOverwrite: false });
+      return true;
+    } catch (e) {
+      if (await this.leer(clave)) return false;
+      throw e;
+    }
+  }
+  async listar(prefijo: string) {
+    const claves: string[] = [];
+    let cursor: string | undefined;
+    do {
+      const r = await list({ prefix: PREFIJO_BLOB + prefijo, cursor, limit: 1000 });
+      claves.push(...r.blobs.map((b) => b.pathname.slice(PREFIJO_BLOB.length)));
+      cursor = r.hasMore ? r.cursor : undefined;
+    } while (cursor);
+    return claves;
+  }
+  async agregarEvento(linea: string) {
+    await this.crear(`events/${Date.now().toString().padStart(15, "0")}-${randomBytes(4).toString("hex")}.json`, linea);
+  }
+  async leerEventos() {
+    // ponytail: lee cada evento por separado; agrupar por revisión si el volumen crece.
+    const claves = (await this.listar("events/")).sort();
+    const datos = await Promise.all(claves.map((c) => this.leer(c)));
+    return datos.flatMap((d) => (d ? [new TextDecoder().decode(d)] : []));
+  }
+}
+
+const raizRepo = () => path.join(/*turbopackIgnore: true*/ process.cwd(), "data");
+const dataDir = () => process.env.POLIZA_DATA_DIR ?? raizRepo();
 const corpusDir = () => process.env.POLIZA_CORPUS_DIR ?? path.join(/*turbopackIgnore: true*/ process.cwd(), "public", "polizas");
-const eventsFile = () => path.join(dataDir(), "events.jsonl");
-const snapshotFile = (documentId: string, revision: string) => path.join(dataDir(), "revisions", documentId, `${revision}.json`);
 
-/** En Vercel el disco es de solo lectura: las revisiones y eventos se preparan y versionan antes del despliegue. */
-export const isReadOnly = () => Boolean(process.env.VERCEL) || process.env.POLIZA_READONLY === "1";
+/** Sin Blob, en Vercel el disco es de solo lectura: solo se sirven las revisiones versionadas. */
+export const isReadOnly = () => !process.env.BLOB_READ_WRITE_TOKEN && (Boolean(process.env.VERCEL) || process.env.POLIZA_READONLY === "1");
+
+function capas(): { base: Capa | null; trabajo: Capa | null } {
+  const disco = new Disco(dataDir());
+  if (process.env.BLOB_READ_WRITE_TOKEN) return { base: disco, trabajo: new Blob() };
+  if (isReadOnly()) return { base: disco, trabajo: null };
+  return { base: null, trabajo: disco };
+}
+
+async function leer(clave: string) {
+  const { base, trabajo } = capas();
+  return (await base?.leer(clave)) ?? (await trabajo?.leer(clave)) ?? null;
+}
+
+async function crear(clave: string, datos: Uint8Array | string) {
+  const { trabajo } = capas();
+  if (!trabajo) throw new ReadOnlyStoreError();
+  return trabajo.crear(clave, datos);
+}
 
 export class ReadOnlyStoreError extends Error {
   constructor() {
@@ -18,17 +139,21 @@ export class ReadOnlyStoreError extends Error {
   }
 }
 
-const missing = (e: unknown) => (e as NodeJS.ErrnoException).code === "ENOENT";
-
 /** Huella del contenido en forma canónica (orden de claves del esquema), sin el propio campo de huella. */
 export function contentHashOf(body: Omit<Snapshot, "contentHash">): string {
   const canonical = Snapshot.parse({ ...body, contentHash: "0".repeat(64) });
   return createHash("sha256").update(JSON.stringify(canonical, (key, value: unknown) => (key === "contentHash" ? undefined : value))).digest("hex");
 }
 
+/* Documentos */
+
 export async function listDocuments(): Promise<CorpusDocument[]> {
   const raw = await readFile(path.join(/*turbopackIgnore: true*/ process.cwd(), "corpus", "manifest.json"), "utf8");
-  return Manifest.parse(JSON.parse(raw)).documents;
+  const corpus = Manifest.parse(JSON.parse(raw)).documents;
+  const { base, trabajo } = capas();
+  const claves = new Set([...((await base?.listar("uploads/")) ?? []), ...((await trabajo?.listar("uploads/")) ?? [])].filter((c) => c.endsWith(".json")));
+  const cargas = (await Promise.all([...claves].map((c) => leer(c)))).flatMap((d) => (d ? [CorpusDocument.parse(JSON.parse(new TextDecoder().decode(d)))] : []));
+  return [...corpus, ...cargas.sort((a, b) => b.id.localeCompare(a.id))];
 }
 
 export async function getDocument(id: string): Promise<CorpusDocument | null> {
@@ -36,56 +161,48 @@ export async function getDocument(id: string): Promise<CorpusDocument | null> {
 }
 
 export async function readPdf(doc: CorpusDocument): Promise<Uint8Array> {
+  if (doc.origen === "carga") {
+    const datos = await leer(`uploads/${doc.id}.pdf`);
+    if (!datos) throw new Error("PDF cargado no encontrado");
+    return datos;
+  }
   return new Uint8Array(await readFile(path.join(corpusDir(), doc.file)));
 }
 
+/** Guarda un PDF cargado y su ficha. Idempotente por huella: el mismo archivo devuelve el mismo documento. */
+export async function saveUpload(doc: CorpusDocument, pdf: Uint8Array): Promise<void> {
+  await crear(`uploads/${doc.id}.pdf`, pdf);
+  await crear(`uploads/${doc.id}.json`, JSON.stringify(CorpusDocument.parse(doc), null, 2) + "\n");
+}
+
+/* Revisiones */
+
 export async function readSnapshot(documentId: string, revision: string): Promise<Snapshot | null> {
   if (!/^[a-z0-9-]+$/.test(documentId) || !/^r[0-9a-f]{10}$/.test(revision)) return null;
-  try {
-    const snapshot = Snapshot.parse(JSON.parse(await readFile(snapshotFile(documentId, revision), "utf8")));
-    // Pertenencia e integridad: un archivo movido o editado a mano no se sirve.
-    if (snapshot.documentId !== documentId || snapshot.revision !== revision) return null;
-    if (contentHashOf(snapshot) !== snapshot.contentHash) throw new Error(`Revisión alterada: ${documentId}/${revision}`);
-    return snapshot;
-  } catch (e) {
-    if (missing(e)) return null;
-    throw e;
-  }
+  const datos = await leer(`revisions/${documentId}/${revision}.json`);
+  if (!datos) return null;
+  const snapshot = Snapshot.parse(JSON.parse(new TextDecoder().decode(datos)));
+  // Pertenencia e integridad: un archivo movido o editado a mano no se sirve.
+  if (snapshot.documentId !== documentId || snapshot.revision !== revision) return null;
+  if (contentHashOf(snapshot) !== snapshot.contentHash) throw new Error(`Revisión alterada: ${documentId}/${revision}`);
+  return snapshot;
 }
 
-/**
- * Las revisiones son inmutables y se publican de forma atómica: se escribe un temporal y se enlaza.
- * Devuelve false si otra solicitud ya la había guardado.
- */
+/** Las revisiones son inmutables: crear falla en silencio (false) si otra solicitud ya la guardó. */
 export async function writeSnapshot(snapshot: Snapshot): Promise<boolean> {
-  if (isReadOnly()) throw new ReadOnlyStoreError();
-  const file = snapshotFile(snapshot.documentId, snapshot.revision);
-  const tmp = `${file}.${process.pid}.${Date.now()}.tmp`;
-  await mkdir(path.dirname(file), { recursive: true });
-  await writeFile(tmp, JSON.stringify(Snapshot.parse(snapshot), null, 2) + "\n");
-  try {
-    await link(tmp, file);
-    return true;
-  } catch (e) {
-    if ((e as NodeJS.ErrnoException).code === "EEXIST") return false;
-    throw e;
-  } finally {
-    await rm(tmp, { force: true });
-  }
+  return crear(`revisions/${snapshot.documentId}/${snapshot.revision}.json`, JSON.stringify(Snapshot.parse(snapshot), null, 2) + "\n");
 }
+
+/* Eventos */
 
 export async function readEvents(): Promise<ReviewEvent[]> {
-  try {
-    const raw = await readFile(eventsFile(), "utf8");
-    return raw.split("\n").filter(Boolean).map((line) => ReviewEvent.parse(JSON.parse(line)));
-  } catch (e) {
-    if (missing(e)) return [];
-    throw e;
-  }
+  const { base, trabajo } = capas();
+  const lineas = [...((await base?.leerEventos()) ?? []), ...((await trabajo?.leerEventos()) ?? [])];
+  return lineas.map((l) => ReviewEvent.parse(JSON.parse(l)));
 }
 
 export async function appendEvent(event: ReviewEvent): Promise<void> {
-  if (isReadOnly()) throw new ReadOnlyStoreError();
-  await mkdir(dataDir(), { recursive: true });
-  await appendFile(eventsFile(), JSON.stringify(ReviewEvent.parse(event)) + "\n");
+  const { trabajo } = capas();
+  if (!trabajo) throw new ReadOnlyStoreError();
+  await trabajo.agregarEvento(JSON.stringify(ReviewEvent.parse(event)));
 }

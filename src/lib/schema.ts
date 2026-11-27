@@ -14,7 +14,10 @@ export const CorpusDocument = z.object({
   file: z.string().regex(/^[a-z0-9-]+\.pdf$/),
   sha256,
   pageCount: z.number().int().positive(),
-  sourceUrl: z.url(),
+  /** Nulo en documentos cargados por el usuario. */
+  sourceUrl: z.url().nullable(),
+  /** corpus: muestra versionada con reglas propias. carga: PDF subido, leído con el modelo. */
+  origen: z.enum(["corpus", "carga"]).default("corpus"),
   sourceNote: z.string().min(1),
 });
 export type CorpusDocument = z.infer<typeof CorpusDocument>;
@@ -31,7 +34,8 @@ export const Evidence = z.object({
   id: z.string().regex(/^e[0-9a-f]{10}$/),
   page: z.number().int().positive(),
   printedLabel: z.string().nullable(),
-  blockIds: z.array(z.string().regex(/^p\d+-b\d+$/)).min(1),
+  /** b: PDF.js; o: OCR; t: tabla con estructura. */
+  blockIds: z.array(z.string().regex(/^p\d+-[bot]\d+$/)).min(1),
   quote: z.string().min(1),
 });
 export type Evidence = z.infer<typeof Evidence>;
@@ -49,6 +53,8 @@ export const Claim = z
     /** Cifra o plazo clave, para mostrar junto al título. Solo en hechos verificados. */
     // Opcional para que las revisiones anteriores a este campo conserven su huella.
     dato: z.string().min(1).max(32).nullable().optional(),
+    /** ia: propuesto por el modelo y aceptado por las reglas. verificador: discrepancia que detectaron las reglas. */
+    origen: z.enum(["ia", "verificador", "lector"]).optional(),
   })
   .refine((c) => c.status !== "conflict" || c.evidence.length >= 2, "Un conflicto conserva al menos dos fuentes")
   .refine((c) => c.status !== "verified" || c.evidence.length >= 1, "Un hecho verificado exige evidencia")
@@ -68,9 +74,27 @@ export const Snapshot = z
       parser: z.string(),
       rules: z.string(),
       template: z.string(),
-      model: z.null(),
+      model: z.string().nullable(),
     }),
     analysisKey: z.string().min(1),
+    /** Solo en documentos leídos con el modelo: consumo y propuestas que las reglas rechazaron. */
+    /** Cómo se leyó cada página: texto nativo, OCR o tabla con estructura. */
+    lectura: z
+      .array(z.object({ page: z.number().int().positive(), ruta: z.enum(["texto", "ocr", "tabla"]), proveedor: z.enum(["pdfjs", "llamaparse", "ninguno"]), ok: z.boolean(), motivo: z.string() }))
+      .optional(),
+    extraccion: z
+      .object({
+        modelo: z.string(),
+        prompt: z.string(),
+        tokensEntrada: z.number().int().nonnegative(),
+        tokensSalida: z.number().int().nonnegative(),
+        costoUsd: z.number().nonnegative(),
+        segundos: z.number().nonnegative(),
+        descartados: z.array(z.object({ etiqueta: z.string(), motivo: z.string() })),
+      })
+      .optional(),
+    /** Las tres respuestas de la primera pantalla. Nulo si la frase del modelo no pasó la verificación. */
+    resumen: z.object({ cubre: Claim.nullable(), "no-cubre": Claim.nullable(), "que-hacer": Claim.nullable() }).optional(),
     claims: z.array(Claim).min(1),
     /** Fallos de integridad detectados al generar. Si hay alguno, la revisión nace bloqueada. */
     blocking: z.array(z.string()),
@@ -98,6 +122,16 @@ export type Evaluation = z.infer<typeof Evaluation>;
 export const ReviewEvent = z.discriminatedUnion("type", [
   z.object({ type: z.literal("generated"), at: z.iso.datetime(), documentId: DocumentId, revision: RevisionId, actor: z.literal("sistema") }),
   z.object({ type: z.literal("evaluated"), at: z.iso.datetime(), documentId: DocumentId, revision: RevisionId, actor: z.literal("revisor-demo"), evaluation: Evaluation }),
+  z.object({
+    type: z.literal("sent"),
+    at: z.iso.datetime(),
+    documentId: DocumentId,
+    revision: RevisionId,
+    actor: z.literal("revisor-demo"),
+    canal: z.enum(["email", "whatsapp"]),
+    /** Solo el destino enmascarado: el dato completo nunca se guarda. */
+    destino: z.string().regex(/^[^@\s]{0,2}\*+@[^\s]+$|^\+51 9\*\* \*\*\* \d{3}$/),
+  }),
   z.object({ type: z.literal("withdrawn"), at: z.iso.datetime(), documentId: DocumentId, revision: RevisionId, actor: z.literal("revisor-demo"), reason: z.string().min(3).max(300) }),
 ]);
 export type ReviewEvent = z.infer<typeof ReviewEvent>;

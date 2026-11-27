@@ -8,8 +8,11 @@
     "node": ">=22.18"
   },
   "dependencies": {
+    "@vercel/blob": "^2.9.0",
     "next": "^16.4.6",
+    "openai": "^7.65.0",
     "pdfjs-dist": "^6.5.438",
+    "pdfkit": "^0.21.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.6.7"
@@ -18,6 +21,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.11",
+    "@types/pdfkit": "^0.17.7",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.15.0",
@@ -34,6 +38,9 @@
     "test:e2e": "playwright test",
     "generar": "node scripts/generar.ts",
     "check": "pnpm lint && pnpm typecheck && pnpm test:unit && pnpm build && pnpm test:e2e",
-    "evidencia": "rm -rf evidence/capturas evidence/tiempos.json evidence/citas.json && POLIZA_EVIDENCE=1 playwright test"
+    "evidencia": "rm -rf evidence/capturas evidence/tiempos.json evidence/citas.json && POLIZA_EVIDENCE=1 playwright test",
+    "verificar-modelo": "node --env-file=.env.local scripts/verificar-modelo.ts",
+    "grabar-respuestas": "node --env-file=.env.local scripts/respuestas-modelo.ts grabar",
+    "comparar-modelos": "node --env-file=.env.local scripts/comparar-modelos.ts"
   }
 }

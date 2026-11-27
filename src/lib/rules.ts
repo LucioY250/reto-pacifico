@@ -43,7 +43,7 @@ const VALIDATORS: [RegExp, RegExp][] = [
 ];
 
 /** Datos identificatorios que nunca deben salir del PDF hacia la guía. */
-const PII = [/[\w.+-]+@(?!grupopacifico)[\w-]+\.[\w.]+/i, /\bDNI\b/i, /\bIMEI\b/i, /Señor\(a\)/i, /P[óo]liza N[°º] ?\d/i, /NOMBRE NOMBRE/];
+export const PII = [/[\w.+-]+@(?!grupopacifico)[\w-]+\.[\w.]+/i, /\bDNI\b/i, /\bIMEI\b/i, /\b(Marca|Modelo):\s*\S/i, /Señor\(a\)/i, /P[óo]liza N[°º] ?\d/i, /NOMBRE NOMBRE/];
 
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
 
@@ -90,7 +90,7 @@ function locate(source: Source, pages: Page[]): Located | null {
   return { groups: { ...m.groups }, evidence: { page: page.page, printedLabel: page.printedLabel, blockIds, quote } };
 }
 
-const evidenceId = (revision: string, claimId: string, i: number) =>
+export const evidenceId = (revision: string, claimId: string, i: number) =>
   "e" + createHash("sha256").update(`${revision}|${claimId}|${i}`).digest("hex").slice(0, 10);
 
 /** Convierte una especificación y las páginas leídas en una afirmación con estado. No resuelve conflictos. */
