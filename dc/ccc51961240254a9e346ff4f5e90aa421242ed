@@ -1,0 +1,25 @@
+docs/PRD.md
+  s_e95a7f9b6be024::t_509906baf2237f 1-95
+docs/GUIA-VISUAL.md
+  s_e95a7f9b6be024::t_509906baf2237f 1-51
+docs/ADR.md
+  s_e95a7f9b6be024::t_509906baf2237f 1-188
+docs/PROMPT-IMPLEMENTACION.md
+  s_e95a7f9b6be024::t_509906baf2237f 1-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dcccc51961240254a9e346ff4f5e90aa421242ed",
+  "prompts": {},
+  "sessions": {
+    "s_e95a7f9b6be024": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5077db31-ba00-43dd-a596-bef4a0b4c842",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    }
+  }
+}
