@@ -8,64 +8,79 @@ Documentos de partida: [PRD](docs/PRD.md), [arquitectura y ADR](docs/ADR.md), [g
 
 | Entregable | Estado |
 | - | - |
-| Repositorio | https://github.com/LucioY250/reto-pacifico (privado; falta dar acceso al revisor) |
-| Lint, typecheck, unitarias, build, E2E | En verde en local y en GitHub Actions (ver [Evidencia](#evidencia)) |
-| Despliegue en Vercel (E01) | **Pendiente.** Ver [Pruebas pendientes](#pruebas-pendientes) |
-| Propuesta de hasta 10 láminas (E04) | Fuera de este repositorio; no se hizo aquí |
+| Recorrido del reto: elegir o adjuntar → generar con IA → leer la guía | Hecho y probado (E2E en móvil desde sesión limpia) |
+| Generación real con IA | Hecha: ver [Evidencia de generación real](#evidencia-de-generación-real) |
+| OCR por página (LlamaParse) | Implementado, **sin probar con el servicio**: falta `LLAMA_CLOUD_API_KEY` |
+| Despliegue en Vercel (E01) | **Pendiente** del inicio de sesión en la cuenta personal |
+| Repositorio | https://github.com/LucioY250/reto-pacifico (privado) |
+| Propuesta de hasta 10 láminas (E04) | Fuera de este repositorio |
 
 ## Cómo ejecutar
 
-Requiere Node.js 22.18 o superior y pnpm.
+Requiere Node.js 22.18 o superior y pnpm. Las claves van solo en el servidor, en `.env.local` (excluido de git) o en las variables de entorno del despliegue:
+
+| Variable | Para qué | Sin ella |
+| - | - | - |
+| `OPENAI_API_KEY` | Redactar la guía con IA | «Generar guía» explica que la IA no está configurada; nunca muestra una guía precargada |
+| `POLIZA_MODELO_IA` | Modelo a usar (por defecto `gpt-5.4-mini-2026-03-17`) | Usa el valor por defecto |
+| `LLAMA_CLOUD_API_KEY` | OCR en español y tablas con estructura (LlamaParse) | Las páginas escaneadas quedan como «no se pudo leer»; las tablas se leen con texto nativo y control de filas |
+| `POLIZA_OCR_TIER` | Nivel de LlamaParse para OCR (por defecto `cost_effective`) | Usa el valor por defecto |
+| `BLOB_READ_WRITE_TOKEN` | Guardar revisiones, eventos y PDF adjuntos en Vercel Blob privado | En Vercel solo se leen las revisiones versionadas |
 
 ```bash
 pnpm install
-pnpm dev                 # http://localhost:3000
-pnpm check               # lint + typecheck + unitarias + build + E2E
-pnpm exec playwright install chromium   # solo la primera vez, antes de los E2E
+pnpm dev                       # http://localhost:3000
+pnpm check                     # lint + typecheck + unitarias + build + E2E
+pnpm exec playwright install chromium   # la primera vez, antes de los E2E
 ```
-
-Otros comandos:
 
 | Comando | Qué hace |
 | - | - |
-| `pnpm generar` | Ejecuta el análisis de las tres muestras y guarda sus revisiones en `data/` |
-| `pnpm evidencia` | Corre los E2E y regenera capturas, tiempos e inventario de citas en `evidence/` |
-| `node scripts/paginas.ts celu-seguro 2 4` | Muestra el texto leído de esas páginas, para auditar a mano |
+| `pnpm verificar-modelo` | Comprueba que la clave tenga acceso al modelo configurado, sin generar nada |
+| `pnpm grabar-respuestas` | Llama al modelo real con las tres pólizas y los PDF sintéticos y graba sus respuestas para las pruebas |
+| `pnpm comparar-modelos gpt-6-luna gpt-5.4-mini-2026-03-17` | Compara modelos con las mismas reglas y escribe `evidence/comparacion-modelos.json` |
+| `pnpm generar` | Regenera la guía de referencia escrita con reglas (la usa el verificador, no es el resultado de «Generar guía») |
+| `node scripts/pdf-sinteticos.ts` | Regenera los PDF sintéticos de prueba (escaneado y mixto) |
 
-Rutas: `/` es gestión; `/guia/{documento}/{revision}` es la guía del asegurado; `/guia/{documento}` solo redirige a la revisión compartible vigente.
+Las pruebas E2E reproducen respuestas reales grabadas del modelo (`POLIZA_MODELO=fixture`): no gastan ni dependen de la red.
 
-## Interfaz
+## Recorrido y pantallas
 
-Cuatro pantallas:
-
-| Pantalla | Ruta | Quién la usa |
+| Pantalla | Ruta | Qué hace |
 | - | - | - |
-| Gestión | `/` | El equipo que prepara la guía: elige la póliza, genera, revisa alertas y evidencias, ve la vista previa, comparte y evalúa o retira |
-| Guía del asegurado | `/guia/{documento}/{revision}` | El cliente, desde el enlace de correo o WhatsApp, sin iniciar sesión |
-| Fuente | `/guia/{documento}/{revision}/fuente/{cita}` | Cualquiera que toque una cita: el texto exacto del PDF y su página |
-| Aviso | la misma URL de la guía | Lo que se ve si la revisión fue retirada o está bloqueada |
+| Inicio | `/` | Elegir una de las tres pólizas públicas o adjuntar un PDF de prueba, y pulsar «Generar guía» |
+| Guía | `/guia/{documento}/{revision}` | Primera pantalla: qué cubre, qué no cubre y qué hacer, en frases completas con su fuente. Debajo: lo que no se pudo confirmar y las listas completas |
+| Fuente | `/guia/{documento}/{revision}/fuente/{cita}` | La cita literal del PDF y su página, con enlace al original |
+| Gestión | `/gestion` | Para el equipo: alertas, evidencias, vista previa, envío simulado, evaluación y retiro |
+| Aviso | la URL de la guía | Si la revisión fue retirada o está bloqueada |
 
-Todo cabe en una pantalla, sin desplazarse. En la guía, cada bloque (qué cubre, qué no cubre, condiciones, qué hacer) es una sola lista con separadores finos y la cifra clave al lado del título («Hasta S/ 5,000», «3 días», «Por verificar»). En escritorio se ven los cuatro bloques a la vez; en móvil son pestañas. Si un bloque no cabe, se muestran primero los datos pendientes y críticos y el resto queda en «Ver N más». Tocar una fila abre el detalle en una hoja inferior con sus citas.
+La guía está pensada para leerse en una página: tres respuestas arriba, frases de 30 palabras como máximo y pocos puntos por sección. El detalle secundario queda plegado y opcional.
 
-La línea visual sigue el portal de Pacífico: logotipo oficial (el SVG del encabezado de pacifico.com.pe), fondo blanco, títulos en cian, botón principal magenta en cápsula y tipografía Roboto. No se usa la fuente Foco.
-
-**Uso de la marca.** El logotipo de Pacífico se incluyó a pedido del usuario para presentar el prototipo en el reto. Los [términos de Pacífico](https://www.pacifico.com.pe/transparencia/terminos/) restringen el uso de sus signos distintivos sin autorización escrita, y la [guía visual](docs/GUIA-VISUAL.md) lo desaconsejaba. Antes de publicar el despliegue fuera del reto conviene confirmar esa autorización o volver a la marca propia.
+La línea visual sigue el portal de Pacífico: logotipo oficial, fondo blanco, títulos en cian, botón magenta en cápsula y Roboto. **Uso de la marca:** el logotipo se incluyó a pedido del usuario; los [términos de Pacífico](https://www.pacifico.com.pe/transparencia/terminos/) restringen el uso de sus signos distintivos sin autorización escrita. Conviene confirmarla antes de publicar fuera del reto.
 
 ## Cómo funciona
 
-1. **Catálogo cerrado.** `corpus/manifest.json` fija los tres PDF con URL, SHA-256 y número de páginas. La API solo acepta un ID del catálogo, nunca un archivo ni una URL.
-2. **Lectura.** PDF.js extrae texto nativo por página física, con posición. Se detectan dos columnas por su medianil y las filas de tabla por su franja vertical. No hay OCR: los tres PDF traen texto.
-3. **Reglas.** `src/lib/specs/` declara, por documento, el inventario de hechos esperados y dónde debe estar cada uno (página, sección y fila). El motor (`src/lib/rules.ts`) localiza el texto, toma los valores del PDF y decide el estado:
-   - **verificado**: el texto está donde se espera y los valores son coherentes;
-   - **falta**: el documento trae el campo sin completar (`XXX`, `[MTOCUOTA]`, en blanco);
-   - **conflicto**: dos fuentes del mismo documento no coinciden. Se muestran todas y no se elige ninguna.
-4. **Bloqueo.** Si un hecho esperado no se localiza, un valor no tiene el formato esperado o una cita contiene datos identificatorios, la revisión nace bloqueada y no se puede compartir.
-5. **Revisión inmutable.** El resultado se guarda como JSON en `data/revisions/`. El identificador de revisión sale de la huella del PDF más las versiones de esquema, lector, reglas y plantilla: mismo PDF y mismas versiones dan la misma revisión. Abrir una guía solo lee ese JSON.
-6. **Estados de una revisión.** `demo` (compartible), `blocked` (fallo de integridad o evaluación crítica) y `withdrawn` (retirada). Una revisión bloqueada o retirada muestra un aviso con acceso al PDF original; no se reemplaza por otra en silencio.
+1. **Entrada.** Una de las tres pólizas del catálogo (`corpus/manifest.json`, con URL, SHA-256 y páginas) o un PDF adjuntado. Los adjuntos se validan en el servidor (firma `%PDF-`, hasta 4 MB y 20 páginas, 5 por hora por IP, confirmación de que es público o sintético), se guardan en privado y no se listan.
+2. **Lectura por página** (`src/lib/lectura.ts`). Cada página se clasifica:
+   - **texto**: la capa de texto es utilizable; se lee con PDF.js, con su posición.
+   - **ocr**: no hay capa de texto o es ilegible; se envía a LlamaParse con OCR en español.
+   - **tabla**: hay montos separados de su descripción; se envía a LlamaParse con estructura de tabla, y cada fila queda como un bloque con cobertura, monto y moneda juntos.
 
-No hay modelo de IA en tiempo de ejecución. Por tanto no hay tokens, costo de inferencia ni secretos que configurar.
+   Solo las páginas que lo necesitan van al proveedor, con su numeración original. Todo termina en bloques con página e ID estable.
+3. **Redacción con IA** (`src/lib/modelo.ts`). El modelo recibe los bloques y devuelve, con salida estructurada, tres frases de resumen y los hechos por sección, cada uno con sus citas. Se le pide español claro, decir desde qué hecho corre cada plazo, distinguir un ejemplo de una promesa de pago y no copiar datos personales. El texto del PDF se trata como datos, no como instrucciones.
+4. **Verificación.** Una afirmación se acepta solo si:
+   - su cita está literal en la página;
+   - cada cifra del texto aparece en la cita;
+   - un monto citado está a la altura de su fila;
+   - no contiene datos personales.
 
-**Esto es extracción preparada para tres documentos.** Los valores (montos, plazos, fechas) se leen del PDF en cada generación, pero la ubicación de cada hecho y la redacción de la guía están curadas a mano por documento. No analiza PDF arbitrarios.
+   Lo demás se descarta con su motivo. Un dato **crítico** descartado no desaparece: queda como «no se pudo confirmar».
+5. **Cotejo con la referencia.** En las tres pólizas del catálogo, una guía escrita con reglas (`src/lib/specs/`) actúa de verificador:
+   - descarta lo que afirma un valor en disputa o cita el mismo fragmento que una discrepancia conocida;
+   - añade como pendiente la discrepancia que el modelo no señaló.
+6. **Revisión inmutable.** La clave de análisis es la huella del PDF más las versiones de lector, OCR, modelo, prompt y verificador. Si ya existe, se reutiliza y la guía dice «generada previamente», sin volver a llamar al modelo. Si falta la clave o falla el modelo, se muestra el error; nunca una guía precargada.
+
+Toda guía generada se presenta como **«Borrador generado con IA · no validado»**. La validación es de Legal y Cumplimiento.
 
 ## Fuentes
 
@@ -123,39 +138,57 @@ El PRD esperaba dos alertas (R05). Las dos están; las demás son adicionales y 
 | Meta de 99 % de exactitud | Exige un corpus independiente y representativo | No se declara con tres PDF |
 | Lector de pantalla y zoom | Solo se automatizó axe, foco y desbordamiento | Revisión manual con VoiceOver o TalkBack |
 
-## Evidencia
+## Evidencia de generación real
 
-Todo se ejecutó en local sobre `next start`, con Chromium sin interfaz a 360 × 740 px y el almacén vacío al empezar.
+Corridas reales con `OPENAI_API_KEY` el 27/11/2026, sobre las tres pólizas, texto nativo, sin OCR (no hay clave de LlamaParse):
+
+| Póliza | Modelo | Tokens entrada / salida | Costo | Tiempo | Aceptadas por el verificador |
+| - | - | - | - | - | - |
+| Celu Seguro (17 pág.) | gpt-5.4-mini-2026-03-17 | 17 580 / 3 968 | USD 0,031 | 18,9 s | 23 de 28 |
+| Protección de Tarjetas Plus (8 pág.) | gpt-5.4-mini-2026-03-17 | 13 039 / 3 802 | USD 0,027 | 17,7 s | 18 de 21 |
+| Efectivo Protegido (10 pág.) | gpt-5.4-mini-2026-03-17 | 8 465 / 3 671 | USD 0,023 | 17,4 s | 18 de 20 |
+| PDF sintético mixto (2 pág., 1 escaneada) | gpt-5.4-mini-2026-03-17 | 1 353 / 1 681 | USD 0,009 | 8,7 s | — (la página escaneada queda «sin leer») |
+| PDF sintético escaneado | no se llama al modelo | — | USD 0 | — | Ninguna página legible |
+
+Desde la interfaz, en móvil, Celu Seguro tardó 15,8 s hasta ver la guía (USD 0,028). Al volver a generarla, se reutilizó sin llamar al modelo.
+
+**Comparación de modelos** (`evidence/comparacion-modelos.json`): datos críticos de la referencia que la guía respalda con el mismo fragmento del PDF.
+
+| Modelo | Celu | Tarjetas | Efectivo | Costo por guía | Tiempo |
+| - | - | - | - | - | - |
+| gpt-6-luna | 9/11 | 14/20 | 4/7 | USD 0,003–0,004 | 22–30 s |
+| gpt-5.4-mini-2026-03-17 | 10/11 | 14/20 | 7/7 | USD 0,022–0,030 | 15–18 s |
+
+Luna es siete veces más barato pero omite más datos críticos, así que gpt-5.4-mini queda por defecto. **Las respuestas varían entre corridas:** en una corrida en vivo de Celu Seguro el verificador aceptó 11 de 19. Por eso los críticos descartados se muestran como pendientes, no se ocultan.
+
+**Lo que el verificador detectó en respuestas reales del modelo:**
+- fechas de vigencia afirmadas como ciertas cuando no coinciden entre páginas;
+- la carencia contada desde un solo momento, cuando el documento da dos;
+- un plazo de cancelación elegido entre dos que discrepan;
+- la marca y el modelo del celular asegurado copiados en una frase.
+
+Ninguno llegó a la guía.
+
+## Pruebas automáticas
 
 | Comprobación | Resultado |
 | - | - |
-| `pnpm lint` | Sin errores |
-| `pnpm typecheck` | Sin errores |
-| `pnpm test:unit` | 26 de 26 |
-| `pnpm build` | Correcto, sin avisos |
-| `pnpm test:e2e` | 12 de 12 |
-| `fe-verify` (4 rutas, móvil y escritorio) | PASS |
-| Detector de diseño de Impeccable | Sin hallazgos |
+| `pnpm lint`, `pnpm typecheck`, `pnpm build` | Sin errores |
+| `pnpm test:unit` | 39 de 39 (reglas, verificador de propuestas del modelo, cotejo, clave ausente) |
+| `pnpm test:e2e` | 14 de 14, dos corridas seguidas |
 
-| Requisito | Qué se comprobó | Dónde |
-| - | - | - |
-| R01 | 3 de 3 muestras: elegir, generar, revisar y abrir la URL directa desde otra sesión sin estado; recargar conserva la revisión | `tests/e2e/01-recorrido.spec.ts`, `evidence/capturas/*-gestion.png` y `*-guia.png` |
-| R02 | Los cuatro bloques con contenido, «Qué hacer» mueve el foco al bloque, detalle y PDF a un toque. Ninguna pantalla exige desplazarse a 360 × 740, 320 × 640 ni 1440 × 900: la prueba mide la página y cada panel | Mismo archivo |
-| R03 | 98 afirmaciones (31 + 41 + 26) coinciden en estado, páginas y datos con la matriz esperada. La revisión independiente encontró 2 errores críticos y 3 omisiones en la primera versión; están corregidos (ver [Revisión independiente](#revisión-independiente)) | [`evidence/matriz-esperado-observado.md`](evidence/matriz-esperado-observado.md) |
-| R04 | Todas las afirmaciones tienen cita; cada enlace abre su fuente con la cita literal y el número de página; cada cita existe como fragmento en esa página física del PDF | `evidence/citas.json`, `tests/unit/pipeline.test.ts` |
-| R05 | Conflicto de vigencia en Celu, faltantes en Efectivo y límites por fila en Tarjetas | `evidence/capturas/celu-seguro-fuente.png` y la matriz |
-| R06 | 2 vistas previas por muestra con el mismo enlace exacto; 6 aperturas correctas; sin campos de contacto ni solicitudes a terceros | `evidence/capturas/*-canales.png` |
-| R07 | Tiempo medido en las 3 muestras y error recuperable al alterar el PDF en disco | `evidence/tiempos.json`, `evidence/capturas/error-recuperable.png` |
-
-Tiempos medidos (una corrida, no son una línea base):
-
-| Muestra | Hasta ver la guía | Servidor |
-| - | - | - |
-| Celu Seguro (17 pág.) | 0,35 s | 224 ms, de los cuales 207 ms son lectura del PDF |
-| Protección de Tarjetas Plus (8 pág.) | 0,25 s | 82 ms |
-| Efectivo Protegido (10 pág.) | 0,25 s | 79 ms |
-
-Pruebas negativas E2E: revisión bloqueada por una evaluación crítica (desde gestión, desde el enlace directo, tras recargar y desde la ruta estable), revisión retirada, cita de otra revisión o de otro documento, IDs fuera del catálogo, y ausencia de datos identificatorios y secretos en interfaz, API y artefactos.
+E2E del recorrido, en móvil y desde sesión limpia:
+- elegir cada póliza y generar;
+- comprobar que las tres respuestas caben en la primera pantalla, sin clics;
+- ver los pendientes con su fuente;
+- abrir la fuente de un monto o plazo y comprobar que la cita contiene la cifra;
+- reutilizar la guía desde otra sesión;
+- adjuntar el PDF mixto: la página 2 queda «sin leer» y ninguna cita apunta a ella;
+- adjuntar el PDF escaneado: ninguna respuesta sin respaldo;
+- validación de adjuntos en el servidor;
+- revisión bloqueada y retirada;
+- citas de otra revisión;
+- ausencia de datos personales y secretos.
 
 ## Defensas añadidas
 
@@ -179,30 +212,25 @@ Pruebas negativas E2E: revisión bloqueada por una evaluación crítica (desde g
 
 ## Límites
 
-- **Solo tres documentos, con extracción curada.** Un PDF nuevo requiere escribir su especificación.
-- **Sin base de datos.** Revisiones y eventos son archivos JSON. En Vercel el disco es de solo lectura: allí se puede generar y leer las revisiones versionadas, pero no evaluar ni retirar.
-- **Sin modelo de IA, OCR ni analizador de tablas externo.** No se comparó ningún proveedor del benchmark del ADR.
-- **Sin autenticación ni aprobaciones.** La evaluación registra lo que observó quien revisa; no es una aprobación de Legal ni de Cumplimiento.
-- **Sin envíos.** Correo y WhatsApp son vistas previas.
-- **Solo Chromium** en las pruebas automáticas, y sin tema oscuro.
-- **El estado bloqueada o retirada vive en `data/events.jsonl`.** Si ese archivo se pierde o se despliega sin actualizar, la revisión vuelve a verse como válida. Con base de datos sería una columna de la revisión.
-- **«Verificado» significa que la cita está donde se espera, no que la paráfrasis sea fiel.** La redacción es manual; los errores que encontró la revisión independiente estaban ahí, no en la extracción.
-- **La detección de datos identificatorios es por patrones** (correo, DNI, IMEI, número de póliza). No reconoce nombres propios; lo cubre una lista en el E2E.
-- **Una revisión bloqueada no se desbloquea.** Hay que cambiar reglas o plantilla, lo que crea otra revisión.
-- **No hay PDF descargable de la guía** (el encargo lo marca como opcional).
+- **OCR y tablas con LlamaParse no se probaron con el servicio real**: falta `LLAMA_CLOUD_API_KEY`. El adaptador sigue la API v2 documentada. Sin clave, las páginas escaneadas quedan «sin leer» y las tablas usan texto nativo con control de filas.
+- **El modelo no es determinista.** La misma póliza puede dar más o menos afirmaciones aceptadas entre corridas. La revisión guardada fija el resultado que ve el asegurado.
+- **«Verificado» significa que la cita y sus cifras están literales en la página**, no que la paráfrasis sea fiel. Una frase puede elegir un lado de una contradicción expresada solo con palabras. El verificador cubre las discrepancias conocidas del catálogo, no las de un PDF nuevo.
+- **Datos personales por patrones** (correo, DNI, IMEI, marca y modelo, número de póliza). No reconoce nombres propios.
+- **Límite de adjuntos en memoria** por instancia (5 por hora por IP). Los adjuntos no caducan solos.
+- **Sin autenticación en gestión** y sin aprobaciones institucionales.
+- **Solo Chromium** en las pruebas automáticas.
 
 ## Pruebas pendientes
 
-1. **Despliegue en Vercel.** La sesión de Vercel de la VM pertenece a la cuenta `taoboy`, con los equipos Yalo, Proper y The AI Office. No se desplegó porque no está claro que alguno sea el espacio personal donde debe vivir este prototipo. Falta decidir el destino y repetir R01 sobre la URL pública.
-2. **Acceso del revisor al repositorio** (E02): hoy es privado.
-3. **Comparar el PDF de Tarjetas con el de viabcp.com** y confirmar la URL de Celu Seguro.
-4. **Segunda revisión humana de la matriz esperada.**
-5. **Salto a página del PDF en móviles reales**, lector de pantalla y zoom.
+1. **Despliegue en Vercel** en la cuenta personal, con Blob privado y las claves como secretos, y el recorrido E2E sobre la URL pública.
+2. **OCR real**: probar con el PDF escaneado que entregará el usuario y con `LLAMA_CLOUD_API_KEY`, cotejando una cobertura, una exclusión y un plazo contra la imagen de la página.
+3. **Revisión humana** de las guías generadas y de la matriz de referencia.
+4. Salto a página del PDF en móviles reales, lector de pantalla y zoom.
 
 ## Uso de IA
 
-- **En el producto:** ninguno. La guía sale de reglas deterministas sobre el texto del PDF.
-- **En la construcción:** el código, las especificaciones de hechos, la matriz esperada, las pruebas y este README se escribieron con Claude Code (modelo Claude Fable 5.2), a partir del PRD, el ADR y la lectura de los tres PDF. Una segunda instancia del mismo modelo, sin acceso a la conversación, auditó la fidelidad de las guías contra los PDF y el código; sus hallazgos están en [Revisión independiente](#revisión-independiente). La matriz esperada y las especificaciones tienen el mismo autor: por eso falta una revisión humana.
+- **En el producto:** OpenAI `gpt-5.4-mini-2026-03-17` (configurable) redacta la guía a partir del texto del PDF. Las reglas del servidor deciden qué se acepta. Sin clave, no se genera nada.
+- **En la construcción:** código, reglas, pruebas y este README se escribieron con Claude Code (Claude Fable 5.2 y Claude Opus 5.5). Una instancia separada auditó la fidelidad de la guía de referencia contra los PDF.
 
 ## Revisión independiente
 
