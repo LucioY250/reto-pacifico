@@ -41,7 +41,7 @@ Una póliza en PDF se convierte en una guía de una página para el celular: **q
 | Citas que abren su página | 100 % en la verificación final |
 | Subir 3 PDF en un lote | dos guías listas a los 34 s, las tres a los 60 s |
 | Juez Jev en el examen de 41 frases | 6 de 8 problemas atendidos, 0 frases correctas bajadas |
-| Pruebas | 48 unitarias · 15 E2E · chequeo de producción cada 6 h |
+| Pruebas | 50 unitarias · 15 E2E · chequeo de producción cada 6 h |
 
 ## Ejecutar
 
