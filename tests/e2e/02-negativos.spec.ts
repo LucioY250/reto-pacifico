@@ -1,12 +1,19 @@
 import { expect, test, type Browser } from "@playwright/test";
+import { createHash } from "node:crypto";
 import { appendFile, copyFile, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { capture, claimId, fitsViewport, generate, openRow, revisionOf, tab, type ApiRevision } from "./helpers";
 
 const mobile = (browser: Browser) => browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
 const NO_GUIDE = ["Qué cubre", "Qué no cubre", "Ejemplo de una póliza pública"];
-// Datos identificatorios que los PDF traen y que la guía nunca debe copiar.
-const PII = ["Lengua", "Torrese", "Bedoya", "PRUEBA@GMAIL", "123456789123456", "NOMBRE NOMBRE", "12345678", "IPHONE", "[NUMDOCIDEN]", "1000001429"];
+// Datos identificatorios del PDF original de Celu (nombre, DNI, IMEI, equipo, póliza), guardados como huella para no repetirlos aquí.
+const PII = new Set(["9e005e25151f221b","f2c5c2522d48979a","fbe815df8cb4a1df","8235c034a4de9f2d","2a092838c6d1267f","ef797c8118f02dfb","893405996539f2c0","f165f1c8d02f3d00","c46f77dc141bcdfa"]);
+const EMAIL = /[\w.+-]+@(?!grupopacifico)[\w-]+\.[\w.]+/i;
+const huella = (s: string) => createHash("sha256").update(s.toUpperCase()).digest("hex").slice(0, 16);
+function datoPersonal(texto: string) {
+  const palabras = texto.match(/[\p{L}\d]+/gu) ?? [];
+  return palabras.flatMap((p, i) => [p, `${p} ${palabras[i + 1] ?? ""}`]).find((p) => PII.has(huella(p))) ? "dato del PDF original" : EMAIL.exec(texto)?.[0] && "correo";
+}
 // Formatos reales de claves (OpenAI, LlamaParse, Vercel, Blob) y cabeceras con token: lo que nunca debe filtrarse.
 const SECRET = /(sk-(proj-)?[A-Za-z0-9_-]{20,}|llx-[A-Za-z0-9]{20,}|vcp_[A-Za-z0-9]{20,}|vercel_blob_rw_[A-Za-z0-9_]{10,}|Bearer [A-Za-z0-9._-]{20,})/;
 
@@ -204,7 +211,7 @@ test("ni la interfaz ni los artefactos exponen datos identificatorios o secretos
   }
   expect(Object.keys(texts).length).toBeGreaterThan(100);
   for (const [where, text] of Object.entries(texts)) {
-    for (const pii of PII) expect(text.includes(pii), `${where} contiene «${pii}»`).toBe(false);
+    expect(datoPersonal(text), `${where} contiene un dato personal`).toBeFalsy();
     expect(SECRET.test(text), `${where} contiene un posible secreto`).toBe(false);
   }
 });
