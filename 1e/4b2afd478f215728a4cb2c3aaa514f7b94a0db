@@ -1,0 +1,21 @@
+README.md
+  s_e95a7f9b6be024::t_1adbdc554ae0fd 14,28-29,45,183,187-188,190-192,209-210,263-267,274-275
+  s_e95a7f9b6be024::t_a104ef04a9a545 185,189,194-204,206,218,268,278-281
+  s_e95a7f9b6be024::t_4be69221f907e3 193
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1e4b2afd478f215728a4cb2c3aaa514f7b94a0db",
+  "prompts": {},
+  "sessions": {
+    "s_e95a7f9b6be024": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5077db31-ba00-43dd-a596-bef4a0b4c842",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    }
+  }
+}
