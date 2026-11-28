@@ -85,12 +85,10 @@ for (const doc of CATALOGO) {
     if (doc.id === "efectivo-protegido") await expect(page.locator('[data-status="verified"]', { hasText: "00:00" })).toHaveCount(0);
     await record("citas.json", doc.id, { enlacesProbados: await todasLasCitasAbren(page) });
 
-    // Lo que no se pudo confirmar se ve con su fuente, sin abrir nada.
-    const pendientes = page.locator("#pendientes");
-    await expect(pendientes).toBeVisible();
-    await pendientes.locator("summary").click();
-    await expect(pendientes).toContainText(doc.pendiente);
-    await expect(pendientes.locator('a[href*="/fuente/"]').first()).toBeVisible();
+    // Lo que no se pudo confirmar no se muestra al asegurado (sería fricción), pero queda registrado para el equipo.
+    await expect(page.locator("#pendientes")).toHaveCount(0);
+    const revision = (await (await page.request.get(`/api/revisions/${doc.id}${guia.slice(guia.lastIndexOf("/"))}`)).json()) as { snapshot: { claims: { status: string; label: string; text: string }[] } };
+    expect(revision.snapshot.claims.filter((c) => c.status !== "verified").map((c) => `${c.label} ${c.text}`).join(" ")).toMatch(doc.pendiente);
 
     // La fuente de un monto o plazo abre la cita literal en su página.
     const frase = page.locator(".frase:visible, .paso[data-status='verified']", { hasText: /S\/ ?\d|\d+ (días|horas)/ }).first();
@@ -172,7 +170,7 @@ test("PDF mixto subido: la página escaneada sin OCR queda señalada y no se inv
   await subirLote(page, "tests/fixtures/pdf/mixto.pdf");
   await page.locator('[data-trabajo="0"]').getByRole("link", { name: "Abrir guía" }).click();
   await expect(page.locator("[data-lectura]")).toContainText("No se pudo leer: página 2");
-  await expect(page.locator("#pendientes")).toContainText("Página 2 sin leer");
+  await expect(page.locator("#pendientes")).toHaveCount(0);
   await expect(page.locator(".frase a", { hasText: /p\. 2$/ })).toHaveCount(0);
   await expect(page.locator('.frase a[href*="/fuente/"]').first()).toHaveText(/p\. 1$/);
   await tresRespuestasALaVista(page);

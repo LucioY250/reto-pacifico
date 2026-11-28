@@ -422,6 +422,20 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
                             <li data-revisar="completadas">{completadas.length} frases con una condición copiada del PDF: {completadas.map((c) => c.label).join(", ") || "ninguna"}.</li>
                             <li data-revisar="pendientes">{pendientes.length} datos sin confirmar: Legal decide qué dice el contrato y corrige el documento en su origen.</li>
                           </ul>
+                          {pendientes.length > 0 && (
+                            <ul className="nota" style={{ margin: 0, paddingLeft: "1.25rem", display: "grid", gap: "0.25rem" }} data-doble-chequeo>
+                              {pendientes.map((c) => (
+                                <li key={c.id}>
+                                  <strong>{c.label}</strong> · {c.reason ?? c.text}{" "}
+                                  {c.evidence.map((e) => (
+                                    <a key={e.id} href={`/guia/${result.snapshot.documentId}/${result.snapshot.revision}/fuente/${e.id}`}>
+                                      p. {e.page}{" "}
+                                    </a>
+                                  ))}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
                           {result.snapshot.ficha && (
                             <div data-ficha={result.snapshot.ficha.tipo}>
                               <p>

@@ -225,6 +225,9 @@ test("aprobación: la guía pasa de borrador a validada solo con Legal y Cumplim
   await tab(page, /^Revisión/).click();
   await tab(page, /^Aprobar/).click();
   await expect(page.locator('[data-revisar="pendientes"]')).toContainText("datos sin confirmar");
+  // Lo no confirmado es el doble chequeo del equipo: cada dato con su motivo y su cita.
+  await expect(page.locator("[data-doble-chequeo] li").first()).toBeVisible();
+  await expect(page.locator('[data-doble-chequeo] a[href*="/fuente/"]').first()).toBeVisible();
   // La ficha estándar es para el equipo: cada pregunta respondida o marcada, nunca omitida en silencio.
   expect(await page.locator("[data-ficha] li").count()).toBeGreaterThanOrEqual(8);
   for (const estado of await page.locator("[data-ficha] li").evaluateAll((ls) => ls.map((l) => l.getAttribute("data-estado")))) expect(["respondida", "pendiente", "sin-respuesta"]).toContain(estado);

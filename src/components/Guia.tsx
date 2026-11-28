@@ -82,9 +82,6 @@ function Desplegable({ id, titulo, icono, tono, cuenta, abierto, datos, children
   );
 }
 
-/** Solo la primera oración: el detalle completo está en la cita. */
-const primeraFrase = (t: string) => t.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? t;
-
 const rangos = (ns: number[]) => ns.map((n) => `${n}`).join(", ");
 
 function Leida({ lectura }: { lectura: NonNullable<Snapshot["lectura"]> }) {
@@ -146,8 +143,6 @@ function Paso({ c, n, base, fuente }: { c: Claim; n: number; base: string; fuent
 /** Guía del asegurado: primero qué hacer ahora; luego qué cubre y qué no; lo pendiente, a la vista; los detalles y el modelo, abajo. */
 export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snapshot, generadaEl, aprobada, aviso }: Props) {
   const claims = snapshot.claims;
-  // Un paso sin confirmar y sin cita no ayuda a actuar: va con los demás datos sin confirmar, no arriba.
-  const pendientes = claims.filter((c) => c.status !== "verified" && (c.section !== "que-hacer" || c.evidence.length === 0));
   const verificados = (s: Section) => claims.filter((c) => c.section === s && c.status === "verified");
   // Orden por urgencia del plazo verificado: «de inmediato», luego horas, luego días; sin plazo, al final y en el orden del documento.
   const urgencia = (c: Claim) => {
@@ -224,20 +219,6 @@ export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snap
             );
           })}
 
-          {pendientes.length > 0 && (
-            <Desplegable id="pendientes" titulo="Datos sin confirmar" icono="pendiente" tono="pendiente" cuenta={pendientes.length}>
-              <ul className="frases">
-                {pendientes.map((c) => (
-                  <li key={c.id} className="frase" data-claim={c.id} data-status={c.status}>
-                    <p>
-                      <strong>{c.label}.</strong> {primeraFrase(c.text)} <Fuentes c={c} base={base} fuente={fuente} />
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </Desplegable>
-          )}
-
           <Desplegable id="detalle" titulo="Más detalle">
               {otrosPasos.length > 0 && (
                 <section className="bloque">
@@ -278,7 +259,7 @@ export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snap
           ) : (
             <p className="nota">El PDF subido no se publica: cada cita muestra su texto y su página.</p>
           )}
-          <p className="nota">Guía orientativa: no determina si tu caso está cubierto ni es una comunicación de {insurer}. Ante cualquier diferencia, prevalece la póliza.</p>
+          <p className="nota">Guía orientativa: no determina si tu caso está cubierto ni es una comunicación de {insurer}. Si algo no aparece aquí, revisa la póliza o consulta con {insurer}. Ante cualquier diferencia, prevalece la póliza.</p>
         </footer>
       </main>
     </div>
