@@ -10,8 +10,8 @@ Documentos de partida: [PRD](docs/PRD.md), [arquitectura y ADR](docs/ADR.md), [g
 | - | - |
 | Recorrido del reto: elegir o adjuntar → generar con IA → leer la guía | Hecho y probado (E2E en móvil desde sesión limpia) |
 | Generación real con IA | Hecha: ver [Evidencia de generación real](#evidencia-de-generación-real) |
-| OCR por página (LlamaParse) | Implementado, **sin probar con el servicio**: falta `LLAMA_CLOUD_API_KEY` |
-| Despliegue en Vercel (E01) | **Pendiente** del inicio de sesión en la cuenta personal |
+| OCR por página (LlamaParse) | Hecho y probado con el servicio real (ver `evidence/lectura-real.md`) |
+| Despliegue en Vercel (E01) | **https://poliza-clara-seven.vercel.app**: abre sin cuenta; Blob privado y claves como secretos del servidor |
 | Repositorio | https://github.com/LucioY250/reto-pacifico (privado) |
 | Propuesta de hasta 10 láminas (E04) | Fuera de este repositorio |
 
@@ -169,6 +169,23 @@ Luna es siete veces más barato pero omite más datos críticos, así que gpt-5.
 
 Ninguno llegó a la guía.
 
+## Recorrido en producción
+
+El 28/11/2026, sobre https://poliza-clara-seven.vercel.app, en Chromium a 360 × 740 px y desde una sesión limpia sin cuenta:
+
+| Póliza | Lectura | Hasta ver la guía | Costo del modelo | Aceptadas / pendientes / descartadas | Otra sesión |
+| - | - | - | - | - | - |
+| Celu Seguro | p. 2 como tabla (LlamaParse), resto texto nativo | 25,9 s | USD 0,032 | 20 / 5 / 6 | 1,8 s, misma revisión, sin llamar al modelo |
+| Protección de Tarjetas Plus | p. 1 como tabla (LlamaParse), resto texto nativo | 22,0 s | USD 0,029 | 20 / 6 / 4 | 1,4 s, misma revisión |
+| Efectivo Protegido | Texto nativo, sin OCR | 22,8 s | USD 0,027 | 21 / 9 / 1 | 1,3 s, misma revisión |
+| PDF sintético escaneado (adjuntado) | p. 1 y 2 con OCR (LlamaParse) | 9,7 s | — | 9 / 0 / 0 | — |
+
+Resultados:
+- **Primera pantalla:** en las tres pólizas, las tres respuestas caben sin desplazarse.
+- **Fuentes:** la de un monto o plazo abre su cita literal, por ejemplo «PRIMA COMERCIAL + IGV | S/ 38.90».
+- **PDF adjunto:** se sirve con `private, no-store` y `noindex`, y el catálogo público no lo lista.
+- **Secretos:** no aparecen en el HTML servido.
+
 ## Pruebas automáticas
 
 | Comprobación | Resultado |
@@ -222,8 +239,8 @@ E2E del recorrido, en móvil y desde sesión limpia:
 
 ## Pruebas pendientes
 
-1. **Despliegue en Vercel** en la cuenta personal, con Blob privado y las claves como secretos, y el recorrido E2E sobre la URL pública.
-2. **OCR real**: probar con el PDF escaneado que entregará el usuario y con `LLAMA_CLOUD_API_KEY`, cotejando una cobertura, una exclusión y un plazo contra la imagen de la página.
+1. **OCR con un escaneo real**: hasta ahora se probó con un PDF sintético escaneado; falta el PDF que entregará el usuario.
+2. **Rotar las claves** de OpenAI, LlamaParse y Vercel tras la demo: quedaron escritas en la conversación de desarrollo.
 3. **Revisión humana** de las guías generadas y de la matriz de referencia.
 4. Salto a página del PDF en móviles reales, lector de pantalla y zoom.
 
