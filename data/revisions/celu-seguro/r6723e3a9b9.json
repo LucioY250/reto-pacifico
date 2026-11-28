@@ -1,0 +1,939 @@
+{
+  "schemaVersion": "1",
+  "documentId": "celu-seguro",
+  "revision": "r6723e3a9b9",
+  "pdfSha256": "f613e8690e8c41a578f0aa2099b1c04871465f6372abb315b3630c816585c14e",
+  "pageCount": 17,
+  "versions": {
+    "schema": "1",
+    "parser": "pdfjs-6.5.438+bloques-1",
+    "rules": "3",
+    "template": "3",
+    "model": "gpt-5.4-mini-2026-03-17"
+  },
+  "analysisKey": "f613e8690e8c41a578f0aa2099b1c04871465f6372abb315b3630c816585c14e|esquema=1|lector=pdfjs-6.5.438+bloques-1|reglas=3|plantilla=3|ocr=llamaparse-v2-cost_effective|modelo=gpt-5.4-mini-2026-03-17|prompt=8|verificador=9",
+  "lectura": [
+    {
+      "page": 1,
+      "ruta": "texto",
+      "proveedor": "pdfjs",
+      "ok": true,
+      "motivo": "capa de texto utilizable"
+    },
+    {
+      "page": 2,
+      "ruta": "tabla",
+      "proveedor": "llamaparse",
+      "ok": true,
+      "motivo": "4 montos separados de su descripción"
+    },
+    {
+      "page": 3,
+      "ruta": "texto",
+      "proveedor": "pdfjs",
+      "ok": true,
+      "motivo": "capa de texto utilizable"
+    },
+    {
+      "page": 4,
+      "ruta": "texto",
+      "proveedor": "pdfjs",
+      "ok": true,
+      "motivo": "capa de texto utilizable"
+    },
+    {
+      "page": 5,
+      "ruta": "texto",
+      "proveedor": "pdfjs",
+      "ok": true,
+      "motivo": "capa de texto utilizable"
+    },
+    {
+      "page": 6,
+      "ruta": "texto",
+      "proveedor": "pdfjs",
+      "ok": true,
+      "motivo": "capa de texto utilizable"
+    },
+    {
+      "page": 7,
+      "ruta": "texto",
+      "proveedor": "pdfjs",
+      "ok": true,
+      "motivo": "capa de texto utilizable"
+    },
+    {
+      "page": 8,
+      "ruta": "texto",
+      "proveedor": "pdfjs",
+      "ok": true,
+      "motivo": "capa de texto utilizable"
+    },
+    {
+      "page": 9,
+      "ruta": "texto",
+      "proveedor": "pdfjs",
+      "ok": true,
+      "motivo": "capa de texto utilizable"
+    },
+    {
+      "page": 10,
+      "ruta": "texto",
+      "proveedor": "pdfjs",
+      "ok": true,
+      "motivo": "capa de texto utilizable"
+    },
+    {
+      "page": 11,
+      "ruta": "texto",
+      "proveedor": "pdfjs",
+      "ok": true,
+      "motivo": "capa de texto utilizable"
+    },
+    {
+      "page": 12,
+      "ruta": "texto",
+      "proveedor": "pdfjs",
+      "ok": true,
+      "motivo": "capa de texto utilizable"
+    },
+    {
+      "page": 13,
+      "ruta": "texto",
+      "proveedor": "pdfjs",
+      "ok": true,
+      "motivo": "capa de texto utilizable"
+    },
+    {
+      "page": 14,
+      "ruta": "texto",
+      "proveedor": "pdfjs",
+      "ok": true,
+      "motivo": "capa de texto utilizable"
+    },
+    {
+      "page": 15,
+      "ruta": "texto",
+      "proveedor": "pdfjs",
+      "ok": true,
+      "motivo": "capa de texto utilizable"
+    },
+    {
+      "page": 16,
+      "ruta": "texto",
+      "proveedor": "pdfjs",
+      "ok": true,
+      "motivo": "capa de texto utilizable"
+    },
+    {
+      "page": 17,
+      "ruta": "texto",
+      "proveedor": "pdfjs",
+      "ok": true,
+      "motivo": "capa de texto utilizable"
+    }
+  ],
+  "extraccion": {
+    "modelo": "gpt-5.4-mini-2026-03-17",
+    "prompt": "8",
+    "tokensEntrada": 17599,
+    "tokensSalida": 4015,
+    "costoUsd": 0.0313,
+    "segundos": 11.9,
+    "descartados": [
+      {
+        "etiqueta": "Suma asegurada",
+        "motivo": "Sin cita verificable (la cita no aparece tal cual en la página 7, 8)."
+      },
+      {
+        "etiqueta": "Cobertura territorial",
+        "motivo": "Sin cita verificable (la cita no aparece tal cual en la página 3, 16)."
+      },
+      {
+        "etiqueta": "Vigencia y renovación",
+        "motivo": "Sin cita verificable (la cita no aparece tal cual en la página 3, 11)."
+      },
+      {
+        "etiqueta": "Qué cubre",
+        "motivo": "Sin cita verificable (la cita no aparece tal cual en la página 3, 7)."
+      },
+      {
+        "etiqueta": "Única indemnización",
+        "motivo": "Afirma un valor que no coincide entre páginas según el verificador («Desde cuándo se cuenta la carencia»)."
+      },
+      {
+        "etiqueta": "Carencia",
+        "motivo": "Afirma un valor que no coincide entre páginas según el verificador («Desde cuándo se cuenta la carencia»)."
+      }
+    ]
+  },
+  "resumen": {
+    "cubre": null,
+    "no-cubre": {
+      "id": "resumen-no-cubre",
+      "section": "no-cubre",
+      "label": "Qué no cubre",
+      "critical": true,
+      "status": "verified",
+      "text": "No cubre pérdida, accesorios aislados, custodia por terceros no autorizados, carga en terceros, ni tumulto, vandalismo o terrorismo.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e3c9af7af8d",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b20",
+            "p5-b21",
+            "p5-b24",
+            "p5-b29",
+            "p5-b30"
+          ],
+          "quote": "e) Cuando el Equipo Asegurado es transportado en calidad de carga en posesión de terceros (Ejemplo: mudanza, correo, etc.) … g) Tumulto popular … vandalismo, asonada, sabotaje y terrorismo."
+        }
+      ],
+      "dato": null,
+      "origen": "ia",
+      "plazo": null,
+      "desde": null
+    },
+    "que-hacer": null
+  },
+  "claims": [
+    {
+      "id": "riesgo-cubierto",
+      "section": "cubre",
+      "label": "Riesgo cubierto",
+      "critical": true,
+      "status": "verified",
+      "text": "Cubre el robo, asalto o hurto de tu equipo electrónico móvil asegurado, si no aplica ninguna exclusión.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e2b368ba333",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b2",
+            "p5-b3",
+            "p5-b12"
+          ],
+          "quote": "Robo y/o Asalto y/o Hurto del equipo electrónico móvil del ASEGURADO. … la indemnización"
+        },
+        {
+          "id": "ed8f76472bb",
+          "page": 7,
+          "printedLabel": "7 de 17",
+          "blockIds": [
+            "p7-b25",
+            "p7-b27",
+            "p7-b30",
+            "p7-b31",
+            "p7-b32"
+          ],
+          "quote": "PACÍFICO SEGUROS pagará … la indemnización … en caso su equipo asegurado … sea robado y siempre que … no se encuentre comprendido dentro de las exclusiones"
+        }
+      ],
+      "dato": "Robo/asalto/hurto",
+      "origen": "ia",
+      "plazo": null,
+      "desde": null
+    },
+    {
+      "id": "suma-asegurada",
+      "section": "cubre",
+      "label": "Suma asegurada",
+      "critical": true,
+      "status": "missing",
+      "text": "No se pudo confirmar «Suma asegurada» con una cita del documento. Revísalo en el PDF original.",
+      "reason": "Sin cita verificable (la cita no aparece tal cual en la página 7, 8).",
+      "evidence": [],
+      "dato": null,
+      "origen": "ia",
+      "plazo": null,
+      "desde": null
+    },
+    {
+      "id": "deducible",
+      "section": "cubre",
+      "label": "Deducible",
+      "critical": true,
+      "status": "verified",
+      "text": "Asumes un deducible de 35% restado de la suma asegurada.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e363cd3a9a4",
+          "page": 3,
+          "printedLabel": "3 de 17",
+          "blockIds": [
+            "p3-b26"
+          ],
+          "quote": "Deducible: 35% restado de la Suma Asegurada."
+        },
+        {
+          "id": "ecee884e57f",
+          "page": 7,
+          "printedLabel": "7 de 17",
+          "blockIds": [
+            "p7-b43",
+            "p7-b44",
+            "p7-b45",
+            "p7-b46"
+          ],
+          "quote": "En todo caso de pérdida … quedará a cargo … el porcentaje o importe … de deducible"
+        },
+        {
+          "id": "ee338164e40",
+          "page": 2,
+          "printedLabel": null,
+          "blockIds": [
+            "p2-t13"
+          ],
+          "quote": "(***) Deducible: 35% restado de la Suma Asegurada. … Deducible: 35% restado de la Suma Asegurada."
+        },
+        {
+          "id": "ea4eae2c7cd",
+          "page": 11,
+          "printedLabel": "11 de 17",
+          "blockIds": [
+            "p11-b48"
+          ],
+          "quote": "de deducible"
+        }
+      ],
+      "dato": "35%",
+      "origen": "ia",
+      "plazo": null,
+      "desde": null
+    },
+    {
+      "id": "perdida-o-extravio",
+      "section": "no-cubre",
+      "label": "Pérdida o extravío",
+      "critical": true,
+      "status": "verified",
+      "text": "No cubre la pérdida o el extravío del equipo asegurado.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ee282b69a75",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b14"
+          ],
+          "quote": "a) Pérdida o extravío del Equipo Asegurado."
+        },
+        {
+          "id": "eca20249cb2",
+          "page": 8,
+          "printedLabel": "8 de 17",
+          "blockIds": [
+            "p8-b3"
+          ],
+          "quote": "a) Pérdida o extravío del Equipo Asegurado."
+        }
+      ],
+      "dato": null,
+      "origen": "ia",
+      "plazo": null,
+      "desde": null
+    },
+    {
+      "id": "complicidad-del-asegurado",
+      "section": "no-cubre",
+      "label": "Complicidad del asegurado",
+      "critical": true,
+      "status": "verified",
+      "text": "No cubre cuando el robo o hurto lo instigas o cometes con otra persona.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e3536f17928",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b15",
+            "p5-b16"
+          ],
+          "quote": "b) Cuando el delito de robo, asalto o hurto haya sido instigado o cometido por o en complicidad del ASEGURADO con cualquier persona."
+        }
+      ],
+      "dato": null,
+      "origen": "ia",
+      "plazo": null,
+      "desde": null
+    },
+    {
+      "id": "accesorios-aislados",
+      "section": "no-cubre",
+      "label": "Accesorios aislados",
+      "critical": true,
+      "status": "verified",
+      "text": "No cubre el robo o hurto de accesorios por separado del equipo.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "eba0a206ac9",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b17"
+          ],
+          "quote": "c) Robo, asalto o hurto de los accesorios en forma aislada del Equipo Asegurado."
+        }
+      ],
+      "dato": null,
+      "origen": "ia",
+      "plazo": null,
+      "desde": null
+    },
+    {
+      "id": "actos-de-autoridad",
+      "section": "no-cubre",
+      "label": "Actos de autoridad",
+      "critical": true,
+      "status": "verified",
+      "text": "No cubre confiscación, incautación, decomiso ni actos de autoridad, legítimos o no.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e3e3f7647b4",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b18",
+            "p5-b19"
+          ],
+          "quote": "d) Confiscación, incautación o decomiso u otras acciones, legítimas o no de la autoridad o de quien se la arrogue."
+        },
+        {
+          "id": "e495ce7149b",
+          "page": 8,
+          "printedLabel": "8 de 17",
+          "blockIds": [
+            "p8-b7",
+            "p8-b8"
+          ],
+          "quote": "d) Confiscación, incautación o decomiso u otras acciones, legítimas o no de la autoridad o de quien se la arrogue."
+        }
+      ],
+      "dato": null,
+      "origen": "ia",
+      "plazo": null,
+      "desde": null
+    },
+    {
+      "id": "carga-en-terceros",
+      "section": "no-cubre",
+      "label": "Carga en terceros",
+      "critical": true,
+      "status": "verified",
+      "text": "No cubre cuando llevas el equipo como carga en posesión de terceros, salvo en tu viaje.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e75ed5c444e",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b20",
+            "p5-b21",
+            "p5-b22",
+            "p5-b23",
+            "p5-b24"
+          ],
+          "quote": "e) Cuando el Equipo Asegurado es transportado en calidad de carga en posesión de terceros … Esta exclusión no alcanza los siniestros que puedan producirse cuando el Equipo Asegurado es transportado por EL ASEGURADO en ocasión de un viaje"
+        },
+        {
+          "id": "e05ebd93a8d",
+          "page": 8,
+          "printedLabel": "8 de 17",
+          "blockIds": [
+            "p8-b9",
+            "p8-b10",
+            "p8-b11",
+            "p8-b12",
+            "p8-b13",
+            "p8-b14"
+          ],
+          "quote": "e) Cuando el Equipo Asegurado es transportado en calidad de carga en posesión de terceros … Esta exclusión no alcanza los siniestros que puedan producirse cuando el Equipo Asegurado es transportado por EL ASEGURADO en ocasión de un viaje"
+        }
+      ],
+      "dato": null,
+      "origen": "ia",
+      "plazo": null,
+      "desde": null
+    },
+    {
+      "id": "terceros-no-autorizados",
+      "section": "no-cubre",
+      "label": "Terceros no autorizados",
+      "critical": true,
+      "status": "verified",
+      "text": "No cubre hechos ocurridos mientras personas no autorizadas por ti custodian o usan el equipo.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e494de0c2c8",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b26",
+            "p5-b27",
+            "p5-b28"
+          ],
+          "quote": "f) Hechos que se produzcan durante la utilización o custodia del Equipo Asegurado por personas distintas al ASEGURADO, y que no hayan sido autorizadas por éste."
+        },
+        {
+          "id": "ee4b791a9ff",
+          "page": 8,
+          "printedLabel": "8 de 17",
+          "blockIds": [
+            "p8-b15",
+            "p8-b16",
+            "p8-b17"
+          ],
+          "quote": "f) Hechos que se produzcan durante la utilización o custodia del Equipo Asegurado por personas distintas al ASEGURADO, y que no hayan sido autorizadas por éste."
+        }
+      ],
+      "dato": null,
+      "origen": "ia",
+      "plazo": null,
+      "desde": null
+    },
+    {
+      "id": "disturbios-y-terrorismo",
+      "section": "no-cubre",
+      "label": "Disturbios y terrorismo",
+      "critical": true,
+      "status": "verified",
+      "text": "No cubre tumulto, huelga, motín, vandalismo, sabotaje, asonada ni terrorismo.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "edcd6ea927d",
+          "page": 5,
+          "printedLabel": "5 de 17",
+          "blockIds": [
+            "p5-b29",
+            "p5-b30"
+          ],
+          "quote": "g) Tumulto popular, huelga, cierre patronal, motín y conmoción civil; daño malicioso, vandalismo, asonada, sabotaje y terrorismo."
+        },
+        {
+          "id": "e51e584634c",
+          "page": 8,
+          "printedLabel": "8 de 17",
+          "blockIds": [
+            "p8-b18",
+            "p8-b19"
+          ],
+          "quote": "g) Tumulto popular, huelga, cierre patronal, motín y conmoción civil; daño malicioso, vandalismo, asonada, sabotaje y terrorismo."
+        }
+      ],
+      "dato": null,
+      "origen": "ia",
+      "plazo": null,
+      "desde": null
+    },
+    {
+      "id": "vigencia-y-renovacion",
+      "section": "condiciones",
+      "label": "Vigencia y renovación",
+      "critical": true,
+      "status": "missing",
+      "text": "No se pudo confirmar «Vigencia y renovación» con una cita del documento. Revísalo en el PDF original.",
+      "reason": "Sin cita verificable (la cita no aparece tal cual en la página 3, 11).",
+      "evidence": [],
+      "dato": null,
+      "origen": "ia",
+      "plazo": null,
+      "desde": null
+    },
+    {
+      "id": "prima-y-pago",
+      "section": "condiciones",
+      "label": "Prima y pago",
+      "critical": true,
+      "status": "verified",
+      "text": "La prima mensual es S/ 38.90 y se cobra con débito automático.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e3c95475d50",
+          "page": 4,
+          "printedLabel": "4 de 17",
+          "blockIds": [
+            "p4-b18",
+            "p4-b19",
+            "p4-b20",
+            "p4-b21"
+          ],
+          "quote": "Monto: S/ 38.90 (mensual) Forma: Mensual La prima se cobrará mediante la afiliación al débito automático de una cuenta o tarjeta de crédito o billetera electrónica autorizada."
+        }
+      ],
+      "dato": "S/ 38.90",
+      "origen": "ia",
+      "plazo": null,
+      "desde": null
+    },
+    {
+      "id": "no-pago-de-prima",
+      "section": "condiciones",
+      "label": "No pago de prima",
+      "critical": true,
+      "status": "verified",
+      "text": "Si no pagas la prima, la cobertura se suspende a los 30 días y puede extinguirse a los 90 días.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ec24da1a050",
+          "page": 12,
+          "printedLabel": "12 de 17",
+          "blockIds": [
+            "p12-b13",
+            "p12-b14",
+            "p12-b15",
+            "p12-b16",
+            "p12-b35",
+            "p12-b36",
+            "p12-b37",
+            "p12-b38"
+          ],
+          "quote": "la cobertura del seguro se suspende automáticamente una vez que hayan transcurrido treinta (30) días calendarios desde la fecha de vencimiento … dentro de los noventa (90) días … se entiende que el contrato se ha extinguido"
+        }
+      ],
+      "dato": "30 días / 90 días",
+      "origen": "ia",
+      "plazo": null,
+      "desde": null
+    },
+    {
+      "id": "aviso-del-siniestro",
+      "section": "que-hacer",
+      "label": "Aviso del siniestro",
+      "critical": true,
+      "status": "verified",
+      "text": "Avisa a la aseguradora tan pronto como conozcas el robo, por cualquier medio pactado.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e8d56056625",
+          "page": 12,
+          "printedLabel": "12 de 17",
+          "blockIds": [
+            "p12-b42",
+            "p12-b43",
+            "p12-b45",
+            "p12-b46"
+          ],
+          "quote": "El siniestro debe ser comunicado a PACIFICO SEGUROS … tan pronto como se tenga conocimiento de la ocurrencia y dentro de un plazo no mayor de tres (3) días."
+        }
+      ],
+      "dato": "3 días",
+      "origen": "ia",
+      "plazo": "3 días",
+      "desde": "que tengas conocimiento de la ocurrencia"
+    },
+    {
+      "id": "denuncia-policial",
+      "section": "que-hacer",
+      "label": "Denuncia policial",
+      "critical": true,
+      "status": "verified",
+      "text": "Presenta la denuncia policial por robo o hurto.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e79426c5c03",
+          "page": 13,
+          "printedLabel": "13 de 17",
+          "blockIds": [
+            "p13-b19",
+            "p13-b20"
+          ],
+          "quote": "Denuncia policial del robo o hurto, efectuada en el plazo máximo de tres (3) días de ocurrido el siniestro."
+        }
+      ],
+      "dato": "3 días",
+      "origen": "ia",
+      "plazo": "3 días",
+      "desde": "de ocurrido el siniestro"
+    },
+    {
+      "id": "solicitud-de-cobertura",
+      "section": "que-hacer",
+      "label": "Solicitud de cobertura",
+      "critical": true,
+      "status": "verified",
+      "text": "Presenta la solicitud de cobertura y la documentación completa en la aseguradora o comercializador.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e724de5d7ba",
+          "page": 13,
+          "printedLabel": "13 de 17",
+          "blockIds": [
+            "p13-b10",
+            "p13-b11",
+            "p13-b13",
+            "p13-b17"
+          ],
+          "quote": "el ASEGURADO deberá de acercarse, a las oficinas del COMERCIALIZADOR y/o de PACÍFICO SEGUROS y presentar … Completar el formato de solicitud de cobertura."
+        }
+      ],
+      "dato": null,
+      "origen": "ia",
+      "plazo": null,
+      "desde": null
+    },
+    {
+      "id": "prueba-y-cuenta-bancaria",
+      "section": "que-hacer",
+      "label": "Prueba y cuenta bancaria",
+      "critical": false,
+      "status": "verified",
+      "text": "Sujétate a la prueba poligráfica y firma el formato de abono.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e48d0c9c02b",
+          "page": 13,
+          "printedLabel": "13 de 17",
+          "blockIds": [
+            "p13-b22",
+            "p13-b25",
+            "p13-b26"
+          ],
+          "quote": "Someterse a una prueba poligráfica … Se le brindará el formato para que señale los datos de la cuenta bancaria donde se abonará el monto a indemnizar. … El ASEGURADO deberá firmar dicho formato."
+        }
+      ],
+      "dato": null,
+      "origen": "ia",
+      "plazo": null,
+      "desde": null
+    },
+    {
+      "id": "plazo-para-pronunciarse",
+      "section": "detalle",
+      "label": "Plazo para pronunciarse",
+      "critical": true,
+      "status": "verified",
+      "text": "La aseguradora tiene 30 días para aceptar o rechazar tu solicitud completa.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e5010b256d5",
+          "page": 13,
+          "printedLabel": "13 de 17",
+          "blockIds": [
+            "p13-b27",
+            "p13-b34",
+            "p13-b35"
+          ],
+          "quote": "Si PACÍFICO SEGUROS no se pronuncia dentro del plazo de los treinta (30) días calendarios … se entenderá que el SINIESTRO ha quedado consentido"
+        }
+      ],
+      "dato": "30 días",
+      "origen": "ia",
+      "plazo": "30 días",
+      "desde": null
+    },
+    {
+      "id": "pago-de-indemnizacion",
+      "section": "detalle",
+      "label": "Pago de indemnización",
+      "critical": true,
+      "status": "verified",
+      "text": "Pagará la indemnización dentro de 30 días de aprobado o consentido el siniestro.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e49cb77c9bf",
+          "page": 13,
+          "printedLabel": "13 de 17",
+          "blockIds": [
+            "p13-b39",
+            "p13-b40"
+          ],
+          "quote": "PACÍFICO SEGUROS, procederá con el pago de la indemnización dentro del plazo máximo de treinta (30) días calendario de aprobado o consentido el siniestro."
+        }
+      ],
+      "dato": "30 días",
+      "origen": "ia",
+      "plazo": "30 días",
+      "desde": "de aprobado o consentido el siniestro"
+    },
+    {
+      "id": "arrepentimiento",
+      "section": "detalle",
+      "label": "Arrepentimiento",
+      "critical": true,
+      "status": "verified",
+      "text": "Puedes arrepentirte dentro de 15 días desde que recibes la póliza, sin penalidad.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "e903107ffed",
+          "page": 16,
+          "printedLabel": "16 de 17",
+          "blockIds": [
+            "p16-b2",
+            "p16-b7",
+            "p16-b8",
+            "p16-b9",
+            "p16-b10",
+            "p16-b16"
+          ],
+          "quote": "tiene derecho de arrepentimiento … dentro de los quince (15) días calendarios siguientes a la fecha de recepción de la póliza … PACÍFICO SEGUROS devolverá el monto de la prima recibida"
+        }
+      ],
+      "dato": "15 días",
+      "origen": "ia",
+      "plazo": "15 días",
+      "desde": "de recepción de la póliza o certificado de seguro"
+    },
+    {
+      "id": "devolucion-de-prima",
+      "section": "detalle",
+      "label": "Devolución de prima",
+      "critical": false,
+      "status": "verified",
+      "text": "Si corresponde devolución, te la pagan en 30 días mediante abono o pago directo.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ee93d78cb6a",
+          "page": 10,
+          "printedLabel": "10 de 17",
+          "blockIds": [
+            "p10-b4",
+            "p10-b5",
+            "p10-b6",
+            "p10-b7",
+            "p10-b8",
+            "p10-b9",
+            "p10-b10"
+          ],
+          "quote": "prima cobrada por el periodo no cubierto … dentro del plazo de treinta (30) días calendario de producida la resolución, mediante abono … o mediante pago directo."
+        },
+        {
+          "id": "e2823e1b03d",
+          "page": 16,
+          "printedLabel": "16 de 17",
+          "blockIds": [
+            "p16-b16",
+            "p16-b17"
+          ],
+          "quote": "PACÍFICO SEGUROS devolverá el monto de la prima recibida, dentro de los treinta (30) días calendario"
+        }
+      ],
+      "dato": "30 días",
+      "origen": "ia",
+      "plazo": "30 días",
+      "desde": "de producida la resolución o del arrepentimiento"
+    },
+    {
+      "id": "respuesta-a-reclamos",
+      "section": "detalle",
+      "label": "Respuesta a reclamos",
+      "critical": false,
+      "status": "verified",
+      "text": "Los reclamos y requerimientos se atienden en un máximo de 15 días calendario.",
+      "reason": null,
+      "evidence": [
+        {
+          "id": "ef82e36b8f7",
+          "page": 15,
+          "printedLabel": "15 de 17",
+          "blockIds": [
+            "p15-b23",
+            "p15-b24"
+          ],
+          "quote": "En todos los casos los reclamos y/o requerimientos serán atendidos en un plazo máximo de quince (15) días calendario de presentado."
+        }
+      ],
+      "dato": "15 días",
+      "origen": "ia",
+      "plazo": "15 días",
+      "desde": "de presentado el reclamo o requerimiento"
+    },
+    {
+      "id": "verificador-vigencia",
+      "section": "condiciones",
+      "label": "Vigencia del seguro",
+      "critical": true,
+      "status": "conflict",
+      "text": "La vigencia no coincide entre tres páginas del documento. No afirmamos una fecha de inicio ni de fin: verifica el documento original o consulta a la aseguradora.",
+      "reason": "Las fuentes no coinciden en: inicio, fin.",
+      "evidence": [
+        {
+          "id": "e51c682c5fe",
+          "page": 1,
+          "printedLabel": "1 de 17",
+          "blockIds": [
+            "p1-b4"
+          ],
+          "quote": "Fecha de vigencia: 21/02/2024 - 21/02/2024"
+        },
+        {
+          "id": "e9f101c840d",
+          "page": 2,
+          "printedLabel": "2 de 17",
+          "blockIds": [
+            "p2-b6",
+            "p2-b7"
+          ],
+          "quote": "VIGENCIA 21/02/2024 al 21/03/2024"
+        },
+        {
+          "id": "e5901db1c7e",
+          "page": 4,
+          "printedLabel": "4 de 17",
+          "blockIds": [
+            "p4-b15",
+            "p4-b16"
+          ],
+          "quote": "Inicio de vigencia: 21/02/2023 Fin de la vigencia: 21/03/2023"
+        }
+      ],
+      "dato": null,
+      "origen": "verificador"
+    },
+    {
+      "id": "verificador-carencia-desde",
+      "section": "condiciones",
+      "label": "Desde cuándo se cuenta la carencia",
+      "critical": true,
+      "status": "conflict",
+      "text": "El documento cuenta la carencia desde dos momentos distintos: el inicio de vigencia (condiciones particulares) y la fecha de contratación (condiciones generales). Además, el inicio de vigencia no coincide entre páginas. No calculamos cuándo termina tu carencia.",
+      "reason": "Las fuentes no coinciden en: desde.",
+      "evidence": [
+        {
+          "id": "ebba9a701b4",
+          "page": 3,
+          "printedLabel": "3 de 17",
+          "blockIds": [
+            "p3-b27"
+          ],
+          "quote": "Periodo de carencia: 25 días a partir de la fecha de inicio de vigencia del seguro."
+        },
+        {
+          "id": "e09182eb25f",
+          "page": 7,
+          "printedLabel": "7 de 17",
+          "blockIds": [
+            "p7-b39"
+          ],
+          "quote": "contado desde la fecha de contratación de la póliza"
+        }
+      ],
+      "dato": null,
+      "origen": "verificador"
+    }
+  ],
+  "blocking": [],
+  "contentHash": "7578cd5bed6c2112eb8d43dbde7e1e66b5206587c07067b3aadb8cd656815eef"
+}
