@@ -116,11 +116,12 @@ const corpusDir = () => process.env.POLIZA_CORPUS_DIR ?? path.join(/*turbopackIg
 export const cargasHabilitadas = () => process.env.POLIZA_CARGAS === "si";
 
 /** Sin Blob, en Vercel el disco es de solo lectura: solo se sirven las revisiones versionadas. */
-export const isReadOnly = () => !process.env.BLOB_READ_WRITE_TOKEN && (Boolean(process.env.VERCEL) || process.env.POLIZA_READONLY === "1");
+const conBlob = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN) && process.env.POLIZA_BLOB !== "no";
+export const isReadOnly = () => !conBlob() && (Boolean(process.env.VERCEL) || process.env.POLIZA_READONLY === "1");
 
 function capas(): { base: Capa | null; trabajo: Capa | null } {
   const disco = new Disco(dataDir());
-  if (process.env.BLOB_READ_WRITE_TOKEN) return { base: disco, trabajo: new Blob() };
+  if (conBlob()) return { base: disco, trabajo: new Blob() };
   if (isReadOnly()) return { base: disco, trabajo: null };
   return { base: null, trabajo: disco };
 }
