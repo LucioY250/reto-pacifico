@@ -1,0 +1,19 @@
+src/lib/store.ts
+  s_e95a7f9b6be024::t_090c4b041f5443 230-234
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "10b2df5b4cef3cb33cee6b867ad2405ece9086a3",
+  "prompts": {},
+  "sessions": {
+    "s_e95a7f9b6be024": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5077db31-ba00-43dd-a596-bef4a0b4c842",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    }
+  }
+}
