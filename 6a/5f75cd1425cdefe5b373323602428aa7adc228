@@ -1,0 +1,23 @@
+docs/EVIDENCIA.md
+  s_e95a7f9b6be024::t_8e5b87478f8355 1-415
+README.md
+  s_e95a7f9b6be024::t_0234607e7f2190 3,5,7,11,13,15,17,19-23,25,27,29,31,33-38,40,42-46,48,50-54,56,60-64,68-69
+package.json
+  s_e95a7f9b6be024::t_743b6354be0a62 50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6a5f75cd1425cdefe5b373323602428aa7adc228",
+  "prompts": {},
+  "sessions": {
+    "s_e95a7f9b6be024": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5077db31-ba00-43dd-a596-bef4a0b4c842",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    }
+  }
+}
