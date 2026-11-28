@@ -143,12 +143,22 @@ export const ReviewEvent = z.discriminatedUnion("type", [
     /** Solo el destino enmascarado: el dato completo nunca se guarda. */
     destino: z.string().regex(/^[^@\s]{0,2}\*+@[^\s]+$|^\+51 9\*\* \*\*\* \d{3}$/),
   }),
+  /** Aprobación de una versión exacta por Legal o Cumplimiento. Un contenido distinto es otra revisión y necesita su propia aprobación. */
+  z.object({ type: z.literal("approved"), at: z.iso.datetime(), documentId: DocumentId, revision: RevisionId, actor: z.enum(["legal-demo", "cumplimiento-demo"]), nota: z.string().max(300).nullable() }),
   z.object({ type: z.literal("withdrawn"), at: z.iso.datetime(), documentId: DocumentId, revision: RevisionId, actor: z.literal("revisor-demo"), reason: z.string().min(3).max(300) }),
 ]);
 export type ReviewEvent = z.infer<typeof ReviewEvent>;
 
 /** demo: muestra compartible. blocked: no se muestra como válida. withdrawn: retirada, con aviso. */
 export type RevisionStatus = "demo" | "blocked" | "withdrawn";
+
+/** Quién aprobó una revisión: la guía se presenta como validada solo con las dos firmas. */
+export function aprobaciones(events: ReviewEvent[], revision: string) {
+  const de = (actor: "legal-demo" | "cumplimiento-demo") => events.find((e) => e.type === "approved" && e.revision === revision && e.actor === actor)?.at ?? null;
+  const legal = de("legal-demo");
+  const cumplimiento = de("cumplimiento-demo");
+  return { legal, cumplimiento, validada: Boolean(legal && cumplimiento) };
+}
 
 export function revisionStatus(snapshot: Pick<Snapshot, "revision" | "blocking">, events: ReviewEvent[]): RevisionStatus {
   const own = events.filter((e) => e.revision === snapshot.revision);

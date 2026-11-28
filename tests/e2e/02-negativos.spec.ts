@@ -215,3 +215,25 @@ test("ni la interfaz ni los artefactos exponen datos identificatorios o secretos
     expect(SECRET.test(text), `${where} contiene un posible secreto`).toBe(false);
   }
 });
+
+test("aprobación: la guía pasa de borrador a validada solo con Legal y Cumplimiento, sobre la versión exacta", async ({ page, browser }) => {
+  const { url } = await generate(page, "Celu Seguro");
+  const lector = await (await mobile(browser)).newPage();
+  await lector.goto(url);
+  await expect(lector.locator("[data-estado-guia]")).toContainText("Borrador con IA, no validado");
+
+  await tab(page, /^Revisión/).click();
+  await tab(page, /^Aprobar/).click();
+  await expect(page.locator('[data-revisar="pendientes"]')).toContainText("datos sin confirmar");
+  await page.getByRole("button", { name: "Aprobar como Legal" }).click();
+  await expect(page.locator("[data-estado-aprobacion]")).toHaveText("Legal: aprobó · Cumplimiento: pendiente");
+  await lector.reload();
+  await expect(lector.locator("[data-estado-guia]")).toContainText("Aprobada por Legal; falta Cumplimiento");
+
+  await page.getByRole("button", { name: "Aprobar como Cumplimiento" }).click();
+  await expect(page.locator("[data-estado-aprobacion]")).toHaveText("Legal: aprobó · Cumplimiento: aprobó");
+  await lector.reload();
+  await expect(lector.locator("[data-estado-guia]")).toContainText("Validada por Legal y Cumplimiento");
+  await capture(lector, "guia-validada");
+  await lector.context().close();
+});

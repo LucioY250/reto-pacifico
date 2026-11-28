@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import type { Claim, Evaluation, ReviewEvent, RevisionStatus, Snapshot } from "@/lib/schema.ts";
+import { aprobaciones, type Claim, type Evaluation, type ReviewEvent, type RevisionStatus, type Snapshot } from "@/lib/schema.ts";
 import { Filas, FilasEnHoja, Hoja, Pestanas, type Fila } from "./Bloque";
 import { Etiqueta, Icono, Marca, type Tono } from "./ui";
 
@@ -16,7 +16,7 @@ type Result = {
 };
 type Phase = { kind: "idle" } | { kind: "empty" } | { kind: "generating" } | { kind: "error"; message: string } | { kind: "ready" };
 type Tab = "alertas" | "evidencias" | "vista" | "compartir" | "revision";
-type Sub = "datos" | "evaluar" | "historial" | "retirar";
+type Sub = "datos" | "evaluar" | "historial" | "retirar" | "aprobar";
 type HojaAbierta = { tipo: "hecho"; id: string } | { tipo: "lista"; ids: string[] } | null;
 
 const ESTADO: Record<Claim["status"], { texto: string; tono: Tono }> = {
@@ -109,6 +109,15 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
       await refrescar(evaluation.severity === "critica" ? "Evaluación crítica registrada: la revisión quedó bloqueada." : "Evaluación registrada.");
     } catch (err) {
       setNote(err instanceof Error ? err.message : "No se pudo registrar la evaluación.");
+    }
+  }
+
+  async function aprobar(rol: "legal" | "cumplimiento") {
+    try {
+      await call(`${api}/approve`, { rol, nota: null });
+      await refrescar(rol === "legal" ? "Aprobada por Legal." : "Aprobada por Cumplimiento.");
+    } catch (err) {
+      setNote(err instanceof Error ? err.message : "No se pudo registrar la aprobación.");
     }
   }
 
@@ -301,7 +310,7 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
                     tabs={[
                       { id: "datos", texto: "Datos" },
                       { id: "historial", texto: "Historial", n: evaluaciones.length },
-                      ...(editable ? [{ id: "evaluar" as const, texto: "Evaluar" }, { id: "retirar" as const, texto: "Retirar" }] : []),
+                      ...(editable ? [{ id: "aprobar" as const, texto: "Aprobar" }, { id: "evaluar" as const, texto: "Evaluar" }, { id: "retirar" as const, texto: "Retirar" }] : []),
                     ]}
                   />
                   <div className="contenedor-sub" role="tabpanel" id={`panel-${sub}`} aria-labelledby={`tab-${sub}`}>
@@ -399,6 +408,34 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
                         </div>
                       </form>
                     )}
+
+                    {sub === "aprobar" && editable && (() => {
+                      const a = aprobaciones(result.events, result.snapshot.revision);
+                      const completadas = result.snapshot.claims.filter((c) => c.condicion);
+                      const reescritas = (result.snapshot.extraccion?.descartados ?? []).filter((d) => d.motivo.startsWith("Reescrita tras"));
+                      const pendientes = result.snapshot.claims.filter((c) => c.status !== "verified");
+                      return (
+                        <div style={{ display: "grid", gap: "0.75rem" }} data-aprobacion>
+                          <p>Aprueban la versión exacta <code>{result.snapshot.revision}</code>. Si el contenido cambia, es otra revisión y necesita su propia aprobación. Revisa primero lo que marcó el juez:</p>
+                          <ul className="nota" style={{ margin: 0, paddingLeft: "1.25rem" }}>
+                            <li data-revisar="reescritas">{reescritas.length} frases que el redactor reescribió tras el juez: {reescritas.map((d) => d.etiqueta).join(", ") || "ninguna"}.</li>
+                            <li data-revisar="completadas">{completadas.length} frases con una condición copiada del PDF: {completadas.map((c) => c.label).join(", ") || "ninguna"}.</li>
+                            <li data-revisar="pendientes">{pendientes.length} datos sin confirmar: Legal decide qué dice el contrato y corrige el documento en su origen.</li>
+                          </ul>
+                          <p data-estado-aprobacion>
+                            Legal: {a.legal ? "aprobó" : "pendiente"} · Cumplimiento: {a.cumplimiento ? "aprobó" : "pendiente"}
+                          </p>
+                          <div className="fila-botones">
+                            <button className="btn" type="button" disabled={Boolean(a.legal)} onClick={() => aprobar("legal")}>
+                              Aprobar como Legal
+                            </button>
+                            <button className="btn" type="button" disabled={Boolean(a.cumplimiento)} onClick={() => aprobar("cumplimiento")}>
+                              Aprobar como Cumplimiento
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })()}
 
                     {sub === "retirar" && editable && (
                       <form style={{ display: "grid", gap: "0.75rem" }} onSubmit={retirar}>

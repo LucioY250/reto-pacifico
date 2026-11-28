@@ -11,6 +11,7 @@ type Props = {
   pdf: string | null;
   snapshot: Snapshot;
   generadaEl: string | null;
+  aprobada: { legal: string | null; cumplimiento: string | null; validada: boolean };
   aviso: { tipo: "ahora" | "previa"; segundos: number | null } | null;
 };
 
@@ -120,7 +121,7 @@ function Paso({ c, n, base, fuente }: { c: Claim; n: number; base: string; fuent
 }
 
 /** Guía del asegurado: primero qué hacer ahora; luego qué cubre y qué no; lo pendiente, a la vista; los detalles y el modelo, abajo. */
-export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snapshot, generadaEl, aviso }: Props) {
+export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snapshot, generadaEl, aprobada, aviso }: Props) {
   const claims = snapshot.claims;
   const pendientes = claims.filter((c) => c.status !== "verified" && c.section !== "que-hacer");
   const verificados = (s: Section) => claims.filter((c) => c.section === s && c.status === "verified");
@@ -155,7 +156,8 @@ export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snap
           <div>
             <h1>{title}</h1>
             <p className="estado" data-estado-guia>
-              {adjuntado ? "PDF adjuntado" : "Muestra pública"} · {conIa ? "Borrador con IA, no validado" : "Referencia escrita con reglas"}
+              {adjuntado ? "PDF adjuntado" : "Muestra pública"} ·{" "}
+              {aprobada.validada ? `Validada por Legal y Cumplimiento el ${fecha(aprobada.cumplimiento! > aprobada.legal! ? aprobada.cumplimiento! : aprobada.legal!)}` : aprobada.legal || aprobada.cumplimiento ? `Aprobada por ${aprobada.legal ? "Legal" : "Cumplimiento"}; falta ${aprobada.legal ? "Cumplimiento" : "Legal"}` : conIa ? "Borrador con IA, no validado" : "Referencia escrita con reglas"}
             </p>
           </div>
         </header>

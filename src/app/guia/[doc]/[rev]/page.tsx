@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { RevisionNoDisponible } from "@/components/Bloqueada";
 import { Guia } from "@/components/Guia";
+import { aprobaciones } from "@/lib/schema.ts";
 import { currentRevision, guideHref, loadRevision, pdfHref } from "@/lib/view.ts";
 import { sesionActual } from "@/lib/sesion.ts";
 
@@ -35,6 +36,7 @@ export default async function Page({ params, searchParams }: Params) {
       pdf={pdfHref(r.doc)}
       snapshot={r.snapshot}
       generadaEl={generadaEl}
+      aprobada={aprobaciones(r.events, r.snapshot.revision)}
       // Aviso solo de interfaz: indica si esta visita disparó la generación o la reutilizó. No cambia el contenido.
       aviso={q.generada === "ahora" || q.generada === "previa" ? { tipo: q.generada, segundos: Number.isFinite(segundos) && segundos > 0 ? segundos : null } : null}
     />
