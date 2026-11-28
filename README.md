@@ -348,7 +348,7 @@ E2E del recorrido, en móvil y desde sesión limpia:
 
 ## Uso de IA
 
-- **En el producto:** OpenAI `gpt-5.4-mini-2026-03-17` (configurable) redacta la guía a partir del texto del PDF y `gpt-6.1-sol` (`POLIZA_JUEZ_IA`) compara cada frase con su pasaje del PDF, sin redactar nada. Las reglas del servidor deciden qué se acepta. Sin clave, no se genera nada.
+- **En el producto:** OpenAI `gpt-5.4-mini-2026-03-17` (configurable) redacta la guía a partir del texto del PDF y Jev de TypeSafe (`POLIZA_JUEZ_IA=jev-latest`), un modelo de decisión, juzga cada frase contra su pasaje del PDF. Si falta algo, el redactor la reescribe con ese texto (`POLIZA_REPARAR=si`) y vuelve a pasar reglas y juez. Comparación de configuraciones en `evidence/experimento-*.json`. Las reglas del servidor deciden qué se acepta. Sin clave, no se genera nada.
 - **Solo propuesto, no activo:** GPT‑6 Luna como modelo principal y un modelo de respaldo. Luna se comparó y omitió más datos críticos; no hay respaldo implementado.
 - **En la construcción:** código, reglas, pruebas y este README se escribieron con Claude Code (Claude Fable 5.2 y Claude Opus 5.5). Una instancia separada auditó la fidelidad de la guía de referencia contra los PDF.
 

@@ -60,7 +60,7 @@ La guía se genera una vez por cada versión de la póliza y la leen miles de as
 | PDF.js | Texto nativo con página y posición | Gratis, local y conserva la página física |
 | LlamaParse | OCR en español y tablas, solo en las páginas que lo necesitan | Probado con el servicio real sobre PDF escaneados de prueba; no se paga OCR por páginas con texto |
 | gpt-5.4-mini | Redacta la guía con salida estructurada y citas | Comparado con gpt-6-luna: cubrió 10/11, 14/20 y 7/7 datos críticos, frente a 9/11, 14/20 y 4/7 de Luna |
-| gpt-6.1-sol | Segundo lector: decide si cada frase es fiel a su pasaje | En el examen atendió 6 de 8 problemas sin bajar ninguna de 26 frases correctas |
+| Jev (TypeSafe) | Juez: decide si cada frase es fiel a su pasaje y señala la cláusula literal que falta; el redactor reescribe la frase con ella | En el examen, 6 de 8 problemas atendidos sin bajar frases correctas, igual que gpt-6.1-sol, por USD 0,005 frente a 0,081. De punta a punta: 31/38 datos críticos, ~18 s y ~USD 0,03 por guía, frente a 27/38, ~26 s y USD 0,068 con gpt-6.1-sol |
 
 El texto del PDF se trata como datos, no como instrucciones. Los proveedores no guardan lo enviado (`store: false`) y cada modelo vive en una sola llamada, así que cambiar de proveedor, por ejemplo a un modelo de decisión como Jev, toca una línea.
 

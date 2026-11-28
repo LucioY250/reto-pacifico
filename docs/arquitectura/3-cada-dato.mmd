@@ -1,9 +1,9 @@
 flowchart LR
   F["Frase<br/>de la IA"]:::ia --> Q1{"¿Cita literal<br/>y cifras exactas?"}:::paso
-  Q1 -- "sí" --> Q2{"¿Fiel a la póliza?<br/>segundo lector<br/>gpt-6.1-sol"}:::paso
+  Q1 -- "sí" --> Q2{"¿Fiel a la póliza?<br/>juez Jev"}:::paso
   Q1 -- "no" --> NO["No pudimos<br/>confirmar"]:::alerta
   Q2 -- "sí" --> OK["Confirmado<br/>con su cita"]:::control
-  Q2 -- "le falta<br/>una condición" --> NOTA["Confirmado + condición<br/>copiada del PDF"]:::control
+  Q2 -- "le falta<br/>una condición" --> REP["El redactor la reescribe<br/>con el texto del PDF"]:::ia --> NOTA["Confirmado<br/>completo"]:::control
   Q2 -- "contradice<br/>o cambia cifras" --> NO
   classDef doc fill:#ffffff,stroke:#c5ced3,color:#2f373c,stroke-width:1.5px
   classDef paso fill:#ffffff,stroke:#c5ced3,color:#2f373c,stroke-width:1.5px

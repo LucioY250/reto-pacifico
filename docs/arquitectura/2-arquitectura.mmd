@@ -5,7 +5,7 @@ flowchart LR
   D1[("Pólizas<br/>públicas")]:::dato --> PIPE
   PIPE --> M1["PDF.js y LlamaParse<br/>texto y OCR"]:::paso
   PIPE --> M2["gpt-5.4-mini<br/>redacta"]:::ia
-  PIPE --> M3["gpt-6.1-sol<br/>compara cada<br/>frase con el PDF"]:::ia
+  PIPE --> M3["Jev · juez<br/>compara cada<br/>frase con el PDF"]:::ia
   PIPE --> D2[("Guías<br/>versionadas")]:::dato
   classDef doc fill:#ffffff,stroke:#c5ced3,color:#2f373c,stroke-width:1.5px
   classDef paso fill:#ffffff,stroke:#c5ced3,color:#2f373c,stroke-width:1.5px

@@ -1,5 +1,5 @@
 flowchart LR
-  PDF["Póliza<br/>en PDF"]:::doc --> LEE["Lee cada<br/>página"]:::paso --> IA["La IA redacta<br/>con citas"]:::ia --> VER["Reglas + segundo<br/>lector verifican"]:::control --> GUIA["Guía de<br/>una página"]:::guia --> ASEG["Asegurado<br/>en su celular"]:::persona
+  PDF["Póliza<br/>en PDF"]:::doc --> LEE["Lee cada<br/>página"]:::paso --> IA["La IA redacta<br/>con citas"]:::ia --> VER["Reglas + juez Jev<br/>verifican y corrigen"]:::control --> GUIA["Guía de<br/>una página"]:::guia --> ASEG["Asegurado<br/>en su celular"]:::persona
   VER -. "lo dudoso" .-> PEND["No pudimos<br/>confirmar"]:::alerta -.-> GUIA
   classDef doc fill:#ffffff,stroke:#c5ced3,color:#2f373c,stroke-width:1.5px
   classDef paso fill:#ffffff,stroke:#c5ced3,color:#2f373c,stroke-width:1.5px
