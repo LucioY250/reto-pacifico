@@ -14,7 +14,7 @@ import type { Claim, Evidence, Section } from "./schema.ts";
 export const MODELO = process.env.POLIZA_MODELO_IA ?? "gpt-5.4-mini-2026-03-17";
 export const PROMPT_VERSION = "8";
 /** Versión de las reglas de aceptación de propuestas del modelo. Un cambio crea otra revisión. */
-export const VERIFICADOR_VERSION = "7";
+export const VERIFICADOR_VERSION = "8";
 /** USD por millón de tokens, tarifas publicadas por OpenAI consultadas el 27/11/2026. Sin tarifa conocida, el costo queda en 0. */
 const PRECIOS: Record<string, { entrada: number; salida: number }> = {
   "gpt-6-luna": { entrada: 0.1, salida: 0.5 },
@@ -368,9 +368,11 @@ function cifrasEnDisputa(c: Claim): Set<string> {
  * No basta con compartir palabras: las pólizas repiten frases enteras entre coberturas distintas.
  */
 function solapan(a: string, b: string): boolean {
-  const x = normalizarLibre(a).replace(/[|…]/g, " ").replace(/\s+/g, " ").trim();
-  const y = normalizarLibre(b).replace(/[|…]/g, " ").replace(/\s+/g, " ").trim();
-  return x.length > 0 && y.length > 0 && (x.includes(y) || y.includes(x));
+  // Una cita puede venir en fragmentos unidos por «…»: basta que todos los fragmentos de una estén dentro de la otra.
+  const limpia = (t: string) => normalizarLibre(t).replace(/\|/g, " ").replace(/\s+/g, " ").trim();
+  const partes = (t: string) => limpia(t).split(/\s*…\s*/).filter((x) => x.length >= 12);
+  const dentro = (fragmentos: string[], texto: string) => fragmentos.length > 0 && fragmentos.every((f) => limpia(texto).replace(/\s*…\s*/g, " ").includes(f));
+  return dentro(partes(a), b) || dentro(partes(b), a);
 }
 
 export function cotejar(v: Verificada, reglas: Claim[], revision: string): Verificada {

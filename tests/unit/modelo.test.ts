@@ -138,3 +138,12 @@ test("un paso no puede añadir una urgencia que la cita no dice", () => {
   assert.ok(!esClaim(inventada) && inventada.motivo.includes("de inmediato"));
   assert.ok(esClaim(aceptar(hecho({ seccion: "que-hacer", texto: "Presenta la denuncia ante la policía.", dato: null, fuentes }), "d", p, "r0000000000")));
 });
+
+test("un paso incluido por la IA con cita en fragmentos no se repite como omitido", () => {
+  const p = [pagina(1, "Portada"), pagina(2, "Portada"), pagina(3, "a. Bloquear de inmediato la Tarjeta de Crédito y/o Débito mediante llamada a la central telefónica de la entidad del sistema financiero emisora, y obtener el código de bloqueo correspondiente.")];
+  const ia = aceptar(hecho({ seccion: "que-hacer", etiqueta: "Bloquear la tarjeta", texto: "Bloquea de inmediato tu tarjeta y obtén el código de bloqueo.", dato: null, fuentes: [{ bloques: ["p3-b0"], cita: "Bloquear de inmediato la Tarjeta de Crédito y/o Débito … obtener el código de bloqueo correspondiente." }] }), "bloqueo", p, "r0000000000");
+  assert.ok(esClaim(ia));
+  const ref: Claim = { id: "bloqueo", section: "que-hacer", label: "Bloqueo de la tarjeta", critical: true, status: "verified", text: "Bloquea la tarjeta.", reason: null, evidence: [{ id: "e0000000009", page: 3, printedLabel: null, blockIds: ["p3-b0"], quote: "a. Bloquear de inmediato la Tarjeta de Crédito y/o Débito mediante llamada a la central telefónica de la entidad del sistema financiero emisora, y obtener el código de bloqueo correspondiente." }] };
+  const v = cotejar({ resumen: { cubre: null, "no-cubre": null, "que-hacer": null }, claims: [ia], descartados: [] }, [ref], "r0000000000");
+  assert.equal(v.claims.filter((c) => c.section === "que-hacer").length, 1);
+});
