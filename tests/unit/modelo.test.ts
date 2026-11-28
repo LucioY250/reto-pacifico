@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { aplicarJuicio, opcionesDe, veredictoDeJev } from "../../src/lib/juez.ts";
-import { aceptar, bloquearAlertas, cotejar, verificarPropuesta, type Propuesta } from "../../src/lib/modelo.ts";
+import { aceptar, bloquearAlertas, cotejar, plazoCorto, verificarPropuesta, type Propuesta } from "../../src/lib/modelo.ts";
 import { joinBlocks, type Page } from "../../src/lib/pdf.ts";
 import type { Claim } from "../../src/lib/schema.ts";
 
@@ -215,4 +215,11 @@ test("el disparador de un plazo se acepta aunque cambie la conjugación («perca
   const r = aceptar(hecho({ seccion: "que-hacer", texto: "Presenta la denuncia policial.", dato: null, plazo: "48 horas", desde: "desde el siniestro o desde que te percataste", fuentes: [{ bloques: ["p1-b0"], cita: "Denuncia Policial en un plazo máximo de 48 horas posteriores al siniestro o de haberse percatado del hecho." }] }), "x", p, "r0000000000");
   assert.ok(esClaim(r));
   assert.equal(r.desde, "desde el siniestro o desde que te percataste");
+});
+
+test("un plazo largo se muestra como etiqueta corta, o no se muestra", () => {
+  assert.equal(plazoCorto("48 horas"), "48 horas");
+  assert.equal(plazoCorto("dentro del menor plazo posible y no mayor de tres (3) días calendarios"), "3 días calendarios");
+  assert.equal(plazoCorto("inmediatamente después de ocurrido el hecho"), "de inmediato");
+  assert.equal(plazoCorto("dentro del menor plazo posible según corresponda"), null);
 });

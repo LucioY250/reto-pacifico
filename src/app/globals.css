@@ -372,7 +372,7 @@ textarea { resize: none; }
 .paso-texto { font-size: 1.0625rem; line-height: 1.5rem; font-weight: 600; color: var(--texto); }
 .paso-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem 0.5rem; margin-top: 0.125rem; }
 .plazo-linea { font-size: 0.9375rem; line-height: 1.375rem; color: var(--enlace-fuerte); }
-.chip-plazo { display: inline-block; padding: 0 0.5rem; border-radius: 999px; background: var(--base); font-weight: 700; }
+.chip-plazo { display: inline-block; padding: 0 0.5rem; border-radius: 999px; background: var(--base); font-weight: 700; white-space: nowrap; }
 .condicion { display: contents; }
 .condicion summary { cursor: pointer; font-size: 0.875rem; line-height: 1.375rem; font-weight: 700; color: var(--pendiente); list-style: none; }
 .condicion summary::-webkit-details-marker { display: none; }

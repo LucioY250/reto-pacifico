@@ -15,7 +15,7 @@ import type { Claim, Evidence, Section } from "./schema.ts";
 export const MODELO = process.env.POLIZA_MODELO_IA ?? "gpt-5.4-mini-2026-03-17";
 export const PROMPT_VERSION = "12";
 /** Versión de las reglas de aceptación de propuestas del modelo. Un cambio crea otra revisión. */
-export const VERIFICADOR_VERSION = "12";
+export const VERIFICADOR_VERSION = "13";
 /** USD por millón de tokens, tarifas publicadas por OpenAI consultadas el 27/11/2026. Sin tarifa conocida, el costo queda en 0. */
 const PRECIOS: Record<string, { entrada: number; salida: number }> = {
   "gpt-6-luna": { entrada: 0.1, salida: 0.5 },
@@ -291,7 +291,7 @@ export function aceptar(h: Hecho, id: string, pages: Page[], revision: string): 
   }
   // Plazo y disparador de un paso: se publican solo si la cita los respalda.
   const citas = normalizarLibre(evidencia.map((e) => e.quote).join(" "));
-  const plazo = !pendiente && h.plazo && respaldado(h.plazo, citas, respaldo) ? normalizar(h.plazo).slice(0, 40) : null;
+  const plazo = !pendiente && h.plazo && respaldado(h.plazo, citas, respaldo) ? plazoCorto(normalizar(h.plazo)) : null;
   const desde = !pendiente && h.desde && palabrasEnCita(h.desde, citas) ? normalizar(h.desde).slice(0, 80) : null;
   return {
     id,
@@ -351,6 +351,14 @@ function respaldado(plazo: string, citas: string, cifrasCitas: Set<string>): boo
   const n = cifras(plazo);
   return n.length > 0 ? n.every((x) => cifrasCitas.has(x)) : citas.includes(normalizarLibre(plazo));
 }
+/** El plazo se muestra como etiqueta corta: «3 días», «48 horas», «de inmediato». Una frase larga se reduce a su cifra y unidad. */
+export function plazoCorto(p: string): string | null {
+  if (p.length <= 24) return p;
+  if (/inmediat/i.test(p)) return "de inmediato";
+  const m = p.match(/(\d+)\)?\s*(d[ií]as?(?:\s+(?:calendarios?|h[aá]biles|[uú]tiles))?|horas?|meses|años?)/i);
+  return m ? `${m[1]} ${m[2]}` : null;
+}
+
 /** El disparador se acepta si al menos el 60 % de sus palabras con contenido están en las citas. */
 function palabrasEnCita(desde: string, citas: string): boolean {
   const palabras = normalizarLibre(desde)
