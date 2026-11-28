@@ -11,7 +11,7 @@ Documentos de partida: [PRD](docs/PRD.md), [arquitectura y ADR](docs/ADR.md), [g
 | Recorrido del reto: elegir o adjuntar → generar con IA → leer la guía | Hecho y probado (E2E en móvil desde sesión limpia) |
 | Generación real con IA | Hecha: ver [Evidencia de generación real](#evidencia-de-generación-real) |
 | OCR por página (LlamaParse) | Hecho y probado con el servicio real (ver `evidence/lectura-real.md`) |
-| Despliegue en Vercel (E01) | **https://poliza-clara-seven.vercel.app**: abre sin cuenta; Blob privado y claves como secretos del servidor |
+| Despliegue en Vercel (E01) | **https://poliza-clara-seven.vercel.app**: abre sin cuenta; Blob privado y claves como secretos del servidor. Adjuntar PDF está **desactivado** en producción |
 | Repositorio | https://github.com/LucioY250/reto-pacifico (privado) |
 | Propuesta de hasta 10 láminas (E04) | Fuera de este repositorio |
 
@@ -26,6 +26,7 @@ Requiere Node.js 22.18 o superior y pnpm. Las claves van solo en el servidor, en
 | `LLAMA_CLOUD_API_KEY` | OCR en español y tablas con estructura (LlamaParse) | Las páginas escaneadas quedan como «no se pudo leer»; las tablas se leen con texto nativo y control de filas |
 | `POLIZA_OCR_TIER` | Nivel de LlamaParse para OCR (por defecto `cost_effective`) | Usa el valor por defecto |
 | `BLOB_READ_WRITE_TOKEN` | Guardar revisiones, eventos y PDF adjuntos en Vercel Blob privado | En Vercel solo se leen las revisiones versionadas |
+| `POLIZA_CARGAS` | `si` muestra «Adjuntar PDF de prueba» y acepta adjuntos | Sin la opción; `POST /api/documents` responde 403. Así está en producción |
 
 ```bash
 pnpm install
@@ -49,7 +50,7 @@ Las pruebas E2E reproducen respuestas reales grabadas del modelo (`POLIZA_MODELO
 | Pantalla | Ruta | Qué hace |
 | - | - | - |
 | Inicio | `/` | Elegir una de las tres pólizas públicas o adjuntar un PDF de prueba, y pulsar «Generar guía» |
-| Guía | `/guia/{documento}/{revision}` | Primera pantalla: qué cubre, qué no cubre y qué hacer, en frases completas con su fuente. Debajo: lo que no se pudo confirmar y las listas completas |
+| Guía | `/guia/{documento}/{revision}` | Primera pantalla: «Qué hago ahora si pasa algo» con los pasos más urgentes, su plazo y desde cuándo corre; luego qué cubre y qué no cubre, con su fuente. Debajo: lo que no se pudo confirmar, las listas completas y, al pie, el modelo y cómo se leyó cada página |
 | Fuente | `/guia/{documento}/{revision}/fuente/{cita}` | La cita literal del PDF y su página, con enlace al original |
 | Gestión | `/gestion` | Para el equipo: alertas, evidencias, vista previa, envío simulado, evaluación y retiro |
 | Aviso | la URL de la guía | Si la revisión fue retirada o está bloqueada |
@@ -60,7 +61,7 @@ La línea visual sigue el portal de Pacífico: logotipo oficial, fondo blanco, t
 
 ## Cómo funciona
 
-1. **Entrada.** Una de las tres pólizas del catálogo (`corpus/manifest.json`, con URL, SHA-256 y páginas) o un PDF adjuntado. Los adjuntos se validan en el servidor (firma `%PDF-`, hasta 4 MB y 20 páginas, 5 por hora por IP, confirmación de que es público o sintético), se guardan en privado y no se listan.
+1. **Entrada.** Una de las tres pólizas del catálogo (`corpus/manifest.json`, con URL, SHA-256 y páginas) o, solo con `POLIZA_CARGAS=si`, un PDF adjuntado. Los adjuntos se validan en el servidor (firma `%PDF-`, hasta 4 MB y 20 páginas, 5 por hora por IP, confirmación de que es público o sintético), se guardan en privado, no se listan y su binario no se sirve por ninguna ruta.
 2. **Lectura por página** (`src/lib/lectura.ts`). Cada página se clasifica:
    - **texto**: la capa de texto es utilizable; se lee con PDF.js, con su posición.
    - **ocr**: no hay capa de texto o es ilegible; se envía a LlamaParse con OCR en español.
@@ -74,10 +75,16 @@ La línea visual sigue el portal de Pacífico: logotipo oficial, fondo blanco, t
    - un monto citado está a la altura de su fila;
    - no contiene datos personales.
 
-   Lo demás se descarta con su motivo. Un dato **crítico** descartado no desaparece: queda como «no se pudo confirmar».
+   - el plazo y el hecho desde el que corre («de ocurrido el siniestro», «desde que se tenga conocimiento») están en la cita;
+   - no añade urgencia («de inmediato») que la cita no tiene.
+
+   Lo demás se descarta con su motivo. Un dato **crítico** descartado no desaparece: queda como «no se pudo confirmar». Si la respuesta del modelo llega escasa (sin alguna de las tres respuestas o con menos de 8 hechos), se reintenta una vez.
 5. **Cotejo con la referencia.** En las tres pólizas del catálogo, una guía escrita con reglas (`src/lib/specs/`) actúa de verificador:
    - descarta lo que afirma un valor en disputa o cita el mismo fragmento que una discrepancia conocida;
-   - añade como pendiente la discrepancia que el modelo no señaló.
+   - añade como pendiente la discrepancia que el modelo no señaló;
+   - añade como «no pudimos confirmar» un paso crítico que el modelo omitió (por ejemplo, la denuncia policial), con la cita que trae su plazo.
+
+   Después, **una alerta bloquea su dato en toda la guía**: se retira cualquier afirmación verificada, incluido el resumen, que cite el mismo fragmento que un pendiente. En cualquier PDF, un campo de plantilla sin completar (`XXX`, `[CAMPO]`) o una página sin leer queda como pendiente.
 6. **Revisión inmutable.** La clave de análisis es la huella del PDF más las versiones de lector, OCR, modelo, prompt y verificador. Si ya existe, se reutiliza y la guía dice «generada previamente», sin volver a llamar al modelo. Si falta la clave o falla el modelo, se muestra el error; nunca una guía precargada.
 
 Toda guía generada se presenta como **«Borrador generado con IA · no validado»**. La validación es de Legal y Cumplimiento.
@@ -86,7 +93,7 @@ Toda guía generada se presenta como **«Borrador generado con IA · no validado
 
 | Muestra | Archivo | SHA-256 | Páginas | Origen |
 | - | - | - | - | - |
-| Celu Seguro | `public/polizas/celu-seguro.pdf` | `da3c0100…dedaeb5` | 17 | Binario entregado por el usuario. La URL del PRD respondió 404 desde la VM: la correspondencia URL–archivo no está comprobada. |
+| Celu Seguro | `public/polizas/celu-seguro.pdf` | `f613e869…c816585c14e` | 17 | **Copia anonimizada** del binario entregado por el usuario: nombre, número de póliza, correo, DNI, IMEI, marca y modelo, firmante y firmas se retiraron del contenido con PyMuPDF (no solo se taparon). El resto del texto es idéntico. La URL del PRD respondió 404 desde la VM. |
 | Protección de Tarjetas Plus | `public/polizas/proteccion-tarjetas-plus.pdf` | `2042741c…093d0fa` | 8 | [Certificado alojado por Pacífico](https://www.pacifico.com.pe/documents/28730/88332729/Poliza-Certificado%2BPT.pdf/726238fd-ad3f-5239-c253-cbc31f9ad57c), verificado por hash. **No es el PDF de viabcp.com que cita el PRD**: esa URL respondió 403 y no se comparó. |
 | Efectivo Protegido | `public/polizas/efectivo-protegido.pdf` | `67d52a4c…0299ad5` | 10 | [URL del PRD](https://www.pacifico.com.pe/data/asset/blt24798eb1677d8ed4/6b05cdfb44ab1c660cd8a149/POLIZA_SIMPLIFICADA_-_Efectivo_Protegido.pdf), verificado por hash. |
 
@@ -105,7 +112,7 @@ Antes de programar se contrastaron PRD, ADR, guía visual y encargo contra los t
 | El PRD habla del conflicto de vigencia «entre las páginas 2 y 4»; el encargo, de tres fuentes. | El PDF tiene tres: p. 1 (21/02/2024 – 21/02/2024), p. 2 (21/02/2024 al 21/03/2024) y p. 4 (21/02/2023 – 21/03/2023). Se muestran las tres. |
 | El ADR propone Neon/PostgreSQL y un LLM pequeño; ninguno está disponible en la VM y el encargo prohíbe contratar servicios. | JSON versionado y reglas deterministas, que el ADR admite como alternativa declarada. |
 | El ADR modela un estado `not_applicable`; ninguna muestra lo necesita. | No se implementó. |
-| El encargo pide reportar tokens y costo. | No aplica: no hubo llamadas a modelos en tiempo de ejecución. |
+| El encargo pide reportar tokens y costo. | Se reportan por guía en su pie y en [Evidencia de generación real](#evidencia-de-generación-real). |
 
 ### Hallazgos en los PDF que el plan no preveía
 
@@ -115,7 +122,7 @@ Antes de programar se contrastaron PRD, ADR, guía visual y encargo contra los t
 - **Tarjetas, campos del modelo.** La prima (`[MTOCUOTA]`) y la fecha de inicio están sin completar. Se marcan como pendientes.
 - **Tarjetas, numeración.** La página física 4 lleva impresa la etiqueta «3/7», igual que la 3. Las citas usan la página física y muestran la etiqueta impresa.
 - **Efectivo, más campos vacíos de los previstos.** Además de zona, suma y primas: horario, cobertura marcada, horas cubiertas tras el retiro (`xx (xx)`) y vigencia (`00:00`).
-- **Celu Seguro, datos identificatorios.** La carta de la p. 1 lleva un nombre propio. Ninguna cita lo incluye; una regla y una prueba lo impiden.
+- **Celu Seguro, datos identificatorios.** El PDF entregado traía nombre, número de póliza, correo, DNI, IMEI, equipo y firmas. Se sirve una copia anonimizada, y una regla y una prueba impiden copiarlos a la guía.
 
 El PRD esperaba dos alertas (R05). Las dos están; las demás son adicionales y reales.
 
@@ -125,14 +132,14 @@ El PRD esperaba dos alertas (R05). Las dos están; las demás son adicionales y 
 | - | - |
 | Una heurística de columnas o filas asocia un monto a otra cobertura. | Cada fila exige exactamente un monto en su franja; si no, la revisión se bloquea. La matriz esperada fija monto y página por cobertura. |
 | Coincidir texto no prueba que el sentido sea el mismo. | La redacción de la guía es manual y revisable. Las comprobaciones son mecánicas; una persona debe validar el sentido. |
-| Redistribuir los PDF en un despliegue público. | Son documentos públicos de muestra; el de Celu trae un nombre propio en la carta. Conviene confirmar con el evaluador antes de desplegar. |
+| Redistribuir los PDF en un despliegue público. | Son documentos públicos de muestra. El de Celu traía datos personales: se sirve una copia anonimizada. El original sigue en el historial de git del repositorio privado. |
 | Gestión no tiene autenticación. | Aceptable en local. En un despliegue de solo lectura no hay escritura. En piloto requiere SSO y roles. |
 
 ### Criterios sin prueba automática
 
 | Criterio | Por qué | Qué queda |
 | - | - | - |
-| R01 y E01: recorrido en Vercel desde incógnito | No hay despliegue | Repetir los tres recorridos sobre la URL pública |
+| R01 y E01: recorrido en Vercel desde incógnito | Se hizo con un script contra producción, no en CI | Ver [Recorrido en producción](#recorrido-en-producción) |
 | R04: «el enlace abre el apartado correcto» en un celular real | El visor de PDF de cada móvil decide si respeta `#page=N` | La página de fuente muestra la cita y el número de página; comprobar el salto a mano en Android e iOS |
 | Comprensión en menos de 60 s y demás métricas de negocio | Requieren personas y línea base | Fuera de la demo, como indica el PRD |
 | Meta de 99 % de exactitud | Exige un corpus independiente y representativo | No se declara con tres PDF |
@@ -171,32 +178,40 @@ Ninguno llegó a la guía.
 
 ## Recorrido en producción
 
-El 28/11/2026, sobre https://poliza-clara-seven.vercel.app, en Chromium a 360 × 740 px y desde una sesión limpia sin cuenta:
+El 28/11/2026, sobre https://poliza-clara-seven.vercel.app, en Chromium a 360 × 740 px y desde una sesión limpia sin cuenta, con `gpt-5.4-mini-2026-03-17`:
 
-| Póliza | Lectura | Hasta ver la guía | Costo del modelo | Aceptadas / pendientes / descartadas | Otra sesión |
-| - | - | - | - | - | - |
-| Celu Seguro | p. 2 como tabla (LlamaParse), resto texto nativo | 25,9 s | USD 0,032 | 20 / 5 / 6 | 1,8 s, misma revisión, sin llamar al modelo |
-| Protección de Tarjetas Plus | p. 1 como tabla (LlamaParse), resto texto nativo | 22,0 s | USD 0,029 | 20 / 6 / 4 | 1,4 s, misma revisión |
-| Efectivo Protegido | Texto nativo, sin OCR | 22,8 s | USD 0,027 | 21 / 9 / 1 | 1,3 s, misma revisión |
-| PDF sintético escaneado (adjuntado) | p. 1 y 2 con OCR (LlamaParse) | 9,7 s | — | 9 / 0 / 0 | — |
+| Póliza | Guía | Lectura | Modelo | Costo | Verificadas / pendientes / descartadas | Citas probadas |
+| - | - | - | - | - | - | - |
+| Celu Seguro (copia anonimizada) | [`r6723e3a9b9`](https://poliza-clara-seven.vercel.app/guia/celu-seguro/r6723e3a9b9) | p. 2 como tabla (LlamaParse), resto texto nativo | 11,3 s | USD 0,030 | 18 / 8 / 7 | 30, ninguna rota |
+| Protección de Tarjetas Plus | [`r3c1a80e938`](https://poliza-clara-seven.vercel.app/guia/proteccion-tarjetas-plus/r3c1a80e938) | p. 1 como tabla (LlamaParse), resto texto nativo | 12,7 s | USD 0,029 | 23 / 6 / 3 | 32, ninguna rota |
+| Efectivo Protegido | [`raa2d2f7242`](https://poliza-clara-seven.vercel.app/guia/efectivo-protegido/raa2d2f7242) | Texto nativo | 9,1 s | USD 0,020 | 21 / 9 / 0 | 35, ninguna rota |
 
-Resultados:
-- **Primera pantalla:** en las tres pólizas, las tres respuestas caben sin desplazarse.
-- **Fuentes:** la de un monto o plazo abre su cita literal, por ejemplo «PRIMA COMERCIAL + IGV | S/ 38.90».
-- **PDF adjunto:** se sirve con `private, no-store` y `noindex`, y el catálogo público no lo lista.
-- **Secretos:** no aparecen en el HTML servido.
+Hasta ver la guía, con la lectura incluida: 15 a 26 s. Desde otra sesión se reutiliza la misma revisión en menos de 2 s, sin llamar al modelo.
+
+Lo que muestra arriba cada guía:
+- **Celu Seguro:** avisar a la aseguradora en 3 días «desde que se tenga conocimiento»; presentar la denuncia policial en 3 días «de ocurrido el siniestro». Son dos plazos distintos y se muestran separados.
+- **Tarjetas:** bloquear de inmediato, denuncia en 48 horas y aviso en 3 días, en ese orden.
+- **Efectivo:** informar en 3 días, denuncia y declaración. La hora de inicio de vigencia («00:00») solo aparece como pendiente.
+
+Además:
+- Las revisiones anteriores a estas correcciones están **retiradas**: sus enlaces muestran el aviso y llevan a la vigente.
+- Los adjuntos subidos durante las pruebas se borraron del Blob. El binario adjuntado no tiene ruta que lo sirva (404).
+- Las claves no aparecen en el HTML servido.
 
 ## Pruebas automáticas
 
 | Comprobación | Resultado |
 | - | - |
 | `pnpm lint`, `pnpm typecheck`, `pnpm build` | Sin errores |
-| `pnpm test:unit` | 39 de 39 (reglas, verificador de propuestas del modelo, cotejo, clave ausente) |
+| `pnpm test:unit` | 43 de 43 (reglas, verificador de propuestas del modelo, cotejo, bloqueo por alerta, clave ausente) |
 | `pnpm test:e2e` | 14 de 14, dos corridas seguidas |
 
 E2E del recorrido, en móvil y desde sesión limpia:
 - elegir cada póliza y generar;
 - comprobar que las tres respuestas caben en la primera pantalla, sin clics;
+- ver el paso clave arriba con su plazo y desde cuándo corre (denuncia de Celu en 3 días desde el siniestro; en Tarjetas, bloquear de inmediato primero y denuncia en 48 horas);
+- abrir **cada** enlace de cita que emite la guía y comprobar que responde con la cita literal;
+- comprobar que «00:00» de Efectivo nunca aparece como verificado;
 - ver los pendientes con su fuente;
 - abrir la fuente de un monto o plazo y comprobar que la cita contiene la cifra;
 - reutilizar la guía desde otra sesión;
@@ -226,10 +241,19 @@ E2E del recorrido, en móvil y desde sesión limpia:
 | Servir un JSON de revisión editado a mano | La huella de contenido se recalcula en cada lectura |
 | Error 500 si dos personas generan a la vez | Publicación atómica; la segunda solicitud reutiliza la revisión |
 | Cita que apunta a otra fuente de la misma afirmación | El E2E compara, enlace por enlace, la cita literal y la página con la revisión |
+| Citas del resumen que devolvían 404 | La página de fuente resuelve también las afirmaciones del resumen; el E2E abre todos los enlaces emitidos |
+| Un dato en alerta que reaparece como cierto en otra parte | `bloquearAlertas` retira lo verificado que cita el mismo fragmento que un pendiente; pruebas unitaria y E2E |
+| Omitir un paso con plazo (denuncia policial) | Cotejo con la referencia: el paso crítico omitido aparece como «no pudimos confirmar» con su cita |
+| Urgencia inventada («luego bloquea» frente a «de inmediato») | El verificador rechaza urgencia ausente de la cita; los pasos se ordenan por plazo |
+| Respuesta escasa del modelo | Un reintento; se guarda la respuesta más completa |
+| Exponer un PDF adjuntado | Adjuntos desactivados en producción; sin ruta que sirva el binario; E2E comprueba el 404 |
+| Datos personales en el PDF servido | Copia anonimizada con redacción real; SHA en el manifiesto |
 
 ## Límites
 
-- **OCR y tablas con LlamaParse no se probaron con el servicio real**: falta `LLAMA_CLOUD_API_KEY`. El adaptador sigue la API v2 documentada. Sin clave, las páginas escaneadas quedan «sin leer» y las tablas usan texto nativo con control de filas.
+- **OCR y tablas con LlamaParse se probaron con el servicio real** (`evidence/lectura-real.md`), pero solo con PDF sintéticos y las tablas del catálogo. En una prueba, la lectura `agentic` cambió una palabra («cambazo»); el verificador compara contra esa lectura, no contra el PDF.
+- **El PDF original de Celu, con datos personales, sigue en el historial de git** del repositorio privado. Purgarlo exige reescribir el historial.
+- **Adjuntar PDF está desactivado en producción.** Para la demo de adjuntos, ejecutar en local con `POLIZA_CARGAS=si`.
 - **El modelo no es determinista.** La misma póliza puede dar más o menos afirmaciones aceptadas entre corridas. La revisión guardada fija el resultado que ve el asegurado.
 - **«Verificado» significa que la cita y sus cifras están literales en la página**, no que la paráfrasis sea fiel. Una frase puede elegir un lado de una contradicción expresada solo con palabras. El verificador cubre las discrepancias conocidas del catálogo, no las de un PDF nuevo.
 - **Datos personales por patrones** (correo, DNI, IMEI, marca y modelo, número de póliza). No reconoce nombres propios.
@@ -247,6 +271,7 @@ E2E del recorrido, en móvil y desde sesión limpia:
 ## Uso de IA
 
 - **En el producto:** OpenAI `gpt-5.4-mini-2026-03-17` (configurable) redacta la guía a partir del texto del PDF. Las reglas del servidor deciden qué se acepta. Sin clave, no se genera nada.
+- **Solo propuesto, no activo:** GPT‑6 Luna como modelo principal y un modelo de respaldo. Luna se comparó y omitió más datos críticos; no hay respaldo implementado.
 - **En la construcción:** código, reglas, pruebas y este README se escribieron con Claude Code (Claude Fable 5.2 y Claude Opus 5.5). Una instancia separada auditó la fidelidad de la guía de referencia contra los PDF.
 
 ## Revisión independiente
