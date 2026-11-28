@@ -422,6 +422,22 @@ export function Gestion({ documents, readOnly }: { documents: Doc[]; readOnly: b
                             <li data-revisar="completadas">{completadas.length} frases con una condición copiada del PDF: {completadas.map((c) => c.label).join(", ") || "ninguna"}.</li>
                             <li data-revisar="pendientes">{pendientes.length} datos sin confirmar: Legal decide qué dice el contrato y corrige el documento en su origen.</li>
                           </ul>
+                          {result.snapshot.ficha && (
+                            <div data-ficha={result.snapshot.ficha.tipo}>
+                              <p>
+                                <strong>Ficha estándar · {result.snapshot.ficha.nombre}</strong> (ejemplo, no oficial):{" "}
+                                {result.snapshot.ficha.preguntas.filter((q) => q.estado === "respondida").length} de {result.snapshot.ficha.preguntas.length} preguntas respondidas.
+                              </p>
+                              <ul className="nota" style={{ margin: 0, paddingLeft: "1.25rem" }}>
+                                {result.snapshot.ficha.preguntas.map((q) => (
+                                  <li key={q.id} data-pregunta={q.id} data-estado={q.estado}>
+                                    {q.estado === "respondida" ? "✓" : "!"} {q.texto}
+                                    {q.estado !== "respondida" && " — sin confirmar"}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
                           <p data-estado-aprobacion>
                             Legal: {a.legal ? "aprobó" : "pendiente"} · Cumplimiento: {a.cumplimiento ? "aprobó" : "pendiente"}
                           </p>

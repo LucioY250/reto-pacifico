@@ -12,7 +12,6 @@ type Props = {
   snapshot: Snapshot;
   generadaEl: string | null;
   aprobada: { legal: string | null; cumplimiento: string | null; validada: boolean };
-  enlace: string;
   aviso: { tipo: "ahora" | "previa"; segundos: number | null } | null;
 };
 
@@ -145,9 +144,10 @@ function Paso({ c, n, base, fuente }: { c: Claim; n: number; base: string; fuent
 }
 
 /** Guía del asegurado: primero qué hacer ahora; luego qué cubre y qué no; lo pendiente, a la vista; los detalles y el modelo, abajo. */
-export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snapshot, generadaEl, aprobada, enlace, aviso }: Props) {
+export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snapshot, generadaEl, aprobada, aviso }: Props) {
   const claims = snapshot.claims;
-  const pendientes = claims.filter((c) => c.status !== "verified" && c.section !== "que-hacer");
+  // Un paso sin confirmar y sin cita no ayuda a actuar: va con los demás datos sin confirmar, no arriba.
+  const pendientes = claims.filter((c) => c.status !== "verified" && (c.section !== "que-hacer" || c.evidence.length === 0));
   const verificados = (s: Section) => claims.filter((c) => c.section === s && c.status === "verified");
   // Orden por urgencia del plazo verificado: «de inmediato», luego horas, luego días; sin plazo, al final y en el orden del documento.
   const urgencia = (c: Claim) => {
@@ -157,7 +157,7 @@ export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snap
     if (!Number.isFinite(n)) return Infinity;
     return /hora/.test(p) ? n : /d[ií]a/.test(p) ? n * 24 : Infinity;
   };
-  const pasos = [...verificados("que-hacer").map((c, i) => ({ c, i })).sort((a, b) => urgencia(a.c) - urgencia(b.c) || a.i - b.i).map((x) => x.c), ...claims.filter((c) => c.section === "que-hacer" && c.status !== "verified")];
+  const pasos = [...verificados("que-hacer").map((c, i) => ({ c, i })).sort((a, b) => urgencia(a.c) - urgencia(b.c) || a.i - b.i).map((x) => x.c), ...claims.filter((c) => c.section === "que-hacer" && c.status !== "verified" && c.evidence.length > 0)];
   // Arriba, los tres pasos verificados más urgentes y los que no se pudieron confirmar (con su cita); el resto, más abajo.
   // Tres lugares arriba: hasta dos pasos sin confirmar (con su cita) y los confirmados más urgentes; el resto, más abajo.
   const confirmados = pasos.filter((c) => c.status === "verified");
@@ -176,9 +176,8 @@ export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snap
   };
   const listas = [
     ...SECCIONES.filter((x) => x.id !== "que-hacer").map((x) => ({ id: x.id, titulo: x.id === "cubre" ? "Todo lo que cubre" : x.id === "no-cubre" ? "Todo lo que no cubre" : x.titulo, lista: verificados(x.id) })),
-    { id: "detalle" as Section, titulo: "Más detalle", lista: detalle },
+    { id: "detalle-lista" as Section, titulo: "Otros datos", lista: detalle },
   ].filter((x) => x.lista.length > 0);
-  const respondidas = snapshot.ficha?.preguntas.filter((p) => p.estado === "respondida").length ?? 0;
 
   return (
     <div className="pagina">
@@ -226,7 +225,7 @@ export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snap
           })}
 
           {pendientes.length > 0 && (
-            <Desplegable id="pendientes" titulo="Sin confirmar" icono="pendiente" tono="pendiente" cuenta={pendientes.length}>
+            <Desplegable id="pendientes" titulo="Datos sin confirmar" icono="pendiente" tono="pendiente" cuenta={pendientes.length}>
               <ul className="frases">
                 {pendientes.map((c) => (
                   <li key={c.id} className="frase" data-claim={c.id} data-status={c.status}>
@@ -239,74 +238,35 @@ export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snap
             </Desplegable>
           )}
 
-          {snapshot.ficha && (
-            <Desplegable id="ficha" titulo="Ficha estándar" cuenta={`${respondidas}/${snapshot.ficha.preguntas.length}`} datos={{ "data-ficha": snapshot.ficha.tipo }}>
-              <ul className="ficha-lista">
-                {snapshot.ficha.preguntas.map((p) => {
-                  const c = [...claims, ...Object.values(snapshot.resumen ?? {})].find((x) => x?.id === p.claimId) ?? null;
-                  const e = c?.evidence[0];
-                  return (
-                    <li key={p.id} data-pregunta={p.id} data-estado={p.estado}>
-                      <span className={`marca ${p.estado}`} aria-hidden="true">
-                        {p.estado === "respondida" ? "✓" : "!"}
-                      </span>
-                      <span>
-                        {p.texto} {p.estado === "respondida" ? e && <a href={`${base}/fuente/${e.id}`}>p. {e.page}</a> : <span className="nota">sin confirmar</span>}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-              <p className="nota">Ficha de ejemplo para la demo, no oficial.</p>
-            </Desplegable>
-          )}
-
-          {otrosPasos.length > 0 && (
-            <Desplegable id="mas-pasos" titulo="Más pasos" cuenta={otrosPasos.length}>
-              <ol className="pasos-guia" start={4}>
-                {otrosPasos.map((c, i) => (
-                  <Paso key={c.id} c={c} n={i + 4} base={base} fuente={fuente} />
-                ))}
-              </ol>
-            </Desplegable>
-          )}
-
-          {listas.map(({ id, titulo, lista }) => (
-            <Desplegable key={id} id={id} titulo={titulo} cuenta={lista.length}>
-              <ul className="frases">
-                {lista.map((c) => (
-                  <Frase key={c.id} c={c} base={base} fuente={fuente} />
-                ))}
-              </ul>
-            </Desplegable>
-          ))}
-
-          <Desplegable id="asegurado" titulo="Así le llega al asegurado" datos={{ "data-compartir": "" }}>
-            <div className="burbuja whatsapp">
-              <strong>WhatsApp</strong>
-              <p>
-                Hola. Esta es la guía rápida de tu seguro {title}: qué hacer si pasa algo, qué cubre y qué no. {enlace}
+          <Desplegable id="detalle" titulo="Más detalle">
+              {otrosPasos.length > 0 && (
+                <section className="bloque">
+                  <h3>Más pasos</h3>
+                  <ol className="pasos-guia" start={4}>
+                    {otrosPasos.map((c, i) => (
+                      <Paso key={c.id} c={c} n={i + 4} base={base} fuente={fuente} />
+                    ))}
+                  </ol>
+                </section>
+              )}
+              {listas.map(({ id, titulo, lista }) => (
+                <section key={id} className="bloque" id={id}>
+                  <h3>{titulo}</h3>
+                  <ul className="frases">
+                    {lista.map((c) => (
+                      <Frase key={c.id} c={c} base={base} fuente={fuente} />
+                    ))}
+                  </ul>
+                </section>
+              ))}
+              <p className="nota generacion" data-generacion>
+                {conIa
+                  ? aviso?.tipo === "ahora"
+                    ? `Generada ahora con ${ex?.modelo ?? snapshot.versions.model}${aviso.segundos ? ` en ${aviso.segundos} s` : ""}.`
+                    : `Generada previamente${generadaEl ? ` el ${fecha(generadaEl)}` : ""} con ${ex?.modelo ?? snapshot.versions.model}; se reutilizó sin volver a llamar al modelo.`
+                  : "Esta versión no se generó con IA: es la referencia que usa el verificador."}{" "}
+                {snapshot.lectura && <Leida lectura={snapshot.lectura} />} Revisión <code>{snapshot.revision}</code>.
               </p>
-            </div>
-            <div className="burbuja correo">
-              <strong>Correo · Tu guía rápida de {title}</strong>
-              <p>Qué hacer si pasa algo, qué cubre y qué no cubre, con la página de la póliza que lo respalda: {enlace}</p>
-            </div>
-            <p className="nota">Vista previa: la demo no envía mensajes.</p>
-          </Desplegable>
-
-          <Desplegable id="como" titulo="Cómo se hizo esta guía">
-            <p className="nota generacion" data-generacion>
-              {conIa
-                ? aviso?.tipo === "ahora"
-                  ? `Generada ahora con ${ex?.modelo ?? snapshot.versions.model}${aviso.segundos ? ` en ${aviso.segundos} s` : ""}.`
-                  : `Generada previamente${generadaEl ? ` el ${fecha(generadaEl)}` : ""} con ${ex?.modelo ?? snapshot.versions.model}; se reutilizó sin volver a llamar al modelo.`
-                : "Esta versión no se generó con IA: es la referencia que usa el verificador."}{" "}
-              {snapshot.lectura && <Leida lectura={snapshot.lectura} />}
-            </p>
-            <p className="nota">
-              Guía orientativa: no determina si tu caso está cubierto ni es una comunicación de {insurer}. Revisión <code>{snapshot.revision}</code>.
-            </p>
           </Desplegable>
         </div>
 
@@ -318,7 +278,7 @@ export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snap
           ) : (
             <p className="nota">El PDF subido no se publica: cada cita muestra su texto y su página.</p>
           )}
-          <p className="nota">Ante cualquier diferencia, prevalece la póliza.</p>
+          <p className="nota">Guía orientativa: no determina si tu caso está cubierto ni es una comunicación de {insurer}. Ante cualquier diferencia, prevalece la póliza.</p>
         </footer>
       </main>
     </div>

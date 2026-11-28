@@ -225,6 +225,9 @@ test("aprobación: la guía pasa de borrador a validada solo con Legal y Cumplim
   await tab(page, /^Revisión/).click();
   await tab(page, /^Aprobar/).click();
   await expect(page.locator('[data-revisar="pendientes"]')).toContainText("datos sin confirmar");
+  // La ficha estándar es para el equipo: cada pregunta respondida o marcada, nunca omitida en silencio.
+  expect(await page.locator("[data-ficha] li").count()).toBeGreaterThanOrEqual(8);
+  for (const estado of await page.locator("[data-ficha] li").evaluateAll((ls) => ls.map((l) => l.getAttribute("data-estado")))) expect(["respondida", "pendiente", "sin-respuesta"]).toContain(estado);
   await page.getByRole("button", { name: "Aprobar como Legal" }).click();
   await expect(page.locator("[data-estado-aprobacion]")).toHaveText("Legal: aprobó · Cumplimiento: pendiente");
   await lector.reload();
