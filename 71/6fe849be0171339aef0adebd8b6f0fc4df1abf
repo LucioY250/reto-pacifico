@@ -1,0 +1,47 @@
+evidence/experimento-luna.json
+  s_e95a7f9b6be024::t_8f7710859fb249 1-64
+evidence/experimento-mini-hoy.json
+  s_e95a7f9b6be024::t_8f7710859fb249 1-61
+evidence/experimento-luna-jev-reparar.json
+  s_e95a7f9b6be024::t_6e734636f43626 1-64
+evidence/experimento-mini-jev-reparar.json
+  s_e95a7f9b6be024::t_6e734636f43626 1-56
+src/lib/juez.ts
+  s_e95a7f9b6be024::t_ffaa64ceeec56a 189-194,244
+  s_e95a7f9b6be024::t_ca7932b21333c1 201-210,214-219,221,242
+  s_e95a7f9b6be024::t_0e061ab6286353 227,238-239
+  s_e95a7f9b6be024::t_d3922d2fd0bd1d 252-253
+  s_e95a7f9b6be024::t_ecb95d37edc812 85,94,175-188,195-200,211-213,220,222-226,228-237,240-241,243,245-251,254-261
+src/lib/reparar.ts
+  s_e95a7f9b6be024::t_df2f0663762284 1-70,72,74-79
+  s_e95a7f9b6be024::t_8f7710859fb249 71,73
+src/lib/pipeline.ts
+  s_e95a7f9b6be024::t_bbf8e31246d5c0 6,27,178,180,182-188,193-194,198-200
+src/lib/modelo.ts
+  s_e95a7f9b6be024::t_d3922d2fd0bd1d 24-25
+evidence/experimento-luna-reparar.json
+  s_e95a7f9b6be024::t_8f7710859fb249 1-62
+scripts/experimento.ts
+  s_e95a7f9b6be024::t_8f7710859fb249 1-48
+tests/unit/modelo.test.ts
+  s_e95a7f9b6be024::t_437ce5738948fa 7,194-203
+  s_e95a7f9b6be024::t_6a3f68c1dc5119 204
+evidence/experimento-mini-reparar.json
+  s_e95a7f9b6be024::t_201795570e6ee8 1-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "716fe849be0171339aef0adebd8b6f0fc4df1abf",
+  "prompts": {},
+  "sessions": {
+    "s_e95a7f9b6be024": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5077db31-ba00-43dd-a596-bef4a0b4c842",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    }
+  }
+}
