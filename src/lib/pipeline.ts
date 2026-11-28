@@ -94,6 +94,9 @@ function camposSinCompletar(pages: Page[], claims: Claim[], revision: string): C
   });
 }
 
+/** Un pendiente por un campo en blanco o un dato que el documento no trae: no es información del PDF. */
+const faltaEnElPdf = (c: Claim) => c.status === "missing" && (c.id.endsWith("campos-sin-completar") || /sin completar|no figura|XXX|en blanco|no lo precisa|no visible|no se indica|no aparece en el documento/i.test(`${c.reason ?? ""} ${c.text}`));
+
 /** Una página que no se pudo leer es un dato pendiente visible: la guía no afirma nada a partir de ella. */
 function paginasSinLeer(lectura: LecturaPagina[]): Claim[] {
   return lectura
@@ -127,10 +130,11 @@ function estadoFicha(ficha: Ficha, claims: Claim[]): NonNullable<Snapshot["ficha
   return {
     tipo: ficha.tipo,
     nombre: ficha.nombre,
-    preguntas: ficha.preguntas.map((p) => {
+    // Solo las preguntas que la póliza responde: lo que no está en el PDF no se lista.
+    preguntas: ficha.preguntas.flatMap((p) => {
       const propias = claims.filter((c) => c.pregunta === p.id);
       const c = propias.find((x) => x.status === "verified") ?? propias.find((x) => x.evidence.length > 0) ?? propias[0];
-      return { id: p.id, texto: p.texto, estado: !c ? "sin-respuesta" : c.status === "verified" ? "respondida" : "pendiente", claimId: c?.id ?? null };
+      return c ? [{ id: p.id, texto: p.texto, estado: c.status === "verified" ? ("respondida" as const) : ("pendiente" as const), claimId: c.id }] : [];
     }),
   };
 }
@@ -208,7 +212,11 @@ export async function generate(documentId: string, sesion: string | null): Promi
       }
       const resto = items.filter((i) => !reparacion.reparados.has(i.id));
       v = aplicarJuicio(v, { veredictos: juicio.juicio.veredictos.filter((x) => !reparacion.reparados.has(x.id)) }, resto);
-      const { claims, descartados, resumen } = bloquearAlertas(v);
+      // Los campos vacíos bloquean cualquier afirmación que los cite (por ejemplo «00:00») y después se retiran:
+      // lo que no está en el PDF no es información para la guía ni para el doble chequeo.
+      const bloqueado = bloquearAlertas(v);
+      const { descartados, resumen } = bloqueado;
+      const claims = bloqueado.claims.filter((c) => !faltaEnElPdf(c));
       const { tokensEntrada, tokensSalida, costoUsd, segundos, modelo } = {
         ...lectura,
         tokensEntrada: lectura.tokensEntrada + juicio.tokensEntrada + reparacion.tokensEntrada,

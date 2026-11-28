@@ -2,7 +2,65 @@
   "_origen": "Respuesta real de gpt-5.4-mini-2026-03-17 grabada el 2026-11-28",
   "resumen": {
     "cubre": {
-      "texto": "Cubre hurto, robo o asalto de efectivo retirado, si fue desde puntos pactados y vigente.",
+      "texto": "Cubre hurto, robo o asalto de efectivo retirado, según suma asegurada y horario pactados.",
+      "fuentes": [
+        {
+          "bloques": [
+            "p2-b10",
+            "p2-b11",
+            "p2-b12",
+            "p2-b13",
+            "p6-b1",
+            "p6-b2",
+            "p6-b3",
+            "p6-b4",
+            "p6-b5"
+          ],
+          "cita": "Este microseguro cubre únicamente el hurto, robo y/o asalto del dinero en efectivo que sea de propiedad del contratante y/o asegurado... hasta el límite de la suma asegurada y por el periodo de cobertura contratada"
+        },
+        {
+          "bloques": [
+            "p6-b9",
+            "p6-b10",
+            "p6-b11"
+          ],
+          "cita": "El asegurado podrá estar cubierto por alguna o ambas de las siguientes coberturas, siempre que se especifiquen en su póliza simplificada o en la solicitud -certificado:"
+        }
+      ]
+    },
+    "noCubre": {
+      "texto": "No cubre robos fuera del horario, en vehículos sin ocupante, ni con participación del asegurado.",
+      "fuentes": [
+        {
+          "bloques": [
+            "p6-b25",
+            "p6-b26",
+            "p6-b28",
+            "p6-b29",
+            "p6-b30",
+            "p6-b32",
+            "p6-b33",
+            "p6-b34",
+            "p6-b35",
+            "p6-b36"
+          ],
+          "cita": "Los siniestros que se hayan producido fuera del horario de cobertura... Cuando el dinero se halle en el interior de un vehículo del ASEGURADO... Cuando participe en calidad de autor, cómplice o encubridor"
+        }
+      ]
+    }
+  },
+  "hechos": [
+    {
+      "seccion": "cubre",
+      "etiqueta": "Hurto, robo o asalto de efectivo retirado",
+      "texto": "Te cubre el hurto, robo o asalto del efectivo de tu propiedad retirado de un punto de retiro pactado.",
+      "dato": null,
+      "critico": true,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": null,
+      "desde": null,
+      "pregunta": "que-cubre",
       "fuentes": [
         {
           "bloques": [
@@ -13,7 +71,7 @@
             "p2-b14",
             "p2-b15"
           ],
-          "cita": "Este microseguro cubre únicamente el hurto, robo y/o asalto del dinero en efectivo que sea de propiedad del contratante y/o asegurado"
+          "cita": "Este microseguro cubre únicamente el hurto, robo y/o asalto del dinero en efectivo que sea de propiedad del contratante y/o asegurado... retirado por éste de alguno de los puntos de retiro pactados"
         },
         {
           "bloques": [
@@ -23,77 +81,15 @@
             "p6-b4",
             "p6-b5"
           ],
-          "cita": "LA COMPAÑÍA se obliga a indemnizar al ASEGURADO en caso sufra el hurto, robo y/o asalto de dinero en efectivo"
-        }
-      ]
-    },
-    "noCubre": {
-      "texto": "No cubre hechos fuera del horario, objetos distintos, vehículo vacío, ni actos con guerra o desastres.",
-      "fuentes": [
-        {
-          "bloques": [
-            "p6-b20",
-            "p6-b21",
-            "p6-b23",
-            "p6-b25",
-            "p6-b26"
-          ],
-          "cita": "PACIFICO no pagará la cobertura cuando el siniestro ocurra como consecuencia de: a. Robo de cualquier objeto distinto al bien asegurado."
-        },
-        {
-          "bloques": [
-            "p6-b28",
-            "p6-b29",
-            "p6-b30",
-            "p6-b38",
-            "p6-b41"
-          ],
-          "cita": "Cuando el dinero se halle en el interior de un vehículo del ASEGURADO y éste no se encontraba dentro de él"
-        },
-        {
-          "bloques": [
-            "p6-b37",
-            "p6-b38",
-            "p6-b39",
-            "p6-b40",
-            "p6-b41"
-          ],
-          "cita": "Cuando el Robo sea ejecutado al amparo de situaciones creadas por: Incendio, explosión, terremoto, temblor, erupción volcánica"
-        }
-      ]
-    }
-  },
-  "hechos": [
-    {
-      "seccion": "cubre",
-      "etiqueta": "Hurto, robo o asalto de efectivo",
-      "texto": "Cubre el hurto, robo o asalto del efectivo retirado por el asegurado.",
-      "dato": "Hurto, robo y/o asalto",
-      "critico": true,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": null,
-      "desde": null,
-      "pregunta": "que-cubre",
-      "fuentes": [
-        {
-          "bloques": [
-            "p2-b10",
-            "p2-b11",
-            "p2-b12",
-            "p2-b13",
-            "p2-b14",
-            "p2-b15"
-          ],
-          "cita": "Este microseguro cubre únicamente el hurto, robo y/o asalto del dinero en efectivo que sea de propiedad del contratante y/o asegurado"
+          "cita": "LA COMPAÑÍA se obliga a indemnizar al ASEGURADO en caso sufra el hurto, robo y/o asalto de dinero en efectivo que haya sido retirado desde alguno de los puntos de retiro..."
         }
       ]
     },
     {
       "seccion": "cubre",
-      "etiqueta": "Retiro desde puntos pactados",
-      "texto": "Solo cubre dinero retirado desde puntos de retiro pactados.",
-      "dato": "Puntos de retiro pactados",
+      "etiqueta": "Cobertura por tránsito de dinero",
+      "texto": "También cubre el dinero en tránsito entre un punto de inicio y uno de destino pactado.",
+      "dato": null,
       "critico": true,
       "estado": "verificado",
       "motivo": null,
@@ -103,60 +99,26 @@
       "fuentes": [
         {
           "bloques": [
-            "p2-b11",
-            "p2-b12",
-            "p2-b13",
-            "p2-b14",
-            "p2-b15"
-          ],
-          "cita": "que haya sido retirado por éste de alguno de los puntos de retiro pactados en las condiciones particulares o solicitud-certificado"
-        }
-      ]
-    },
-    {
-      "seccion": "cubre",
-      "etiqueta": "Coberturas posibles",
-      "texto": "Puede incluir una o ambas coberturas: hurto, robo y asalto; dinero en tránsito.",
-      "dato": "Una o ambas coberturas",
-      "critico": true,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": null,
-      "desde": null,
-      "pregunta": "que-cubre",
-      "fuentes": [
-        {
-          "bloques": [
-            "p6-b9",
-            "p6-b10",
-            "p6-b11",
-            "p6-b15",
-            "p6-b18"
-          ],
-          "cita": "El asegurado podrá estar cubierto por alguna o ambas de las siguientes coberturas, siempre que se especifiquen en su póliza simplificada"
-        },
-        {
-          "bloques": [
             "p6-b15",
             "p6-b16",
             "p6-b17",
             "p6-b18"
           ],
-          "cita": "3.2 Dinero en tránsito\nEsta cobertura se brinda para cubrir el hurto, robo y/o asalto del dinero en efectivo"
+          "cita": "3.2 Dinero en tránsito. Esta cobertura se brinda para cubrir el hurto, robo y/o asalto del dinero en efectivo de propiedad del Asegurado, que se traslade desde un punto de inicio hasta el punto de destino pactado"
         }
       ]
     },
     {
       "seccion": "cubre",
-      "etiqueta": "Límite de indemnización",
-      "texto": "La aseguradora paga hasta la suma asegurada indicada en la póliza.",
+      "etiqueta": "Límite de suma asegurada",
+      "texto": "Pagará hasta la suma asegurada indicada en tu certificado o póliza.",
       "dato": "Hasta la suma asegurada",
       "critico": true,
       "estado": "verificado",
       "motivo": null,
       "plazo": null,
       "desde": null,
-      "pregunta": "que-cubre",
+      "pregunta": null,
       "fuentes": [
         {
           "bloques": [
@@ -164,7 +126,7 @@
             "p5-b48",
             "p5-b49"
           ],
-          "cita": "Suma asegurada: Monto máximo indicado en la solicitud-certificado, que deberá pagar PACIFICO a favor del ASEGURADO"
+          "cita": "Suma asegurada: Monto máximo indicado en la solicitud-certificado, que deberá pagar PACIFICO a favor del ASEGURADO, en caso de siniestro, conforme a los límites indicados en la póliza."
         },
         {
           "bloques": [
@@ -177,32 +139,10 @@
       ]
     },
     {
-      "seccion": "cubre",
-      "etiqueta": "Moneda extranjera",
-      "texto": "Si el dinero era extranjero, pagan en soles al tipo de cambio del siniestro.",
-      "dato": "Tipo de cambio del siniestro",
-      "critico": true,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": null,
-      "desde": null,
-      "pregunta": null,
-      "fuentes": [
-        {
-          "bloques": [
-            "p6-b6",
-            "p6-b7",
-            "p6-b8"
-          ],
-          "cita": "Si el dinero materia de hurto, robo y/o asalto fuera en moneda extranjera, el pago de la indemnización se realizará en moneda nacional"
-        }
-      ]
-    },
-    {
       "seccion": "no-cubre",
-      "etiqueta": "Fuera del horario",
-      "texto": "No cubre siniestros fuera del horario de cobertura pactado.",
-      "dato": "Fuera del horario",
+      "etiqueta": "Fuera del horario de cobertura",
+      "texto": "No cubre siniestros ocurridos fuera del horario de cobertura pactado.",
+      "dato": null,
       "critico": true,
       "estado": "verificado",
       "motivo": null,
@@ -221,36 +161,15 @@
     },
     {
       "seccion": "no-cubre",
-      "etiqueta": "Objeto distinto al efectivo",
-      "texto": "No cubre robo de objetos distintos al dinero asegurado.",
-      "dato": "Objeto distinto",
+      "etiqueta": "Vehículo sin ocupante",
+      "texto": "No cubre cuando el dinero está en tu vehículo y tú no estabas dentro.",
+      "dato": null,
       "critico": true,
       "estado": "verificado",
       "motivo": null,
       "plazo": null,
       "desde": null,
-      "pregunta": "no-cubre",
-      "fuentes": [
-        {
-          "bloques": [
-            "p6-b23",
-            "p6-b24"
-          ],
-          "cita": "Robo de cualquier objeto distinto al bien asegurado."
-        }
-      ]
-    },
-    {
-      "seccion": "no-cubre",
-      "etiqueta": "Dinero en vehículo vacío",
-      "texto": "No cubre dinero en vehículo si tú no estabas dentro.",
-      "dato": "Vehículo sin ocupante",
-      "critico": true,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": null,
-      "desde": null,
-      "pregunta": "no-cubre",
+      "pregunta": null,
       "fuentes": [
         {
           "bloques": [
@@ -258,21 +177,21 @@
             "p6-b29",
             "p6-b30"
           ],
-          "cita": "Cuando el dinero se halle en el interior de un vehículo del ASEGURADO y éste no se encontraba dentro de él"
+          "cita": "Cuando el dinero se halle en el interior de un vehículo del ASEGURADO y éste no se encontraba dentro de él y el robo se produce al vehículo trayendo como consecuencia el robo del dinero."
         }
       ]
     },
     {
       "seccion": "no-cubre",
-      "etiqueta": "Participación del asegurado o familia",
-      "texto": "No cubre si participas tú, tu familia o tu pareja.",
-      "dato": "Autor, cómplice o encubridor",
+      "etiqueta": "Participación del asegurado o cercanos",
+      "texto": "No cubre si participas tú, tu cónyuge, conviviente o parientes cercanos.",
+      "dato": null,
       "critico": true,
       "estado": "verificado",
       "motivo": null,
       "plazo": null,
       "desde": null,
-      "pregunta": "no-cubre",
+      "pregunta": null,
       "fuentes": [
         {
           "bloques": [
@@ -282,21 +201,21 @@
             "p6-b35",
             "p6-b36"
           ],
-          "cita": "Cuando participe en calidad de autor, cómplice o encubridor: a) El propio ASEGURADO; y/o, b) Cualquier pariente del ASEGURADO"
+          "cita": "Cuando participe en calidad de autor, cómplice o encubridor: a) El propio ASEGURADO; y/o, b) Cualquier pariente del ASEGURADO, hasta el cuarto grado de consanguinidad o afinidad; y/o, c) Él o la cónyuge o conviviente del ASEGURADO"
         }
       ]
     },
     {
       "seccion": "no-cubre",
-      "etiqueta": "Hechos por guerra o desastres",
-      "texto": "No cubre robos vinculados con desastres naturales o guerra.",
-      "dato": "Situaciones creadas por",
-      "critico": true,
+      "etiqueta": "Eventos de la naturaleza o guerra",
+      "texto": "No cubre robos ligados a desastres naturales, guerra, motines o huelgas.",
+      "dato": null,
+      "critico": false,
       "estado": "verificado",
       "motivo": null,
       "plazo": null,
       "desde": null,
-      "pregunta": "no-cubre",
+      "pregunta": null,
       "fuentes": [
         {
           "bloques": [
@@ -308,38 +227,14 @@
             "p7-b1",
             "p7-b2"
           ],
-          "cita": "Cuando el Robo sea ejecutado al amparo de situaciones creadas por: Incendio, explosión, terremoto, temblor, erupción volcánica"
+          "cita": "Cuando el Robo sea ejecutado al amparo de situaciones creadas por: Incendio, explosión, terremoto... guerra internacional, civil... asonada, motín o conmoción civil o popular, huelga"
         }
       ]
     },
     {
       "seccion": "condiciones",
-      "etiqueta": "Horario y lugar de cobertura",
-      "texto": "La cobertura opera solo en radio urbano y horario pactados.",
-      "dato": "Radio urbano y horario",
-      "critico": true,
-      "estado": "falta",
-      "motivo": "El documento muestra XXX en esa sección y no precisa el horario ni el lugar exactos.",
-      "plazo": null,
-      "desde": null,
-      "pregunta": "donde-cuando",
-      "fuentes": [
-        {
-          "bloques": [
-            "p2-b16",
-            "p2-b17",
-            "p2-b18",
-            "p2-b19",
-            "p2-b20"
-          ],
-          "cita": "Zona de cobertura del microseguro\nXXX\nRadio urbano y horario\nXXX"
-        }
-      ]
-    },
-    {
-      "seccion": "condiciones",
-      "etiqueta": "Inicio y fin de vigencia",
-      "texto": "La vigencia empieza y termina a las 00:00 horas del retiro.",
+      "etiqueta": "Vigencia desde el retiro",
+      "texto": "La cobertura inicia a las 00:00 horas del retiro y termina a las 00:00 horas de ese retiro.",
       "dato": "00:00 horas",
       "critico": true,
       "estado": "verificado",
@@ -355,77 +250,41 @@
             "p2-b29",
             "p2-b30"
           ],
-          "cita": "Hora y fecha de inicio: 00:00 horas a partir de la hora del retiro del dinero en efectivo"
-        },
-        {
-          "bloques": [
-            "p2-b30"
-          ],
-          "cita": "Fin de vigencia: 00:00 horas de realizado el retiro en el punto de retiro."
+          "cita": "Hora y fecha de inicio: 00:00 horas a partir de la hora del retiro del dinero en efectivo... Fin de vigencia: 00:00 horas de realizado el retiro en el punto de retiro."
         }
       ]
     },
     {
       "seccion": "condiciones",
-      "etiqueta": "Duración contratada faltante",
-      "texto": "No precisa el número de horas de cobertura; aparece como xx.",
-      "dato": "xx (xx) horas",
-      "critico": true,
-      "estado": "falta",
-      "motivo": "La duración exacta está en blanco en el documento.",
-      "plazo": null,
-      "desde": null,
-      "pregunta": "desde-cuando",
-      "fuentes": [
-        {
-          "bloques": [
-            "p6-b3",
-            "p6-b4",
-            "p6-b5"
-          ],
-          "cita": "dentro de las xx (xx) horas siguientes al momento de haber realizado dicho retiro en efectivo"
-        }
-      ]
-    },
-    {
-      "seccion": "condiciones",
-      "etiqueta": "Prima y forma de pago",
-      "texto": "La prima y su forma de pago las fija la póliza.",
-      "dato": "Prima y forma de pago",
-      "critico": true,
-      "estado": "falta",
-      "motivo": "El monto y la forma aparecen como XXX y no figuran en el texto compartido.",
-      "plazo": null,
-      "desde": null,
-      "pregunta": "cuanto-pagas",
-      "fuentes": [
-        {
-          "bloques": [
-            "p3-b0",
-            "p3-b1",
-            "p3-b2",
-            "p3-b3",
-            "p3-b4"
-          ],
-          "cita": "Prima comercial + IGV\nXXX\nForma y plazo de pago\nXXX"
-        },
-        {
-          "bloques": [
-            "p8-b0",
-            "p8-b1"
-          ],
-          "cita": "El monto de la prima y su forma de pago será establecido por PACIFICO en la póliza simplificada o en la solicitud-certificado."
-        }
-      ]
-    },
-    {
-      "seccion": "condiciones",
-      "etiqueta": "Impago suspende cobertura",
-      "texto": "Si no pagas, la cobertura se suspende desde el vencimiento.",
-      "dato": "Suspensión automática",
-      "critico": true,
+      "etiqueta": "Vigencia según póliza",
+      "texto": "La vigencia será la que figure en tu póliza o certificado.",
+      "dato": null,
+      "critico": false,
       "estado": "verificado",
       "motivo": null,
+      "plazo": null,
+      "desde": null,
+      "pregunta": null,
+      "fuentes": [
+        {
+          "bloques": [
+            "p7-b4",
+            "p7-b5",
+            "p7-b6",
+            "p7-b7"
+          ],
+          "cita": "La vigencia del presente microseguro será la que se establezca en la póliza simplificada o en la solicitud certificado."
+        }
+      ]
+    },
+    {
+      "seccion": "condiciones",
+      "etiqueta": "Suspensión por falta de pago",
+      "texto": "Si no pagas la prima, la cobertura se suspende desde el vencimiento.",
+      "dato": null,
+      "critico": true,
+      "estado": "verificado",
+      "motivo": "El monto de la prima no está completado en el documento.",
       "plazo": null,
       "desde": null,
       "pregunta": "cuanto-pagas",
@@ -438,7 +297,28 @@
             "p8-b6",
             "p8-b7"
           ],
-          "cita": "El incumplimiento de pago de la prima determina la suspensión automática de la cobertura, sin necesidad de comunicación previa, desde la fecha de vencimiento de la obligación"
+          "cita": "El incumplimiento de pago de la prima determina la suspensión automática de la cobertura... desde la fecha de vencimiento de la obligación"
+        }
+      ]
+    },
+    {
+      "seccion": "condiciones",
+      "etiqueta": "Pago de prima según póliza",
+      "texto": "La prima y su forma de pago las fija Pacífico en tu póliza.",
+      "dato": null,
+      "critico": false,
+      "estado": "verificado",
+      "motivo": "No se indica el monto en el texto recibido.",
+      "plazo": null,
+      "desde": null,
+      "pregunta": "cuanto-pagas",
+      "fuentes": [
+        {
+          "bloques": [
+            "p8-b0",
+            "p8-b1"
+          ],
+          "cita": "El monto de la prima y su forma de pago será establecido por PACIFICO en la póliza simplificada o en la solicitud-certificado."
         }
       ]
     },
@@ -459,14 +339,14 @@
             "p9-b0",
             "p9-b1"
           ],
-          "cita": "1. Presentar la denuncia ante la autoridad policial correspondiente."
+          "cita": "El ASEGURADO deberá: 1. Presentar la denuncia ante la autoridad policial correspondiente."
         }
       ]
     },
     {
       "seccion": "que-hacer",
-      "etiqueta": "Aviso a aseguradora",
-      "texto": "Avisa por escrito a Pacífico o al comercializador.",
+      "etiqueta": "Aviso al comercializador o Pacífico",
+      "texto": "Informa por escrito al comercializador o a Pacífico.",
       "dato": null,
       "critico": true,
       "estado": "verificado",
@@ -479,9 +359,12 @@
           "bloques": [
             "p9-b2",
             "p9-b3",
-            "p9-b4"
+            "p9-b4",
+            "p9-b5",
+            "p9-b6",
+            "p9-b7"
           ],
-          "cita": "2. Informar por escrito al COMERCIALIZADOR o a PACIFICO tan pronto como tenga conocimiento de la ocurrencia del siniestro y dentro de un plazo no mayor de tres (3) días de ocurrido el robo."
+          "cita": "Informar por escrito al COMERCIALIZADOR o a PACIFICO tan pronto como tenga conocimiento de la ocurrencia del siniestro y dentro de un plazo no mayor de tres (3) días de ocurrido el robo."
         }
       ]
     },
@@ -490,12 +373,12 @@
       "etiqueta": "Declaración de pérdida",
       "texto": "Presenta una declaración detallada de la pérdida.",
       "dato": null,
-      "critico": false,
+      "critico": true,
       "estado": "verificado",
       "motivo": null,
       "plazo": null,
       "desde": null,
-      "pregunta": "primer-paso",
+      "pregunta": "documentos",
       "fuentes": [
         {
           "bloques": [
@@ -508,14 +391,14 @@
     {
       "seccion": "que-hacer",
       "etiqueta": "Prueba poligráfica si la piden",
-      "texto": "Someterte a prueba poligráfica si Pacífico la requiere.",
+      "texto": "Sometete a la prueba poligráfica si Pacífico te la requiere.",
       "dato": null,
       "critico": false,
       "estado": "verificado",
       "motivo": null,
       "plazo": null,
       "desde": null,
-      "pregunta": "documents",
+      "pregunta": "documentos",
       "fuentes": [
         {
           "bloques": [
@@ -523,21 +406,21 @@
             "p9-b10",
             "p9-b11"
           ],
-          "cita": "4. Someterse a una prueba poligráfica que tendrá por finalidad establecer la veracidad de los hechos relatados con respecto del siniestro, en el caso que PACIFICO lo requiera."
+          "cita": "Someterse a una prueba poligráfica... en el caso que PACIFICO lo requiera."
         }
       ]
     },
     {
       "seccion": "detalle",
-      "etiqueta": "Documentos y prueba",
-      "texto": "Debes entregar los documentos pedidos y, si corresponde, ir a la prueba.",
-      "dato": "Documentación completa",
+      "etiqueta": "Documentos e información adicional",
+      "texto": "Debes presentar los documentos pedidos y cualquier otro dato requerido.",
+      "dato": null,
       "critico": true,
       "estado": "verificado",
       "motivo": null,
-      "plazo": "20 días",
+      "plazo": "20 días calendario",
       "desde": "desde la entrega de la documentación requerida",
-      "pregunta": "documents",
+      "pregunta": "documentos",
       "fuentes": [
         {
           "bloques": [
@@ -549,32 +432,33 @@
             "p9-b17",
             "p9-b18"
           ],
-          "cita": "presentar los documentos solicitados o apersonarse a la prueba poligráfica según sea el caso"
+          "cita": "presentar los documentos solicitados o apersonarse a la prueba poligráfica... Dicha requerimiento deberá serle informado dentro de los 20 (veinte) días calendario posteriores a la entrega de la documentación requerida en la póliza."
         },
         {
           "bloques": [
-            "p9-b17",
-            "p9-b18"
+            "p9-b27",
+            "p9-b28",
+            "p9-b29",
+            "p9-b30"
           ],
-          "cita": "deberá serle informado dentro de los 20 (veinte) días calendario posteriores a la entrega de la documentación requerida"
+          "cita": "PACIFICO podrá solicitar al ASEGURADO cualquier otro documento o información que estime necesario"
         }
       ]
     },
     {
       "seccion": "detalle",
       "etiqueta": "Pago de indemnización",
-      "texto": "Pacífico paga la indemnización dentro de veinte días de recibir todo.",
+      "texto": "Pacífico paga la indemnización dentro de veinte días completos.",
       "dato": "20 días",
       "critico": true,
       "estado": "verificado",
       "motivo": null,
       "plazo": "20 días",
-      "desde": "desde que recibió la información y documentación completa",
+      "desde": "desde que recibió la información y/o documentación completa",
       "pregunta": null,
       "fuentes": [
         {
           "bloques": [
-            "p9-b31",
             "p9-b32",
             "p9-b33",
             "p9-b34",
@@ -588,31 +472,61 @@
     {
       "seccion": "detalle",
       "etiqueta": "Arrepentimiento",
-      "texto": "Puedes arrepentirte sin penalidad dentro de quince días.",
+      "texto": "Puedes arrepentirte dentro de quince días de recibir la póliza.",
       "dato": "15 días",
       "critico": true,
       "estado": "verificado",
       "motivo": null,
       "plazo": "15 días",
-      "desde": "desde la recepción de la póliza simplificada o solicitud-certificado",
+      "desde": "de la fecha de recepción de la póliza simplificada o de la solicitud-certificado",
       "pregunta": "cancelar",
       "fuentes": [
         {
           "bloques": [
             "p10-b17",
+            "p10-b18",
+            "p10-b19",
+            "p10-b20",
             "p10-b21",
             "p10-b22",
             "p10-b23",
-            "p10-b24"
+            "p10-b24",
+            "p10-b25",
+            "p10-b26",
+            "p10-b27",
+            "p10-b28"
           ],
-          "cita": "tienen derecho de arrepentimiento, en cuyo caso podrá resolver el presente contrato, sin expresión de causa ni penalidad alguna dentro de los quince (15) días calendarios siguientes a la fecha de recepción de la póliza simplificada o de la solicitud-certificado"
+          "cita": "tienen derecho de arrepentimiento... dentro de los quince (15) días calendarios siguientes a la fecha de recepción de la póliza simplificada o de la solicitud-certificado"
+        }
+      ]
+    },
+    {
+      "seccion": "detalle",
+      "etiqueta": "Devolución de prima",
+      "texto": "Si ya pagaste prima, Pacífico te la devuelve en treinta días.",
+      "dato": "30 días",
+      "critico": true,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": "30 días",
+      "desde": "de recibida la comunicación",
+      "pregunta": "cancelar",
+      "fuentes": [
+        {
+          "bloques": [
+            "p10-b29",
+            "p10-b30",
+            "p10-b31",
+            "p10-b32"
+          ],
+          "cita": "Si hubiere pagado la prima o parte de ella, se le devolverá en el plazo máximo de 30 días de recibida la comunicación antes indicada."
         }
       ]
     },
     {
       "seccion": "detalle",
       "etiqueta": "No renovación",
-      "texto": "Puedes pedir la no renovación con treinta días de aviso.",
+      "texto": "Puedes pedir no renovar con treinta días de aviso previo.",
       "dato": "30 días",
       "critico": true,
       "estado": "verificado",
@@ -628,28 +542,30 @@
             "p7-b12",
             "p7-b13"
           ],
-          "cita": "el CONTRATANTE o el ASEGURADO tendrá derecho a solicitar la no renovación de su contrato de seguro, debiendo para ello enviar una comunicación escrita o por cualquiera de los medios de comunicación pactados señalados en la Póliza, con 30 días calendarios previo al vencimiento de la Póliza."
+          "cita": "el CONTRATANTE o el ASEGURADO tendrá derecho a solicitar la no renovación... con 30 días calendarios previo al vencimiento de la Póliza."
         }
       ]
     },
     {
       "seccion": "detalle",
-      "etiqueta": "Canales de comunicación",
-      "texto": "Puedes comunicarte por medios físicos, electrónicos o telefónicos.",
-      "dato": "Canales pactados",
+      "etiqueta": "Reclamos",
+      "texto": "Pacífico atiende los reclamos en quince días calendario.",
+      "dato": "15 días",
       "critico": false,
       "estado": "verificado",
       "motivo": null,
-      "plazo": null,
-      "desde": null,
+      "plazo": "15 días",
+      "desde": "de presentados",
       "pregunta": null,
       "fuentes": [
         {
           "bloques": [
-            "p3-b13",
-            "p3-b14"
+            "p10-b13",
+            "p10-b14",
+            "p10-b15",
+            "p10-b16"
           ],
-          "cita": "Medios de Comunicación\nComunicaciones físicas, electrónicas o telefónicas."
+          "cita": "PACIFICO atenderá los reclamos del ASEGURADO en un plazo máximo de quince (15) días calendario de presentados."
         }
       ]
     }

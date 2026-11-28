@@ -7,7 +7,7 @@ import { accessible, capture, record } from "./helpers";
 const CATALOGO = [
   { id: "celu-seguro", title: "Celu Seguro", pendiente: /vigencia/i, paso: { texto: /denuncia/i, plazo: /3 días/, desde: /ocurrid/i } },
   { id: "proteccion-tarjetas-plus", title: "Protección de Tarjetas Plus", pendiente: /transferencias/i, paso: { texto: /denuncia/i, plazo: /48 horas/, desde: /siniestro|percatado/i } },
-  { id: "efectivo-protegido", title: "Efectivo Protegido", pendiente: /suma asegurada|zona|prima/i, paso: { texto: /informa|avisa/i, plazo: /3 días/, desde: /ocurrid/i } },
+  { id: "efectivo-protegido", title: "Efectivo Protegido", pendiente: null, paso: { texto: /informa|avisa/i, plazo: /3 días/, desde: /ocurrid/i } },
 ] as const;
 
 async function sinDesbordeHorizontal(page: Page) {
@@ -88,7 +88,10 @@ for (const doc of CATALOGO) {
     // Lo que no se pudo confirmar no se muestra al asegurado (sería fricción), pero queda registrado para el equipo.
     await expect(page.locator("#pendientes")).toHaveCount(0);
     const revision = (await (await page.request.get(`/api/revisions/${doc.id}${guia.slice(guia.lastIndexOf("/"))}`)).json()) as { snapshot: { claims: { status: string; label: string; text: string }[] } };
-    expect(revision.snapshot.claims.filter((c) => c.status !== "verified").map((c) => `${c.label} ${c.text}`).join(" ")).toMatch(doc.pendiente);
+    const noConfirmados = revision.snapshot.claims.filter((c) => c.status !== "verified").map((c) => `${c.label} ${c.text}`).join(" ");
+    if (doc.pendiente) expect(noConfirmados).toMatch(doc.pendiente);
+    // Lo que no está en el PDF (campos en blanco) no es información: no aparece ni como pendiente.
+    expect(noConfirmados).not.toMatch(/sin completar|no figura/i);
 
     // La fuente de un monto o plazo abre la cita literal en su página.
     const frase = page.locator(".frase:visible, .paso[data-status='verified']", { hasText: /S\/ ?\d|\d+ (días|horas)/ }).first();

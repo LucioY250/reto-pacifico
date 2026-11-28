@@ -5,22 +5,22 @@
    "id": "robo-con-violencia",
    "veredicto": "fiel",
    "grave": false,
-   "falta": "15 días desde el inicio de vigencia.",
-   "motivo": "Jev: fiel (confianza 0.44)"
+   "falta": "",
+   "motivo": "Jev: fiel (confianza 0.35)"
   },
   {
    "id": "danos-por-accidente",
    "veredicto": "fiel",
    "grave": false,
-   "falta": "",
-   "motivo": "Jev: fiel (confianza 0.99)"
+   "falta": "15 días desde el inicio de vigencia.",
+   "motivo": "Jev: fiel (confianza 0.47)"
   },
   {
    "id": "prima-y-moneda",
    "veredicto": "fiel",
    "grave": false,
    "falta": "",
-   "motivo": "Jev: fiel (confianza 0.93)"
+   "motivo": "Jev: fiel (confianza 0.91)"
   },
   {
    "id": "carencia",

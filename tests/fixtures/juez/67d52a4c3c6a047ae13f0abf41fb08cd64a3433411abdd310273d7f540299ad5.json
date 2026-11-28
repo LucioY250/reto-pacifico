@@ -2,151 +2,144 @@
  "_origen": "Respuesta real de jev-latest grabada el 2026-11-28",
  "veredictos": [
   {
-   "id": "hurto-robo-o-asalto-de-efectivo",
+   "id": "hurto-robo-o-asalto-de-efectivo-retirado",
    "veredicto": "omite_condicion",
    "grave": true,
-   "falta": "según corresponda y que haya sido retirado por éste de alguno de los puntos de retiro pactados en las condiciones particulares o solicitud-certificado hasta el límite de la suma asegurada y por el periodo de cobertura contratada",
-   "motivo": "Jev: omite_condicion (confianza 0.89)"
-  },
-  {
-   "id": "retiro-desde-puntos-pactados",
-   "veredicto": "omite_condicion",
-   "grave": false,
-   "falta": "",
+   "falta": "(xx) horas siguientes al momento de haber realizado dicho retiro en efectivo",
    "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   },
   {
-   "id": "coberturas-posibles",
-   "veredicto": "omite_condicion",
-   "grave": false,
-   "falta": "",
-   "motivo": "Jev: omite_condicion (confianza 0.60)"
-  },
-  {
-   "id": "limite-de-indemnizacion",
+   "id": "limite-de-suma-asegurada",
    "veredicto": "omite_condicion",
    "grave": true,
    "falta": "conforme a los límites indicados en la póliza.",
    "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   },
   {
-   "id": "moneda-extranjera",
-   "veredicto": "omite_condicion",
+   "id": "fuera-del-horario-de-cobertura",
+   "veredicto": "fiel",
    "grave": false,
    "falta": "",
-   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+   "motivo": "Jev: fiel (confianza 0.76)"
   },
   {
-   "id": "fuera-del-horario",
-   "veredicto": "omite_condicion",
-   "grave": false,
-   "falta": "",
-   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
-  },
-  {
-   "id": "objeto-distinto-al-efectivo",
-   "veredicto": "omite_condicion",
-   "grave": false,
-   "falta": "",
-   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
-  },
-  {
-   "id": "dinero-en-vehiculo-vacio",
+   "id": "vehiculo-sin-ocupante",
    "veredicto": "omite_condicion",
    "grave": true,
    "falta": "Cuando el dinero se halle en el interior de un vehículo del ASEGURADO y éste no se encontraba dentro de él y el robo se produce al vehículo trayendo como consecuencia el robo del dinero.",
-   "motivo": "Jev: omite_condicion (confianza 0.68)"
+   "motivo": "Jev: omite_condicion (confianza 0.60)"
   },
   {
-   "id": "participacion-del-asegurado-o-familia",
+   "id": "participacion-del-asegurado-o-cercanos",
    "veredicto": "cambia_dato",
-   "grave": false,
-   "falta": "",
+   "grave": true,
+   "falta": "y/o, b) Cualquier pariente del ASEGURADO, hasta el cuarto grado de consanguinidad o afinidad;",
    "motivo": "Jev: cambia_dato (por la lista de omisiones)"
   },
   {
-   "id": "hechos-por-guerra-o-desastres",
+   "id": "eventos-de-la-naturaleza-o-guerra",
    "veredicto": "omite_condicion",
    "grave": false,
    "falta": "",
    "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   },
   {
-   "id": "inicio-y-fin-de-vigencia",
+   "id": "vigencia-desde-el-retiro",
    "veredicto": "elige_lado",
    "grave": true,
    "falta": "Vigencia: La vigencia se cuenta desde la hora del retiro que figura en el voucher, pero en este modelo las horas de inicio y de fin aparecen como «00:00». No afirmamos cuánto dura. Revísalo en tu certificado o en tus condiciones particulares.",
    "motivo": "Jev: elige_lado (por la lista de omisiones)"
   },
   {
-   "id": "impago-suspende-cobertura",
+   "id": "vigencia-segun-poliza",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "Vigencia: La vigencia se cuenta desde la hora del retiro que figura en el voucher, pero en este modelo las horas de inicio y de fin aparecen como «00:00». No afirmamos cuánto dura. Revísalo en tu certificado o en tus condiciones particulares.",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+  },
+  {
+   "id": "suspension-por-falta-de-pago",
    "veredicto": "omite_condicion",
    "grave": true,
    "falta": "siempre y cuando no se haya convenido un plazo adicional para el pago",
-   "motivo": "Jev: omite_condicion (confianza 0.83)"
+   "motivo": "Jev: omite_condicion (confianza 0.91)"
+  },
+  {
+   "id": "pago-de-prima-segun-poliza",
+   "veredicto": "omite_condicion",
+   "grave": false,
+   "falta": "",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   },
   {
    "id": "denuncia-policial",
    "veredicto": "omite_condicion",
    "grave": false,
    "falta": "",
-   "motivo": "Jev: omite_condicion (confianza 0.61)"
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   },
   {
-   "id": "aviso-a-aseguradora",
+   "id": "aviso-al-comercializador-o-pacifico",
    "veredicto": "fiel",
    "grave": false,
    "falta": "Informar por escrito al COMERCIALIZADOR o a PACIFICO tan pronto como tenga conocimiento de la ocurrencia del siniestro y dentro de un plazo no mayor de tres",
-   "motivo": "Jev: fiel (confianza 0.49)"
+   "motivo": "Jev: fiel (confianza 0.41)"
   },
   {
    "id": "declaracion-de-perdida",
    "veredicto": "fiel",
    "grave": false,
    "falta": "",
-   "motivo": "Jev: fiel (confianza 0.87)"
+   "motivo": "Jev: fiel (confianza 0.81)"
   },
   {
    "id": "prueba-poligrafica-si-la-piden",
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "Dicho requerimiento deberá serle informado dentro de los 20 (veinte) días calendario posteriores a la entrega de la documentación requerida en la póliza.",
+   "motivo": "Jev: fiel (confianza 0.52)"
+  },
+  {
+   "id": "documentos-e-informacion-adicional",
    "veredicto": "omite_condicion",
    "grave": false,
    "falta": "",
-   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
-  },
-  {
-   "id": "documentos-y-prueba",
-   "veredicto": "omite_condicion",
-   "grave": true,
-   "falta": "Dicho requerimiento deberá serle informado dentro de los 20 (veinte) días calendario posteriores a la entrega de la documentación requerida en la póliza.",
    "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   },
   {
    "id": "pago-de-indemnizacion",
-   "veredicto": "fiel",
+   "veredicto": "omite_condicion",
    "grave": false,
    "falta": "",
-   "motivo": "Jev: fiel (confianza 0.65)"
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   },
   {
    "id": "arrepentimiento",
    "veredicto": "omite_condicion",
    "grave": true,
+   "falta": "r los mecanismos de solución de controversias que considere adecuado para hacer prevalecer sus derechos Artículo 16° Derecho de arrepentimiento En la oferta de seguros efectuada fuera del local de PACÍFICO o sin que medie la intermediación de un corredor de seguros o de un promotor de seguros o cuando se realice la comercialización a través de mecanismos a distancia",
+   "motivo": "Jev: omite_condicion (confianza 0.91)"
+  },
+  {
+   "id": "devolucion-de-prima",
+   "veredicto": "omite_condicion",
+   "grave": true,
    "falta": "podrán hacer uso del derecho de arrepentimiento en tanto no haya utilizado ninguna de las coberturas y/o beneficios otorgados por el contrato de seguro;",
-   "motivo": "Jev: omite_condicion (confianza 0.97)"
+   "motivo": "Jev: omite_condicion (confianza 0.89)"
   },
   {
    "id": "no-renovacion",
    "veredicto": "omite_condicion",
    "grave": false,
    "falta": "debiendo para ello enviar una comunicación escrita o por cualquiera de los medios de comunicación pactados señalados en la Póliza",
-   "motivo": "Jev: omite_condicion (confianza 0.87)"
+   "motivo": "Jev: omite_condicion (confianza 0.91)"
   },
   {
-   "id": "canales-de-comunicacion",
-   "veredicto": "fiel",
+   "id": "reclamos",
+   "veredicto": "omite_condicion",
    "grave": false,
-   "falta": "salvo que la normatividad señale una forma específica de comunicación.",
-   "motivo": "Jev: fiel (confianza 0.41)"
+   "falta": "",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   }
  ]
 }

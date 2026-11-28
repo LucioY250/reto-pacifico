@@ -2,30 +2,34 @@
   "_origen": "Respuesta real de gpt-5.4-mini-2026-03-17 grabada el 2026-11-28",
   "resumen": {
     "cubre": {
-      "texto": "Cubre robo, asalto o hurto del equipo móvil, hasta S/ 3,000, si pasó la carencia.",
+      "texto": "Cubre robo, asalto o hurto del equipo móvil, tras la carencia y hasta la suma asegurada.",
       "fuentes": [
         {
           "bloques": [
             "p5-b2",
+            "p5-b3",
             "p7-b27",
+            "p7-b32",
+            "p3-b27",
             "p2-b16",
-            "p3-b27"
+            "p2-b17"
           ],
-          "cita": "Robo y/o Asalto y/o Hurto del equipo electrónico móvil del ASEGURADO. PACÍFICO SEGUROS pagará... hasta por el monto establecido como suma asegurada... Periodo de carencia: 25 días"
+          "cita": "Robo y/o Asalto y/o Hurto del equipo electrónico móvil del ASEGURADO. PACÍFICO SEGUROS pagará... hasta por el monto establecido como suma asegurada. Periodo de carencia: 25 días"
         }
       ]
     },
     "noCubre": {
-      "texto": "No cubre pérdida, accesorios solos, carga de terceros ni hechos con personas no autorizadas.",
+      "texto": "No cubre pérdida, accesorios solos, custodia ajena, transporte de carga, o hechos dolosos.",
       "fuentes": [
         {
           "bloques": [
             "p5-b14",
             "p5-b17",
             "p5-b20",
-            "p5-b26"
+            "p5-b26",
+            "p5-b29"
           ],
-          "cita": "Pérdida o extravío del Equipo Asegurado. Robo, asalto o hurto de los accesorios en forma aislada... Hechos que se produzcan durante la utilización o custodia del Equipo Asegurado por personas distintas al ASEGURADO"
+          "cita": "Pérdida o extravío del Equipo Asegurado. Robo, asalto o hurto de los accesorios en forma aislada... transportado en calidad de carga... Hechos... por personas distintas al ASEGURADO"
         }
       ]
     }
@@ -34,8 +38,8 @@
     {
       "seccion": "cubre",
       "etiqueta": "Robo, asalto o hurto del equipo",
-      "texto": "Te cubre el robo, asalto o hurto de tu equipo móvil asegurado.",
-      "dato": "Hasta S/ 3,000",
+      "texto": "Cubre el robo, asalto o hurto de tu equipo electrónico móvil asegurado.",
+      "dato": "Hasta S/ 3000",
       "critico": true,
       "estado": "verificado",
       "motivo": null,
@@ -46,69 +50,69 @@
         {
           "bloques": [
             "p5-b2",
+            "p5-b3",
             "p7-b27",
-            "p2-b16"
-          ],
-          "cita": "Robo y/o Asalto y/o Hurto del equipo electrónico móvil del ASEGURADO. PACÍFICO SEGUROS pagará al CONTRATANTE y/o ASEGURADO... hasta por el monto establecido como suma asegurada"
-        },
-        {
-          "bloques": [
+            "p7-b30",
             "p2-b16",
             "p2-b17"
           ],
-          "cita": "SUMA ASEGURADA S/ 3000"
+          "cita": "Robo y/o Asalto y/o Hurto del equipo electrónico móvil del ASEGURADO. PACÍFICO SEGUROS pagará... hasta por el monto establecido como suma asegurada"
         }
       ]
     },
     {
       "seccion": "cubre",
       "etiqueta": "Indemnización máxima",
-      "texto": "La indemnización máxima es el monto de la suma asegurada pactada.",
-      "dato": "S/ 3,000",
+      "texto": "La indemnización máxima es la suma asegurada indicada en condiciones particulares.",
+      "dato": "S/ 3000",
       "critico": true,
       "estado": "verificado",
       "motivo": null,
       "plazo": null,
       "desde": null,
-      "pregunta": null,
+      "pregunta": "que-cubre",
       "fuentes": [
         {
           "bloques": [
-            "p7-b21",
-            "p7-b28",
-            "p7-b29",
             "p2-b16",
-            "p2-b17"
+            "p2-b17",
+            "p7-b21",
+            "p7-b29",
+            "p8-b25",
+            "p8-b28"
           ],
-          "cita": "INDEMNIZACIÓN: Monto máximo establecido como suma asegurada en esta póliza... hasta por el monto establecido como suma asegurada... SUMA ASEGURADA S/ 3000"
+          "cita": "SUMA ASEGURADA S/ 3000... la indemnización hasta por el monto establecido como suma asegurada... En ningún caso PACÍFICO SEGUROS estará obligada a pagar una suma mayor."
         }
       ]
     },
     {
       "seccion": "cubre",
-      "etiqueta": "Pago tras siniestro consentido",
-      "texto": "Consentido el siniestro, pagarán la indemnización en treinta días calendario.",
-      "dato": "30 días calendario",
+      "etiqueta": "Pago único tras carencia",
+      "texto": "Solo te indemnizan una vez si el robo ocurre después de la carencia.",
+      "dato": "25 días",
       "critico": true,
       "estado": "verificado",
       "motivo": null,
-      "plazo": "30 días calendario",
-      "desde": "desde que el siniestro queda consentido",
-      "pregunta": null,
+      "plazo": null,
+      "desde": null,
+      "pregunta": "que-cubre",
       "fuentes": [
         {
           "bloques": [
-            "p8-b33",
-            "p8-b34"
+            "p5-b40",
+            "p5-b42",
+            "p3-b27",
+            "p7-b37",
+            "p7-b41"
           ],
-          "cita": "Consentido el SINIESTRO, PACÍFICO SEGUROS tiene un plazo de treinta (30) días calendario para pagar la indemnización"
+          "cita": "solamente otorgará la indemnización por una única vez... siempre que el robo o hurto ocurra después de finalizado el periodo de carencia. Periodo de carencia: 25 días"
         }
       ]
     },
     {
       "seccion": "no-cubre",
       "etiqueta": "Pérdida o extravío",
-      "texto": "No te cubre la pérdida o el extravío del equipo asegurado.",
+      "texto": "No te cubre la pérdida o extravío del equipo asegurado.",
       "dato": null,
       "critico": true,
       "estado": "verificado",
@@ -120,92 +124,53 @@
         {
           "bloques": [
             "p5-b12",
-            "p5-b14"
+            "p5-b14",
+            "p8-b1",
+            "p8-b3"
           ],
-          "cita": "PACÍFICO SEGUROS no pagará la indemnización cuando el robo y/o asalto y/o hurto se produzca o sea consecuencia de: a) Pérdida o extravío del Equipo Asegurado."
+          "cita": "PACÍFICO SEGUROS no pagará la indemnización cuando el robo y/o asalto y/o hurto se produzca o sea consecuencia de: Pérdida o extravío del Equipo Asegurado."
         }
       ]
     },
     {
       "seccion": "no-cubre",
       "etiqueta": "Accesorios aislados",
-      "texto": "No te cubre el robo de accesorios cuando ocurren solos.",
+      "texto": "No te cubre el robo de accesorios por separado del equipo.",
       "dato": null,
-      "critico": false,
+      "critico": true,
       "estado": "verificado",
       "motivo": null,
       "plazo": null,
       "desde": null,
-      "pregunta": null,
+      "pregunta": "no-cubre",
       "fuentes": [
         {
           "bloques": [
-            "p5-b17"
+            "p5-b17",
+            "p8-b6"
           ],
-          "cita": "Robo, asalto o hurto de los accesorios en forma aislada del Equipo Asegurado."
+          "cita": "Robo, asalto o hurto de los accesorios en forma aislada del Equipo Asegurado. Robo o hurto de los accesorios en forma aislada del Equipo Asegurado."
         }
       ]
     },
     {
       "seccion": "no-cubre",
-      "etiqueta": "Autoridad o decomiso",
-      "texto": "No te cubre la confiscación, incautación o decomiso de la autoridad.",
+      "etiqueta": "Custodia por terceros no autorizados",
+      "texto": "No te cubre si otra persona no autorizada custodia o usa el equipo.",
       "dato": null,
-      "critico": false,
+      "critico": true,
       "estado": "verificado",
       "motivo": null,
       "plazo": null,
       "desde": null,
-      "pregunta": null,
-      "fuentes": [
-        {
-          "bloques": [
-            "p5-b18",
-            "p5-b19"
-          ],
-          "cita": "Confiscación, incautación o decomiso u otras acciones, legítimas o no de la autoridad o de quien se la arrogue."
-        }
-      ]
-    },
-    {
-      "seccion": "no-cubre",
-      "etiqueta": "Carga de terceros",
-      "texto": "No te cubre cuando el equipo va como carga en posesión de terceros.",
-      "dato": null,
-      "critico": false,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": null,
-      "desde": null,
-      "pregunta": null,
-      "fuentes": [
-        {
-          "bloques": [
-            "p5-b20",
-            "p5-b21",
-            "p5-b22"
-          ],
-          "cita": "Cuando el Equipo Asegurado es transportado en calidad de carga en posesión de terceros (Ejemplo: mudanza, correo, etc.)... Esta exclusión no alcanza los siniestros... cuando el Equipo Asegurado es transportado por EL ASEGURADO"
-        }
-      ]
-    },
-    {
-      "seccion": "no-cubre",
-      "etiqueta": "Custodia no autorizada",
-      "texto": "No te cubre si otra persona no autorizada lo usa o custodia.",
-      "dato": null,
-      "critico": false,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": null,
-      "desde": null,
-      "pregunta": null,
+      "pregunta": "no-cubre",
       "fuentes": [
         {
           "bloques": [
             "p5-b26",
-            "p5-b27",
-            "p5-b28"
+            "p5-b28",
+            "p8-b15",
+            "p8-b17"
           ],
           "cita": "Hechos que se produzcan durante la utilización o custodia del Equipo Asegurado por personas distintas al ASEGURADO, y que no hayan sido autorizadas por éste."
         }
@@ -213,20 +178,45 @@
     },
     {
       "seccion": "no-cubre",
-      "etiqueta": "Tumultos y terrorismo",
-      "texto": "No te cubren tumultos, vandalismo, sabotaje ni terrorismo.",
+      "etiqueta": "Carga en transporte de terceros",
+      "texto": "No te cubre si viaja como carga en terceros, salvo si tú lo transportas.",
+      "dato": null,
+      "critico": true,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": null,
+      "desde": null,
+      "pregunta": "no-cubre",
+      "fuentes": [
+        {
+          "bloques": [
+            "p5-b20",
+            "p5-b25",
+            "p8-b9",
+            "p8-b14"
+          ],
+          "cita": "Cuando el Equipo Asegurado es transportado en calidad de carga en posesión de terceros... Esta exclusión no alcanza... cuando el Equipo Asegurado es transportado por EL ASEGURADO en ocasión de un viaje"
+        }
+      ]
+    },
+    {
+      "seccion": "no-cubre",
+      "etiqueta": "Eventos sociales y terrorismo",
+      "texto": "No te cubre tumulto, huelga, motín, vandalismo ni terrorismo.",
       "dato": null,
       "critico": false,
       "estado": "verificado",
       "motivo": null,
       "plazo": null,
       "desde": null,
-      "pregunta": null,
+      "pregunta": "no-cubre",
       "fuentes": [
         {
           "bloques": [
             "p5-b29",
-            "p5-b30"
+            "p5-b30",
+            "p8-b18",
+            "p8-b19"
           ],
           "cita": "Tumulto popular, huelga, cierre patronal, motín y conmoción civil; daño malicioso, vandalismo, asonada, sabotaje y terrorismo."
         }
@@ -234,32 +224,32 @@
     },
     {
       "seccion": "condiciones",
-      "etiqueta": "Carencia y una sola indemnización",
-      "texto": "La cobertura empieza tras 25 días de carencia y paga una sola vez.",
+      "etiqueta": "Carencia y territorio",
+      "texto": "La carencia es 25 días desde el inicio; la cobertura es solo en Perú.",
       "dato": "25 días",
       "critico": true,
       "estado": "verificado",
       "motivo": null,
       "plazo": null,
-      "desde": "desde la fecha de inicio de vigencia del seguro",
+      "desde": null,
       "pregunta": "desde-cuando",
       "fuentes": [
         {
           "bloques": [
+            "p3-b23",
             "p3-b27",
-            "p5-b40",
-            "p5-b41",
-            "p5-b42"
+            "p16-b22",
+            "p16-b25"
           ],
-          "cita": "Periodo de carencia: 25 días a partir de la fecha de inicio de vigencia del seguro. Esta póliza de seguro solamente otorgará la indemnización por una única vez... siempre que el robo o hurto ocurra después de finalizado el periodo de carencia."
+          "cita": "Zona de Cobertura: NACIONAL (PERÚ)... Periodo de carencia: 25 días a partir de la fecha de inicio de vigencia del seguro. Esta Póliza sólo es exigible por siniestros ocurridos dentro del territorio peruano"
         }
       ]
     },
     {
       "seccion": "condiciones",
-      "etiqueta": "Vigencia y renovación",
-      "texto": "La póliza dura un mes y se renueva automáticamente.",
-      "dato": "Mensual automática",
+      "etiqueta": "Vigencia mensual",
+      "texto": "La póliza dura un mes y se renueva automáticamente cada mes.",
+      "dato": "21/02/2024 al 21/03/2024",
       "critico": true,
       "estado": "verificado",
       "motivo": null,
@@ -271,16 +261,45 @@
           "bloques": [
             "p2-b6",
             "p2-b7",
-            "p3-b25"
+            "p3-b25",
+            "p11-b35",
+            "p11-b37"
           ],
-          "cita": "VIGENCIA 21/02/2024 al 21/03/2024. Forma de Renovación: mensual automática."
+          "cita": "VIGENCIA 21/02/2024 al 21/03/2024... Forma de Renovación: mensual automática. La Póliza... se renovará automáticamente"
+        }
+      ]
+    },
+    {
+      "seccion": "condiciones",
+      "etiqueta": "Prima y pago",
+      "texto": "Pagas S/ 38.90 mensuales por cargo recurrente.",
+      "dato": "S/ 38.90",
+      "critico": true,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": null,
+      "desde": null,
+      "pregunta": "cuanto-pagas",
+      "fuentes": [
+        {
+          "bloques": [
+            "p4-b17",
+            "p4-b18",
+            "p4-b19",
+            "p4-b20",
+            "p2-b24",
+            "p2-b27",
+            "p2-b28",
+            "p2-b29"
+          ],
+          "cita": "Monto: S/ 38.90 (mensual) Forma: Mensual. La prima se cobrará mediante la afiliación al débito automático... FORMA DE PAGO Mensual con cargo recurrente"
         }
       ]
     },
     {
       "seccion": "condiciones",
       "etiqueta": "Deducible",
-      "texto": "Si hay siniestro cubierto, tú asumes un deducible de 35%.",
+      "texto": "Si hay siniestro cubierto, asumes 35% de la suma asegurada como deducible.",
       "dato": "35%",
       "critico": true,
       "estado": "verificado",
@@ -300,73 +319,45 @@
     },
     {
       "seccion": "condiciones",
-      "etiqueta": "Prima y forma de pago",
-      "texto": "Pagas S/ 38.90 mensuales con cargo recurrente automático.",
-      "dato": "S/ 38.90",
+      "etiqueta": "Suspensión por falta de pago",
+      "texto": "Si no pagas, la cobertura se suspende tras treinta días del vencimiento.",
+      "dato": "30 días",
       "critico": true,
       "estado": "verificado",
       "motivo": null,
       "plazo": null,
-      "desde": null,
-      "pregunta": null,
+      "desde": "desde la fecha de vencimiento de la obligación",
+      "pregunta": "cuanto-pagas",
       "fuentes": [
         {
           "bloques": [
-            "p2-b24",
-            "p2-b25",
-            "p2-b26",
-            "p2-b27",
-            "p2-b28",
-            "p2-b29",
-            "p4-b17",
-            "p4-b18",
-            "p4-b19",
-            "p4-b20",
-            "p4-b21"
+            "p12-b12",
+            "p12-b16",
+            "p12-b26",
+            "p12-b27"
           ],
-          "cita": "PRIMA COMERCIAL + IGV S/ 38.90. FORMA DE PAGO Mensual con cargo recurrente. Monto: S/ 38.90 (mensual). Forma: Mensual"
-        }
-      ]
-    },
-    {
-      "seccion": "condiciones",
-      "etiqueta": "Territorio",
-      "texto": "Solo cubre siniestros ocurridos dentro del territorio peruano.",
-      "dato": null,
-      "critico": true,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": null,
-      "desde": null,
-      "pregunta": null,
-      "fuentes": [
-        {
-          "bloques": [
-            "p3-b23",
-            "p16-b23",
-            "p16-b24",
-            "p16-b25"
-          ],
-          "cita": "Zona de Cobertura: NACIONAL (PERÚ). Esta Póliza sólo es exigible por siniestros ocurridos dentro del territorio peruano"
+          "cita": "Si la prima no es pagada... se suspende automáticamente una vez que hayan transcurrido treinta (30) días calendarios desde la fecha de vencimiento de la obligación... no será responsable por los SINIESTROS ocurridos durante el período en que la cobertura se mantuvo suspendida."
         }
       ]
     },
     {
       "seccion": "que-hacer",
-      "etiqueta": "Avisa a la aseguradora",
-      "texto": "Avisa a la aseguradora tan pronto como sepas del siniestro.",
-      "dato": "3 días",
+      "etiqueta": "Avisa a Pacífico",
+      "texto": "Avisa a Pacífico Seguros.",
+      "dato": null,
       "critico": true,
       "estado": "verificado",
       "motivo": null,
       "plazo": "3 días",
-      "desde": "desde que tienes conocimiento de la ocurrencia",
-      "pregunta": "a-quien-avisas",
+      "desde": "desde que te enteras de la ocurrencia",
+      "pregunta": "primer-paso",
       "fuentes": [
         {
           "bloques": [
-            "p6-b13",
-            "p6-b16"
+            "p6-b12",
+            "p6-b16",
+            "p12-b42",
+            "p12-b46"
           ],
           "cita": "El siniestro debe ser comunicado a PACIFICO SEGUROS... tan pronto como se tenga conocimiento de la ocurrencia y dentro de un plazo no mayor de tres (3) días."
         }
@@ -375,8 +366,8 @@
     {
       "seccion": "que-hacer",
       "etiqueta": "Presenta la denuncia policial",
-      "texto": "Presenta la denuncia policial por robo o hurto.",
-      "dato": "3 días",
+      "texto": "Presenta la denuncia policial.",
+      "dato": null,
       "critico": true,
       "estado": "verificado",
       "motivo": null,
@@ -386,8 +377,10 @@
       "fuentes": [
         {
           "bloques": [
-            "p6-b48",
-            "p6-b49"
+            "p6-b47",
+            "p6-b49",
+            "p13-b19",
+            "p13-b20"
           ],
           "cita": "Denuncia policial del robo o hurto, efectuada en el plazo máximo de tres (3) días de ocurrido el siniestro."
         }
@@ -395,29 +388,8 @@
     },
     {
       "seccion": "que-hacer",
-      "etiqueta": "Entrega tu solicitud",
-      "texto": "Completa la solicitud de cobertura.",
-      "dato": null,
-      "critico": true,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": null,
-      "desde": null,
-      "pregunta": "primer-paso",
-      "fuentes": [
-        {
-          "bloques": [
-            "p6-b18",
-            "p6-b20"
-          ],
-          "cita": "El ASEGURADO, debe presentar la solicitud de cobertura a PACIFICO SEGUROS, incluyendo la documentación e información completa señalada en la Póliza"
-        }
-      ]
-    },
-    {
-      "seccion": "que-hacer",
-      "etiqueta": "Acércate con documentos",
-      "texto": "Acércate a la oficina y presenta tus documentos.",
+      "etiqueta": "Entrega tu solicitud y documentos",
+      "texto": "Presenta tu solicitud y documentos en oficinas.",
       "dato": null,
       "critico": true,
       "estado": "verificado",
@@ -428,19 +400,19 @@
       "fuentes": [
         {
           "bloques": [
-            "p6-b39",
-            "p6-b42",
+            "p6-b18",
+            "p6-b24",
             "p13-b10",
             "p13-b13"
           ],
-          "cita": "Ante la ocurrencia del siniestro, el ASEGURADO deberá de acercarse, a las oficinas del COMERCIALIZADOR y/o de PACÍFICO SEGUROS y presentar los siguientes documentos"
+          "cita": "El ASEGURADO, debe presentar la solicitud de cobertura... Ante la ocurrencia del siniestro, el ASEGURADO deberá de acercarse, a las oficinas del COMERCIALIZADOR y/o de PACÍFICO SEGUROS y presentar los siguientes documentos"
         }
       ]
     },
     {
       "seccion": "detalle",
       "etiqueta": "Documentos requeridos",
-      "texto": "Presenta tu identificación, la solicitud, la denuncia y la prueba poligráfica.",
+      "texto": "Lleva tu DNI, formulario, denuncia y prueba poligráfica.",
       "dato": null,
       "critico": true,
       "estado": "verificado",
@@ -451,138 +423,104 @@
       "fuentes": [
         {
           "bloques": [
-            "p6-b43",
-            "p6-b53"
-          ],
-          "cita": "Documento Nacional de Identidad / Carnet de Extranjería. Completar la solicitud de cobertura. Denuncia policial del robo o hurto... Someterse a una prueba poligráfica"
-        },
-        {
-          "bloques": [
             "p13-b14",
             "p13-b24"
           ],
-          "cita": "Documento Nacional de Identidad / Carnet de Extranjería. Completar el formato de solicitud de cobertura. Denuncia policial del robo o hurto... Someterse a una prueba poligráfica"
+          "cita": "Documento Nacional de Identidad / Carnet de Extranjería. Completar el formato de solicitud de cobertura. Denuncia policial... Someterse a una prueba poligráfica"
         }
       ]
     },
     {
       "seccion": "detalle",
-      "etiqueta": "Aviso extemporáneo",
-      "texto": "No reducen la indemnización por aviso extemporáneo.",
-      "dato": null,
-      "critico": false,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": null,
-      "desde": null,
-      "pregunta": null,
-      "fuentes": [
-        {
-          "bloques": [
-            "p5-b37"
-          ],
-          "cita": "No hay reducción de la indemnización por aviso extemporáneo."
-        }
-      ]
-    },
-    {
-      "seccion": "detalle",
-      "etiqueta": "Respuesta de la aseguradora",
-      "texto": "La aseguradora responde en treinta días tras completar documentos.",
+      "etiqueta": "Plazo de pago",
+      "texto": "Pacífico paga la indemnización dentro de treinta días de consentido el siniestro.",
       "dato": "30 días",
       "critico": true,
       "estado": "verificado",
       "motivo": null,
       "plazo": "30 días",
-      "desde": "desde la entrega de la documentación completa",
-      "pregunta": null,
+      "desde": "de aprobado o consentido el siniestro",
+      "pregunta": "que-cubre",
       "fuentes": [
         {
           "bloques": [
-            "p13-b27",
-            "p13-b33",
-            "p13-b34",
-            "p13-b40"
+            "p13-b39",
+            "p13-b40",
+            "p8-b33",
+            "p8-b34"
           ],
-          "cita": "Si PACÍFICO SEGUROS requiere aclaraciones... dentro de los primeros veinte (20) días calendarios... Si PACÍFICO SEGUROS no se pronuncia dentro del plazo de los treinta (30) días calendarios... PACÍFICO SEGUROS, procederá con el pago... dentro del plazo máximo de treinta (30) días calendario de aprobado o consentido el siniestro."
+          "cita": "PACÍFICO SEGUROS, procederá con el pago de la indemnización dentro del plazo máximo de treinta (30) días calendario de aprobado o consentido el siniestro."
         }
       ]
     },
     {
       "seccion": "detalle",
       "etiqueta": "Arrepentimiento",
-      "texto": "Puedes arrepentirte dentro de quince días desde recibir la póliza.",
+      "texto": "Puedes arrepentirte dentro de quince días de recibir la póliza.",
       "dato": "15 días",
       "critico": true,
       "estado": "verificado",
       "motivo": null,
       "plazo": "15 días",
-      "desde": "desde la recepción de la póliza o certificado",
+      "desde": "de la recepción de la póliza o certificado",
       "pregunta": "cancelar",
       "fuentes": [
         {
           "bloques": [
+            "p4-b26",
+            "p4-b34",
+            "p4-b40",
             "p16-b2",
             "p16-b10",
-            "p16-b16",
-            "p16-b20",
-            "p16-b21"
+            "p16-b17"
           ],
-          "cita": "tiene derecho de arrepentimiento... dentro de los quince (15) días calendarios siguientes a la fecha de recepción de la póliza o la Solicitud-Certificado... PACÍFICO SEGUROS devolverá el monto de la prima recibida"
-        },
-        {
-          "bloques": [
-            "p4-b26",
-            "p4-b35",
-            "p4-b41"
-          ],
-          "cita": "tiene derecho de arrepentimiento... dentro de los quince (15) días calendarios siguientes a la fecha de recepción de la póliza... PACÍFICO SEGUROS devolverá el monto de la prima recibida, dentro de los treinta (30) días calendario"
+          "cita": "tiene derecho de arrepentimiento... dentro de los quince (15) días calendarios siguientes a la fecha de recepción de la póliza o certificado de seguro... devolverá el monto de la prima recibida"
         }
       ]
     },
     {
       "seccion": "detalle",
-      "etiqueta": "Resolución por falta de pago",
-      "texto": "Si no pagas, la cobertura se suspende y luego puede extinguirse.",
-      "dato": "30 días",
+      "etiqueta": "Cancelación sin causa",
+      "texto": "Puedes resolver el contrato por escrito antes del vencimiento.",
+      "dato": null,
       "critico": true,
       "estado": "verificado",
       "motivo": null,
       "plazo": "30 días",
-      "desde": "desde la fecha de vencimiento de la obligación",
-      "pregunta": null,
+      "desde": "antes del vencimiento y por escrito",
+      "pregunta": "cancelar",
       "fuentes": [
         {
           "bloques": [
-            "p12-b13",
-            "p12-b16",
-            "p12-b35",
-            "p12-b38"
+            "p9-b40",
+            "p9-b52",
+            "p10-b0",
+            "p10-b7"
           ],
-          "cita": "Si la prima no es pagada... la cobertura del seguro se suspende automáticamente una vez que hayan transcurrido treinta (30) días calendarios desde la fecha de vencimiento... se entiende que el contrato se ha extinguido"
+          "cita": "Antes del vencimiento del plazo estipulado... podrán solicitar la resolución... Se le devolverá la prima cobrada por el periodo no cubierto... dentro del plazo de treinta (30) días calendario de producida la resolución"
         }
       ]
     },
     {
       "seccion": "detalle",
       "etiqueta": "Renovación automática",
-      "texto": "La renovación es automática, salvo aviso escrito previo.",
+      "texto": "La póliza se renueva automáticamente, salvo aviso escrito previo.",
       "dato": "30 días",
       "critico": true,
       "estado": "verificado",
       "motivo": null,
       "plazo": "30 días",
       "desde": "antes del vencimiento",
-      "pregunta": null,
+      "pregunta": "desde-cuando",
       "fuentes": [
         {
           "bloques": [
-            "p11-b35",
-            "p11-b38",
-            "p11-b39",
-            "p11-b40"
+            "p1-b12",
+            "p1-b15",
+            "p11-b36",
+            "p11-b39"
           ],
-          "cita": "La Póliza... se renovará automáticamente... salvo que alguna de las partes manifieste su decisión en contrario por escrito, con al menos treinta (30) días antes al vencimiento"
+          "cita": "su póliza se renovará mensualmente... salvo... el contrato se renovará automáticamente... con al menos treinta (30) días antes al vencimiento"
         }
       ]
     }

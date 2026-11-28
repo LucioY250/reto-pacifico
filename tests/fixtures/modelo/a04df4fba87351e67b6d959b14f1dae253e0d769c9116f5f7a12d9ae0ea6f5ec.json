@@ -2,15 +2,23 @@
   "_origen": "Respuesta real de gpt-5.4-mini-2026-03-17 grabada el 2026-11-28",
   "resumen": {
     "cubre": {
-      "texto": "Cubre robo con violencia y daños por accidente, desde que vence la carencia y según límites.",
+      "texto": "Cubre robo con violencia y daños por accidente, si ya pasó la carencia.",
       "fuentes": [
         {
           "bloques": [
             "p1-o3",
+            "p1-o4",
             "p1-o5",
             "p1-o6"
           ],
-          "cita": "Periodo de carencia: 15 días desde el inicio de vigencia. Robo de la bicicleta con violencia | S/ 2,500 | 10%"
+          "cita": "Condiciones particulares. Moneda: soles. Prima mensual: S/ 15.00. Periodo de carencia: 15 días desde el inicio de vigencia. Cobertura | Suma asegurada | Deducible"
+        },
+        {
+          "bloques": [
+            "p1-o5",
+            "p1-o6"
+          ],
+          "cita": "Robo de la bicicleta con violencia | S/ 2,500 | 10%\nDaños por accidente de tránsito | S/ 800 | Sin deducible"
         }
       ]
     },
@@ -30,7 +38,7 @@
     {
       "seccion": "cubre",
       "etiqueta": "Robo con violencia",
-      "texto": "Te cubre el robo de tu bicicleta con violencia hasta S/ 2,500, con deducible de 10%.",
+      "texto": "Cubre el robo de tu bicicleta con violencia hasta S/ 2,500, con deducible de 10%.",
       "dato": "S/ 2,500",
       "critico": true,
       "estado": "verificado",
@@ -50,7 +58,7 @@
     {
       "seccion": "cubre",
       "etiqueta": "Daños por accidente",
-      "texto": "Te cubre los daños por accidente de tránsito hasta S/ 800, sin deducible.",
+      "texto": "Cubre daños por accidente de tránsito hasta S/ 800, sin deducible.",
       "dato": "S/ 800",
       "critico": true,
       "estado": "verificado",
@@ -68,29 +76,9 @@
       ]
     },
     {
-      "seccion": "cubre",
-      "etiqueta": "Vigencia con carencia",
-      "texto": "Estás cubierto después de 15 días desde el inicio de vigencia.",
-      "dato": "15 días",
-      "critico": true,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": null,
-      "desde": null,
-      "pregunta": "desde-cuando",
-      "fuentes": [
-        {
-          "bloques": [
-            "p1-o3"
-          ],
-          "cita": "Periodo de carencia: 15 días desde el inicio de vigencia."
-        }
-      ]
-    },
-    {
       "seccion": "no-cubre",
       "etiqueta": "Robo sin candado",
-      "texto": "No te cubre el robo de la bicicleta dejada sin candado en la vía pública.",
+      "texto": "No cubre el robo de tu bicicleta dejada sin candado en la vía pública.",
       "dato": null,
       "critico": true,
       "estado": "verificado",
@@ -103,14 +91,14 @@
           "bloques": [
             "p2-o1"
           ],
-          "cita": "No se cubre: a) el robo de la bicicleta dejada sin candado en la vía pública;"
+          "cita": "No se cubre: a) el robo de la bicicleta dejada sin candado en la vía pública; b) los daños ocurridos durante competencias deportivas."
         }
       ]
     },
     {
       "seccion": "no-cubre",
       "etiqueta": "Daños en competencias",
-      "texto": "No te cubre los daños ocurridos durante competencias deportivas.",
+      "texto": "No cubre los daños ocurridos durante competencias deportivas.",
       "dato": null,
       "critico": true,
       "estado": "verificado",
@@ -123,33 +111,13 @@
           "bloques": [
             "p2-o1"
           ],
-          "cita": "b) los daños ocurridos durante competencias deportivas."
-        }
-      ]
-    },
-    {
-      "seccion": "no-cubre",
-      "etiqueta": "Sin candado como exclusión",
-      "texto": "La exclusión aplica si dejas la bicicleta sin candado en la vía pública.",
-      "dato": null,
-      "critico": false,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": null,
-      "desde": null,
-      "pregunta": "no-cubre",
-      "fuentes": [
-        {
-          "bloques": [
-            "p2-o1"
-          ],
-          "cita": "el robo de la bicicleta dejada sin candado en la vía pública;"
+          "cita": "No se cubre: a) el robo de la bicicleta dejada sin candado en la vía pública; b) los daños ocurridos durante competencias deportivas."
         }
       ]
     },
     {
       "seccion": "condiciones",
-      "etiqueta": "Prima mensual y moneda",
+      "etiqueta": "Prima mensual",
       "texto": "Pagas una prima mensual de S/ 15.00 en soles.",
       "dato": "S/ 15.00",
       "critico": true,
@@ -170,7 +138,7 @@
     {
       "seccion": "condiciones",
       "etiqueta": "Carencia",
-      "texto": "Hay un periodo de carencia de 15 días desde el inicio de vigencia.",
+      "texto": "La cobertura empieza tras 15 días de carencia desde el inicio de vigencia.",
       "dato": "15 días",
       "critico": true,
       "estado": "verificado",
@@ -196,7 +164,7 @@
       "estado": "verificado",
       "motivo": null,
       "plazo": "48 horas",
-      "desde": "de ocurrido el robo",
+      "desde": "ocurrido el robo",
       "pregunta": "primer-paso",
       "fuentes": [
         {
@@ -209,14 +177,14 @@
     },
     {
       "seccion": "que-hacer",
-      "etiqueta": "Aviso a la aseguradora",
+      "etiqueta": "Aviso a aseguradora",
       "texto": "Avisa a la aseguradora.",
       "dato": null,
       "critico": true,
       "estado": "verificado",
       "motivo": null,
       "plazo": "5 días",
-      "desde": "desde que tome conocimiento del hecho",
+      "desde": "que tome conocimiento del hecho",
       "pregunta": "a-quien-avisas",
       "fuentes": [
         {
@@ -224,48 +192,6 @@
             "p2-o2"
           ],
           "cita": "y avisar a la aseguradora dentro de los 5 días desde que tome conocimiento del hecho."
-        }
-      ]
-    },
-    {
-      "seccion": "detalle",
-      "etiqueta": "Documentos no indicados",
-      "texto": "No figuran los documentos que necesitas presentar.",
-      "dato": null,
-      "critico": false,
-      "estado": "falta",
-      "motivo": "La póliza visible no enumera documentos de sustento.",
-      "plazo": null,
-      "desde": null,
-      "pregunta": "documentos",
-      "fuentes": [
-        {
-          "bloques": [
-            "p1-o3",
-            "p2-o2"
-          ],
-          "cita": "Condiciones particulares. Moneda: soles. Prima mensual: S/ 15.00."
-        }
-      ]
-    },
-    {
-      "seccion": "detalle",
-      "etiqueta": "Cancelación no indicada",
-      "texto": "No figura cómo cancelas ni cómo te arrepientes.",
-      "dato": null,
-      "critico": false,
-      "estado": "falta",
-      "motivo": "El texto visible no incluye reglas de cancelación o arrepentimiento.",
-      "plazo": null,
-      "desde": null,
-      "pregunta": "cancelar",
-      "fuentes": [
-        {
-          "bloques": [
-            "p1-o3",
-            "p2-o0"
-          ],
-          "cita": "Condiciones particulares. Moneda: soles. Prima mensual: S/ 15.00."
         }
       ]
     }

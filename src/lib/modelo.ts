@@ -13,7 +13,7 @@ import type { Claim, Evidence, Section } from "./schema.ts";
  */
 // gpt-5.4-mini por defecto: en la comparación con gpt-6-luna cubrió más datos críticos (evidence/comparacion-modelos.json).
 export const MODELO = process.env.POLIZA_MODELO_IA ?? "gpt-5.4-mini-2026-03-17";
-export const PROMPT_VERSION = "12";
+export const PROMPT_VERSION = "13";
 /** Versión de las reglas de aceptación de propuestas del modelo. Un cambio crea otra revisión. */
 export const VERIFICADOR_VERSION = "15";
 /** USD por millón de tokens, tarifas publicadas por OpenAI consultadas el 27/11/2026. Sin tarifa conocida, el costo queda en 0. */
@@ -105,16 +105,16 @@ Devuelve:
 
 Reglas:
 1. «texto» es una frase completa con el «tú» del español de Perú; los pasos, en imperativo («Avisa a la aseguradora…», «Presenta la denuncia…»), nunca con voseo («Comunicás», «Tenés») ni en indicativo («Presentas»). No es un rótulo, de 16 palabras como máximo, y no dice más que el documento. Mantén juntos monto y moneda, plazo y unidad, condiciones y excepciones.
-2. Si hay un plazo, di desde qué hecho se cuenta (por ejemplo «desde que ocurre el robo» o «desde que te enteras»). Si el documento no lo dice, escribe que no lo precisa. Igual con las ventanas de cobertura: «24 horas previas al bloqueo», no «24 horas». En los pasos, «plazo» es el plazo tal como aparece («48 horas», «3 días», «de inmediato») y «desde» el hecho desde el que corre según el documento, con sus palabras; usa null si no hay plazo o si el documento no lo precisa. En las otras secciones, ambos son null.
+2. Si hay un plazo, di desde qué hecho se cuenta (por ejemplo «desde que ocurre el robo» o «desde que te enteras»). Si el documento no lo dice, no lo menciones. Igual con las ventanas de cobertura: «24 horas previas al bloqueo», no «24 horas». En los pasos, «plazo» es el plazo tal como aparece («48 horas», «3 días», «de inmediato») y «desde» el hecho desde el que corre según el documento, con sus palabras; usa null si no hay plazo o si el documento no lo precisa. En las otras secciones, ambos son null.
 3. Si un monto es un ejemplo del documento (por ejemplo «monto de indemnización del ejemplo» o datos de muestra), dilo («En el ejemplo de esta póliza…»): no lo presentes como lo que la persona recibirá.
 4. Cada frase lleva al menos una fuente, y cada fuente es de una sola página. «cita» es el fragmento mínimo que respalda la frase (200 caracteres como máximo), copiado literalmente sin cambiar ni una letra (conserva la numeración, como «2.»), sin puntos suspensivos y sin unir frases que no van seguidas; si necesitas dos fragmentos, usa dos fuentes. En una tabla, incluye en «bloques» la descripción y el monto de la misma fila. «bloques» son todos los identificadores de donde sale. Todas las cifras de «texto» y «dato» deben aparecer en alguna cita.
-5. Si un campo está sin completar (XXX, corchetes, en blanco), el estado es «falta», «texto» explica que no figura y no lleva cifras, y «motivo» dice por qué.
+5. Solo escribes lo que el documento dice. Si un dato no está en el documento o su campo está sin completar (XXX, corchetes, en blanco), no crees un hecho sobre él: omítelo.
 6. Si dos partes del documento dicen cosas distintas sobre lo mismo, el estado es «conflicto»: cita ambas, explica la diferencia sin cifras y no elijas un valor.
 7. «dato» es la cifra o plazo clave tal como aparece (por ejemplo «Hasta S/ 5,000» o «3 días»), de 32 caracteres como máximo, o null.
 8. «critico» es true si el dato cambia si estás cubierto, cuánto recibes o qué debes hacer y cuándo.
 9. No copies datos personales (nombres, documentos de identidad, correos, teléfonos de personas, números de póliza o de tarjeta) ni en «texto» ni en «cita».
 10. «etiqueta» es un título corto, de 60 caracteres como máximo.
-11. Si recibes una FICHA DEL PRODUCTO, cada una de sus preguntas debe quedar respondida por al menos un hecho, con el «id» de la pregunta en «pregunta». Si el documento no la responde, crea un hecho con estado «falta» que lo diga. En los demás hechos, «pregunta» es null.`;
+11. Si recibes una FICHA DEL PRODUCTO, cada una de sus preguntas debe quedar respondida por al menos un hecho, con el «id» de la pregunta en «pregunta». Si el documento no la responde, no la respondas. En los demás hechos, «pregunta» es null.`;
 
 function entrada(pages: Page[]): string {
   return pages.map((p) => `## Página ${p.page}\n` + p.blocks.map((b) => `[${b.id}] ${b.text}`).join("\n")).join("\n\n");
