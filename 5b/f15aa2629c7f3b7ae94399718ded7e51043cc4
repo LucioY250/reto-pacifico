@@ -1,0 +1,32 @@
+src/lib/schema.ts
+  s_e95a7f9b6be024::t_edaeb03aa6203c 102
+src/lib/rules.ts
+  s_e95a7f9b6be024::t_edaeb03aa6203c 46
+src/lib/modelo.ts
+  s_e95a7f9b6be024::t_2c85cc93a9a9b0 18,193-208,223-224,548
+  s_e95a7f9b6be024::t_edaeb03aa6203c 176-178,268-269,292,298,537-547
+  s_e95a7f9b6be024::t_f832708649ac8e 192
+evidence/experimento-lecciones.json
+  s_e95a7f9b6be024::t_7593fc367face5 1-55
+tests/unit/modelo.test.ts
+  s_e95a7f9b6be024::t_2c85cc93a9a9b0 242-251
+  s_e95a7f9b6be024::t_169a56a1eb4255 226-241
+evidence/experimento-lecciones-2.json
+  s_e95a7f9b6be024::t_510cc5664dcbe3 1-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5bf15aa2629c7f3b7ae94399718ded7e51043cc4",
+  "prompts": {},
+  "sessions": {
+    "s_e95a7f9b6be024": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5077db31-ba00-43dd-a596-bef4a0b4c842",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    }
+  }
+}
