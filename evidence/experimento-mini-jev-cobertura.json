@@ -1,0 +1,69 @@
+{
+  "fecha": "2026-11-28T19:45:13.092Z",
+  "redactor": "gpt-5.4-mini-2026-03-17",
+  "juez": "jev-latest",
+  "reparar": true,
+  "filas": [
+    {
+      "documento": "celu-seguro",
+      "criticos": "10/11",
+      "omitidos": [
+        "Si no se paga la prima"
+      ],
+      "verificadas": 21,
+      "pendientes": 4,
+      "conNotaLiteral": 4,
+      "reparadas": 6,
+      "faltantesAnadidos": 1,
+      "omitidosSenalados": 0,
+      "palabrasPorFrase": 19.6,
+      "fernandezHuerta": 58,
+      "costoUsd": 0.039,
+      "segundos": 21.2
+    },
+    {
+      "documento": "proteccion-tarjetas-plus",
+      "criticos": "9/20",
+      "omitidos": [
+        "Compras no reconocidas en locales comerciales",
+        "Compras no reconocidas por internet",
+        "Transferencias no reconocidas",
+        "Retiros forzados en cajeros",
+        "Robo del dinero retirado",
+        "Hurto o extravío del dinero retirado",
+        "Tarjetas de otras entidades",
+        "Intereses y penalidades",
+        "Un evento por año y por cobertura",
+        "Cuándo termina la cobertura",
+        "Bloqueo de la tarjeta"
+      ],
+      "verificadas": 13,
+      "pendientes": 15,
+      "conNotaLiteral": 0,
+      "reparadas": 2,
+      "faltantesAnadidos": 0,
+      "omitidosSenalados": 0,
+      "palabrasPorFrase": 17.3,
+      "fernandezHuerta": 60,
+      "costoUsd": 0.0307,
+      "segundos": 19.3
+    },
+    {
+      "documento": "efectivo-protegido",
+      "criticos": "6/7",
+      "omitidos": [
+        "Dinero dejado en tu vehículo"
+      ],
+      "verificadas": 13,
+      "pendientes": 12,
+      "conNotaLiteral": 3,
+      "reparadas": 3,
+      "faltantesAnadidos": 2,
+      "omitidosSenalados": 0,
+      "palabrasPorFrase": 15.2,
+      "fernandezHuerta": 50,
+      "costoUsd": 0.024,
+      "segundos": 14.9
+    }
+  ]
+}

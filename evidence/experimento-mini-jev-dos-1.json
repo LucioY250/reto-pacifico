@@ -1,0 +1,56 @@
+{
+  "fecha": "2026-11-28T19:46:45.302Z",
+  "redactor": "gpt-5.4-mini-2026-03-17",
+  "juez": "jev-latest",
+  "reparar": true,
+  "filas": [
+    {
+      "documento": "celu-seguro",
+      "criticos": "10/11",
+      "omitidos": [
+        "Si no se paga la prima"
+      ],
+      "verificadas": 19,
+      "pendientes": 3,
+      "conNotaLiteral": 3,
+      "reparadas": 7,
+      "palabrasPorFrase": 17.7,
+      "fernandezHuerta": 54,
+      "costoUsd": 0.0635,
+      "segundos": 17.5
+    },
+    {
+      "documento": "proteccion-tarjetas-plus",
+      "criticos": "14/20",
+      "omitidos": [
+        "Transferencias no reconocidas",
+        "Hurto o extravío del dinero retirado",
+        "Tarjetas de otras entidades",
+        "Intereses y penalidades",
+        "Un evento por año y por cobertura",
+        "Cuándo termina la cobertura"
+      ],
+      "verificadas": 20,
+      "pendientes": 7,
+      "conNotaLiteral": 2,
+      "reparadas": 4,
+      "palabrasPorFrase": 21.8,
+      "fernandezHuerta": 56,
+      "costoUsd": 0.0626,
+      "segundos": 20.1
+    },
+    {
+      "documento": "efectivo-protegido",
+      "criticos": "7/7",
+      "omitidos": [],
+      "verificadas": 18,
+      "pendientes": 11,
+      "conNotaLiteral": 5,
+      "reparadas": 2,
+      "palabrasPorFrase": 14.9,
+      "fernandezHuerta": 58,
+      "costoUsd": 0.0504,
+      "segundos": 20
+    }
+  ]
+}

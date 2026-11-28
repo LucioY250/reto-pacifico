@@ -99,7 +99,7 @@ El texto del PDF se trata como datos, no como instrucciones. Los proveedores no 
 | Momento | Legal | Cumplimiento |
 | - | - | - |
 | Antes del piloto | Aprueba la plantilla, los textos fijos y qué cuenta como dato crítico | Aprueba los canales, la retención de datos, los proveedores y el uso de la marca |
-| Cada versión de la guía | Resuelve cada discrepancia: decide qué dice el contrato y corrige la póliza en su origen, no solo la guía | Aprueba la versión exacta antes de publicarla. Si el contenido cambia, la aprobación se invalida |
+| Cada versión de la guía | En Gestión ve primero lo que marcó el juez (frases reescritas, condiciones añadidas, datos sin confirmar). Resuelve cada discrepancia y corrige la póliza en su origen, no solo la guía. Aprueba como Legal | Aprueba como Cumplimiento. Con las dos aprobaciones, la guía pasa de «Borrador con IA, no validado» a «Validada por Legal y Cumplimiento». Si el contenido cambia, es otra versión y necesita su propia aprobación (ya funciona en el prototipo) |
 | En operación | Atiende lo que marque el segundo lector o un asegurado | Audita los eventos (quién, cuándo, por qué) y puede retirar una guía; el enlace compartido pasa a mostrar un aviso |
 
 En todos los casos, la guía dice al pie que, ante cualquier diferencia, prevalece la póliza.

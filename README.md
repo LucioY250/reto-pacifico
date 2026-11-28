@@ -306,6 +306,7 @@ E2E del recorrido, en móvil y desde sesión limpia:
 | Un plazo sin su punto de partida («24 horas» por «24 horas previas al bloqueo») | El verificador exige nombrar el hecho al que el documento ancla el plazo; prueba unitaria |
 | El mismo paso como verificado y como omitido | El cotejo compara el texto aunque venga de otra página; prueba unitaria |
 | Montos sueltos en el resumen | El resumen no lleva montos; cada uno va con su cobertura |
+| Publicar una guía que nadie revisó | Aprobación de Legal y de Cumplimiento sobre la versión exacta; la guía dice «Borrador con IA, no validado» hasta tener las dos; E2E |
 | Una frase que calla una condición («en tanto no haya utilizado ninguna de las coberturas») | Segundo lector: fragmento literal junto a la frase, solo si está en el pasaje; prueba unitaria y examen |
 | Un juez que «ve» condiciones que no existen | Su veredicto solo cuenta si cita literal el fragmento del pasaje; si no, se ignora |
 | 404 en una cita recién generada | Una lectura vacía de Runtime Cache se reintenta dos veces; `pnpm smoke` lo detectó en producción |
@@ -315,6 +316,13 @@ E2E del recorrido, en móvil y desde sesión limpia:
 
 - **OCR y tablas con LlamaParse se probaron con el servicio real** (`evidence/lectura-real.md`), pero solo con PDF sintéticos y las tablas del catálogo. En una prueba, la lectura `agentic` cambió una palabra («cambazo»); el verificador compara contra esa lectura, no contra el PDF.
 - **El PDF original de Celu, con datos personales, sigue en el historial de git** del repositorio privado. Purgarlo exige reescribir el historial.
+- **Experimentos que no se adoptaron** (`evidence/experimento-*.json`, una corrida por configuración):
+  - **Glosario obligatorio de lenguaje claro:** subió la legibilidad de 55–59 a 62–71, pero los datos críticos cubiertos cayeron de 31/38 a 19/38. Hay que probarlo con ejemplos y con su propio examen.
+  - **Cobertura por sección con Jev:** añadió 3 pendientes, pero ninguno era un dato crítico omitido; solo sumaba ruido.
+  - **Luna con Jev:** cuesta unos USD 0,006 por guía, pero cubrió 24/38 y escribe más difícil.
+  - **Dos redacciones en paralelo y quedarse con la mejor:** 31/38 y 25/38, sin reducir la variación.
+- **Variación entre corridas.** La misma póliza cubre entre 25 y 31 de 38 datos críticos según la corrida; Tarjetas, entre 9 y 16 de 20. La revisión guardada fija lo que ve el asegurado, y la aprobación de Legal y Cumplimiento es el control antes de publicar.
+- **Aprobación sin login.** En la demo cualquiera puede aprobar desde Gestión. En el piloto, inicio de sesión corporativo y roles.
 - **El segundo lector es otro modelo.** Suma unos 12 s y USD 0,03–0,04 por guía, y la guía completa queda en unos 30 s. Su examen tiene 41 frases de una sola póliza, rotuladas por otro modelo. Antes de un piloto: un examen rotulado por personas, con las tres pólizas.
 - **Runtime Cache no es durable.** En producción las guías nuevas y sus eventos duran 30 días o hasta que la caché, compartida por los proyectos de la cuenta, las desaloje. Un enlace desalojado responde 404 y volver a generar cuesta unos USD 0,03. Dos eventos simultáneos pueden pisarse. Para un piloto: Blob de pago o una base de datos.
 - **Las revisiones anteriores al incidente**, que vivían solo en Blob, responden 404.
