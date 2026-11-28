@@ -1,0 +1,32 @@
+src/lib/pipeline.ts
+  s_e95a7f9b6be024::t_0719a08df6035d 164
+.github/workflows/smoke.yml
+  s_e95a7f9b6be024::t_530dcce8e3f927 1-21
+src/lib/http.ts
+  s_e95a7f9b6be024::t_0719a08df6035d 10
+src/lib/store.ts
+  s_e95a7f9b6be024::t_0719a08df6035d 5,112-140,149-151,156
+package.json
+  s_e95a7f9b6be024::t_530dcce8e3f927 45-46
+  s_e95a7f9b6be024::t_0719a08df6035d 12
+scripts/smoke.ts
+  s_e95a7f9b6be024::t_530dcce8e3f927 1-28
+pnpm-lock.yaml
+  s_e95a7f9b6be024::t_4419d0306c5ad8 172-174,938-940,945-956,961-964,2200-2203,2850-2854,2859-2862,2869-2873,4420-4423
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7efa9cf23ed172f4ca4415445464a074f7ea761d",
+  "prompts": {},
+  "sessions": {
+    "s_e95a7f9b6be024": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5077db31-ba00-43dd-a596-bef4a0b4c842",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    }
+  }
+}
