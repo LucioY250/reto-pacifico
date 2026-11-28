@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { RevisionNoDisponible } from "@/components/Bloqueada";
 import { Guia } from "@/components/Guia";
@@ -37,6 +38,7 @@ export default async function Page({ params, searchParams }: Params) {
       snapshot={r.snapshot}
       generadaEl={generadaEl}
       aprobada={aprobaciones(r.events, r.snapshot.revision)}
+      enlace={`${(await headers()).get("x-forwarded-proto") ?? "http"}://${(await headers()).get("host")}${guideHref(doc, rev)}`}
       // Aviso solo de interfaz: indica si esta visita disparó la generación o la reutilizó. No cambia el contenido.
       aviso={q.generada === "ahora" || q.generada === "previa" ? { tipo: q.generada, segundos: Number.isFinite(segundos) && segundos > 0 ? segundos : null } : null}
     />
