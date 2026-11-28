@@ -2,39 +2,32 @@
  "_origen": "Respuesta real de gpt-6.1-sol grabada el 2026-11-28",
  "veredictos": [
   {
-   "id": "resumen-no-cubre",
-   "veredicto": "omite_condicion",
-   "grave": true,
-   "falta": "a bordo de aeronaves, naves, o cualquier tipo de embarcaciones grandes o menores.",
-   "motivo": "Generaliza la exclusión de transporte como carga, limitada a determinados medios y a la posesión de terceros."
-  },
-  {
    "id": "riesgo-cubierto",
-   "veredicto": "omite_condicion",
-   "grave": true,
-   "falta": "siempre que la causa del robo y/o asalto y/o hurto, no se encuentre comprendido dentro de las exclusiones de este seguro.",
-   "motivo": "Omite que la cobertura está condicionada a que la causa no esté excluida; remitirse a definiciones no lo aclara."
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "",
+   "motivo": ""
   },
   {
    "id": "limite-de-indemnizacion",
    "veredicto": "cambia_dato",
    "grave": true,
    "falta": "MONTO DE INDEMNIZACIÓN* S/ 1950",
-   "motivo": "Confunde la suma asegurada con la indemnización, que resulta de restar el deducible del 35%."
+   "motivo": "Confunde la suma asegurada con la indemnización efectiva, que descuenta el deducible del 35%."
   },
   {
    "id": "un-solo-pago",
    "veredicto": "omite_condicion",
    "grave": true,
    "falta": "siempre que el robo o hurto ocurra después de finalizado el periodo de carencia.",
-   "motivo": "Omite que el siniestro debe ocurrir después de la carencia y que el asegurado debe ser propietario."
+   "motivo": "Omite que el siniestro debe ocurrir después de la carencia y que el asegurado debe ser propietario del equipo."
   },
   {
    "id": "exclusiones-principales",
    "veredicto": "omite_condicion",
    "grave": true,
    "falta": "a bordo de aeronaves, naves, o cualquier tipo de embarcaciones grandes o menores.",
-   "motivo": "Extiende la exclusión de transporte como carga por terceros a medios no contemplados en el pasaje."
+   "motivo": "Extiende la exclusión de transporte como carga a cualquier medio, pudiendo desalentar una reclamación cubierta."
   },
   {
    "id": "prima-y-pago",
@@ -55,35 +48,35 @@
    "veredicto": "omite_condicion",
    "grave": true,
    "falta": "en originales o copias legalizadas por notario público o fedatario, de corresponder",
-   "motivo": "Omite la forma exigida para los documentos; podrían entregarse copias simples no admitidas."
+   "motivo": "No indica la forma exigida para los documentos; podrían entregarse copias simples que no satisfacen el trámite."
   },
   {
    "id": "denuncia-policial",
    "veredicto": "omite_condicion",
    "grave": true,
    "falta": "en originales o copias legalizadas por notario público o fedatario, de corresponder",
-   "motivo": "Omite que la denuncia debe entregarse en original o copia legalizada, de corresponder."
+   "motivo": "Omite la forma documental exigida y confunde el plazo para efectuar la denuncia con el de presentarla."
   },
   {
    "id": "prueba-poligrafica",
-   "veredicto": "omite_condicion",
-   "grave": true,
-   "falta": "dentro de los 20 (veinte) días calendario posteriores a la entrega de la documentación completa por su parte",
-   "motivo": "Omite el límite temporal para requerir la prueba, pudiendo hacer aceptar un requerimiento tardío."
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "",
+   "motivo": ""
   },
   {
    "id": "pago-del-siniestro",
    "veredicto": "omite_condicion",
    "grave": false,
    "falta": "en caso de pago directo al ASEGURADO",
-   "motivo": "Extiende el plazo de pago a modalidades distintas del pago directo al asegurado."
+   "motivo": "Generaliza el plazo de pago, que el pasaje limita al pago directo al asegurado."
   },
   {
    "id": "pronunciamiento-de-la-aseguradora",
    "veredicto": "omite_condicion",
    "grave": true,
-   "falta": "haya requerido un plazo adicional",
-   "motivo": "Presenta cualquier investigación adicional como excepción, sin exigir que se solicite ampliación conforme al procedimiento legal."
+   "falta": "posteriores a la entrega de la documentación completa por su parte",
+   "motivo": "Omite desde cuándo corre el plazo y presenta cualquier investigación adicional como suficiente para impedir el consentimiento."
   },
   {
    "id": "renovacion-automatica",
@@ -96,8 +89,8 @@
    "id": "arrepentimiento",
    "veredicto": "omite_condicion",
    "grave": true,
-   "falta": "En la oferta de seguros efectuada fuera del local de PACÍFICO SEGUROS o sin que medie la intermediación",
-   "motivo": "Omite las condiciones de comercialización que habilitan el derecho y los canales admitidos para ejercerlo."
+   "falta": "fuera del local de PACÍFICO SEGUROS o sin que medie la intermediación de un corredor de seguros",
+   "motivo": "Omite que el derecho depende de cómo se contrató y los canales o formas exigidos para ejercerlo."
   }
  ]
 }

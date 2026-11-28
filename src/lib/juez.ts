@@ -42,6 +42,8 @@ Para cada frase, antes de decidir, busca en todo su pasaje (también después de
 4. Alcance: causas cubiertas, canal y territorio.
 5. Si la frase afirma algo que «pendientes» marca como dudoso o en discrepancia.
 
+Lee cada frase como la leería la persona asegurada, no como un abogado: cuenta lo que haría distinto, no la redacción.
+
 Veredictos:
 - fiel: la frase no deja fuera nada de los puntos 1 a 4 que cambie si la persona está cubierta, cuánto recibe o qué debe hacer, y no cambia ningún dato. Acortar, omitir ejemplos, teléfonos o detalles de redacción es fiel. No hace falta repetir lo que vale para toda la póliza (el banco o emisor, el titular, el producto). Una frase de resumen o una lista no tiene que nombrar todos los casos: falla solo si lo que nombra está mal o sin su condición. El plazo y desde cuándo corre de un paso van entre corchetes al final de la frase: cuentan como parte de ella.
 - omite_condicion: el pasaje pone un requisito o condición de los puntos 1 a 4 que la frase calla, y quien lea solo la frase podría reclamar, entregar o actuar mal.
@@ -125,24 +127,36 @@ async function llamar(items: ItemJuez[], pendientes: string[], modelo: string, e
 }
 
 const AVISO = { cambia_dato: "puede no coincidir con el documento", elige_lado: "el documento dice cosas distintas sobre esto" };
+type Veredicto = Juicio["veredictos"][number];
+const conCifra = (s: string) => /\d/.test(s);
 
 /**
- * Aplica el juicio sin redactar nada nuevo:
- * - si a la frase le falta una condición grave, se muestra junto a ella copiada literal del pasaje;
- * - si cambia un dato o elige un lado, o el juez no la revisó, pasa a pendiente con su cita.
+ * Qué hace la guía con un veredicto, sin redactar nada nuevo. Solo se retira una frase por lo más concreto:
+ * elegir un lado de una discrepancia, cambiar una cifra o quedar sin revisar. Lo demás se completa con el texto literal.
+ */
+export function decidir(x: Veredicto | undefined, c: Pick<Claim, "text" | "dato">): "sin cambio" | "nota" | "pendiente" {
+  if (!x) return "pendiente";
+  if (x.veredicto === "fiel" || !x.grave) return "sin cambio";
+  if (x.veredicto === "elige_lado") return "pendiente";
+  if (x.veredicto === "cambia_dato" && conCifra(x.falta) && conCifra(`${c.text} ${c.dato ?? ""}`)) return "pendiente";
+  return "nota";
+}
+
+/**
+ * Aplica el juicio a las frases verificadas que se juzgaron (el resumen no se juzga: reúne varias fuentes por diseño).
+ * «nota»: se muestra junto a la frase el fragmento literal del pasaje. «pendiente»: pasa a no confirmado con su cita.
  */
 export function aplicarJuicio(v: Verificada, juicio: Juicio, items: ItemJuez[]): Verificada {
   const por = new Map(juicio.veredictos.map((x) => [x.id, x]));
   const pasajesDe = new Map(items.map((i) => [i.id, i.pasajes]));
   const descartados = [...v.descartados];
-  // El resumen es general por diseño: no lleva condiciones, solo se retira si cambia un dato o elige un lado.
-  const revisar = (c: Claim, conCondicion = true): Claim => {
+  const revisar = (c: Claim): Claim => {
     const ps = pasajesDe.get(c.id);
     if (c.status !== "verified" || !ps) return c;
     const x = por.get(c.id);
-    if (x && (x.veredicto === "fiel" || !x.grave)) return c;
-    if (x?.veredicto === "omite_condicion") {
-      if (!conCondicion) return c;
+    const d = decidir(x, c);
+    if (d === "sin cambio") return c;
+    if (d === "nota" && x) {
       const buscada = plano(x.falta).toLowerCase();
       for (const p of ps) {
         const texto = plano(p.texto);
@@ -152,16 +166,9 @@ export function aplicarJuicio(v: Verificada, juicio: Juicio, items: ItemJuez[]):
       }
       return c;
     }
-    const aviso = x && x.veredicto !== "fiel" ? AVISO[x.veredicto] : "el segundo lector no lo revisó";
+    const aviso = x && x.veredicto !== "fiel" ? AVISO[x.veredicto === "omite_condicion" ? "cambia_dato" : x.veredicto] : "el segundo lector no lo revisó";
     descartados.push({ etiqueta: c.label, motivo: `Segundo lector: ${x ? `${x.veredicto}. ${x.motivo}` : "sin veredicto"}`.slice(0, 300) });
     return { ...c, status: "missing", text: `No pudimos confirmar este resumen: ${aviso}. Lee la cita antes de confiar en él.`, reason: `Segundo lector: ${x?.motivo || aviso}`.slice(0, 300), dato: null, plazo: null, desde: null, condicion: null, origen: "juez" };
   };
-  const resumen = { ...v.resumen };
-  for (const k of ["cubre", "no-cubre", "que-hacer"] as const) {
-    const c = resumen[k];
-    if (!c) continue;
-    const r = revisar(c, false);
-    resumen[k] = r.status === "verified" ? r : null;
-  }
-  return { resumen, claims: v.claims.map((c) => revisar(c)), descartados };
+  return { resumen: v.resumen, claims: v.claims.map(revisar), descartados };
 }

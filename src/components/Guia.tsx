@@ -42,7 +42,7 @@ function Condicion({ c }: { c: Claim }) {
   return (
     <span className="nota" data-condicion>
       {" "}
-      · Condición del documento, p. {c.condicion.pagina}: «{c.condicion.texto}»
+      · Según el documento, p. {c.condicion.pagina}: «{c.condicion.texto}»
     </span>
   );
 }

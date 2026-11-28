@@ -172,7 +172,7 @@ export async function generate(documentId: string): Promise<Generation> {
       v.claims.push(...paginasSinLeer(leido.lectura), ...camposSinCompletar(leido.pages, v.claims, revisionOf(key)));
       // Segundo lector: cada frase verificada contra su pasaje. Si falla, no se publica una guía sin esa revisión.
       const t3 = performance.now();
-      const verificadas = [...Object.values(v.resumen), ...v.claims].filter((c): c is Claim => Boolean(c) && c!.status === "verified");
+      const verificadas = v.claims.filter((c) => c.status === "verified");
       const items = verificadas.map((c) => ({ id: c.id, frase: fraseDe(c), pasajes: pasajes(c, leido.pages) }));
       let juicio;
       try {

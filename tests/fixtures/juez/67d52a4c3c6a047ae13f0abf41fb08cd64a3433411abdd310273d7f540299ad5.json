@@ -2,25 +2,11 @@
  "_origen": "Respuesta real de gpt-6.1-sol grabada el 2026-11-28",
  "veredictos": [
   {
-   "id": "resumen-cubre",
-   "veredicto": "elige_lado",
-   "grave": true,
-   "falta": "Este modelo no indica cuál está marcada.",
-   "motivo": "Afirma cobertura de hurto, robo o asalto, aunque está pendiente confirmar cuál de las dos coberturas se contrató."
-  },
-  {
-   "id": "resumen-no-cubre",
-   "veredicto": "fiel",
-   "grave": false,
-   "falta": "",
-   "motivo": ""
-  },
-  {
    "id": "cobertura-opcional-de-dinero-en-transito",
-   "veredicto": "fiel",
-   "grave": false,
-   "falta": "",
-   "motivo": ""
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "Los siniestros que se hayan producido fuera del horario de cobertura",
+   "motivo": "Omite que el traslado solo está cubierto dentro del horario de cobertura pactado."
   },
   {
    "id": "fuera-del-horario-de-cobertura",
@@ -34,7 +20,7 @@
    "veredicto": "cambia_dato",
    "grave": true,
    "falta": "cualquier persona que no sea considerada como dependiente laboral del ASEGURADO.",
-   "motivo": "Invierte la exclusión: menciona dependientes laborales donde el pasaje señala personas que no son dependientes laborales."
+   "motivo": "Invierte la exclusión: el pasaje menciona personas que no son dependientes laborales, no a los dependientes."
   },
   {
    "id": "situaciones-extraordinarias",
@@ -62,7 +48,7 @@
    "veredicto": "omite_condicion",
    "grave": true,
    "falta": "siempre y cuando no se haya convenido un plazo adicional para el pago",
-   "motivo": "Omite que un plazo adicional pactado impide la suspensión desde el vencimiento ordinario."
+   "motivo": "Omite el plazo adicional pactado, durante el cual el vencimiento no determina la suspensión."
   },
   {
    "id": "denuncia-policial",
@@ -76,7 +62,7 @@
    "veredicto": "omite_condicion",
    "grave": true,
    "falta": "si el asegurado o beneficiario prueba su falta de culpa",
-   "motivo": "Omite las excepciones que permiten reclamar aunque el aviso se presente fuera de plazo."
+   "motivo": "Omite que el retraso justificado no permite rechazar el siniestro; podría llevar a abandonar una reclamación válida."
   },
   {
    "id": "declaracion-detallada-de-la-perdida",
@@ -89,8 +75,8 @@
    "id": "prueba-poligrafica-si-te-la-piden",
    "veredicto": "omite_condicion",
    "grave": true,
-   "falta": "Dicho requerimiento deberá serle informado dentro de los 20 (veinte) días calendario posteriores",
-   "motivo": "Omite que el requerimiento debe notificarse dentro de veinte días calendario posteriores a entregar la documentación requerida."
+   "falta": "dentro de los 20 (veinte) días calendario posteriores a la entrega de la documentación requerida en la póliza",
+   "motivo": "Omite el límite temporal para exigir la prueba; podría hacer aceptar un requerimiento tardío que afecte sus derechos."
   },
   {
    "id": "atencion-de-solicitudes-de-copia",
@@ -101,10 +87,10 @@
   },
   {
    "id": "pago-de-indemnizacion",
-   "veredicto": "omite_condicion",
-   "grave": true,
-   "falta": "En caso de siniestro amparado por esta Póliza",
-   "motivo": "Presenta el pago como incondicional tras completar documentos, aunque depende de que el siniestro esté amparado."
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "",
+   "motivo": ""
   },
   {
    "id": "reclamos",
@@ -118,7 +104,7 @@
    "veredicto": "omite_condicion",
    "grave": true,
    "falta": "en tanto no haya utilizado ninguna de las coberturas y/o beneficios otorgados por el contrato de seguro",
-   "motivo": "Omite la restricción por haber utilizado coberturas o beneficios y las formas previstas para comunicar el arrepentimiento."
+   "motivo": "Omite que el arrepentimiento está condicionado a no haber utilizado las coberturas o beneficios del seguro."
   }
  ]
 }

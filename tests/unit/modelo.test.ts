@@ -172,7 +172,7 @@ test("una frase que afirma la palabra en disputa de una discrepancia, sobre el m
   assert.equal(v(ia("Cubre transferencias no reconocidas por canales virtuales.")).claims.filter((c) => c.status === "verified").length, 1);
 });
 
-test("segundo lector: añade la condición solo si está literal en el pasaje, retira lo que cambia un dato y no toca el resumen", () => {
+test("segundo lector: añade el texto literal del pasaje, retira solo lo que cambia una cifra o queda sin revisar", () => {
   const ev = (quote: string) => [{ id: "e0000000001", page: 3, printedLabel: null, blockIds: ["p3-b0"], quote }];
   const c = (id: string, text: string): Claim => ({ id, section: "que-hacer", label: id, critical: true, status: "verified", text, reason: null, evidence: ev("Presenta los documentos") });
   const pasaje = [{ pagina: 3, texto: "Presenta los documentos en original o con certificación notarial." }];
@@ -180,7 +180,7 @@ test("segundo lector: añade la condición solo si está literal en el pasaje, r
   const veredicto = (id: string, veredicto: "omite_condicion" | "cambia_dato", falta: string) => ({ id, veredicto, grave: true, falta, motivo: "m" });
   const v = aplicarJuicio(
     { resumen: { cubre: { ...c("resumen-cubre", "Cubre robos."), section: "cubre" }, "no-cubre": null, "que-hacer": null }, claims: [c("docs", "Presenta los documentos."), c("inventada", "Avisa."), c("monto", "Recibes S/ 3,000."), c("callado", "Llama.")], descartados: [] },
-    { veredictos: [veredicto("docs", "omite_condicion", "EN ORIGINAL o con certificación notarial"), veredicto("inventada", "omite_condicion", "solo en días hábiles"), veredicto("monto", "cambia_dato", "certificación"), veredicto("resumen-cubre", "omite_condicion", "en original")] },
+    { veredictos: [veredicto("docs", "omite_condicion", "EN ORIGINAL o con certificación notarial"), veredicto("inventada", "omite_condicion", "solo en días hábiles"), veredicto("monto", "cambia_dato", "S/ 1,950"), veredicto("resumen-cubre", "omite_condicion", "en original")] },
     items,
   );
   const por = new Map(v.claims.map((x) => [x.id, x]));
@@ -189,6 +189,5 @@ test("segundo lector: añade la condición solo si está literal en el pasaje, r
   assert.equal(por.get("monto")?.status, "missing");
   assert.equal(por.get("monto")?.dato ?? null, null);
   assert.equal(por.get("callado")?.status, "missing", "sin veredicto no queda como verificado");
-  assert.equal(v.resumen.cubre?.condicion ?? null, null);
-  assert.equal(v.resumen.cubre?.status, "verified");
+  assert.equal(v.resumen.cubre?.condicion ?? null, null, "el resumen no se juzga");
 });

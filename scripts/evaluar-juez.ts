@@ -1,7 +1,7 @@
 // Mide al segundo lector contra el examen de Tarjetas: cuántos problemas reales atiende (condición literal o pendiente)
 // y qué hace con las frases que la revisión independiente dio por fieles. `pnpm evaluar-juez [modelo] [low|medium]`. Llama al modelo real.
 import { readFile } from "node:fs/promises";
-import { JUEZ_MODELO, juzgar, type Esfuerzo, type ItemJuez } from "../src/lib/juez.ts";
+import { decidir, JUEZ_MODELO, juzgar, type Esfuerzo, type ItemJuez } from "../src/lib/juez.ts";
 
 type Examen = { guias: { guia: string; pendientes: string[]; items: (ItemJuez & { esperado: "fiel" | "problema" | "menor" })[] }[] };
 const modelo = process.argv[2] ?? JUEZ_MODELO;
@@ -17,7 +17,9 @@ for (const g of guias) {
   console.log(`\n${g.guia} · ${((performance.now() - t0) / 1000).toFixed(1)} s · USD ${l.costoUsd}`);
   for (const i of g.items) {
     const v = por.get(i.id);
-    const efecto = !v ? "pendiente (sin veredicto)" : v.veredicto === "fiel" || !v.grave ? "sin cambio" : v.veredicto === "omite_condicion" ? "condición literal" : "pendiente";
+    // El resumen no se juzga en la guía: aquí tampoco cuenta como atendido.
+    const d = i.id.startsWith("resumen-") ? "sin cambio" : decidir(v, { text: i.frase, dato: null });
+    const efecto = d === "nota" ? "condición literal" : d === "pendiente" ? (v ? "pendiente" : "pendiente (sin veredicto)") : "sin cambio";
     if (i.esperado === "problema") {
       n.problemas++;
       if (efecto !== "sin cambio") n.atendidos++;

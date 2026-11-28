@@ -2,13 +2,6 @@
  "_origen": "Respuesta real de gpt-6.1-sol grabada el 2026-11-28",
  "veredictos": [
   {
-   "id": "resumen-no-cubre",
-   "veredicto": "elige_lado",
-   "grave": true,
-   "falta": "No se pudo confirmar «Fallas del emisor» con una cita del documento.",
-   "motivo": "Afirma una exclusión por fallas del emisor que pendientes marca como no confirmada."
-  },
-  {
    "id": "compras-no-reconocidas-en-local",
    "veredicto": "fiel",
    "grave": false,
@@ -20,7 +13,7 @@
    "veredicto": "omite_condicion",
    "grave": true,
    "falta": "dentro del territorio nacional",
-   "motivo": "Omite que el robo, hurto, pérdida, cambiazo o secuestro deben ocurrir dentro del territorio nacional."
+   "motivo": "Omite que robo, hurto, pérdida, cambiazo y secuestro deben ocurrir dentro del territorio nacional."
   },
   {
    "id": "retiros-atm-por-secuestro",
@@ -52,10 +45,10 @@
   },
   {
    "id": "fraude-del-asegurado-o-allegados",
-   "veredicto": "cambia_dato",
-   "grave": true,
-   "falta": "Uso fraudulento de la Tarjeta de Crédito o Tarjeta de Débito o de la cuenta",
-   "motivo": "Extiende la exclusión a actos delictivos de todos los mencionados, algo que el pasaje proporcionado no establece."
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "",
+   "motivo": ""
   },
   {
    "id": "hurto-de-efectivo-retirado",
@@ -69,7 +62,7 @@
    "veredicto": "omite_condicion",
    "grave": true,
    "falta": "En caso de secuestro, el lapso se contabilizará una vez liberado el ASEGURADO.",
-   "motivo": "Omite el inicio especial del plazo por secuestro y el límite específico para robo de dinero retirado."
+   "motivo": "Omite que, en secuestro, el plazo comienza con la liberación, pudiendo hacer desistir de una reclamación cubierta."
   },
   {
    "id": "ventana-por-hurto-perdida-y-cambiazo",
@@ -83,7 +76,7 @@
    "veredicto": "omite_condicion",
    "grave": true,
    "falta": "En caso de robo de dinero retirado del cajero automático (ATM) o Agente",
-   "motivo": "Omite que el dinero robado debe haberse retirado de un cajero automático o Agente."
+   "motivo": "Omite que el dinero debe retirarse de un cajero automático o agente; aparenta cubrir retiros por cualquier canal."
   },
   {
    "id": "bloquea-la-tarjeta",
@@ -97,7 +90,7 @@
    "veredicto": "cambia_dato",
    "grave": false,
    "falta": "deberá dar aviso del siniestro a través de la central telefónica",
-   "motivo": "Añade oficinas como canal de aviso, aunque el pasaje solo las admite para presentar documentos."
+   "motivo": "Añade oficinas como canal de aviso, aunque el pasaje solo indica la central telefónica."
   },
   {
    "id": "presenta-denuncia-policial",
@@ -110,8 +103,8 @@
    "id": "entrega-documentos",
    "veredicto": "omite_condicion",
    "grave": true,
-   "falta": "en original o con certificación de reproducción notarial (antes copia legalizada)",
-   "motivo": "Omite la forma exigida para los documentos; podrían entregarse copias simples no válidas."
+   "falta": "los siguientes documentos en original o con certificación de reproducción notarial (antes copia legalizada)",
+   "motivo": "Omite la formalidad documental exigida; podría llevar a entregar copias simples para solicitar cobertura."
   },
   {
    "id": "pago-y-cobro-de-prima",
@@ -124,8 +117,8 @@
    "id": "arrepentimiento",
    "veredicto": "omite_condicion",
    "grave": true,
-   "falta": "Si el seguro fuera contratado a través de un comercializador o de la banca seguros",
-   "motivo": "Omite los canales de contratación habilitantes y la excepción de seguros asociados a un crédito."
+   "falta": "Si el seguro fuera contratado a través de un comercializador o de la banca seguros (con excepción de los seguros asociados a",
+   "motivo": "Omite los canales de contratación habilitados y la exclusión de seguros asociados a créditos para ejercer este derecho."
   }
  ]
 }
