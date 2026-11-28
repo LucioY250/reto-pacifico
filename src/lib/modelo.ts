@@ -14,7 +14,7 @@ import type { Claim, Evidence, Section } from "./schema.ts";
 export const MODELO = process.env.POLIZA_MODELO_IA ?? "gpt-5.4-mini-2026-03-17";
 export const PROMPT_VERSION = "8";
 /** Versión de las reglas de aceptación de propuestas del modelo. Un cambio crea otra revisión. */
-export const VERIFICADOR_VERSION = "8";
+export const VERIFICADOR_VERSION = "9";
 /** USD por millón de tokens, tarifas publicadas por OpenAI consultadas el 27/11/2026. Sin tarifa conocida, el costo queda en 0. */
 const PRECIOS: Record<string, { entrada: number; salida: number }> = {
   "gpt-6-luna": { entrada: 0.1, salida: 0.5 },
@@ -124,7 +124,23 @@ export async function leerConModelo(sha256: string, pages: Page[], modelo = MODE
     return { propuesta: Propuesta.parse(JSON.parse(raw)), tokensEntrada: 0, tokensSalida: 0, costoUsd: 0, segundos: 0, modelo: "respuesta-grabada" };
   }
   if (!process.env.OPENAI_API_KEY) throw new ModeloNoConfigurado("Falta OPENAI_API_KEY.");
+  const primera = await llamar(pages, modelo);
+  if (completa(primera.propuesta)) return { ...primera, segundos: Math.round((performance.now() - t0) / 100) / 10 };
+  // Respuesta escasa (pocas afirmaciones o sin cobertura, exclusiones o pasos): un solo reintento y se guarda la más completa.
+  const segunda = await llamar(pages, modelo);
+  const mejor = segunda.propuesta.hechos.length > primera.propuesta.hechos.length ? segunda : primera;
+  return {
+    ...mejor,
+    tokensEntrada: primera.tokensEntrada + segunda.tokensEntrada,
+    tokensSalida: primera.tokensSalida + segunda.tokensSalida,
+    costoUsd: Math.round((primera.costoUsd + segunda.costoUsd) * 10000) / 10000,
+    segundos: Math.round((performance.now() - t0) / 100) / 10,
+  };
+}
 
+const completa = (p: Propuesta) => p.hechos.length >= 8 && (["cubre", "no-cubre", "que-hacer"] as const).every((s) => p.hechos.some((h) => h.seccion === s));
+
+async function llamar(pages: Page[], modelo: string): Promise<Lectura> {
   const client = new OpenAI();
   const respuesta = await client.responses.create({
     model: modelo,
@@ -143,7 +159,7 @@ export async function leerConModelo(sha256: string, pages: Page[], modelo = MODE
   const tokensSalida = respuesta.usage?.output_tokens ?? 0;
   const precio = precioDe(respuesta.model) ?? precioDe(modelo);
   const costoUsd = precio ? Math.round(((tokensEntrada * precio.entrada + tokensSalida * precio.salida) / 1e6) * 10000) / 10000 : 0;
-  return { propuesta, tokensEntrada, tokensSalida, costoUsd, segundos: Math.round((performance.now() - t0) / 100) / 10, modelo: respuesta.model };
+  return { propuesta, tokensEntrada, tokensSalida, costoUsd, segundos: 0, modelo: respuesta.model };
 }
 
 const normalizar = (s: string) => s.normalize("NFC").replace(/\s+/g, " ").trim();
