@@ -253,6 +253,7 @@ E2E del recorrido, en móvil y desde sesión limpia:
 
 - **OCR y tablas con LlamaParse se probaron con el servicio real** (`evidence/lectura-real.md`), pero solo con PDF sintéticos y las tablas del catálogo. En una prueba, la lectura `agentic` cambió una palabra («cambazo»); el verificador compara contra esa lectura, no contra el PDF.
 - **El PDF original de Celu, con datos personales, sigue en el historial de git** del repositorio privado. Purgarlo exige reescribir el historial.
+- **Producción no usa Blob** desde el 28/11/2026: el almacén se suspendió por cuota del plan gratuito. Con `POLIZA_BLOB=no` las tres guías vigentes se sirven desde `data/` y «Generar guía» las reutiliza; generar una revisión nueva en producción requiere reactivar Blob. Las revisiones anteriores, que vivían solo en Blob, responden 404.
 - **Adjuntar PDF está desactivado en producción.** Para la demo de adjuntos, ejecutar en local con `POLIZA_CARGAS=si`.
 - **El modelo no es determinista.** La misma póliza puede dar más o menos afirmaciones aceptadas entre corridas. La revisión guardada fija el resultado que ve el asegurado.
 - **«Verificado» significa que la cita y sus cifras están literales en la página**, no que la paráfrasis sea fiel. Una frase puede elegir un lado de una contradicción expresada solo con palabras. El verificador cubre las discrepancias conocidas del catálogo, no las de un PDF nuevo.
