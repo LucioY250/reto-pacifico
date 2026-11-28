@@ -1,0 +1,19 @@
+src/components/Lote.tsx
+  s_e95a7f9b6be024::t_b9630c605883ef 36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4b88d0efb7d15ae7e5684ed1c7be3d3826f64d93",
+  "prompts": {},
+  "sessions": {
+    "s_e95a7f9b6be024": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5077db31-ba00-43dd-a596-bef4a0b4c842",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    }
+  }
+}
