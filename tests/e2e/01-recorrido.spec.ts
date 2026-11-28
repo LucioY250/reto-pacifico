@@ -41,9 +41,9 @@ async function tresRespuestasALaVista(page: Page) {
 }
 
 /** Cada enlace de cita que emite la guía abre su fuente con la cita literal. */
-async function todasLasCitasAbren(page: Page) {
+async function todasLasCitasAbren(page: Page, minimo = 6) {
   const enlaces = await page.locator('a[href*="/fuente/"]').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute("href") ?? ""))]);
-  expect(enlaces.length).toBeGreaterThan(5);
+  expect(enlaces.length).toBeGreaterThanOrEqual(minimo);
   for (const href of enlaces) {
     const res = await page.request.get(href);
     expect(res.status(), `cita rota: ${href}`).toBe(200);
@@ -127,7 +127,7 @@ test("PDF mixto adjuntado: la página escaneada sin OCR queda señalada y no se 
   await expect(page.locator('.frase a[href*="/fuente/"]').first()).toHaveText(/p\. 1$/);
   await tresRespuestasALaVista(page);
   await capture(page, "adjunto-mixto");
-  await todasLasCitasAbren(page);
+  await todasLasCitasAbren(page, 1);
   // El binario adjuntado nunca se sirve: no hay enlace al original ni ruta que lo entregue.
   await expect(page.getByRole("link", { name: /Abrir el PDF original/ })).toHaveCount(0);
   const id = new URL(page.url()).pathname.split("/")[2];

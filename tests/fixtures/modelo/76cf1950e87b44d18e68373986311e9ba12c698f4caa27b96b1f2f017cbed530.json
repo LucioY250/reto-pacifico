@@ -2,33 +2,30 @@
   "_origen": "Respuesta real de gpt-5.4-mini-2026-03-17 grabada el 2026-11-28",
   "resumen": {
     "cubre": {
-      "texto": "Cubre el robo de la bicicleta con violencia y los daños por accidente de tránsito, con suma asegurada de S/ 2,500 y S/ 800 respectivamente, según la cobertura indicada.",
+      "texto": "En este ejemplo sintético, cubre robo con violencia hasta S/ 2,500 y daños por accidente de tránsito hasta S/ 800, con carencia de 15 días.",
       "fuentes": [
         {
           "bloques": [
+            "p1-b3",
+            "p1-b4",
             "p1-b6",
             "p1-b7",
-            "p1-b8",
             "p1-b9",
-            "p1-b10",
-            "p1-b11"
+            "p1-b10"
           ],
-          "cita": "Robo de la bicicleta con violencia S/ 2,500 10% Daños por accidente de tránsito S/ 800 Sin deducible"
+          "cita": "Cobertura Suma asegurada Robo de la bicicleta con violencia S/ 2,500 Daños por accidente de tránsito S/ 800"
         }
       ]
     },
     "noCubre": {
-      "texto": "No cubre riesgos distintos a esas coberturas, y para reclamar aplica una carencia de 15 días desde el inicio de vigencia.",
+      "texto": "No se indican exclusiones en el texto proporcionado.",
       "fuentes": [
         {
           "bloques": [
-            "p1-b1",
-            "p1-b2",
             "p1-b3",
-            "p1-b6",
-            "p1-b9"
+            "p1-b11"
           ],
-          "cita": "Condiciones particulares. Moneda: soles. Prima mensual: S/ 15.00. Periodo de carencia: 15 días desde el inicio de vigencia. Cobertura"
+          "cita": "Cobertura Suma asegurada Deducible Robo de la bicicleta con violencia S/ 2,500 10% Daños por accidente de tránsito S/ 800 Sin deducible"
         }
       ]
     }
@@ -37,7 +34,7 @@
     {
       "seccion": "cubre",
       "etiqueta": "Robo con violencia",
-      "texto": "Cubre el robo de la bicicleta con violencia hasta S/ 2,500, con deducible de 10%.",
+      "texto": "Cubre el robo de la bicicleta con violencia hasta S/ 2,500.",
       "dato": "S/ 2,500",
       "critico": true,
       "estado": "verificado",
@@ -48,17 +45,16 @@
         {
           "bloques": [
             "p1-b6",
-            "p1-b7",
-            "p1-b8"
+            "p1-b7"
           ],
-          "cita": "Robo de la bicicleta con violencia S/ 2,500 10%"
+          "cita": "Robo de la bicicleta con violencia S/ 2,500"
         }
       ]
     },
     {
       "seccion": "cubre",
       "etiqueta": "Daños por accidente",
-      "texto": "Cubre los daños por accidente de tránsito hasta S/ 800, sin deducible.",
+      "texto": "Cubre daños por accidente de tránsito hasta S/ 800 sin deducible.",
       "dato": "S/ 800",
       "critico": true,
       "estado": "verificado",
@@ -78,8 +74,8 @@
     },
     {
       "seccion": "condiciones",
-      "etiqueta": "Prima mensual",
-      "texto": "Pagas una prima mensual de S/ 15.00 en soles.",
+      "etiqueta": "Prima y moneda",
+      "texto": "La prima mensual es S/ 15.00 y la moneda es soles.",
       "dato": "S/ 15.00",
       "critico": true,
       "estado": "verificado",
@@ -98,13 +94,13 @@
     {
       "seccion": "condiciones",
       "etiqueta": "Carencia",
-      "texto": "La cobertura tiene un periodo de carencia de 15 días desde el inicio de vigencia.",
+      "texto": "Aplica un periodo de carencia de 15 días desde el inicio de vigencia.",
       "dato": "15 días",
       "critico": true,
       "estado": "verificado",
       "motivo": null,
       "plazo": null,
-      "desde": "el inicio de vigencia",
+      "desde": null,
       "fuentes": [
         {
           "bloques": [
@@ -117,9 +113,9 @@
     },
     {
       "seccion": "detalle",
-      "etiqueta": "Moneda",
-      "texto": "La póliza está expresada en soles.",
-      "dato": "soles",
+      "etiqueta": "Ejemplo sintético",
+      "texto": "Este documento es un ejemplo sintético de póliza.",
+      "dato": null,
       "critico": false,
       "estado": "verificado",
       "motivo": null,
@@ -128,9 +124,29 @@
       "fuentes": [
         {
           "bloques": [
-            "p1-b1"
+            "p1-b0"
           ],
-          "cita": "Moneda: soles."
+          "cita": "SEGURO BICI SEGURA (EJEMPLO SINTÉTICO)"
+        }
+      ]
+    },
+    {
+      "seccion": "no-cubre",
+      "etiqueta": "Sin exclusiones indicadas",
+      "texto": "No se indican exclusiones en el texto proporcionado.",
+      "dato": null,
+      "critico": false,
+      "estado": "falta",
+      "motivo": "El documento no incluye una sección de exclusiones.",
+      "plazo": null,
+      "desde": null,
+      "fuentes": [
+        {
+          "bloques": [
+            "p1-b3",
+            "p1-b11"
+          ],
+          "cita": "Cobertura Suma asegurada Deducible Robo de la bicicleta con violencia S/ 2,500 10% Daños por accidente de tránsito S/ 800 Sin deducible"
         }
       ]
     }

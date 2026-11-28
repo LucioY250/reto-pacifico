@@ -12,9 +12,9 @@ import type { Claim, Evidence, Section } from "./schema.ts";
  */
 // gpt-5.4-mini por defecto: en la comparación con gpt-6-luna cubrió más datos críticos (evidence/comparacion-modelos.json).
 export const MODELO = process.env.POLIZA_MODELO_IA ?? "gpt-5.4-mini-2026-03-17";
-export const PROMPT_VERSION = "7";
+export const PROMPT_VERSION = "8";
 /** Versión de las reglas de aceptación de propuestas del modelo. Un cambio crea otra revisión. */
-export const VERIFICADOR_VERSION = "6";
+export const VERIFICADOR_VERSION = "7";
 /** USD por millón de tokens, tarifas publicadas por OpenAI consultadas el 27/11/2026. Sin tarifa conocida, el costo queda en 0. */
 const PRECIOS: Record<string, { entrada: number; salida: number }> = {
   "gpt-6-luna": { entrada: 0.1, salida: 0.5 },
@@ -93,7 +93,7 @@ Devuelve:
   - cubre: cada riesgo o cobertura, con su límite o suma asegurada y sus condiciones.
   - no-cubre: cada exclusión por separado.
   - condiciones: montos, deducibles, primas, carencias, vigencia, límites de tiempo, territorio y lo que pasa si no se paga.
-  - que-hacer: los pasos ante un siniestro, cada uno en su propio hecho con un solo verbo de acción, ordenados por urgencia (lo que se hace de inmediato va primero). Separa siempre la denuncia policial del aviso a la aseguradora: suelen tener plazos y disparadores distintos. Conserva las palabras de urgencia del documento («de inmediato», «tan pronto como») y no agregues urgencia que el documento no dice: si el documento solo dice «presentar la denuncia», no escribas «de inmediato».
+  - que-hacer: los pasos ante un siniestro, cada uno en su propio hecho con un solo verbo de acción y un «texto» de 18 palabras como máximo (qué hacer y ante quién; el plazo y desde cuándo corre van en «plazo» y «desde», no los repitas en el texto), ordenados por urgencia (lo que se hace de inmediato va primero). Separa siempre la denuncia policial del aviso a la aseguradora: suelen tener plazos y disparadores distintos. Conserva las palabras de urgencia del documento («de inmediato», «tan pronto como») y no agregues urgencia que el documento no dice: si el documento solo dice «presentar la denuncia», no escribas «de inmediato».
   - detalle: plazos de respuesta y pago, renovación, cancelación, arrepentimiento y otros datos secundarios.
 
 Reglas:
@@ -363,15 +363,14 @@ function cifrasEnDisputa(c: Claim): Set<string> {
  * descarta lo que afirma un valor en disputa y añade como pendiente lo que el modelo no señaló.
  * ponytail: la coincidencia es por página y cifras de 4+ dígitos; no detecta una contradicción expresada solo con palabras.
  */
-/** Dos citas hablan del mismo fragmento si una contiene a la otra o comparten 6 palabras seguidas (independiente del lector que produjo los bloques). */
+/**
+ * Dos citas hablan del mismo fragmento si una contiene a la otra (sin depender del lector que produjo los bloques).
+ * No basta con compartir palabras: las pólizas repiten frases enteras entre coberturas distintas.
+ */
 function solapan(a: string, b: string): boolean {
-  const x = normalizar(a).toLowerCase();
-  const y = normalizar(b).toLowerCase();
-  if (x.includes(y) || y.includes(x)) return true;
-  const [corta, larga] = x.length < y.length ? [x, y] : [y, x];
-  const palabras = corta.split(" ");
-  for (let i = 0; i + 6 <= palabras.length; i++) if (larga.includes(palabras.slice(i, i + 6).join(" "))) return true;
-  return false;
+  const x = normalizarLibre(a).replace(/[|…]/g, " ").replace(/\s+/g, " ").trim();
+  const y = normalizarLibre(b).replace(/[|…]/g, " ").replace(/\s+/g, " ").trim();
+  return x.length > 0 && y.length > 0 && (x.includes(y) || y.includes(x));
 }
 
 export function cotejar(v: Verificada, reglas: Claim[], revision: string): Verificada {
