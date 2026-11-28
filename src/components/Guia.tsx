@@ -63,6 +63,16 @@ function Leida({ lectura }: { lectura: NonNullable<Snapshot["lectura"]> }) {
   );
 }
 
+/** Tramo literal de la cita alrededor de su primera cifra (o su inicio), sin alterar el texto: la cita completa queda en la fuente. */
+function tramo(cita: string, ancho = 110): string {
+  if (cita.length <= ancho) return cita;
+  const i = Math.max(0, (cita.search(/\d/) + 1 || 1) - 1 - ancho / 2);
+  const inicio = i === 0 ? 0 : cita.lastIndexOf(" ", i) + 1;
+  const fin = cita.indexOf(" ", Math.min(cita.length, inicio + ancho));
+  const corte = cita.slice(inicio, fin === -1 ? cita.length : fin);
+  return `${inicio > 0 ? "… " : ""}${corte}${fin === -1 ? "" : " …"}`;
+}
+
 function Paso({ c, n, base, fuente }: { c: Claim; n: number; base: string; fuente: string }) {
   const pendiente = c.status !== "verified";
   return (
@@ -71,7 +81,7 @@ function Paso({ c, n, base, fuente }: { c: Claim; n: number; base: string; fuent
       <div>
         {pendiente ? (
           <p>
-            <strong>No pudimos confirmar este paso:</strong> {c.evidence[0] ? <q>{c.evidence[0].quote}</q> : c.text} <Fuentes c={c} base={base} fuente={fuente} />
+            <strong>No pudimos confirmar este paso ({c.label}):</strong> {c.evidence[0] ? <q>{tramo(c.evidence[0].quote)}</q> : c.text} <Fuentes c={c} base={base} fuente={fuente} />
           </p>
         ) : (
           <>
@@ -110,9 +120,13 @@ export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snap
     return /hora/.test(p) ? n : /d[ií]a/.test(p) ? n * 24 : Infinity;
   };
   const pasos = [...verificados("que-hacer").map((c, i) => ({ c, i })).sort((a, b) => urgencia(a.c) - urgencia(b.c) || a.i - b.i).map((x) => x.c), ...claims.filter((c) => c.section === "que-hacer" && c.status !== "verified")];
-  // Arriba, los tres pasos más urgentes; el resto, debajo de qué cubre y qué no cubre, para que todo quepa en la primera pantalla.
-  const urgentes = pasos.slice(0, 3);
-  const otrosPasos = pasos.slice(3);
+  // Arriba, los tres pasos verificados más urgentes y los que no se pudieron confirmar (con su cita); el resto, más abajo.
+  // Tres lugares arriba: hasta dos pasos sin confirmar (con su cita) y los confirmados más urgentes; el resto, más abajo.
+  const confirmados = pasos.filter((c) => c.status === "verified");
+  const sinConfirmar = pasos.filter((c) => c.status !== "verified");
+  const nPend = Math.min(sinConfirmar.length, 2);
+  const urgentes = [...confirmados.slice(0, 3 - nPend), ...sinConfirmar.slice(0, nPend)];
+  const otrosPasos = [...confirmados.slice(3 - nPend), ...sinConfirmar.slice(nPend)];
   const detalle = claims.filter((c) => c.section === "detalle" && c.status === "verified");
   const conIa = Boolean(snapshot.versions.model);
   const ex = snapshot.extraccion;
@@ -128,7 +142,7 @@ export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snap
           <div>
             <h1>{title}</h1>
             <p className="estado" data-estado-guia>
-              {adjuntado ? "PDF adjuntado, no se publica" : "Ejemplo de póliza pública"} · {conIa ? "Borrador generado con IA · no validado" : "Guía de referencia escrita con reglas"}
+              {adjuntado ? "PDF adjuntado" : "Muestra pública"} · {conIa ? "Borrador con IA, no validado" : "Referencia escrita con reglas"}
             </p>
           </div>
         </header>

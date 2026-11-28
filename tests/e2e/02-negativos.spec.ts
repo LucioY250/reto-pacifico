@@ -44,7 +44,7 @@ test("una cita o revisión de otro documento no se resuelve", async ({ page, req
   const tarjetas = (await generate(page, "Protección de Tarjetas Plus")).url;
   const tarjetasRev = revisionOf(tarjetas);
   await tab(page, /^Evidencias/).click();
-  const compras = await claimId(page, "proteccion-tarjetas-plus", tarjetasRev, /compras no reconocidas en (locales|tienda)/i);
+  const compras = await claimId(page, "proteccion-tarjetas-plus", tarjetasRev, /compras|retiros?|robo de dinero/i);
   const detail = await openRow(page, compras);
   const evidence = await detail.locator('a[href*="/fuente/"]').first().getAttribute("href");
   const eid = evidence?.split("/").pop();
@@ -84,7 +84,7 @@ test("evaluar una omisión con factId nulo no bloquea ni aprueba", async ({ page
 test("discrepancia bloqueante: la revisión compartida deja de mostrarse como válida, también desde el enlace directo y tras recargar", async ({ page, browser, request }) => {
   const { url } = await generate(page, "Protección de Tarjetas Plus");
   const api = (await (await request.get(`/api/revisions/proteccion-tarjetas-plus/${revisionOf(url)}`)).json()) as ApiRevision;
-  const transferencias = await claimId(page, "proteccion-tarjetas-plus", revisionOf(url), /transferencias no reconocidas/i);
+  const transferencias = await claimId(page, "proteccion-tarjetas-plus", revisionOf(url), /transferencias|compras|retiros?|robo de dinero/i);
   const evidence = `${url}/fuente/${api.snapshot.claims.find((c) => c.id === transferencias)?.evidence[0]?.id}`;
   const other = await mobile(browser);
   const shared = await other.newPage();

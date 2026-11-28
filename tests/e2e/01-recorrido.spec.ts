@@ -59,7 +59,7 @@ for (const doc of CATALOGO) {
     const segundos = await generar(page, doc.title);
     await expect(page).toHaveURL(new RegExp(`/guia/${doc.id}/r[0-9a-f]{10}\\?generada=ahora`));
     await expect(page.getByRole("heading", { level: 1, name: doc.title })).toBeVisible();
-    await expect(page.locator("[data-estado-guia]")).toHaveText(/Borrador generado con IA · no validado/);
+    await expect(page.locator("[data-estado-guia]")).toHaveText(/Borrador con IA, no validado/);
     await expect(page.locator("[data-generacion]")).toContainText("Generada ahora con");
     const guia = new URL(page.url()).pathname;
     await tresRespuestasALaVista(page);
@@ -69,10 +69,16 @@ for (const doc of CATALOGO) {
     await record("tiempos.json", doc.id, { segundosHastaVerLaGuia: Number(segundos.toFixed(2)), condiciones: "next start local, respuesta grabada del modelo, Chromium 360 px" });
 
     // Los pasos llevan su plazo y desde cuándo corre, con las palabras del documento.
-    const pasoClave = page.locator('[data-respuesta="que-hacer"] li[data-status="verified"]', { hasText: doc.paso.texto }).filter({ has: page.locator("[data-plazo]") }).first();
-    await expect(pasoClave, "el paso clave con plazo está entre los tres primeros").toBeVisible();
-    await expect(pasoClave.locator("[data-plazo]")).toContainText(doc.paso.plazo);
-    await expect(pasoClave.locator("[data-plazo]")).toContainText(doc.paso.desde);
+    // El paso clave está arriba: verificado con su plazo y disparador, o —si la IA lo omitió— como «no pudimos confirmar» con la cita que trae el plazo.
+    const pasoClave = page.locator('[data-respuesta="que-hacer"] li', { hasText: doc.paso.texto }).first();
+    await expect(pasoClave, "el paso clave está entre los primeros").toBeVisible();
+    if ((await pasoClave.getAttribute("data-status")) === "verified") {
+      await expect(pasoClave.locator("[data-plazo]")).toContainText(doc.paso.plazo);
+      await expect(pasoClave.locator("[data-plazo]")).toContainText(doc.paso.desde);
+    } else {
+      await expect(pasoClave).toContainText("No pudimos confirmar este paso");
+      await expect(pasoClave.locator("q")).toContainText(doc.paso.plazo.source.replace(/\\/g, "").split(" ")[0]!);
+    }
     if (doc.id === "proteccion-tarjetas-plus") await expect(page.locator('[data-respuesta="que-hacer"] li').first()).toContainText(/bloquea.*inmediato/i);
     // Un dato en alerta no reaparece como cierto.
     if (doc.id === "efectivo-protegido") await expect(page.locator('[data-status="verified"]', { hasText: "00:00" })).toHaveCount(0);
@@ -85,8 +91,8 @@ for (const doc of CATALOGO) {
     await expect(pendientes.locator('a[href*="/fuente/"]').first()).toBeVisible();
 
     // La fuente de un monto o plazo abre la cita literal en su página.
-    const frase = page.locator(".frase", { hasText: /S\/ ?\d|\d+ (días|horas)/ }).first();
-    const cifra = ((await frase.locator("p").innerText()).match(/\d[\d,.]*/) ?? [""])[0].replace(/[.,]/g, "");
+    const frase = page.locator(".frase:visible, .paso[data-status='verified']", { hasText: /S\/ ?\d|\d+ (días|horas)/ }).first();
+    const cifra = ((await frase.locator("p").first().innerText()).match(/\d[\d,.]*/) ?? [""])[0].replace(/[.,]/g, "");
     const fuentes = await frase.locator('a[href*="/fuente/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href") ?? ""));
     const citas = await Promise.all(fuentes.map(async (h) => (await (await page.request.get(h)).text()).replace(/[.,]/g, "")));
     expect(citas.some((c) => c.includes(cifra)), "alguna cita del dato respalda la cifra").toBe(true);

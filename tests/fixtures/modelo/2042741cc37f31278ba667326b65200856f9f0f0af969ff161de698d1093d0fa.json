@@ -2,7 +2,7 @@
   "_origen": "Respuesta real de gpt-5.4-mini-2026-03-17 grabada el 2026-11-28",
   "resumen": {
     "cubre": {
-      "texto": "Cubre compras, transferencias, retiros y robo de dinero no reconocidos, con sumas de S/ 5,000 o S/ 15,000 y sin deducible.",
+      "texto": "Cubre compras, transferencias, retiros y robo de dinero no reconocidos, con topes de S/ 5,000 o S/ 15,000 y sin deducible.",
       "fuentes": [
         {
           "bloques": [
@@ -10,7 +10,6 @@
             "p1-b29",
             "p1-b30",
             "p1-b31",
-            "p1-b32",
             "p1-b33",
             "p1-b35",
             "p1-b36",
@@ -22,15 +21,46 @@
             "p1-b49",
             "p1-b52",
             "p1-b53",
-            "p1-b54",
-            "p1-b55"
+            "p1-b54"
           ],
-          "cita": "Compras no reconocidas ... S/ 5,000 ... Sin deducible ... Compras no reconocidas ... S/ 15,000 ... Sin deducible ... Transferencias no reconocidas ... S/ 15,000 ... Sin deducible ... Retiros ... S/ 5,000 ... Sin deducible ... Robo de dinero retirado ... S/ 5,000 ... Sin deducible"
+          "cita": "Compras no reconocidas... S/ 5,000 Sin deducible... por internet... S/ 15,000 Sin deducible... Transferencias... S/ 15,000 Sin deducible... Retiros... S/ 5,000 Sin deducible... Robo de dinero... S/ 5,000 Sin deducible."
+        },
+        {
+          "bloques": [
+            "p6-b53",
+            "p6-b54",
+            "p6-b55",
+            "p6-b56",
+            "p6-b57",
+            "p6-b58",
+            "p6-b61",
+            "p6-b62",
+            "p6-b63",
+            "p6-b64",
+            "p6-b65",
+            "p6-b66",
+            "p6-b68",
+            "p6-b69",
+            "p6-b70",
+            "p6-b71",
+            "p6-b72",
+            "p6-b73",
+            "p6-b75",
+            "p6-b76",
+            "p6-b77",
+            "p6-b78",
+            "p6-b79",
+            "p6-b80",
+            "p6-b82",
+            "p6-b83",
+            "p6-b84"
+          ],
+          "cita": "Compras no reconocidas... locales comerciales... territorio nacional... robo, hurto, pérdida o cambiazo...; secuestro... Compras no reconocidas por internet...; Transferencias no reconocidas...; Retiros...; Robo de dinero retirado..."
         }
       ]
     },
     "noCubre": {
-      "texto": "No cubre clonación, uso fraudulento propio o de familiares, fallas del emisor, dinero retirado luego, intereses, alcohol o lavado de activos.",
+      "texto": "No cubre clonación, eventos previos a la contratación, fraude del asegurado o familiares, fallas de la emisora, alcohol o drogas, ni lavado de activos.",
       "fuentes": [
         {
           "bloques": [
@@ -39,31 +69,19 @@
             "p2-b62",
             "p2-b63",
             "p2-b64",
-            "p2-b65",
+            "p2-b66",
+            "p2-b67",
+            "p2-b68",
+            "p2-b69",
+            "p2-b70",
+            "p2-b71",
+            "p2-b72",
             "p2-b73",
             "p2-b74",
             "p2-b75",
-            "p2-b76",
-            "p2-b91",
-            "p2-b92",
-            "p2-b93",
-            "p2-b94",
-            "p2-b95",
-            "p2-b110",
-            "p2-b111",
-            "p2-b112",
-            "p2-b113",
-            "p2-b114",
-            "p2-b118",
-            "p3-b1",
-            "p3-b2",
-            "p3-b3",
-            "p3-b4",
-            "p3-b5",
-            "p3-b6",
-            "p3-b7"
+            "p2-b76"
           ],
-          "cita": "EXCLUSIONES GENERALES: 1. Clonación ... 5. Uso fraudulento ... 6. Eventos de pérdida de dinero derivados por fallas ... 10. Hurto o extravío del dinero retirado ... 11. Los intereses, penalidades ... 12. ... alcohol ... 13. ... lavado de activos"
+          "cita": "EXCLUSIONES GENERALES: 1. Clonación... 3. Cualquier evento no reconocido... antes de la contratación... 4. Las pérdidas... 5. Uso fraudulento... por parte del ASEGURADO o alguno de sus parientes..."
         }
       ]
     }
@@ -71,8 +89,8 @@
   "hechos": [
     {
       "seccion": "cubre",
-      "etiqueta": "Compras no reconocidas en comercios",
-      "texto": "Cubre compras no reconocidas en locales comerciales del territorio nacional, con tus tarjetas emitidas por el banco, hasta S/ 5,000 por evento.",
+      "etiqueta": "Compras no reconocidas en locales",
+      "texto": "Cubre compras no reconocidas en locales comerciales del territorio nacional con tus tarjetas emitidas por el banco, si hubo robo, hurto, pérdida, cambiazo o secuestro.",
       "dato": "S/ 5,000",
       "critico": true,
       "estado": "verificado",
@@ -89,14 +107,14 @@
             "p1-b31",
             "p1-b32"
           ],
-          "cita": "Compras no reconocidas ... dentro del territorio nacional ... tarjetas de crédito y/o débito ... S/ 5,000 ... Sin deducible"
+          "cita": "Compras no reconocidas por el asegurado en locales comerciales ubicados dentro del territorio nacional... S/ 5,000 Sin deducible... como consecuencia del: (I) robo, hurto, pérdida o cambiazo...; (II) secuestro"
         }
       ]
     },
     {
       "seccion": "cubre",
-      "etiqueta": "Compras no reconocidas por internet",
-      "texto": "Cubre compras no reconocidas por internet con tus tarjetas, hasta S/ 15,000 por evento, por robo, secuestro o fraude por internet.",
+      "etiqueta": "Compras por internet",
+      "texto": "Cubre compras no reconocidas por internet con tus tarjetas, si hubo robo, hurto, pérdida, cambiazo, secuestro o fraude por internet.",
       "dato": "S/ 15,000",
       "critico": true,
       "estado": "verificado",
@@ -107,19 +125,20 @@
         {
           "bloques": [
             "p1-b33",
+            "p1-b34",
             "p1-b35",
             "p1-b36",
             "p1-b37",
             "p1-b38"
           ],
-          "cita": "Compras no reconocidas ... por internet ... S/ 15,000 ... Sin deducible ... robo ... secuestro ... fraude por internet"
+          "cita": "Compras no reconocidas por el asegurado por internet... S/ 15,000 Sin deducible... como consecuencia del: (I) robo, hurto, pérdida o cambiazo...; (II) secuestro... o; (III) por fraude por internet."
         }
       ]
     },
     {
       "seccion": "cubre",
-      "etiqueta": "Transferencias virtuales no reconocidas",
-      "texto": "Cubre transferencias no reconocidas por canales virtuales, incluidas apps, hasta S/ 15,000 y sin deducible.",
+      "etiqueta": "Transferencias no reconocidas",
+      "texto": "Cubre transferencias no reconocidas por canales virtuales y apps del banco, si ocurrieron por robo, hurto, pérdida, cambiazo, secuestro o fraude por internet.",
       "dato": "S/ 15,000",
       "critico": true,
       "estado": "verificado",
@@ -137,14 +156,14 @@
             "p1-b44",
             "p1-b45"
           ],
-          "cita": "Transferencias no reconocidas ... canales virtuales ... aplicaciones ... S/ 15,000 ... Sin deducible"
+          "cita": "Transferencias no reconocidas por el asegurado a través de canales virtuales... S/ 15,000 Sin deducible... como consecuencia del (I) robo, hurto, pérdida o cambiazo...; o (II) secuestro... o; (III) por fraude por internet."
         }
       ]
     },
     {
       "seccion": "cubre",
       "etiqueta": "Retiros forzados en ATM",
-      "texto": "Cubre retiros de ATM no reconocidos por uso forzado de tarjetas o dispositivos, hasta S/ 5,000 y sin deducible.",
+      "texto": "Cubre retiros no reconocidos en cajeros automáticos por uso forzado de tus tarjetas o dispositivos, si hubo secuestro dentro del territorio nacional.",
       "dato": "S/ 5,000",
       "critico": true,
       "estado": "verificado",
@@ -161,14 +180,14 @@
             "p1-b50",
             "p1-b51"
           ],
-          "cita": "Retiros de dinero no reconocidos ... uso forzado ... S/ 5,000 ... Sin deducible ... secuestro ocurrido dentro del territorio nacional"
+          "cita": "Retiros de dinero no reconocidos por el asegurado en cajeros automáticos (ATM)... S/ 5,000 Sin deducible... como consecuencia de secuestro ocurrido dentro del territorio nacional."
         }
       ]
     },
     {
       "seccion": "cubre",
       "etiqueta": "Robo de dinero retirado",
-      "texto": "Cubre el robo de dinero retirado de cajeros o agentes, ocurrido dentro del territorio nacional, hasta S/ 5,000 sin deducible.",
+      "texto": "Cubre el robo de dinero retirado de cajeros automáticos o agentes, con tarjetas emitidas por el banco y ocurrido dentro del territorio nacional.",
       "dato": "S/ 5,000",
       "critico": true,
       "estado": "verificado",
@@ -183,7 +202,7 @@
             "p1-b54",
             "p1-b55"
           ],
-          "cita": "Robo de dinero retirado de cajeros automáticos (ATM) o agente ... ocurrido dentro del territorio nacional ... S/ 5,000 ... Sin deducible"
+          "cita": "Robo de dinero retirado de cajeros automáticos (ATM) o agente... S/ 5,000 Sin deducible... ocurrido dentro del territorio nacional."
         }
       ]
     },
@@ -211,28 +230,8 @@
     },
     {
       "seccion": "no-cubre",
-      "etiqueta": "Tarjetas adicionales sin nombre",
-      "texto": "No cubre tarjetas adicionales cuyo plástico no tenga tu nombre.",
-      "dato": null,
-      "critico": true,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": null,
-      "desde": null,
-      "fuentes": [
-        {
-          "bloques": [
-            "p2-b64",
-            "p2-b65"
-          ],
-          "cita": "2. Tarjetas adicionales cuyo plástico no tenga el nombre del ASEGURADO."
-        }
-      ]
-    },
-    {
-      "seccion": "no-cubre",
       "etiqueta": "Eventos previos a la contratación",
-      "texto": "No cubre eventos no reconocidos de la tarjeta ocurridos antes de contratar el seguro.",
+      "texto": "No cubre eventos no reconocidos de la tarjeta ocurridos antes de la contratación del seguro.",
       "dato": null,
       "critico": true,
       "estado": "verificado",
@@ -251,8 +250,8 @@
     },
     {
       "seccion": "no-cubre",
-      "etiqueta": "Fraude propio o familiar",
-      "texto": "No cubre uso fraudulento hecho por ti, tus familiares, dependientes, cotitulares o tenedores de tarjetas adicionales.",
+      "etiqueta": "Fraude del asegurado o familia",
+      "texto": "No cubre el uso fraudulento de la tarjeta por ti, tus familiares, personas a cargo, cotitulares o tenedores de tarjetas adicionales.",
       "dato": null,
       "critico": true,
       "estado": "verificado",
@@ -266,19 +265,23 @@
             "p2-b74",
             "p2-b75",
             "p2-b76",
+            "p2-b83",
+            "p2-b84",
+            "p2-b85",
+            "p2-b86",
             "p2-b87",
             "p2-b88",
             "p2-b89",
             "p2-b90"
           ],
-          "cita": "5. Uso fraudulento ... por parte del ASEGURADO ... familiares ... personas que civilmente dependan de él ... cotitulares y/o tenedores de tarjetas adicionales."
+          "cita": "5. Uso fraudulento... por parte del ASEGURADO o alguno de sus parientes... así como de las personas que con él trabajan... Asimismo, el uso fraudulento... por parte de los cotitulares y/o tenedores de tarjetas adicionales."
         }
       ]
     },
     {
       "seccion": "no-cubre",
-      "etiqueta": "Fallas del emisor",
-      "texto": "No cubre pérdidas por fallas de software, hardware o responsabilidad directa de la entidad emisora.",
+      "etiqueta": "Fallas de la emisora",
+      "texto": "No cubre pérdidas causadas por fallas de procesos, software o hardware de la entidad emisora, ni cuando esa entidad sea responsable directa.",
       "dato": null,
       "critico": true,
       "estado": "verificado",
@@ -294,14 +297,14 @@
             "p2-b94",
             "p2-b95"
           ],
-          "cita": "6. Eventos de pérdida de dinero derivados por fallas en los procesos o software o hardware ... o ... responsabilidad directa de la entidad emisora"
+          "cita": "6. Eventos de pérdida de dinero derivados por fallas en los procesos o software o hardware de los sistemas de la entidad emisora..."
         }
       ]
     },
     {
       "seccion": "no-cubre",
-      "etiqueta": "Dinero retirado fuera del plazo",
-      "texto": "No cubre hurto o extravío del dinero retirado del ATM ni del cajero corresponsal autorizado.",
+      "etiqueta": "Alcohol, drogas y lavado",
+      "texto": "No cubre siniestros ocurridos bajo narcóticos, drogas o alcohol voluntario, ni casos de lavado de activos reportados como sospechosos.",
       "dato": null,
       "critico": true,
       "estado": "verificado",
@@ -311,43 +314,22 @@
       "fuentes": [
         {
           "bloques": [
-            "p2-b110",
-            "p2-b111",
-            "p2-b112"
+            "p3-b1",
+            "p3-b2",
+            "p3-b3",
+            "p3-b4",
+            "p3-b5",
+            "p3-b6",
+            "p3-b7"
           ],
-          "cita": "10. Hurto o extravío del dinero retirado del Cajero Automático (ATM) y de un Cajero Corresponsal debidamente autorizado."
-        }
-      ]
-    },
-    {
-      "seccion": "no-cubre",
-      "etiqueta": "Intereses y beneficios dejados de percibir",
-      "texto": "No cubre intereses, penalidades por retraso ni beneficios que dejaste de percibir.",
-      "dato": null,
-      "critico": false,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": null,
-      "desde": null,
-      "fuentes": [
-        {
-          "bloques": [
-            "p2-b113",
-            "p2-b114",
-            "p2-b115",
-            "p2-b116",
-            "p2-b117",
-            "p2-b118",
-            "p3-b0"
-          ],
-          "cita": "11. Los intereses, penalidades por el retraso en el pago ... teniendo en cuenta que este seguro no cubre beneficios que el asegurado dejó de percibir."
+          "cita": "12. Los siniestros que se produzcan cuando USTED esté bajo influencia de cualquier narcótico, droga o haya ingerido alcohol de manera voluntaria. 13. Cuando se trate de un caso de lavado de activos..."
         }
       ]
     },
     {
       "seccion": "condiciones",
       "etiqueta": "Límite anual por cobertura",
-      "texto": "Cada cobertura tiene un evento por año, hasta su suma asegurada, contada en períodos de doce meses desde el inicio de contratación.",
+      "texto": "Cada cobertura tiene un evento por año, hasta su suma asegurada, calculada en periodos de doce meses desde el inicio de contratación.",
       "dato": "1 evento por año",
       "critico": true,
       "estado": "verificado",
@@ -365,15 +347,15 @@
             "p2-b5",
             "p2-b6"
           ],
-          "cita": "Las presentes coberturas están limitadas a un evento por año ... periodo de doce meses consecutivos contabilizados desde el momento del inicio de contratación del seguro."
+          "cita": "Las presentes coberturas están limitadas a un evento por año... Para efectos del presente seguro por año se considera al periodo de doce meses consecutivos contabilizados desde el momento del inicio de contratación del seguro."
         }
       ]
     },
     {
       "seccion": "condiciones",
-      "etiqueta": "Plazo del siniestro por robo",
-      "texto": "Si hay robo, la cobertura vale hasta 4 horas después del siniestro o hasta el bloqueo de la tarjeta, lo que ocurra primero.",
-      "dato": "4 horas",
+      "etiqueta": "Ventanas de cobertura",
+      "texto": "Los robos cubren hasta 4 horas después del siniestro o del bloqueo; hurto, pérdida y cambiazo cubren 24 horas previas al bloqueo.",
+      "dato": "4 horas / 24 horas",
       "critico": true,
       "estado": "verificado",
       "motivo": null,
@@ -384,37 +366,19 @@
           "bloques": [
             "p2-b7",
             "p2-b8",
-            "p2-b9"
-          ],
-          "cita": "Las coberturas por robo tendrán un máximo de 4 horas después de ocurrido el siniestro o hasta el momento del bloqueo ... lo que ocurra primero."
-        }
-      ]
-    },
-    {
-      "seccion": "condiciones",
-      "etiqueta": "Plazo para hurto, pérdida y cambiazo",
-      "texto": "Si hay hurto, pérdida o cambiazo, la cobertura vale solo 24 horas previas al bloqueo.",
-      "dato": "24 horas",
-      "critico": true,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": null,
-      "desde": null,
-      "fuentes": [
-        {
-          "bloques": [
+            "p2-b9",
             "p2-b12",
             "p2-b13"
           ],
-          "cita": "Las coberturas de hurto, pérdida y cambiazo tendrán un límite máximo de 24 horas previas al bloqueo."
+          "cita": "Las coberturas por robo tendrán un máximo de 4 horas después de ocurrido el siniestro o hasta el momento del bloqueo... Las coberturas de hurto, pérdida y cambiazo tendrán un límite máximo de 24 horas previas al bloqueo."
         }
       ]
     },
     {
       "seccion": "condiciones",
-      "etiqueta": "Plazo para robo de ATM",
-      "texto": "Si roban dinero retirado de ATM o agente, la cobertura vale hasta 2 horas después del retiro.",
-      "dato": "2 horas",
+      "etiqueta": "Fraude por internet y ATM",
+      "texto": "El fraude por internet cubre hasta 60 días previos al bloqueo, y el robo de dinero retirado de ATM o agente cubre hasta 2 horas después del retiro.",
+      "dato": "60 días / 2 horas",
       "critico": true,
       "estado": "verificado",
       "motivo": null,
@@ -424,17 +388,20 @@
         {
           "bloques": [
             "p2-b14",
-            "p2-b15"
+            "p2-b15",
+            "p2-b16",
+            "p2-b17",
+            "p2-b18"
           ],
-          "cita": "En caso de robo de dinero retirado del cajero automático (ATM) o Agente, tendrá cobertura por un máximo de 2 horas posterior al retiro del dinero."
+          "cita": "En caso de robo de dinero retirado del cajero automático (ATM) o Agente, tendrá cobertura por un máximo de 2 horas posterior al retiro del dinero. La cobertura de fraude por internet, tendrá un límite de 60 días previos al bloqueo..."
         }
       ]
     },
     {
       "seccion": "condiciones",
-      "etiqueta": "Fraude por internet y vigencia",
-      "texto": "La cobertura por fraude por internet vale hasta 60 días previos al bloqueo de la tarjeta.",
-      "dato": "60 días",
+      "etiqueta": "Prima y forma de pago",
+      "texto": "La prima se cobra en la moneda de tu cuenta o tarjeta autorizada, mediante cargo en tarjeta o cuenta bancaria según el plan elegido.",
+      "dato": null,
       "critico": true,
       "estado": "verificado",
       "motivo": null,
@@ -443,24 +410,87 @@
       "fuentes": [
         {
           "bloques": [
-            "p2-b16",
-            "p2-b17",
-            "p2-b18"
+            "p1-b17",
+            "p1-b20",
+            "p1-b21",
+            "p2-b19",
+            "p2-b20",
+            "p2-b21"
           ],
-          "cita": "La cobertura de fraude por internet, tendrá un límite de 60 días previos al bloqueo de la Tarjeta de Débito y/o Tarjeta de Crédito."
+          "cita": "Prima Comercial (Incluye IGV)... La prima se cobrará en la moneda de la cuenta o tarjeta autorizada... Con autorización de cargo en tarjeta o cuenta bancaria según Plan y frecuencia de pago elegido."
+        }
+      ]
+    },
+    {
+      "seccion": "condiciones",
+      "etiqueta": "Inicio y terminación",
+      "texto": "La cobertura empieza al contratarse si la tarjeta está activa; termina por fallecimiento, cancelación o expiración sin renovación, o falta de pago.",
+      "dato": null,
+      "critico": true,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": null,
+      "desde": null,
+      "fuentes": [
+        {
+          "bloques": [
+            "p2-b41",
+            "p2-b42",
+            "p2-b43",
+            "p2-b44",
+            "p2-b45",
+            "p2-b49",
+            "p2-b50",
+            "p2-b52",
+            "p2-b53",
+            "p2-b54",
+            "p2-b55",
+            "p2-b56",
+            "p2-b57",
+            "p2-b58",
+            "p2-b59"
+          ],
+          "cita": "La cobertura del seguro se iniciará en el momento de la contratación, siempre y cuando la tarjeta se encuentre activa... terminará... Al fallecimiento... A la cancelación y/o expiración sin renovación... Si... no recibe el pago de la prima... noventa (90) días calendarios..."
         }
       ]
     },
     {
       "seccion": "que-hacer",
-      "etiqueta": "Bloquea la tarjeta",
-      "texto": "Bloquea de inmediato tu tarjeta de crédito y/o débito y obtén el código de bloqueo.",
-      "dato": null,
+      "etiqueta": "Avisar el siniestro",
+      "texto": "Avisa el siniestro por la central telefónica de la aseguradora o del banco, en el menor plazo posible desde que conoces la ocurrencia y dentro de 3 días.",
+      "dato": "3 días",
+      "critico": true,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": "3 días",
+      "desde": "desde que tengas conocimiento de la ocurrencia",
+      "fuentes": [
+        {
+          "bloques": [
+            "p3-b78",
+            "p3-b79",
+            "p3-b80",
+            "p3-b81",
+            "p3-b82",
+            "p3-b83",
+            "p3-b84",
+            "p3-b85",
+            "p3-b86"
+          ],
+          "cita": "deberá dar aviso del siniestro... dentro del menor plazo posible como tenga conocimiento de la ocurrencia y dentro de un plazo no mayor de tres (3) días calendarios."
+        }
+      ]
+    },
+    {
+      "seccion": "que-hacer",
+      "etiqueta": "Bloquear la tarjeta",
+      "texto": "Bloquea de inmediato la tarjeta de crédito y/o débito llamando a la entidad emisora y obtiene el código de bloqueo.",
+      "dato": "de inmediato",
       "critico": true,
       "estado": "verificado",
       "motivo": null,
       "plazo": "de inmediato",
-      "desde": "cuando solicites la cobertura del siniestro",
+      "desde": "cuando solicites la cobertura",
       "fuentes": [
         {
           "bloques": [
@@ -477,33 +507,8 @@
     },
     {
       "seccion": "que-hacer",
-      "etiqueta": "Avisa el siniestro",
-      "texto": "Avisa a la aseguradora o al banco tan pronto como conozcas el siniestro y dentro de 3 días calendario.",
-      "dato": "3 días calendarios",
-      "critico": true,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": "3 días calendarios",
-      "desde": "como tenga conocimiento de la ocurrencia",
-      "fuentes": [
-        {
-          "bloques": [
-            "p3-b80",
-            "p3-b81",
-            "p3-b82",
-            "p3-b83",
-            "p3-b84",
-            "p3-b85",
-            "p3-b86"
-          ],
-          "cita": "dar aviso del siniestro ... dentro del menor plazo posible como tenga conocimiento de la ocurrencia y dentro de un plazo no mayor de tres (3) días calendarios."
-        }
-      ]
-    },
-    {
-      "seccion": "que-hacer",
-      "etiqueta": "Presenta documentos",
-      "texto": "Presenta el reporte, la denuncia policial y el estado de cuenta en las oficinas o por el medio pactado.",
+      "etiqueta": "Presentar documentos",
+      "texto": "Presenta el reporte de siniestros, la denuncia policial y el estado de cuenta; puedes hacerlo sin plazo límite específico antes de la prescripción.",
       "dato": null,
       "critico": true,
       "estado": "verificado",
@@ -525,90 +530,31 @@
             "p3-b96",
             "p3-b97",
             "p3-b98",
-            "p3-b99"
-          ],
-          "cita": "deberá presentar ... los siguientes documentos ... a. Reporte ... b. Denuncia Policial ... c. Estado de cuenta de los últimos tres (3) meses anteriores al siniestro"
-        }
-      ]
-    },
-    {
-      "seccion": "que-hacer",
-      "etiqueta": "Haz la denuncia policial",
-      "texto": "Haz la denuncia policial en el distrito de los hechos, dentro de 48 horas posteriores al siniestro o de haberlo percibido.",
-      "dato": "48 horas",
-      "critico": true,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": "48 horas",
-      "desde": "posteriores al siniestro o de haberse percatado del hecho",
-      "fuentes": [
-        {
-          "bloques": [
+            "p3-b99",
             "p3-b100",
             "p3-b101",
             "p3-b102",
             "p3-b103",
             "p3-b104",
-            "p3-b105"
+            "p3-b105",
+            "p3-b106",
+            "p3-b107",
+            "p3-b108"
           ],
-          "cita": "Denuncia Policial ... en un plazo máximo de 48 horas posteriores al siniestro o de haberse percatado del hecho."
-        }
-      ]
-    },
-    {
-      "seccion": "detalle",
-      "etiqueta": "Plazo para aprobar o rechazar",
-      "texto": "La aseguradora tiene 30 días calendario para aprobar o rechazar el siniestro desde que entregas toda la documentación.",
-      "dato": "30 días calendario",
-      "critico": true,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": null,
-      "desde": null,
-      "fuentes": [
-        {
-          "bloques": [
-            "p5-b38",
-            "p5-b39",
-            "p5-b49",
-            "p5-b50"
-          ],
-          "cita": "Una vez presentada la documentación, PACIFICO SEGUROS tendrá un plazo de treinta (30) días calendario para aprobar o rechazar el siniestro"
-        }
-      ]
-    },
-    {
-      "seccion": "detalle",
-      "etiqueta": "Plazo para pagar",
-      "texto": "Si aprueban el siniestro, pagan la indemnización en 30 días calendario, hasta la suma asegurada.",
-      "dato": "30 días calendario",
-      "critico": true,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": null,
-      "desde": null,
-      "fuentes": [
-        {
-          "bloques": [
-            "p5-b50",
-            "p5-b51",
-            "p5-b52",
-            "p5-b53"
-          ],
-          "cita": "Posteriormente, PACIFICO SEGUROS tendrá un plazo de treinta (30) días calendario para pagar las indemnizaciones que correspondan, hasta el máximo de la suma asegurada"
+          "cita": "deberá presentar... los siguientes documentos... a. Reporte de informe de siniestros... b. Denuncia Policial... c. Estado de cuenta... Usted podrá presentar los documentos en cualquier momento, sin plazo límite específico, pero antes del plazo de prescripción liberatoria..."
         }
       ]
     },
     {
       "seccion": "detalle",
       "etiqueta": "Renovación automática",
-      "texto": "El seguro se renueva automáticamente anual o mensualmente, salvo aviso escrito de cualquiera de las partes con 30 días de anticipación.",
-      "dato": "30 días calendarios",
+      "texto": "La póliza se renueva automáticamente en iguales términos, salvo aviso escrito de cualquiera de las partes con 30 días calendario de anticipación.",
+      "dato": "30 días",
       "critico": true,
       "estado": "verificado",
       "motivo": null,
       "plazo": "30 días calendarios",
-      "desde": "al vencimiento",
+      "desde": "antes del vencimiento",
       "fuentes": [
         {
           "bloques": [
@@ -626,20 +572,45 @@
             "p2-b33",
             "p2-b34"
           ],
-          "cita": "La Póliza podrá tener una vigencia anual o mensual ... se renovará automáticamente ... salvo que algunas de las partes manifieste su decisión en contrario por escrito, con al menos treinta (30) días calendarios antes al vencimiento."
+          "cita": "en ambos casos, se renovará automáticamente... salvo que algunas de las partes manifieste su decisión en contrario por escrito, con al menos treinta (30) días calendarios antes al vencimiento."
+        }
+      ]
+    },
+    {
+      "seccion": "detalle",
+      "etiqueta": "Plazo para aprobar y pagar",
+      "texto": "La aseguradora tiene 30 días calendario para aprobar o rechazar el siniestro y otros 30 días calendario para pagar la indemnización.",
+      "dato": "30 días + 30 días",
+      "critico": true,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": "30 días calendario",
+      "desde": "desde la entrega de la documentación completa",
+      "fuentes": [
+        {
+          "bloques": [
+            "p5-b38",
+            "p5-b39",
+            "p5-b49",
+            "p5-b50",
+            "p5-b51",
+            "p5-b52",
+            "p5-b53"
+          ],
+          "cita": "Una vez presentada la documentación, PACIFICO SEGUROS tendrá un plazo de treinta (30) días calendario para aprobar o rechazar el siniestro... Posteriormente... tendrá un plazo de treinta (30) días calendario para pagar las indemnizaciones..."
         }
       ]
     },
     {
       "seccion": "detalle",
       "etiqueta": "Arrepentimiento",
-      "texto": "Puedes arrepentirte dentro de 15 días de recibir la póliza o certificado, sin penalidad, si contrataste a distancia.",
-      "dato": "15 días",
-      "critico": true,
+      "texto": "Puedes arrepentirte dentro de 15 días calendario desde que recibes la póliza o certificado, sin penalidad, y te devuelven lo pagado en 30 días.",
+      "dato": "15 días / 30 días",
+      "critico": false,
       "estado": "verificado",
       "motivo": null,
       "plazo": "15 días calendario",
-      "desde": "de haber recibido la Póliza de Seguro o el presente Certificado de Seguro",
+      "desde": "de haber recibido la Póliza de Seguro o el Certificado de Seguro",
       "fuentes": [
         {
           "bloques": [
@@ -651,9 +622,46 @@
             "p3-b13",
             "p3-b14",
             "p3-b15",
-            "p3-b16"
+            "p3-b16",
+            "p3-b30",
+            "p3-b31",
+            "p3-b32"
           ],
-          "cita": "tiene derecho a arrepentirse de su contratación, lo cual debe ejercerlo dentro del plazo de 15 días de haber recibido la Póliza de Seguro o el presente Certificado de Seguro. No se cobra penalidad alguna."
+          "cita": "tiene derecho a arrepentirse... dentro del plazo de 15 días de haber recibido la Póliza de Seguro o el presente Certificado de Seguro. No se cobra penalidad alguna... se le devolverá en el plazo máximo de 30 días"
+        }
+      ]
+    },
+    {
+      "seccion": "detalle",
+      "etiqueta": "Resolución y devolución",
+      "texto": "Si pides resolución sin causa, la aseguradora devuelve la prima no cubierta en 15 días calendario; puede terminar también con aviso escrito de 30 días.",
+      "dato": "15 días / 30 días",
+      "critico": false,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": "15 días calendario",
+      "desde": "de solicitada por ti",
+      "fuentes": [
+        {
+          "bloques": [
+            "p3-b42",
+            "p3-b43",
+            "p3-b44",
+            "p3-b45",
+            "p3-b46",
+            "p3-b55",
+            "p3-b56",
+            "p3-b57",
+            "p3-b58",
+            "p3-b59",
+            "p3-b61",
+            "p3-b62",
+            "p3-b63",
+            "p3-b64",
+            "p3-b65",
+            "p3-b66"
+          ],
+          "cita": "Puede ocurrir por decisión unilateral... se considerará resuelto... a partir de día en que la COMPAÑÍA reciba dicha solicitud... USTED tendrá derecho a que se le devuelva la prima cobrada... dentro del plazo de quince (15) días calendario de solicitada por USTED..."
         }
       ]
     }

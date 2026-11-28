@@ -2,7 +2,7 @@
   "_origen": "Respuesta real de gpt-5.4-mini-2026-03-17 grabada el 2026-11-28",
   "resumen": {
     "cubre": {
-      "texto": "Cubre robo de la bicicleta con violencia hasta S/ 2,500, y daños por accidente de tránsito hasta S/ 800, según la suma asegurada indicada.",
+      "texto": "Cubre el robo de la bicicleta con violencia y los daños por accidente de tránsito, con suma asegurada de S/ 2,500 y S/ 800 respectivamente, según la cobertura indicada.",
       "fuentes": [
         {
           "bloques": [
@@ -18,16 +18,17 @@
       ]
     },
     "noCubre": {
-      "texto": "El documento no señala exclusiones; no precisa qué riesgos quedan fuera de la cobertura.",
+      "texto": "No cubre riesgos distintos a esas coberturas, y para reclamar aplica una carencia de 15 días desde el inicio de vigencia.",
       "fuentes": [
         {
           "bloques": [
-            "p1-b0",
+            "p1-b1",
+            "p1-b2",
             "p1-b3",
-            "p1-b4",
-            "p1-b5"
+            "p1-b6",
+            "p1-b9"
           ],
-          "cita": "SEGURO BICI SEGURA (EJEMPLO SINTÉTICO) Condiciones particulares. Moneda: soles. Prima mensual: S/ 15.00. Periodo de carencia: 15 días Cobertura Suma asegurada Deducible"
+          "cita": "Condiciones particulares. Moneda: soles. Prima mensual: S/ 15.00. Periodo de carencia: 15 días desde el inicio de vigencia. Cobertura"
         }
       ]
     }
@@ -35,7 +36,7 @@
   "hechos": [
     {
       "seccion": "cubre",
-      "etiqueta": "Robo de bicicleta con violencia",
+      "etiqueta": "Robo con violencia",
       "texto": "Cubre el robo de la bicicleta con violencia hasta S/ 2,500, con deducible de 10%.",
       "dato": "S/ 2,500",
       "critico": true,
@@ -56,8 +57,8 @@
     },
     {
       "seccion": "cubre",
-      "etiqueta": "Daños por accidente de tránsito",
-      "texto": "Cubre daños por accidente de tránsito hasta S/ 800, sin deducible.",
+      "etiqueta": "Daños por accidente",
+      "texto": "Cubre los daños por accidente de tránsito hasta S/ 800, sin deducible.",
       "dato": "S/ 800",
       "critico": true,
       "estado": "verificado",
@@ -77,8 +78,8 @@
     },
     {
       "seccion": "condiciones",
-      "etiqueta": "Prima mensual y moneda",
-      "texto": "La prima mensual es de S/ 15.00 y la moneda es soles.",
+      "etiqueta": "Prima mensual",
+      "texto": "Pagas una prima mensual de S/ 15.00 en soles.",
       "dato": "S/ 15.00",
       "critico": true,
       "estado": "verificado",
@@ -90,20 +91,20 @@
           "bloques": [
             "p1-b1"
           ],
-          "cita": "Condiciones particulares. Moneda: soles. Prima mensual: S/ 15.00."
+          "cita": "Moneda: soles. Prima mensual: S/ 15.00."
         }
       ]
     },
     {
       "seccion": "condiciones",
       "etiqueta": "Carencia",
-      "texto": "Tienes un periodo de carencia de 15 días desde el inicio de vigencia.",
+      "texto": "La cobertura tiene un periodo de carencia de 15 días desde el inicio de vigencia.",
       "dato": "15 días",
       "critico": true,
       "estado": "verificado",
       "motivo": null,
       "plazo": null,
-      "desde": null,
+      "desde": "el inicio de vigencia",
       "fuentes": [
         {
           "bloques": [
@@ -115,24 +116,21 @@
       ]
     },
     {
-      "seccion": "no-cubre",
-      "etiqueta": "Sin exclusiones indicadas",
-      "texto": "No se indican exclusiones en este documento; no precisa riesgos excluidos.",
-      "dato": null,
+      "seccion": "detalle",
+      "etiqueta": "Moneda",
+      "texto": "La póliza está expresada en soles.",
+      "dato": "soles",
       "critico": false,
-      "estado": "falta",
-      "motivo": "El texto mostrado no incluye una cláusula de exclusiones.",
+      "estado": "verificado",
+      "motivo": null,
       "plazo": null,
       "desde": null,
       "fuentes": [
         {
           "bloques": [
-            "p1-b0",
-            "p1-b3",
-            "p1-b4",
-            "p1-b5"
+            "p1-b1"
           ],
-          "cita": "SEGURO BICI SEGURA (EJEMPLO SINTÉTICO) Cobertura Suma asegurada Deducible"
+          "cita": "Moneda: soles."
         }
       ]
     }

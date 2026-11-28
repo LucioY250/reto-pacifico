@@ -12,9 +12,9 @@ import type { Claim, Evidence, Section } from "./schema.ts";
  */
 // gpt-5.4-mini por defecto: en la comparación con gpt-6-luna cubrió más datos críticos (evidence/comparacion-modelos.json).
 export const MODELO = process.env.POLIZA_MODELO_IA ?? "gpt-5.4-mini-2026-03-17";
-export const PROMPT_VERSION = "6";
+export const PROMPT_VERSION = "7";
 /** Versión de las reglas de aceptación de propuestas del modelo. Un cambio crea otra revisión. */
-export const VERIFICADOR_VERSION = "5";
+export const VERIFICADOR_VERSION = "6";
 /** USD por millón de tokens, tarifas publicadas por OpenAI consultadas el 27/11/2026. Sin tarifa conocida, el costo queda en 0. */
 const PRECIOS: Record<string, { entrada: number; salida: number }> = {
   "gpt-6-luna": { entrada: 0.1, salida: 0.5 },
@@ -93,7 +93,7 @@ Devuelve:
   - cubre: cada riesgo o cobertura, con su límite o suma asegurada y sus condiciones.
   - no-cubre: cada exclusión por separado.
   - condiciones: montos, deducibles, primas, carencias, vigencia, límites de tiempo, territorio y lo que pasa si no se paga.
-  - que-hacer: los pasos ante un siniestro, cada uno en su propio hecho con un solo verbo de acción, ordenados por urgencia (lo que se hace de inmediato va primero). Separa siempre la denuncia policial del aviso a la aseguradora: suelen tener plazos y disparadores distintos. Conserva las palabras de urgencia del documento («de inmediato», «tan pronto como»).
+  - que-hacer: los pasos ante un siniestro, cada uno en su propio hecho con un solo verbo de acción, ordenados por urgencia (lo que se hace de inmediato va primero). Separa siempre la denuncia policial del aviso a la aseguradora: suelen tener plazos y disparadores distintos. Conserva las palabras de urgencia del documento («de inmediato», «tan pronto como») y no agregues urgencia que el documento no dice: si el documento solo dice «presentar la denuncia», no escribas «de inmediato».
   - detalle: plazos de respuesta y pago, renovación, cancelación, arrepentimiento y otros datos secundarios.
 
 Reglas:
@@ -405,6 +405,12 @@ export function cotejar(v: Verificada, reglas: Claim[], revision: string): Verif
   for (const r of reglas.filter((x) => x.section === "que-hacer" && x.critical && x.status === "verified")) {
     if (claims.some((c) => c.section === "que-hacer" && mismoFragmento(c, r))) continue;
     const id = `verificador-paso-${r.id}`;
+    // El pendiente genérico del modelo sobre el mismo paso (sin cita) se reemplaza por este, que muestra la cita literal.
+    const clave = normalizarLibre(r.label).split(" ").filter((w) => w.length >= 5);
+    for (let i = claims.length - 1; i >= 0; i--) {
+      const c = claims[i]!;
+      if (c.section === "que-hacer" && c.status !== "verified" && c.evidence.length === 0 && clave.some((w) => normalizarLibre(c.label).includes(w))) claims.splice(i, 1);
+    }
     claims.push({
       id,
       section: "que-hacer",
