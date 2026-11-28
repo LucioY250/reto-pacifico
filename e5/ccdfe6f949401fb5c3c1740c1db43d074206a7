@@ -1,0 +1,25 @@
+src/components/Gestion.tsx
+  s_e95a7f9b6be024::t_e9dc59d5f03026 425-438
+src/components/Guia.tsx
+  s_e95a7f9b6be024::t_2ca5796dff40c7 262
+tests/e2e/01-recorrido.spec.ts
+  s_e95a7f9b6be024::t_1ff8533f997acc 88-91,173
+tests/e2e/02-negativos.spec.ts
+  s_e95a7f9b6be024::t_e9dc59d5f03026 228-230
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e5ccdfe6f949401fb5c3c1740c1db43d074206a7",
+  "prompts": {},
+  "sessions": {
+    "s_e95a7f9b6be024": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5077db31-ba00-43dd-a596-bef4a0b4c842",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    }
+  }
+}
