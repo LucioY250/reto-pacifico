@@ -1,0 +1,21 @@
+src/lib/modelo.ts
+  s_e95a7f9b6be024::t_531ead31c6c6f2 17,371-375
+tests/unit/modelo.test.ts
+  s_e95a7f9b6be024::t_531ead31c6c6f2 141-149
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5e54aaff625185024f8e3492b59880389d5ac1ee",
+  "prompts": {},
+  "sessions": {
+    "s_e95a7f9b6be024": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5077db31-ba00-43dd-a596-bef4a0b4c842",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    }
+  }
+}
