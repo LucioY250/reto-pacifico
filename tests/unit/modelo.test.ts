@@ -202,3 +202,10 @@ test("Jev como juez: su elección apunta a una oración literal y, sin confianza
   const dudoso = veredictoDeJev("arrep", { answers: { veredicto: { choice: "omite_condicion", confidence: 0.42 }, grave: { noul: 0.9 }, oracion: { choice: "o2" } } }, opciones);
   assert.deepEqual([dudoso.veredicto, dudoso.grave], ["fiel", false]);
 });
+
+test("«u» solo antes de «o»: una frase con «asalto u hurto» se publica como «asalto o hurto»", () => {
+  const p = [pagina(1, "Robo, asalto u hurto del equipo móvil del ASEGURADO.")];
+  const r = aceptar(hecho({ texto: "Cubre robo, asalto u hurto u otros hechos del equipo.", dato: null, fuentes: [{ bloques: ["p1-b0"], cita: "Robo, asalto u hurto del equipo móvil del ASEGURADO." }] }), "x", p, "r0000000000");
+  assert.ok(esClaim(r));
+  assert.equal(r.text, "Cubre robo, asalto o hurto u otros hechos del equipo.");
+});

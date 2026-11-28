@@ -265,7 +265,8 @@ export function aceptar(h: Hecho, id: string, pages: Page[], revision: string): 
   }
   if (evidencia.length === 0) return { etiqueta, motivo: `Sin cita verificable (${[...new Set(motivos)].join("; ") || "sin fuentes"}).` };
 
-  const texto = normalizar(h.texto).slice(0, 600);
+  // «u» solo va antes de «o» u «ho»: «asalto o hurto», no «asalto u hurto».
+  const texto = normalizar(h.texto).replace(/\b([Uu])\s+(?!h?[oó])(?=\p{L})/gu, (_, u: string) => (u === "U" ? "O " : "o ")).slice(0, 600);
   const pendiente = h.estado !== "verificado";
   const dato = !pendiente && h.dato && normalizar(h.dato).length <= 32 ? normalizar(h.dato) : null;
   const respaldo = new Set(evidencia.flatMap((e) => cifras(e.quote)));

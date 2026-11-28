@@ -68,7 +68,8 @@ const titulo = (nombre: string) =>
     .replace(/[_-]+/g, " ")
     .replace(/\s+/g, " ")
     .trim()
-    .slice(0, 60) || "PDF subido";
+    .slice(0, 60)
+    .replace(/^\p{Ll}/u, (l) => l.toUpperCase()) || "PDF subido";
 
 /**
  * Recibe una parte de un archivo (Vercel limita el cuerpo de una función a 4,5 MB). Con la última, une las partes,
