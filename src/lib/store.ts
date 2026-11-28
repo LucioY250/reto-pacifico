@@ -110,28 +110,46 @@ class Blob implements Capa {
 }
 
 const TTL_CACHE = 60 * 60 * 24 * 30;
+const TROZO = 1_500_000;
 
 /** Runtime Cache de Vercel: guarda revisiones y eventos sin Blob. No es durable: una entrada puede expirar o desalojarse. */
 class Cache implements Capa {
   private c = getCache({ namespace: "poliza-clara" });
-  async leer(clave: string) {
-    // Justo después de guardar, otra función puede no ver aún la entrada: se reintenta dos veces antes de darla por ausente.
-    let v = (await this.c.get(clave)) as string | { b64: string } | null;
+  /** Justo después de guardar, otra función puede no ver aún la entrada: se reintenta dos veces antes de darla por ausente. */
+  private async obtener<T>(clave: string): Promise<T | null> {
+    let v = (await this.c.get(clave)) as T | null | undefined;
     for (let i = 0; i < 2 && (v === null || v === undefined); i++) {
       await new Promise((r) => setTimeout(r, 400));
-      v = (await this.c.get(clave)) as string | { b64: string } | null;
+      v = (await this.c.get(clave)) as T | null | undefined;
     }
-    if (v === null || v === undefined) return null;
-    return typeof v === "string" ? new TextEncoder().encode(v) : new Uint8Array(Buffer.from(v.b64, "base64"));
+    return v ?? null;
+  }
+  async leer(clave: string) {
+    const v = await this.obtener<string | { partes: number }>(clave);
+    if (v === null) return null;
+    if (typeof v === "string") return new TextEncoder().encode(v);
+    // Un binario va en trozos: cada entrada admite hasta 2 MB.
+    const trozos = await Promise.all(Array.from({ length: v.partes }, (_, i) => this.obtener<string>(`${clave}#${i}`)));
+    if (trozos.some((t) => t === null)) return null;
+    return new Uint8Array(Buffer.from(trozos.join(""), "base64"));
   }
   async crear(clave: string, datos: Uint8Array | string) {
-    if (await this.leer(clave)) return false;
-    await this.c.set(clave, typeof datos === "string" ? datos : { b64: Buffer.from(datos).toString("base64") }, { ttl: TTL_CACHE, name: clave });
+    if (await this.c.get(clave)) return false;
+    const opciones = { ttl: TTL_CACHE, name: clave };
+    if (typeof datos === "string") await this.c.set(clave, datos, opciones);
+    else {
+      const b64 = Buffer.from(datos).toString("base64");
+      const partes = Math.ceil(b64.length / TROZO) || 1;
+      for (let i = 0; i < partes; i++) await this.c.set(`${clave}#${i}`, b64.slice(i * TROZO, (i + 1) * TROZO), opciones);
+      await this.c.set(clave, { partes }, opciones);
+    }
+    const indice = (await this.c.get("indice")) as string[] | null;
+    await this.c.set("indice", [...(indice ?? []), clave], { ttl: TTL_CACHE, name: "indice" });
     return true;
   }
-  // ponytail: sin listado; las cargas están apagadas en producción. Usar Blob o una base si se habilitan.
-  async listar() {
-    return [];
+  // ponytail: índice único con leer-modificar-escribir; dos altas simultáneas pueden pisarse. Basta para la demo.
+  async listar(prefijo: string) {
+    return (((await this.c.get("indice")) as string[] | null) ?? []).filter((c) => c.startsWith(prefijo));
   }
   // ponytail: leer-modificar-escribir sin bloqueo; dos eventos simultáneos pueden pisarse. Basta para la demo.
   async agregarEvento(linea: string) {
@@ -146,6 +164,17 @@ class Cache implements Capa {
 const raizRepo = () => path.join(/*turbopackIgnore: true*/ process.cwd(), "data");
 const dataDir = () => process.env.POLIZA_DATA_DIR ?? raizRepo();
 const corpusDir = () => process.env.POLIZA_CORPUS_DIR ?? path.join(/*turbopackIgnore: true*/ process.cwd(), "public", "polizas");
+
+/** Tope diario de cargas para todo el despliegue (no por IP): cada carga gasta modelo y OCR. Solo aplica en Runtime Cache. */
+export async function reservarCarga(maximo: number): Promise<boolean> {
+  if (!enCache()) return true;
+  const c = getCache({ namespace: "poliza-clara" });
+  const clave = `cupo-cargas-${new Date().toISOString().slice(0, 10)}`;
+  const usadas = ((await c.get(clave)) as number | null) ?? 0;
+  if (usadas >= maximo) return false;
+  await c.set(clave, usadas + 1, { ttl: 60 * 60 * 48, name: clave });
+  return true;
+}
 
 /** La carga de PDF solo se habilita explícitamente (instalación local y pruebas). En la demo pública está apagada. */
 export const cargasHabilitadas = () => process.env.POLIZA_CARGAS === "si";

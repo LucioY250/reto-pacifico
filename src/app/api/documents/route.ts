@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { fail, failFrom } from "@/lib/http.ts";
 import { extractPages } from "@/lib/pdf.ts";
-import { cargasHabilitadas, isReadOnly, listDocuments, saveUpload } from "@/lib/store.ts";
+import { cargasHabilitadas, isReadOnly, listDocuments, reservarCarga, saveUpload } from "@/lib/store.ts";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,6 +16,7 @@ const MAX_PAGINAS = 20;
 // ponytail: límite en memoria por instancia; usar un contador compartido (Blob o KV) si hay abuso real.
 const intentos = new Map<string, number[]>();
 const POR_HORA = 5;
+const POR_DIA = 30;
 
 function limitar(ip: string): boolean {
   const ahora = Date.now();
@@ -54,6 +55,7 @@ export async function POST(request: Request) {
     return fail(422, "unreadable", "No se pudo abrir el PDF. Puede estar dañado o protegido con contraseña.");
   }
   if (paginas > MAX_PAGINAS) return fail(413, "too_many_pages", `El PDF tiene ${paginas} páginas; el máximo para la demo es ${MAX_PAGINAS}.`);
+  if (!(await reservarCarga(POR_DIA))) return fail(429, "daily_limit", "La demo llegó a su límite de PDF adjuntados por hoy. Elige una póliza del catálogo.");
 
   const sha256 = createHash("sha256").update(bytes).digest("hex");
   const id = `carga-${sha256.slice(0, 12)}`;
