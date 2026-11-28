@@ -317,7 +317,7 @@ E2E del recorrido, en móvil y desde sesión limpia:
 - **Runtime Cache no es durable.** En producción las guías nuevas y sus eventos duran 30 días o hasta que la caché, compartida por los proyectos de la cuenta, las desaloje. Un enlace desalojado responde 404 y volver a generar cuesta unos USD 0,03. Dos eventos simultáneos pueden pisarse. Para un piloto: Blob de pago o una base de datos.
 - **Las revisiones anteriores al incidente**, que vivían solo en Blob, responden 404.
 - **Subir PDFs en producción, probado el 28/11/2026:**
-  - Un lote de 3 PDF en el celular: la cola tomó 2 a la vez y el tercero esperó.
+  - Un lote con las tres pólizas públicas, subidas como PDF desde el celular: la cola tomó 2 a la vez y el tercero esperó. Las dos primeras guías estuvieron listas a los 34 s, con la tercera aún en proceso, y las tres a los 60 s. Sus 93 citas abrieron.
   - Desde otra sesión, todas las URL del lote respondieron 404.
   - Con una caducidad de prueba de 3 minutos, el lote desapareció solo a los 3 minutos, también para su propia sesión.
   - Antes, con la carga de un solo PDF, el mixto (página 2 con OCR real) y el escaneado (páginas 1 y 2 con OCR) generaron su guía en 17 a 20 s, y sus 20 citas abrieron.
@@ -325,7 +325,7 @@ E2E del recorrido, en móvil y desde sesión limpia:
   - La cola vive en Runtime Cache, que no es permanente ni atómico. Dos avances simultáneos pueden procesar el mismo PDF dos veces; la revisión es inmutable y la segunda no la pisa.
   - El tope por IP vive en la memoria de cada instancia.
   - Para volumen real: una cola con bloqueo (Vercel Queues, Redis o una base de datos) y almacenamiento de pago.
-- **Crédito de OpenAI:** el 28/11/2026 la cuenta se quedó sin crédito (`429 You have no credits remaining`). Las guías ya generadas siguen abriendo; una guía nueva falla con el error controlado, sin inventar contenido.
+- **Crédito de OpenAI:** el 28/11/2026 la cuenta se quedó sin crédito (`429 You have no credits remaining`) y se recargó el mismo día. Mientras faltó, las guías ya generadas siguieron abriendo y una guía nueva falló con el error controlado, sin inventar contenido. Una alerta de saldo queda para el piloto.
 - **El modelo no es determinista.** La misma póliza puede dar más o menos afirmaciones aceptadas entre corridas. La revisión guardada fija el resultado que ve el asegurado.
 - **Lo que el cotejo independiente dejó abierto en Tarjetas:**
   - Quedan como pendientes, aunque el documento los trae claros: el límite de «un evento por año» (el verificador no lee «un» como 1); la extinción a los 90 días sin pago y el plazo de 30 días para aprobar el siniestro (la marca de agua «Cliente» y la firma cortan la cita).
