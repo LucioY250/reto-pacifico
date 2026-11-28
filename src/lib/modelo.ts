@@ -14,7 +14,7 @@ import type { Claim, Evidence, Section } from "./schema.ts";
 export const MODELO = process.env.POLIZA_MODELO_IA ?? "gpt-5.4-mini-2026-03-17";
 export const PROMPT_VERSION = "5";
 /** Versión de las reglas de aceptación de propuestas del modelo. Un cambio crea otra revisión. */
-export const VERIFICADOR_VERSION = "2";
+export const VERIFICADOR_VERSION = "3";
 /** USD por millón de tokens, tarifas publicadas por OpenAI consultadas el 27/11/2026. Sin tarifa conocida, el costo queda en 0. */
 const PRECIOS: Record<string, { entrada: number; salida: number }> = {
   "gpt-6-luna": { entrada: 0.1, salida: 0.5 },

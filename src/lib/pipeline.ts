@@ -2,10 +2,10 @@ import { createHash } from "node:crypto";
 import { extractPages, PARSER_VERSION, type Page } from "./pdf.ts";
 import { leerDocumento, OCR_VERSION, type LecturaPagina } from "./lectura.ts";
 import { cotejar, leerConModelo, ModeloNoConfigurado, MODELO, PROMPT_VERSION, VERIFICADOR_VERSION, verificarPropuesta } from "./modelo.ts";
-import { evaluateSpec, RULES_VERSION } from "./rules.ts";
+import { evaluateSpec, evidenceId, RULES_VERSION } from "./rules.ts";
 import { revisionStatus, SCHEMA_VERSION, Snapshot, type Claim, type CorpusDocument, type RevisionStatus } from "./schema.ts";
 import { SPECS } from "./specs/index.ts";
-import { appendEvent, contentHashOf, getDocument, isReadOnly, readEvents, readPdf, readSnapshot, writeSnapshot } from "./store.ts";
+import { appendEvent, contentHashOf, getDocument, isReadOnly, listDocuments, readEvents, readPdf, readSnapshot, writeSnapshot } from "./store.ts";
 
 /** Versión de la plantilla de la guía. Un cambio de plantilla crea otra revisión. */
 export const TEMPLATE_VERSION = "3";
@@ -60,6 +60,34 @@ export function buildSnapshot(doc: CorpusDocument, pages: Page[]): Snapshot {
   const key = analysisKey(doc.sha256);
   const results = specs.map((s) => evaluateSpec(s, pages, revisionOf(key)));
   return sellar(doc, pages, key, results.map((r) => r.claim), results.flatMap((r) => r.blocking), { model: null });
+}
+
+const MARCADOR = /\bX{3,}\b|\[[A-Z0-9_]{3,}\]/;
+
+/**
+ * Faltantes genéricos: en cualquier PDF, una página con marcadores sin completar (XXX, [CAMPO]) queda como pendiente,
+ * aunque el modelo no lo haya señalado. Se omite si el modelo o el verificador ya marcaron un pendiente en esa página.
+ */
+function camposSinCompletar(pages: Page[], claims: Claim[], revision: string): Claim[] {
+  const yaSenaladas = new Set(claims.filter((c) => c.status !== "verified").flatMap((c) => c.evidence.map((e) => e.page)));
+  return pages.flatMap((p) => {
+    const bloques = p.blocks.filter((b) => MARCADOR.test(b.text));
+    if (bloques.length === 0 || yaSenaladas.has(p.page)) return [];
+    const id = `pagina-${p.page}-campos-sin-completar`;
+    return [
+      {
+        id,
+        section: "condiciones" as const,
+        label: `Campos sin completar en la página ${p.page}`,
+        critical: true,
+        status: "missing" as const,
+        text: "Este documento trae campos sin completar. No se muestran como ceros ni como exclusiones: revisa tu certificado o condiciones particulares.",
+        reason: `Marcadores sin completar: ${[...new Set(bloques.map((b) => b.text.match(MARCADOR)?.[0]))].join(", ")}.`,
+        origen: "lector" as const,
+        evidence: [{ id: evidenceId(revision, id, 0), page: p.page, printedLabel: p.printedLabel, blockIds: bloques.slice(0, 6).map((b) => b.id), quote: bloques.slice(0, 6).map((b) => b.text).join(" … ") }],
+      },
+    ];
+  });
 }
 
 /** Una página que no se pudo leer es un dato pendiente visible: la guía no afirma nada a partir de ella. */
@@ -137,9 +165,11 @@ export async function generate(documentId: string): Promise<Generation> {
         throw new GenerationError("model_failed", "La lectura con IA no respondió bien.");
       }
       let v = verificarPropuesta(lectura.propuesta, leido.pages, revisionOf(key));
-      if (SPECS[doc.id]) v = cotejar(v, buildSnapshot(doc, pages).claims, revisionOf(key));
+      // Un PDF idéntico a una muestra del catálogo (misma huella) se coteja con su referencia, aunque se haya adjuntado.
+      const referencia = SPECS[doc.id] ? doc : (await listDocuments()).find((d) => d.origen === "corpus" && d.sha256 === doc.sha256 && SPECS[d.id]);
+      if (referencia) v = cotejar(v, buildSnapshot(referencia, pages).claims, revisionOf(key));
       const { claims, descartados, resumen } = v;
-      claims.push(...paginasSinLeer(leido.lectura));
+      claims.push(...paginasSinLeer(leido.lectura), ...camposSinCompletar(leido.pages, claims, revisionOf(key)));
       const { tokensEntrada, tokensSalida, costoUsd, segundos, modelo } = lectura;
       snapshot = sellar(doc, pages, key, claims, [], {
         model: modelo,

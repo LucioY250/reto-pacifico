@@ -24,6 +24,7 @@ export default defineConfig({
     reuseExistingServer: false,
     timeout: 180_000,
     // Las pruebas reproducen respuestas grabadas del modelo: no gastan ni dependen de la red.
-    env: { POLIZA_DATA_DIR: ".e2e/data", POLIZA_CORPUS_DIR: ".e2e/polizas", POLIZA_MODELO: "fixture" },
+    // Claves vacías: las pruebas nunca llaman al modelo ni al OCR reales, aunque exista .env.local.
+    env: { POLIZA_DATA_DIR: ".e2e/data", POLIZA_CORPUS_DIR: ".e2e/polizas", POLIZA_MODELO: "fixture", OPENAI_API_KEY: "", LLAMA_CLOUD_API_KEY: "" },
   },
 });
