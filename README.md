@@ -42,6 +42,8 @@ pnpm exec playwright install chromium   # la primera vez, antes de los E2E
 | `pnpm grabar-respuestas` | Llama al modelo real con las tres pólizas y los PDF sintéticos y graba sus respuestas para las pruebas |
 | `pnpm comparar-modelos gpt-6-luna gpt-5.4-mini-2026-03-17` | Compara modelos con las mismas reglas y escribe `evidence/comparacion-modelos.json` |
 | `pnpm generar` | Regenera la guía de referencia escrita con reglas (la usa el verificador, no es el resultado de «Generar guía») |
+| `pnpm evaluar-juez [modelo]` | Mide al segundo lector contra el examen de Tarjetas (`tests/fixtures/juez/examen-tarjetas.json`) |
+| `pnpm grabar-juez` | Corre el E2E con la clave de OpenAI solo para grabar las respuestas reales del segundo lector |
 | `pnpm smoke <url> <póliza>` | Recorrido del evaluador contra un despliegue: genera, abre cada cita y busca datos personales. CI lo corre cada 6 horas contra producción |
 | `node scripts/pdf-sinteticos.ts` | Regenera los PDF sintéticos de prueba (escaneado y mixto) |
 
@@ -87,7 +89,15 @@ La línea visual sigue el portal de Pacífico: logotipo oficial, fondo blanco, t
    - añade como «no pudimos confirmar» un paso crítico que el modelo omitió (por ejemplo, la denuncia policial), con la cita que trae su plazo.
 
    Después, **una alerta bloquea su dato en toda la guía**: se retira cualquier afirmación verificada, incluido el resumen, que cite el mismo fragmento que un pendiente. En cualquier PDF, un campo de plantilla sin completar (`XXX`, `[CAMPO]`) o una página sin leer queda como pendiente.
-6. **Revisión inmutable.** La clave de análisis es la huella del PDF más las versiones de lector, OCR, modelo, prompt y verificador. Si ya existe, se reutiliza y la guía dice «generada previamente», sin volver a llamar al modelo. Si falta la clave o falla el modelo, se muestra el error; nunca una guía precargada.
+6. **Segundo lector** (`src/lib/juez.ts`). El verificador prueba que la cita y sus cifras estén literales, no que la frase sea fiel. Un modelo de decisión (`gpt-6.1-sol`) juzga cada frase verificada contra su pasaje, con contexto antes y después de la cita, y responde una elección cerrada: fiel, omite una condición, cambia un dato o elige un lado de una discrepancia. No redacta nada:
+   - el veredicto solo cuenta si cita literal el fragmento del pasaje en que se basa, y si la omisión es grave (la persona podría perder la cobertura, el reembolso o un derecho);
+   - si la frase calla o cambia algo sin cifras, la guía muestra al lado el fragmento literal: «Según el documento, p. 3: «en original o con certificación de reproducción notarial»»;
+   - si elige un lado de una discrepancia o cambia una cifra, pasa a «no se pudo confirmar»;
+   - el resumen no se juzga, porque reúne varias fuentes por diseño;
+   - el juez solo puede bajar una frase, nunca confirmarla. Si no responde, no se publica la guía.
+
+   Es el lugar de un modelo de decisión como Jev: basta reemplazar la llamada.
+7. **Revisión inmutable.** La clave de análisis es la huella del PDF más las versiones de lector, OCR, modelo, prompt y verificador. Si ya existe, se reutiliza y la guía dice «generada previamente», sin volver a llamar al modelo. Si falta la clave o falla el modelo, se muestra el error; nunca una guía precargada.
 
 Toda guía generada se presenta como **«Borrador generado con IA · no validado»**. La validación es de Legal y Cumplimiento.
 
@@ -182,16 +192,26 @@ Ninguno llegó a la guía.
 
 **Incidente del 28/11/2026.** «Generar guía» respondía 500. Se reprodujo contra el despliegue y localmente con su token: `Vercel Blob: Failed to fetch blob: 403 Forbidden`, porque el almacén quedó suspendido por cuota del plan gratuito. Los registros solo decían `Error`; ahora incluyen el mensaje. La causa probable de la cuota: cada visita a una guía o cita listaba y leía todos los eventos guardados, uno por objeto. Con Runtime Cache los eventos son una sola entrada.
 
-Verificación posterior, sobre https://poliza-clara-seven.vercel.app, en Chromium a 360 × 740 px, desde una sesión limpia sin cuenta, con `gpt-5.4-mini-2026-03-17`, prompt 9 y verificador 11:
+Verificación posterior, sobre https://poliza-clara-seven.vercel.app, en Chromium a 360 × 740 px, desde una sesión limpia sin cuenta, con `gpt-5.4-mini-2026-03-17` como redactor y `gpt-6.1-sol` como segundo lector:
 
 | Póliza | Guía | Resultado | Hasta ver la guía | Citas probadas | Datos personales |
 | - | - | - | - | - | - |
-| Protección de Tarjetas Plus | [`r3a2b335722`](https://poliza-clara-seven.vercel.app/guia/proteccion-tarjetas-plus/r3a2b335722) | **Generada ahora** con el modelo real (15,3 s de modelo, USD 0,028); 24 verificadas y 5 pendientes | 18,1 s | 34, ninguna rota | Ninguno |
-| Misma póliza, otra sesión | misma revisión | Reutilizada, sin llamar al modelo | 1,7 s | — | — |
+| Protección de Tarjetas Plus | [`r0f13087563`](https://poliza-clara-seven.vercel.app/guia/proteccion-tarjetas-plus/r0f13087563) | **Generada ahora**: 22 verificadas (7 con fragmento literal añadido) y 8 pendientes; USD 0,066 | 30,2 s | 32, ninguna rota | Ninguno |
+| Efectivo Protegido | [`r3b62c814c3`](https://poliza-clara-seven.vercel.app/guia/efectivo-protegido/r3b62c814c3) | **Generada ahora**: 16 verificadas (6 con fragmento literal) y 12 pendientes; USD 0,055 | 30,3 s | 31, ninguna rota | Ninguno |
+| Misma póliza, otra sesión | misma revisión | Reutilizada, sin llamar a los modelos | 0,4–1,7 s | — | — |
 
-Celu Seguro y Efectivo Protegido no se generaron con esta versión: el primer «Generar guía» del evaluador será una generación nueva.
+Celu Seguro no se generó con esta versión: el primer «Generar guía» del evaluador será una generación nueva.
 
-Lo que muestra arriba la guía de Tarjetas: bloquear de inmediato; denuncia policial en 48 horas «posteriores al siniestro…»; aviso en 3 días calendario «desde que tienes conocimiento…». «Bloquear» aparece una sola vez.
+Lo que muestra arriba la guía de Tarjetas: bloquear de inmediato; denuncia policial «original o certificada» en 48 horas «posteriores al siniestro…»; aviso en 3 días calendario «desde que tienes conocimiento…». El segundo lector dejó como pendiente la resolución sin causa: daba «30 días de anticipación» cuando el certificado y su resumen no coinciden. En Efectivo, dejó como pendiente la cobertura principal: el certificado no indica qué cobertura está marcada. Sin un resumen confirmado, la caja «Qué cubre» lo dice en vez de mostrar una frase suelta.
+
+**Segundo lector contra el examen** (`pnpm evaluar-juez`). El examen son las 41 frases verificadas de dos guías de Tarjetas, rotuladas con los hallazgos críticos y mayores de la revisión independiente. Los rótulos son de otro modelo, no de una persona:
+
+| Juez | Problemas atendidos | Frases fieles retiradas | Frases fieles con fragmento literal añadido | Costo del examen |
+| - | - | - | - | - |
+| gpt-5.4-mini, primera versión | 1 de 8 | 0 de 26 | — | USD 0,017 |
+| gpt-6.1-sol, versión final | 6 de 8 | 0 de 26 | 6 de 26 | USD 0,081 |
+
+Los dos problemas que no atiende están en el resumen, que no se juzga. Uno, montos sin su cobertura, ya lo rechaza la regla de «sin montos en el resumen». El otro sigue abierto: «tarjetas de terceros» en «Qué no cubre». Los fragmentos añadidos a frases fieles son condiciones reales del documento, como «dentro del menor plazo posible» en el aviso. También se probaron gpt-5.5 y gpt-6.2-astra: atendieron 6 y 8 de 8, pero retiraban entre 8 y 11 frases fieles con la regla anterior, que retiraba en vez de añadir.
 
 **Cotejo independiente contra la póliza.** Una instancia separada del modelo, sin acceso al desarrollo, comparó la guía generada en producción con el texto completo del certificado, en dos pasadas:
 
@@ -215,7 +235,7 @@ Además:
 | Comprobación | Resultado |
 | - | - |
 | `pnpm lint`, `pnpm typecheck`, `pnpm build` | Sin errores |
-| `pnpm test:unit` | 45 de 45 (reglas, verificador de propuestas del modelo, cotejo, bloqueo por alerta, plazos con su punto de partida, palabra en disputa, clave ausente) |
+| `pnpm test:unit` | 46 de 46 (reglas, verificador de propuestas del modelo, cotejo, bloqueo por alerta, plazos con su punto de partida, palabra en disputa, segundo lector, clave ausente) |
 | `pnpm test:e2e` | 14 de 14, dos corridas seguidas |
 
 E2E del recorrido, en móvil y desde sesión limpia:
@@ -265,12 +285,16 @@ E2E del recorrido, en móvil y desde sesión limpia:
 | Un plazo sin su punto de partida («24 horas» por «24 horas previas al bloqueo») | El verificador exige nombrar el hecho al que el documento ancla el plazo; prueba unitaria |
 | El mismo paso como verificado y como omitido | El cotejo compara el texto aunque venga de otra página; prueba unitaria |
 | Montos sueltos en el resumen | El resumen no lleva montos; cada uno va con su cobertura |
+| Una frase que calla una condición («en tanto no haya utilizado ninguna de las coberturas») | Segundo lector: fragmento literal junto a la frase, solo si está en el pasaje; prueba unitaria y examen |
+| Un juez que «ve» condiciones que no existen | Su veredicto solo cuenta si cita literal el fragmento del pasaje; si no, se ignora |
+| 404 en una cita recién generada | Una lectura vacía de Runtime Cache se reintenta dos veces; `pnpm smoke` lo detectó en producción |
 | Una frase que elige un lado de una discrepancia expresada con palabras («hurto») | El cotejo descarta la frase verificada que usa una palabra que una fuente dice y otra no, en el mismo pasaje; prueba unitaria |
 
 ## Límites
 
 - **OCR y tablas con LlamaParse se probaron con el servicio real** (`evidence/lectura-real.md`), pero solo con PDF sintéticos y las tablas del catálogo. En una prueba, la lectura `agentic` cambió una palabra («cambazo»); el verificador compara contra esa lectura, no contra el PDF.
 - **El PDF original de Celu, con datos personales, sigue en el historial de git** del repositorio privado. Purgarlo exige reescribir el historial.
+- **El segundo lector es otro modelo.** Suma unos 12 s y USD 0,03–0,04 por guía, y la guía completa queda en unos 30 s. Su examen tiene 41 frases de una sola póliza, rotuladas por otro modelo. Antes de un piloto: un examen rotulado por personas, con las tres pólizas.
 - **Runtime Cache no es durable.** En producción las guías nuevas y sus eventos duran 30 días o hasta que la caché, compartida por los proyectos de la cuenta, las desaloje. Un enlace desalojado responde 404 y volver a generar cuesta unos USD 0,03. Dos eventos simultáneos pueden pisarse. Para un piloto: Blob de pago o una base de datos.
 - **Las revisiones anteriores al incidente**, que vivían solo en Blob, responden 404.
 - **Adjuntar PDF está desactivado en producción.** Para la demo de adjuntos, ejecutar en local con `POLIZA_CARGAS=si`.
@@ -294,7 +318,7 @@ E2E del recorrido, en móvil y desde sesión limpia:
 
 ## Uso de IA
 
-- **En el producto:** OpenAI `gpt-5.4-mini-2026-03-17` (configurable) redacta la guía a partir del texto del PDF. Las reglas del servidor deciden qué se acepta. Sin clave, no se genera nada.
+- **En el producto:** OpenAI `gpt-5.4-mini-2026-03-17` (configurable) redacta la guía a partir del texto del PDF y `gpt-6.1-sol` (`POLIZA_JUEZ_IA`) la relee frase por frase. Las reglas del servidor deciden qué se acepta. Sin clave, no se genera nada.
 - **Solo propuesto, no activo:** GPT‑6 Luna como modelo principal y un modelo de respaldo. Luna se comparó y omitió más datos críticos; no hay respaldo implementado.
 - **En la construcción:** código, reglas, pruebas y este README se escribieron con Claude Code (Claude Fable 5.2 y Claude Opus 5.5). Una instancia separada auditó la fidelidad de la guía de referencia contra los PDF.
 

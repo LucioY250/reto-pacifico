@@ -176,7 +176,9 @@ export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snap
         <section className="respuestas" aria-label="Qué cubre y qué no cubre">
           {(["cubre", "no-cubre"] as const).map((s) => {
             const sec = SECCIONES.find((x) => x.id === s)!;
-            const c = snapshot.resumen?.[s] ?? verificados(s)[0] ?? null;
+            // Sin resumen confirmado, una frase suelta solo responde si la sección no tiene un dato crítico pendiente: si lo tiene, se dice que no se pudo confirmar.
+            const dudoso = claims.some((x) => x.section === s && x.critical && x.status !== "verified");
+            const c = snapshot.resumen?.[s] ?? (dudoso ? null : verificados(s)[0]) ?? null;
             return (
               <article key={s} className={`respuesta ${sec.tono}`} data-respuesta={s}>
                 <span className={`icono ${sec.tono}`}>
