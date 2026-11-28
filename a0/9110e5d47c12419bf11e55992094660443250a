@@ -1,0 +1,19 @@
+docs/HANDOFF-PPT.md
+  s_e95a7f9b6be024::t_a92e9ee3cc9ae2 1-115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a09110e5d47c12419bf11e55992094660443250a",
+  "prompts": {},
+  "sessions": {
+    "s_e95a7f9b6be024": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5077db31-ba00-43dd-a596-bef4a0b4c842",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    }
+  }
+}
