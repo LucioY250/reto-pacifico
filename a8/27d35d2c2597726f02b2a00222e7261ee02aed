@@ -1,0 +1,37 @@
+README.md
+  s_e95a7f9b6be024::t_e3d6fc273bc47a 351
+docs/PROPUESTA.md
+  s_e95a7f9b6be024::t_0009adb15e649d 63
+docs/arquitectura/1-como-funciona.mmd
+  s_e95a7f9b6be024::t_c1df36ee27ef21 2
+docs/arquitectura/1-como-funciona.svg
+  s_e95a7f9b6be024::t_03022b04421204 1
+docs/arquitectura/2-arquitectura.mmd
+  s_e95a7f9b6be024::t_094e3c013a074a 8
+docs/arquitectura/2-arquitectura.svg
+  s_e95a7f9b6be024::t_2834fba37a956d 1
+docs/arquitectura/3-cada-dato.mmd
+  s_e95a7f9b6be024::t_4a175b48702487 3,6
+docs/arquitectura/3-cada-dato.svg
+  s_e95a7f9b6be024::t_a0989fc0e63430 1
+docs/arquitectura/4-escala.mmd
+  s_e95a7f9b6be024::t_ca975e56b7a6ef 2
+docs/arquitectura/4-escala.svg
+  s_e95a7f9b6be024::t_02626163ff1f61 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a827d35d2c2597726f02b2a00222e7261ee02aed",
+  "prompts": {},
+  "sessions": {
+    "s_e95a7f9b6be024": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5077db31-ba00-43dd-a596-bef4a0b4c842",
+        "model": "unknown"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    }
+  }
+}
