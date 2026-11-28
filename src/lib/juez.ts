@@ -9,7 +9,7 @@ import { PII } from "./rules.ts";
 import type { Page } from "./pdf.ts";
 import type { Claim } from "./schema.ts";
 
-export const JUEZ_VERSION = "1";
+export const JUEZ_VERSION = "2";
 /** Un modelo más capaz que el redactor: lee poco texto por frase y el error que busca es de juicio. */
 export const JUEZ_MODELO = process.env.POLIZA_JUEZ_IA ?? "gpt-6.1-sol";
 
