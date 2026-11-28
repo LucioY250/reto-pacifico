@@ -1,0 +1,64 @@
+{
+  "fecha": "2026-11-28T18:59:17.404Z",
+  "redactor": "gpt-6-luna",
+  "juez": "jev-latest",
+  "reparar": true,
+  "filas": [
+    {
+      "documento": "celu-seguro",
+      "criticos": "7/11",
+      "omitidos": [
+        "Riesgo cubierto",
+        "Suma asegurada, deducible e indemnización",
+        "Indemnización por única vez",
+        "Si no se paga la prima"
+      ],
+      "verificadas": 17,
+      "pendientes": 5,
+      "conNotaLiteral": 0,
+      "reparadas": 3,
+      "palabrasPorFrase": 19.2,
+      "fernandezHuerta": 57,
+      "costoUsd": 0.0064,
+      "segundos": 53.5
+    },
+    {
+      "documento": "proteccion-tarjetas-plus",
+      "criticos": "12/20",
+      "omitidos": [
+        "Compras no reconocidas por internet",
+        "Transferencias no reconocidas",
+        "Hurto o extravío del dinero retirado",
+        "Fallas de los sistemas del banco",
+        "Intereses y penalidades",
+        "Plazo cubierto en caso de robo",
+        "Plazo cubierto en hurto, pérdida o cambiazo",
+        "Cuándo termina la cobertura"
+      ],
+      "verificadas": 18,
+      "pendientes": 6,
+      "conNotaLiteral": 0,
+      "reparadas": 2,
+      "palabrasPorFrase": 20.6,
+      "fernandezHuerta": 53,
+      "costoUsd": 0.0054,
+      "segundos": 45.7
+    },
+    {
+      "documento": "efectivo-protegido",
+      "criticos": "5/7",
+      "omitidos": [
+        "Qué cubre",
+        "Si no se paga la prima"
+      ],
+      "verificadas": 16,
+      "pendientes": 9,
+      "conNotaLiteral": 1,
+      "reparadas": 1,
+      "palabrasPorFrase": 17.2,
+      "fernandezHuerta": 50,
+      "costoUsd": 0.0033,
+      "segundos": 28.7
+    }
+  ]
+}

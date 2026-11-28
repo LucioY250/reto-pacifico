@@ -1,0 +1,61 @@
+{
+  "fecha": "2026-11-28T18:52:45.533Z",
+  "redactor": "gpt-5.4-mini-2026-03-17",
+  "juez": "gpt-6.1-sol",
+  "reparar": false,
+  "filas": [
+    {
+      "documento": "celu-seguro",
+      "criticos": "9/11",
+      "omitidos": [
+        "Riesgo cubierto",
+        "Si no se paga la prima"
+      ],
+      "verificadas": 22,
+      "pendientes": 3,
+      "conNotaLiteral": 6,
+      "reparadas": 0,
+      "palabrasPorFrase": 14.5,
+      "fernandezHuerta": 60,
+      "costoUsd": 0.0722,
+      "segundos": 27.7
+    },
+    {
+      "documento": "proteccion-tarjetas-plus",
+      "criticos": "13/20",
+      "omitidos": [
+        "Transferencias no reconocidas",
+        "Retiros forzados en cajeros",
+        "Robo del dinero retirado",
+        "Tarjetas de otras entidades",
+        "Intereses y penalidades",
+        "Un evento por año y por cobertura",
+        "Cuándo termina la cobertura"
+      ],
+      "verificadas": 16,
+      "pendientes": 9,
+      "conNotaLiteral": 8,
+      "reparadas": 0,
+      "palabrasPorFrase": 18.3,
+      "fernandezHuerta": 60,
+      "costoUsd": 0.068,
+      "segundos": 24.8
+    },
+    {
+      "documento": "efectivo-protegido",
+      "criticos": "5/7",
+      "omitidos": [
+        "Qué cubre",
+        "Aviso por escrito"
+      ],
+      "verificadas": 17,
+      "pendientes": 12,
+      "conNotaLiteral": 8,
+      "reparadas": 0,
+      "palabrasPorFrase": 15.8,
+      "fernandezHuerta": 60,
+      "costoUsd": 0.0619,
+      "segundos": 26.9
+    }
+  ]
+}

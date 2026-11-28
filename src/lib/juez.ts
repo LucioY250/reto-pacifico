@@ -82,8 +82,7 @@ export async function juzgar(sha256: string, items: ItemJuez[], pendientes: stri
   if (process.env.POLIZA_MODELO === "fixture" && process.env.POLIZA_JUEZ_GRABAR !== "si") {
     return { juicio: Juicio.parse(JSON.parse(await readFile(grabada, "utf8"))), tokensEntrada: 0, tokensSalida: 0, costoUsd: 0 };
   }
-  if (!process.env.OPENAI_API_KEY) throw new ModeloNoConfigurado("Falta OPENAI_API_KEY.");
-  const l = await juzgarEnTandas(items, pendientes, modelo, esfuerzo);
+  const l = esJev(modelo) ? await juzgarConJev(items, pendientes, modelo) : await juzgarEnTandas(items, pendientes, modelo, esfuerzo);
   if (process.env.POLIZA_JUEZ_GRABAR === "si") {
     await mkdir(path.dirname(grabada), { recursive: true });
     await writeFile(grabada, JSON.stringify({ _origen: `Respuesta real de ${modelo} grabada el ${new Date().toISOString().slice(0, 10)}`, ...l.juicio }, null, 1) + "\n");
@@ -92,6 +91,7 @@ export async function juzgar(sha256: string, items: ItemJuez[], pendientes: stri
 }
 
 async function juzgarEnTandas(items: ItemJuez[], pendientes: string[], modelo: string, esfuerzo: Esfuerzo): Promise<Lectura> {
+  if (!process.env.OPENAI_API_KEY) throw new ModeloNoConfigurado("Falta OPENAI_API_KEY.");
   const tandas = Array.from({ length: Math.ceil(items.length / 6) }, (_, k) => items.slice(k * 6, k * 6 + 6));
   const partes = await Promise.all(tandas.map((t) => llamar(t, pendientes, modelo, esfuerzo)));
   const vistos = new Set(partes.flatMap((p) => p.juicio.veredictos.map((v) => v.id)));
@@ -171,4 +171,91 @@ export function aplicarJuicio(v: Verificada, juicio: Juicio, items: ItemJuez[]):
     return { ...c, status: "missing", text: `No pudimos confirmar este resumen: ${aviso}. Lee la cita antes de confiar en él.`, reason: `Segundo lector: ${x?.motivo || aviso}`.slice(0, 300), dato: null, plazo: null, desde: null, condicion: null, origen: "juez" };
   };
   return { resumen: v.resumen, claims: v.claims.map(revisar), descartados };
+}
+
+/* Jev (TypeSafe) como juez: un modelo de decisión que responde preguntas tipadas con confianza calibrada, sin generar texto. */
+
+const esJev = (modelo: string) => /jev/i.test(modelo);
+const CONFIANZA = 0.6;
+const CRITERIOS = {
+  fiel: "La frase dice lo mismo que el pasaje, o menos, sin cambiar lo que la persona entendería ni callar un requisito que cambie si está cubierta, cuánto recibe o qué debe hacer.",
+  omite_condicion: "El pasaje pone un requisito o condición (forma de un trámite, «solo si», «en tanto no», desde cuándo corre un plazo, territorio, causas) que la frase calla, y quien lea solo la frase podría actuar mal.",
+  cambia_dato: "Un monto, plazo, causa, parte responsable o requisito de la frase no coincide con el pasaje.",
+  elige_lado: "La frase afirma como cierto algo que la lista de pendientes marca como dudoso o en discrepancia.",
+};
+
+/** Oraciones del pasaje y de los pendientes como opciones: la decisión de Jev siempre apunta a un texto literal comprobable. */
+export function opcionesDe(item: ItemJuez, pendientes: string[]): Map<string, string> {
+  // Cláusulas cortas (oraciones partidas en comas y paréntesis): Jev puede señalar justo la condición, no un párrafo.
+  const oraciones = item.pasajes
+    .flatMap((p) => p.texto.split(/(?<=[.;:])\s+|\s+•\s+/))
+    .flatMap((o) => (o.length > 160 ? o.split(/,\s+|\s+(?=\()/) : [o]))
+    .map((o) => o.trim())
+    .filter((o) => o.length >= 12);
+  const todas = [...new Set(oraciones)].slice(0, 200).map((o, i) => [`o${i + 1}`, o] as const);
+  return new Map([...todas, ...pendientes.slice(0, 50).map((p, i) => [`p${i + 1}`, p] as const)]);
+}
+
+type RespuestaJev = { answers: Record<string, { choice?: string; confidence?: number; noul?: number }>; usage?: { input_tokens?: number; output_tokens?: number }; meta?: { usd?: number; cost_usd?: number } };
+
+/** Preguntas concretas por tipo de omisión: a un modelo de decisión le rinden más que una pregunta general. */
+const LISTA = {
+  forma: "¿El pasaje exige una forma para un trámite (original, copia certificada, por escrito, certificación notarial) que la frase no menciona?",
+  condicion: "¿El pasaje pone una condición para tener el derecho o la cobertura («solo si», «siempre que», «en tanto no», «salvo») que la frase no menciona?",
+  punto: "¿El pasaje dice desde o hasta cuándo se cuenta un plazo o una ventana que la frase menciona sin decirlo?",
+  alcance: "¿El pasaje limita las causas, el canal o el territorio de algo que la frase presenta sin ese límite?",
+  contradice: "¿La frase cambia un monto, un plazo, una causa o un requisito del pasaje?",
+  lado: "¿La frase afirma como cierto algo que los pendientes marcan como dudoso o en discrepancia?",
+};
+
+/** Traduce la respuesta de Jev al veredicto común. Por debajo de la confianza mínima, la frase se deja como está. */
+export function veredictoDeJev(id: string, r: RespuestaJev, opciones: Map<string, string>): Juicio["veredictos"][number] {
+  const v = r.answers.veredicto;
+  const si = (k: keyof typeof LISTA) => (r.answers[k]?.noul ?? 0) >= CONFIANZA;
+  const porLista = si("lado") ? "elige_lado" : si("contradice") ? "cambia_dato" : si("forma") || si("condicion") || si("punto") || si("alcance") ? "omite_condicion" : null;
+  const elegido = (VEREDICTOS as readonly string[]).includes(v?.choice ?? "") ? (v!.choice as (typeof VEREDICTOS)[number]) : "fiel";
+  const porEleccion = (v?.confidence ?? 0) >= CONFIANZA && elegido !== "fiel" ? elegido : null;
+  const veredicto = porEleccion ?? porLista ?? "fiel";
+  const seguro = veredicto !== "fiel";
+  const falta = opciones.get(r.answers.oracion?.choice ?? "") ?? "";
+  return { id, veredicto, grave: seguro && (r.answers.grave?.noul ?? 0) >= 0.5, falta, motivo: `Jev: ${veredicto}${porLista && !porEleccion ? " (por la lista de omisiones)" : ` (confianza ${(v?.confidence ?? 0).toFixed(2)})`}` };
+}
+
+async function juzgarConJev(items: ItemJuez[], pendientes: string[], modelo: string): Promise<Lectura> {
+  const clave = process.env.JEV_API_KEY;
+  if (!clave) throw new ModeloNoConfigurado("Falta JEV_API_KEY.");
+  const url = process.env.JEV_URL ?? "https://api.typesafe.ai/v1/systemone";
+  let tokensEntrada = 0;
+  let tokensSalida = 0;
+  let costoUsd = 0;
+  const veredictos = await Promise.all(
+    items.map(async (item) => {
+      const opciones = opcionesDe(item, pendientes);
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { authorization: `Bearer ${clave}`, "content-type": "application/json" },
+        body: JSON.stringify({
+          model: modelo === "jev" ? "jev-latest" : modelo,
+          state: `FRASE DE LA GUÍA:\n${item.frase}\n\nPASAJE DE LA PÓLIZA:\n${item.pasajes.map((p) => `Página ${p.pagina}: ${p.texto}`).join("\n")}\n\nPENDIENTES DE LA GUÍA:\n${pendientes.join("\n") || "(ninguno)"}`,
+          questions: {
+            veredicto: { type: "choice", instructions: "Compara la frase de la guía con el pasaje de la póliza. ¿Qué describe mejor la frase?", criteria: CRITERIOS },
+            ...Object.fromEntries(Object.entries(LISTA).map(([k, instructions]) => [k, { type: "noul", instructions }])),
+            grave: { type: "noul", instructions: "Si la frase no es fiel: por leer solo la frase, ¿la persona podría perder la cobertura, el reembolso o un derecho, o pagar de más?" },
+            oracion: { type: "choice", instructions: "¿Qué fragmento del pasaje o de los pendientes contiene el requisito o la condición que la frase calla o contradice? Elige el fragmento más preciso. Si la frase es fiel, elige «ninguna».", criteria: { ...Object.fromEntries([...opciones].map(([k, t]) => [k, t.slice(0, 400)])), ninguna: "La frase es fiel." } },
+          },
+        }),
+      });
+      if (!res.ok) throw new Error(`Jev respondió ${res.status}: ${(await res.text()).slice(0, 200)}`);
+      const r = (await res.json()) as RespuestaJev;
+      tokensEntrada += r.usage?.input_tokens ?? 0;
+      tokensSalida += r.usage?.output_tokens ?? 0;
+      const precio = precioDe(modelo);
+      costoUsd += r.meta?.usd ?? r.meta?.cost_usd ?? (precio ? ((r.usage?.input_tokens ?? 0) * precio.entrada) / 1e6 : 0);
+      return veredictoDeJev(item.id, r, opciones);
+    }),
+  );
+  // El mismo control que con el otro juez: el fragmento debe estar literal en el pasaje o en los pendientes.
+  const fuentes = new Map(items.map((i) => [i.id, plano(i.pasajes.map((p) => p.texto).join(" ") + " " + pendientes.join(" ")).toLowerCase()]));
+  for (const v of veredictos) if (v.veredicto !== "fiel" && !(v.falta.trim().length >= 8 && fuentes.get(v.id)?.includes(plano(v.falta).toLowerCase()))) v.grave = false;
+  return { juicio: { veredictos }, tokensEntrada, tokensSalida, costoUsd: Math.round(costoUsd * 10000) / 10000 };
 }

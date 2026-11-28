@@ -4,7 +4,7 @@ import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { aplicarJuicio } from "../../src/lib/juez.ts";
+import { aplicarJuicio, opcionesDe, veredictoDeJev } from "../../src/lib/juez.ts";
 import { aceptar, bloquearAlertas, cotejar, verificarPropuesta, type Propuesta } from "../../src/lib/modelo.ts";
 import { joinBlocks, type Page } from "../../src/lib/pdf.ts";
 import type { Claim } from "../../src/lib/schema.ts";
@@ -190,4 +190,15 @@ test("segundo lector: añade el texto literal del pasaje, retira solo lo que cam
   assert.equal(por.get("monto")?.dato ?? null, null);
   assert.equal(por.get("callado")?.status, "missing", "sin veredicto no queda como verificado");
   assert.equal(v.resumen.cubre?.condicion ?? null, null, "el resumen no se juzga");
+});
+
+test("Jev como juez: su elección apunta a una oración literal y, sin confianza suficiente, la frase queda como está", () => {
+  const item = { id: "arrep", frase: "Puedes arrepentirte en 15 días.", pasajes: [{ pagina: 8, texto: "Puedes arrepentirte en 15 días. Solo en tanto no haya utilizado ninguna de las coberturas." }] };
+  const opciones = opcionesDe(item, ["Vigencia: las fuentes no coinciden."]);
+  assert.equal(opciones.get("o2"), "Solo en tanto no haya utilizado ninguna de las coberturas.");
+  assert.equal(opciones.get("p1"), "Vigencia: las fuentes no coinciden.");
+  const seguro = veredictoDeJev("arrep", { answers: { veredicto: { choice: "omite_condicion", confidence: 0.91 }, grave: { noul: 0.8 }, oracion: { choice: "o2" } } }, opciones);
+  assert.deepEqual([seguro.veredicto, seguro.grave, seguro.falta], ["omite_condicion", true, "Solo en tanto no haya utilizado ninguna de las coberturas."]);
+  const dudoso = veredictoDeJev("arrep", { answers: { veredicto: { choice: "omite_condicion", confidence: 0.42 }, grave: { noul: 0.9 }, oracion: { choice: "o2" } } }, opciones);
+  assert.deepEqual([dudoso.veredicto, dudoso.grave], ["fiel", false]);
 });

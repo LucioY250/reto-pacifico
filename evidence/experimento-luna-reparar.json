@@ -1,0 +1,62 @@
+{
+  "fecha": "2026-11-28T18:54:17.664Z",
+  "redactor": "gpt-6-luna",
+  "juez": "gpt-6.1-sol",
+  "reparar": true,
+  "filas": [
+    {
+      "documento": "celu-seguro",
+      "criticos": "9/11",
+      "omitidos": [
+        "Riesgo cubierto",
+        "Si no se paga la prima"
+      ],
+      "verificadas": 16,
+      "pendientes": 3,
+      "conNotaLiteral": 3,
+      "reparadas": 5,
+      "palabrasPorFrase": 20.7,
+      "fernandezHuerta": 51,
+      "costoUsd": 0.0624,
+      "segundos": 54.6
+    },
+    {
+      "documento": "proteccion-tarjetas-plus",
+      "criticos": "14/20",
+      "omitidos": [
+        "Un evento por año y por cobertura",
+        "Plazo cubierto en caso de robo",
+        "Plazo cubierto en hurto, pérdida o cambiazo",
+        "Plazo cubierto tras retirar dinero",
+        "Plazo cubierto en fraude por internet",
+        "Cuándo termina la cobertura"
+      ],
+      "verificadas": 19,
+      "pendientes": 8,
+      "conNotaLiteral": 2,
+      "reparadas": 9,
+      "palabrasPorFrase": 17.9,
+      "fernandezHuerta": 56,
+      "costoUsd": 0.0639,
+      "segundos": 61.4
+    },
+    {
+      "documento": "efectivo-protegido",
+      "criticos": "3/7",
+      "omitidos": [
+        "Qué cubre",
+        "Otros objetos",
+        "Fuera del horario de cobertura",
+        "Dinero dejado en tu vehículo"
+      ],
+      "verificadas": 11,
+      "pendientes": 10,
+      "conNotaLiteral": 5,
+      "reparadas": 3,
+      "palabrasPorFrase": 20.5,
+      "fernandezHuerta": 47,
+      "costoUsd": 0.0529,
+      "segundos": 55.6
+    }
+  ]
+}

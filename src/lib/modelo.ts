@@ -21,6 +21,8 @@ const PRECIOS: Record<string, { entrada: number; salida: number }> = {
   "gpt-5.4-mini-2026-03-17": { entrada: 0.75, salida: 4.5 },
   // Consultada el 28/11/2026.
   "gpt-6.1-sol": { entrada: 2, salida: 10 },
+  // Jev (TypeSafe): entrada USD 0,042 por millón y salida gratis, según fuentes secundarias consultadas el 28/11/2026.
+  jev: { entrada: 0.042, salida: 0 },
 };
 export const precioDe = (modelo: string) => PRECIOS[modelo] ?? Object.entries(PRECIOS).find(([k]) => modelo.startsWith(k))?.[1];
 
