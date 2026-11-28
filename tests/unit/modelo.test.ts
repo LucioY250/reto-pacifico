@@ -158,3 +158,15 @@ test("un plazo que el documento ancla a un hecho no se publica sin ese hecho", (
   assert.ok(!esClaim(sin) && sin.motivo.includes("24 horas"));
   assert.ok(esClaim(aceptar(hecho({ seccion: "condiciones", texto: "El hurto se cubre hasta 24 horas antes del bloqueo.", dato: null, fuentes }), "x", p, "r0000000000")));
 });
+
+test("una frase que afirma la palabra en disputa de una discrepancia, sobre el mismo pasaje, no se publica como cierta", () => {
+  const fila = "Transferencias no reconocidas por canales virtuales como consecuencia del robo, hurto, pérdida o cambiazo de las tarjetas.";
+  const p = [pagina(1, fila), pagina(2, "Transferencias: como consecuencia del robo, pérdida o cambiazo.")];
+  const evidencia = (n: number, quote: string) => ({ id: `e00000000${n}0`, page: n, printedLabel: null, blockIds: [`p${n}-b0`], quote });
+  const conflicto: Claim = { id: "causas", section: "condiciones", label: "Causas en transferencias", critical: true, status: "conflict", text: "No coinciden.", reason: "Las fuentes no coinciden en: causas.", evidence: [evidencia(1, "como consecuencia del robo, hurto, pérdida o cambiazo"), evidencia(2, "como consecuencia del robo, pérdida o cambiazo")] };
+  const cobertura: Claim = { id: "cob", section: "cubre", label: "Transferencias", critical: true, status: "verified", text: "Cubre transferencias.", reason: null, evidence: [evidencia(1, fila)] };
+  const ia = (texto: string) => aceptar(hecho({ etiqueta: "Transferencias", texto, dato: null, fuentes: [{ bloques: ["p1-b0"], cita: "Transferencias no reconocidas por canales virtuales" }] }), "t", p, "r0000000000");
+  const v = (c: ReturnType<typeof aceptar>) => cotejar({ resumen: { cubre: null, "no-cubre": null, "que-hacer": null }, claims: [c as Claim], descartados: [] }, [conflicto, cobertura], "r0000000000");
+  assert.equal(v(ia("Cubre transferencias no reconocidas por robo o hurto.")).claims.filter((c) => c.status === "verified").length, 0);
+  assert.equal(v(ia("Cubre transferencias no reconocidas por canales virtuales.")).claims.filter((c) => c.status === "verified").length, 1);
+});

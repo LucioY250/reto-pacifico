@@ -14,7 +14,7 @@ import type { Claim, Evidence, Section } from "./schema.ts";
 export const MODELO = process.env.POLIZA_MODELO_IA ?? "gpt-5.4-mini-2026-03-17";
 export const PROMPT_VERSION = "9";
 /** Versión de las reglas de aceptación de propuestas del modelo. Un cambio crea otra revisión. */
-export const VERIFICADOR_VERSION = "10";
+export const VERIFICADOR_VERSION = "11";
 /** USD por millón de tokens, tarifas publicadas por OpenAI consultadas el 27/11/2026. Sin tarifa conocida, el costo queda en 0. */
 const PRECIOS: Record<string, { entrada: number; salida: number }> = {
   "gpt-6-luna": { entrada: 0.1, salida: 0.5 },
@@ -416,6 +416,13 @@ function solapan(a: string, b: string): boolean {
   return dentro(partes(a), b) || dentro(partes(b), a);
 }
 
+const palabras = (t: string) => new Set(normalizarLibre(t).match(/\p{L}{4,}/gu) ?? []);
+/** Palabras que una fuente de la discrepancia dice y otra no: en «robo, hurto, pérdida» frente a «robo, pérdida», el hurto. */
+function enDisputa(a: Claim): Set<string> {
+  const ps = a.evidence.map((e) => palabras(e.quote));
+  return new Set(ps.flatMap((p, i) => [...p].filter((w) => ps.some((q, j) => j !== i && !q.has(w)))));
+}
+
 export function cotejar(v: Verificada, reglas: Claim[], revision: string): Verificada {
   const mismoFragmento = (c: Claim, a: Claim) => c.evidence.some((e) => a.evidence.some((f) => e.page === f.page && solapan(e.quote, f.quote)));
   const alertas = reglas.filter((c) => c.status !== "verified");
@@ -429,15 +436,25 @@ export function cotejar(v: Verificada, reglas: Claim[], revision: string): Verif
   // Una frase verificada que cita el mismo fragmento que una discrepancia detectada elegiría un lado: no se publica como cierta.
   const conflictos = alertas.filter((a) => a.status === "conflict");
   const tocaConflicto = (c: Claim) => c.status === "verified" && conflictos.find((a) => mismoFragmento(c, a));
+  // También elige un lado la frase que afirma una palabra en disputa («hurto») sin que su propia cita la diga, sobre el mismo pasaje.
+  const pasajes = reglas.filter((r) => r.status === "verified").flatMap((r) => r.evidence.map((f) => f.quote));
+  const eligeLado = (c: Claim) =>
+    c.status === "verified" &&
+    conflictos.find((a) => {
+      const propias = palabras(c.evidence.map((e) => e.quote).join(" "));
+      const disputa = enDisputa(a);
+      if (![...palabras(c.text)].some((w) => disputa.has(w) && !propias.has(w))) return false;
+      return pasajes.some((q) => a.evidence.some((e) => solapan(e.quote, q)) && c.evidence.some((e) => solapan(e.quote, q)));
+    });
   const claims = v.claims.filter((c) => {
-    const a = choca(c) || tocaConflicto(c);
+    const a = choca(c) || tocaConflicto(c) || eligeLado(c);
     if (a) descartados.push({ etiqueta: c.label, motivo: `Afirma un valor que no coincide entre páginas según el verificador («${a.label}»).` });
     return !a;
   });
   const resumen = { ...v.resumen };
   for (const k of ["cubre", "no-cubre", "que-hacer"] as const) {
     const c = resumen[k];
-    const a = c && (choca(c) || tocaConflicto(c));
+    const a = c && (choca(c) || tocaConflicto(c) || eligeLado(c));
     if (c && a) {
       descartados.push({ etiqueta: c.label, motivo: `Afirma un valor que no coincide entre páginas según el verificador («${a.label}»).` });
       resumen[k] = null;
