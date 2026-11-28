@@ -127,10 +127,10 @@ const ttlDe = (clave: string) => (/carga-|^lotes\/|^subidas\//.test(clave) ? TTL
 /** Runtime Cache de Vercel: guarda revisiones y eventos sin Blob. No es durable: una entrada puede expirar o desalojarse. */
 class Cache implements Capa {
   private c = getCache({ namespace: "poliza-clara" });
-  /** Justo después de guardar, otra función puede no ver aún la entrada: se reintenta dos veces antes de darla por ausente. */
   private async obtener<T>(clave: string): Promise<T | null> {
     let v = (await this.c.get(clave)) as T | null | undefined;
-    for (let i = 0; i < 2 && (v === null || v === undefined); i++) {
+    // Recién escrita, otra función puede tardar hasta un par de segundos en verla: se reintenta 5 veces cada 400 ms.
+    for (let i = 0; i < 5 && (v === null || v === undefined); i++) {
       await new Promise((r) => setTimeout(r, 400));
       v = (await this.c.get(clave)) as T | null | undefined;
     }
