@@ -11,7 +11,7 @@ Documentos de partida: [PRD](docs/PRD.md), [arquitectura y ADR](docs/ADR.md), [g
 | Recorrido del reto: elegir o adjuntar → generar con IA → leer la guía | Hecho y probado (E2E en móvil desde sesión limpia) |
 | Generación real con IA | Hecha: ver [Evidencia de generación real](#evidencia-de-generación-real) |
 | OCR por página (LlamaParse) | Hecho y probado con el servicio real (ver `evidence/lectura-real.md`) |
-| Despliegue en Vercel (E01) | **https://poliza-clara-seven.vercel.app**: abre sin cuenta; claves como secretos del servidor; guías nuevas en Runtime Cache (Blob quedó suspendido por cuota). Adjuntar PDF está **activo** en producción, con tope diario |
+| Despliegue en Vercel (E01) | **https://poliza-clara-seven.vercel.app**: abre sin cuenta; claves como secretos del servidor; guías nuevas en Runtime Cache (Blob quedó suspendido por cuota). «Subir PDFs» está **activo** en producción: hasta 3 por lote, privados de la sesión y borrados a las 24 h |
 | Repositorio | https://github.com/LucioY250/reto-pacifico (privado) |
 | Propuesta de hasta 10 láminas (E04) | Fuera de este repositorio |
 
@@ -26,8 +26,9 @@ Requiere Node.js 22.18 o superior y pnpm. Las claves van solo en el servidor, en
 | `LLAMA_CLOUD_API_KEY` | OCR en español y tablas con estructura (LlamaParse) | Las páginas escaneadas quedan como «no se pudo leer»; las tablas se leen con texto nativo y control de filas |
 | `POLIZA_OCR_TIER` | Nivel de LlamaParse para OCR (por defecto `cost_effective`) | Usa el valor por defecto |
 | `BLOB_READ_WRITE_TOKEN` | Guardar revisiones, eventos y PDF adjuntos en Vercel Blob privado | En Vercel se guardan en Runtime Cache |
+| `POLIZA_TTL_CARGAS_MIN` | Minutos hasta que se borra lo subido (por defecto 1440, 24 h) | 24 h |
 | `POLIZA_BLOB` | `no` ignora Blob aunque el almacén siga conectado (Vercel reinyecta su token) | Usa Blob si hay token |
-| `POLIZA_CARGAS` | `si` muestra «Adjuntar PDF de prueba» y acepta adjuntos. Activo en producción | Sin la opción; `POST /api/documents` responde 403 |
+| `POLIZA_CARGAS` | `si` muestra «Subir PDFs» y acepta lotes. Activo en producción | Sin la opción; `POST /api/documents` responde 403 |
 
 ```bash
 pnpm install
@@ -53,7 +54,8 @@ Las pruebas E2E reproducen respuestas reales grabadas del modelo (`POLIZA_MODELO
 
 | Pantalla | Ruta | Qué hace |
 | - | - | - |
-| Inicio | `/` | Elegir una de las tres pólizas públicas o adjuntar un PDF de prueba, y pulsar «Generar guía» |
+| Lote | `/lote/{id}` | El estado de cada PDF subido («En cola», «Procesando», «Guía lista», «Requiere revisión»), con su guía en cuanto está lista. Solo para la sesión que lo subió |
+| Inicio | `/` | Elegir una de las tres pólizas públicas o subir hasta 3 PDF, y pulsar «Generar guía» |
 | Guía | `/guia/{documento}/{revision}` | Primera pantalla: «Qué hago ahora si pasa algo» con los pasos más urgentes, su plazo y desde cuándo corre; luego qué cubre y qué no cubre, con su fuente. Debajo: lo que no se pudo confirmar, las listas completas y, al pie, el modelo y cómo se leyó cada página |
 | Fuente | `/guia/{documento}/{revision}/fuente/{cita}` | La cita literal del PDF y su página, con enlace al original |
 | Gestión | `/gestion` | Para el equipo: alertas, evidencias, vista previa, envío simulado, evaluación y retiro |
@@ -65,7 +67,19 @@ La línea visual sigue el portal de Pacífico: logotipo oficial, fondo blanco, t
 
 ## Cómo funciona
 
-1. **Entrada.** Una de las tres pólizas del catálogo (`corpus/manifest.json`, con URL, SHA-256 y páginas) o, solo con `POLIZA_CARGAS=si`, un PDF adjuntado. Los adjuntos se validan en el servidor (firma `%PDF-`, hasta 4 MB y 20 páginas, 5 por hora por IP, confirmación de que es público o sintético), se guardan en privado, no se listan y su binario no se sirve por ninguna ruta.
+1. **Entrada.** Una de las tres pólizas del catálogo (`corpus/manifest.json`, con URL, SHA-256 y páginas) o, con `POLIZA_CARGAS=si`, un lote de hasta 3 PDF (`src/lib/lotes.ts`):
+
+   ```
+   almacenamiento privado de la sesión → cola por lote → un trabajo independiente por PDF → guía con citas
+   ```
+
+   - **Sesión anónima:** una cookie `httpOnly` con un token al azar; se guarda solo su huella. Cada PDF, guía, cita, revisión y lote queda ligado a ella, y desde otra sesión todo responde 404, también la API y la generación. El mismo PDF subido por dos sesiones son dos documentos.
+   - **Subida:** cada archivo viaja en partes de 3 MB, porque Vercel corta el cuerpo de una función en 4,5 MB. El servidor las une y valida: firma `%PDF-`, hasta 10 MB y 40 páginas.
+   - **Cola:** cada PDF es un trabajo con estado propio. Corren hasta 2 a la vez por lote y un lote por sesión, después de responder (`after()`). Al terminar uno, se toma el siguiente. Si uno falla, queda en «Requiere revisión» con su motivo y los demás siguen. Si la función de un trabajo muere, la consulta del lote lo detecta y reanuda la cola.
+   - **Topes compartidos:** 30 PDF y USD 3 de modelo al día para todo el despliegue, y 5 lotes por hora por IP.
+   - **Borrado:** todo lo subido caduca a las 24 horas. El binario nunca se sirve y el catálogo público no lo lista.
+
+   Los límites son propuestos, no capacidad medida.
 2. **Lectura por página** (`src/lib/lectura.ts`). Cada página se clasifica:
    - **texto**: la capa de texto es utilizable; se lee con PDF.js, con su posición.
    - **ocr**: no hay capa de texto o es ilegible; se envía a LlamaParse con OCR en español.
@@ -247,9 +261,11 @@ E2E del recorrido, en móvil y desde sesión limpia:
 - ver los pendientes con su fuente;
 - abrir la fuente de un monto o plazo y comprobar que la cita contiene la cifra;
 - reutilizar la guía desde otra sesión;
-- adjuntar el PDF mixto: la página 2 queda «sin leer» y ninguna cita apunta a ella;
-- adjuntar el PDF escaneado: ninguna respuesta sin respaldo;
-- validación de adjuntos en el servidor;
+- subir 3 PDF en una acción (una póliza, un escaneado y un archivo que no es PDF): cada uno termina con su estado, el roto no detiene a los demás y la primera guía se abre con sus citas;
+- desde otra sesión, el lote, la guía, sus citas, su revisión y su generación responden 404;
+- subir el PDF mixto: la página 2 queda «sin leer» y ninguna cita apunta a ella;
+- el PDF escaneado sin OCR: ninguna respuesta sin respaldo;
+- validación del lote en el servidor: consentimiento, hasta 3 archivos, 10 MB por archivo y 4 MB por parte;
 - revisión bloqueada y retirada;
 - citas de otra revisión;
 - ausencia de datos personales y secretos.
@@ -278,7 +294,10 @@ E2E del recorrido, en móvil y desde sesión limpia:
 | Omitir un paso con plazo (denuncia policial) | Cotejo con la referencia: el paso crítico omitido aparece como «no pudimos confirmar» con su cita |
 | Urgencia inventada («luego bloquea» frente a «de inmediato») | El verificador rechaza urgencia ausente de la cita; los pasos se ordenan por plazo |
 | Respuesta escasa del modelo | Un reintento; se guarda la respuesta más completa |
-| Exponer un PDF adjuntado | Adjuntos desactivados en producción; sin ruta que sirva el binario; E2E comprueba el 404 |
+| Exponer un PDF subido | Sin ruta que sirva el binario; E2E comprueba el 404 |
+| Leer lo que subió otra persona | Sesión `httpOnly`; `getDocument` exige la sesión en cada llamada; E2E: desde otra sesión, lote, guía, cita, revisión y generación responden 404 |
+| Que un PDF roto detenga el lote | Un trabajo por PDF con su propio estado; E2E con un archivo que no es PDF dentro del lote |
+| Que lo subido quede para siempre | Caducidad de 24 h en el almacén; comprobada en producción con una caducidad de 3 minutos |
 | Datos personales en el PDF servido | Copia anonimizada con redacción real; SHA en el manifiesto |
 | Datos personales escritos en el repositorio | La prueba E2E los busca por huella SHA-256, no en texto plano |
 | Un almacén caído que nadie ve | `pnpm smoke` contra producción cada 6 horas en CI; errores registrados con su mensaje |
@@ -297,13 +316,16 @@ E2E del recorrido, en móvil y desde sesión limpia:
 - **El segundo lector es otro modelo.** Suma unos 12 s y USD 0,03–0,04 por guía, y la guía completa queda en unos 30 s. Su examen tiene 41 frases de una sola póliza, rotuladas por otro modelo. Antes de un piloto: un examen rotulado por personas, con las tres pólizas.
 - **Runtime Cache no es durable.** En producción las guías nuevas y sus eventos duran 30 días o hasta que la caché, compartida por los proyectos de la cuenta, las desaloje. Un enlace desalojado responde 404 y volver a generar cuesta unos USD 0,03. Dos eventos simultáneos pueden pisarse. Para un piloto: Blob de pago o una base de datos.
 - **Las revisiones anteriores al incidente**, que vivían solo en Blob, responden 404.
-- **Adjuntar PDF está activo en producción**, con estos límites:
-  - 5 cargas por hora por IP, en memoria de cada instancia, y 30 al día para todo el despliegue;
-  - el binario no se sirve ni se lista;
-  - **la guía de un adjunto se abre con su enlace, sin sesión**: el revisor lo señaló, y un enlace privado por sesión queda para el piloto;
-  - el PDF y su guía viven en Runtime Cache, que no es permanente.
-
-  Se probó en producción el 28/11/2026 con dos PDF sintéticos nunca vistos: el mixto (página 2 leída con OCR real) y el escaneado (páginas 1 y 2 con OCR). Ambos generaron su guía en 17 a 20 s y sus 20 citas abrieron. El binario respondió 404, el catálogo no los listó y retirar una guía desde Gestión mostró el aviso de retirada.
+- **Subir PDFs en producción, probado el 28/11/2026:**
+  - Un lote de 3 PDF en el celular: la cola tomó 2 a la vez y el tercero esperó.
+  - Desde otra sesión, todas las URL del lote respondieron 404.
+  - Con una caducidad de prueba de 3 minutos, el lote desapareció solo a los 3 minutos, también para su propia sesión.
+  - Antes, con la carga de un solo PDF, el mixto (página 2 con OCR real) y el escaneado (páginas 1 y 2 con OCR) generaron su guía en 17 a 20 s, y sus 20 citas abrieron.
+- **Límites de la carga múltiple:**
+  - La cola vive en Runtime Cache, que no es permanente ni atómico. Dos avances simultáneos pueden procesar el mismo PDF dos veces; la revisión es inmutable y la segunda no la pisa.
+  - El tope por IP vive en la memoria de cada instancia.
+  - Para volumen real: una cola con bloqueo (Vercel Queues, Redis o una base de datos) y almacenamiento de pago.
+- **Crédito de OpenAI:** el 28/11/2026 la cuenta se quedó sin crédito (`429 You have no credits remaining`). Las guías ya generadas siguen abriendo; una guía nueva falla con el error controlado, sin inventar contenido.
 - **El modelo no es determinista.** La misma póliza puede dar más o menos afirmaciones aceptadas entre corridas. La revisión guardada fija el resultado que ve el asegurado.
 - **Lo que el cotejo independiente dejó abierto en Tarjetas:**
   - Quedan como pendientes, aunque el documento los trae claros: el límite de «un evento por año» (el verificador no lee «un» como 1); la extinción a los 90 días sin pago y el plazo de 30 días para aprobar el siniestro (la marca de agua «Cliente» y la firma cortan la cita).
