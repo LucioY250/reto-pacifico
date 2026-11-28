@@ -6,10 +6,10 @@
       "kind": "Póliza con condiciones particulares, resumen y condiciones generales",
       "insurer": "Pacífico Seguros",
       "file": "celu-seguro.pdf",
-      "sha256": "da3c0100dbaaf883dfc96dd4b314afec83f58d5950ad5759c79db1c64dedaeb5",
+      "sha256": "f613e8690e8c41a578f0aa2099b1c04871465f6372abb315b3630c816585c14e",
       "pageCount": 17,
       "sourceUrl": "https://www.pacifico.com.pe/documents/28730/148557479/POLIZA%2BCELU%2BSEGURO.pdf/38df724d-9c5a-0c3a-3e1367173c7e",
-      "sourceNote": "Binario entregado por el usuario el 27/11/2026. La URL del PRD respondió 404 desde la VM, así que la correspondencia URL–archivo no se pudo comprobar."
+      "sourceNote": "Copia anonimizada del PDF público de Pacífico entregado por el usuario: se retiraron del contenido (no solo se taparon) el nombre del destinatario, número de póliza, nombres, correo, DNI, IMEI, marca y modelo del equipo, el nombre de la firmante y las firmas manuscritas. El resto del texto es idéntico. La URL del PRD respondió 404 desde la VM."
     },
     {
       "id": "proteccion-tarjetas-plus",

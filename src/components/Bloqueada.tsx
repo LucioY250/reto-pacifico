@@ -13,9 +13,11 @@ export function RevisionNoDisponible({ r, vigente }: { r: Revision; vigente: str
           : "Se detectó una discrepancia que debe resolverse antes de mostrarla. No la uses para decidir."}
       </p>
       <p>Para cualquier decisión sobre tu seguro, consulta el documento original o a tu aseguradora.</p>
-      <p>
-        <a href={pdfHref(r.doc)}>Abrir el PDF original</a>
-      </p>
+      {pdfHref(r.doc) && (
+        <p>
+          <a href={pdfHref(r.doc) ?? undefined}>Abrir el PDF original</a>
+        </p>
+      )}
       {retirada && vigente && vigente !== r.snapshot.revision && (
         <p>
           Existe una revisión más reciente de esta muestra. <a href={guideHref(r.doc.id, vigente)}>Abrir la revisión vigente</a>

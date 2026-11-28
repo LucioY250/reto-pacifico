@@ -8,7 +8,7 @@ type Props = {
   insurer: string;
   fuente: string;
   base: string;
-  pdf: string;
+  pdf: string | null;
   snapshot: Snapshot;
   generadaEl: string | null;
   aviso: { tipo: "ahora" | "previa"; segundos: number | null } | null;
@@ -63,11 +63,56 @@ function Leida({ lectura }: { lectura: NonNullable<Snapshot["lectura"]> }) {
   );
 }
 
-/** Guía del asegurado: las tres respuestas en la primera pantalla; lo pendiente, a la vista; el resto, en listas completas. */
+function Paso({ c, n, base, fuente }: { c: Claim; n: number; base: string; fuente: string }) {
+  const pendiente = c.status !== "verified";
+  return (
+    <li className={`paso${pendiente ? " pendiente" : ""}`} data-claim={c.id} data-status={c.status}>
+      <span className="numero">{pendiente ? "!" : n}</span>
+      <div>
+        {pendiente ? (
+          <p>
+            <strong>No pudimos confirmar este paso:</strong> {c.evidence[0] ? <q>{c.evidence[0].quote}</q> : c.text} <Fuentes c={c} base={base} fuente={fuente} />
+          </p>
+        ) : (
+          <>
+            <p>
+              {c.text} <Fuentes c={c} base={base} fuente={fuente} />
+            </p>
+            {(c.plazo || c.desde) && (
+              <p className="plazo" data-plazo>
+                {c.plazo && (
+                  <>
+                    Plazo: <strong>{c.plazo}</strong>
+                  </>
+                )}
+                {c.plazo && c.desde && " · "}
+                {c.desde && <>Se cuenta «{c.desde}»</>}
+              </p>
+            )}
+          </>
+        )}
+      </div>
+    </li>
+  );
+}
+
+/** Guía del asegurado: primero qué hacer ahora; luego qué cubre y qué no; lo pendiente, a la vista; los detalles y el modelo, abajo. */
 export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snapshot, generadaEl, aviso }: Props) {
   const claims = snapshot.claims;
-  const pendientes = claims.filter((c) => c.status !== "verified");
+  const pendientes = claims.filter((c) => c.status !== "verified" && c.section !== "que-hacer");
   const verificados = (s: Section) => claims.filter((c) => c.section === s && c.status === "verified");
+  // Orden por urgencia del plazo verificado: «de inmediato», luego horas, luego días; sin plazo, al final y en el orden del documento.
+  const urgencia = (c: Claim) => {
+    const p = (c.plazo ?? "").toLowerCase();
+    if (/inmediat/.test(p)) return 0;
+    const n = Number(p.match(/\d+/)?.[0]);
+    if (!Number.isFinite(n)) return Infinity;
+    return /hora/.test(p) ? n : /d[ií]a/.test(p) ? n * 24 : Infinity;
+  };
+  const pasos = [...verificados("que-hacer").map((c, i) => ({ c, i })).sort((a, b) => urgencia(a.c) - urgencia(b.c) || a.i - b.i).map((x) => x.c), ...claims.filter((c) => c.section === "que-hacer" && c.status !== "verified")];
+  // Arriba, los tres pasos más urgentes; el resto, debajo de qué cubre y qué no cubre, para que todo quepa en la primera pantalla.
+  const urgentes = pasos.slice(0, 3);
+  const otrosPasos = pasos.slice(3);
   const detalle = claims.filter((c) => c.section === "detalle" && c.status === "verified");
   const conIa = Boolean(snapshot.versions.model);
   const ex = snapshot.extraccion;
@@ -88,14 +133,27 @@ export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snap
           </div>
         </header>
 
-        <section className="respuestas" aria-label="Respuestas principales">
-          {(["cubre", "no-cubre", "que-hacer"] as const).map((s) => {
+        <section className="ahora" data-respuesta="que-hacer" aria-labelledby="t-ahora">
+          <h2 id="t-ahora">Qué hago ahora si pasa algo</h2>
+          {pasos.length === 0 ? (
+            <p className="nota">No se pudo confirmar ningún paso con respaldo en el documento. Revisa el PDF original.</p>
+          ) : (
+            <ol>
+              {urgentes.map((c, i) => (
+                <Paso key={c.id} c={c} n={i + 1} base={base} fuente={fuente} />
+              ))}
+            </ol>
+          )}
+        </section>
+
+        <section className="respuestas" aria-label="Qué cubre y qué no cubre">
+          {(["cubre", "no-cubre"] as const).map((s) => {
             const sec = SECCIONES.find((x) => x.id === s)!;
             const c = snapshot.resumen?.[s] ?? verificados(s)[0] ?? null;
             return (
               <article key={s} className={`respuesta ${sec.tono}`} data-respuesta={s}>
                 <span className={`icono ${sec.tono}`}>
-                  <Icono nombre={s === "que-hacer" ? "lista" : sec.icono} size={16} />
+                  <Icono nombre={sec.icono} size={16} />
                 </span>
                 <div>
                   <h2>{sec.titulo}</h2>
@@ -112,15 +170,16 @@ export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snap
           })}
         </section>
 
-        <p className="nota generacion" data-generacion>
-          {conIa
-            ? aviso?.tipo === "ahora"
-              ? `Generada ahora con ${ex?.modelo ?? snapshot.versions.model}${aviso.segundos ? ` en ${aviso.segundos} s` : ""}.`
-              : `Generada previamente${generadaEl ? ` el ${fecha(generadaEl)}` : ""} con ${ex?.modelo ?? snapshot.versions.model}; se reutilizó sin volver a llamar al modelo.`
-            : "Esta versión no se generó con IA: es la referencia que usa el verificador."}{" "}
-          {snapshot.lectura && <Leida lectura={snapshot.lectura} />}{" "}
-          Prevalece el documento original.
-        </p>
+        {otrosPasos.length > 0 && (
+          <section className="ahora mas-pasos" aria-labelledby="t-mas-pasos">
+            <h2 id="t-mas-pasos">Después</h2>
+            <ol start={4}>
+              {otrosPasos.map((c, i) => (
+                <Paso key={c.id} c={c} n={i + 4} base={base} fuente={fuente} />
+              ))}
+            </ol>
+          </section>
+        )}
 
         {pendientes.length > 0 && (
           <section className="pendientes" aria-labelledby="t-pendientes" id="pendientes">
@@ -140,18 +199,17 @@ export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snap
           </section>
         )}
 
-        {SECCIONES.map((s) => {
+        {SECCIONES.filter((s) => s.id !== "que-hacer").map((s) => {
           const lista = verificados(s.id);
           if (lista.length === 0) return null;
-          const Tag = s.id === "que-hacer" ? "ol" : "ul";
           return (
             <section key={s.id} className="seccion" id={s.id} aria-labelledby={`t-${s.id}`}>
               <h2 id={`t-${s.id}`}>{s.titulo}</h2>
-              <Tag className="frases">
-                {lista.map((c, i) => (
-                  <Frase key={c.id} c={c} base={base} fuente={fuente} n={s.id === "que-hacer" ? i + 1 : undefined} />
+              <ul className="frases">
+                {lista.map((c) => (
+                  <Frase key={c.id} c={c} base={base} fuente={fuente} />
                 ))}
-              </Tag>
+              </ul>
             </section>
           );
         })}
@@ -168,11 +226,23 @@ export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snap
         )}
 
         <footer className="guia-pie">
-          <a className="btn secundario" href={pdf}>
-            <Icono nombre="pdf" /> Abrir el PDF original
-          </a>
+          {pdf ? (
+            <a className="btn secundario" href={pdf}>
+              <Icono nombre="pdf" /> Abrir el PDF original
+            </a>
+          ) : (
+            <p className="nota">El PDF adjuntado no se publica: las citas muestran su texto literal y su página.</p>
+          )}
+          <p className="nota generacion" data-generacion>
+            {conIa
+              ? aviso?.tipo === "ahora"
+                ? `Generada ahora con ${ex?.modelo ?? snapshot.versions.model}${aviso.segundos ? ` en ${aviso.segundos} s` : ""}.`
+                : `Generada previamente${generadaEl ? ` el ${fecha(generadaEl)}` : ""} con ${ex?.modelo ?? snapshot.versions.model}; se reutilizó sin volver a llamar al modelo.`
+              : "Esta versión no se generó con IA: es la referencia que usa el verificador."}{" "}
+            {snapshot.lectura && <Leida lectura={snapshot.lectura} />}
+          </p>
           <p className="nota">
-            Guía orientativa de un documento de muestra: no determina si tu caso está cubierto ni es una comunicación de {insurer}. Revisión <code>{snapshot.revision}</code>.
+            Guía orientativa de un documento de muestra: no determina si tu caso está cubierto ni es una comunicación de {insurer}. Ante cualquier diferencia prevalece el documento original. Revisión <code>{snapshot.revision}</code>.
           </p>
         </footer>
       </main>

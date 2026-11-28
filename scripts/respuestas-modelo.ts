@@ -34,6 +34,8 @@ for (const doc of (await listDocuments()).filter((d) => d.origen === "corpus")) 
         critico: c.critical,
         estado: c.status === "verified" ? ("verificado" as const) : c.status === "missing" ? ("falta" as const) : ("conflicto" as const),
         motivo: c.reason,
+        plazo: c.plazo ?? null,
+        desde: c.desde ?? null,
         fuentes: c.evidence.map((e) => ({ bloques: e.blockIds, cita: e.quote })),
       }));
     const primera = (s: string) => hechos.find((h) => h.seccion === s && h.estado === "verificado")!;
@@ -41,7 +43,7 @@ for (const doc of (await listDocuments()).filter((d) => d.origen === "corpus")) 
     const unaFuente = primera("cubre").fuentes[0]!;
     hechos.push({ ...primera("cubre"), etiqueta: "Cifra inventada", texto: "Cubre hasta S/ 999,999 en cualquier caso.", dato: null });
     hechos.push({ ...primera("no-cubre"), etiqueta: "Cita inexistente", fuentes: [{ bloques: unaFuente.bloques, cita: "Texto que no está en el documento." }] });
-    propuesta = { _origen: "Provisional para pruebas: derivada de la guía de referencia, no generada por un modelo.", resumen: { cubre: frase("cubre"), noCubre: frase("no-cubre"), queHacer: frase("que-hacer") }, hechos };
+    propuesta = { _origen: "Provisional para pruebas: derivada de la guía de referencia, no generada por un modelo.", resumen: { cubre: frase("cubre"), noCubre: frase("no-cubre") }, hechos };
   }
   await writeFile(`tests/fixtures/modelo/${doc.sha256}.json`, JSON.stringify(propuesta, null, 2) + "\n");
 }

@@ -112,6 +112,9 @@ const raizRepo = () => path.join(/*turbopackIgnore: true*/ process.cwd(), "data"
 const dataDir = () => process.env.POLIZA_DATA_DIR ?? raizRepo();
 const corpusDir = () => process.env.POLIZA_CORPUS_DIR ?? path.join(/*turbopackIgnore: true*/ process.cwd(), "public", "polizas");
 
+/** La carga de PDF solo se habilita explícitamente (instalación local y pruebas). En la demo pública está apagada. */
+export const cargasHabilitadas = () => process.env.POLIZA_CARGAS === "si";
+
 /** Sin Blob, en Vercel el disco es de solo lectura: solo se sirven las revisiones versionadas. */
 export const isReadOnly = () => !process.env.BLOB_READ_WRITE_TOKEN && (Boolean(process.env.VERCEL) || process.env.POLIZA_READONLY === "1");
 

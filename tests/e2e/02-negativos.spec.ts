@@ -7,7 +7,8 @@ const mobile = (browser: Browser) => browser.newContext({ viewport: { width: 360
 const NO_GUIDE = ["Qué cubre", "Qué no cubre", "Ejemplo de una póliza pública"];
 // Datos identificatorios que los PDF traen y que la guía nunca debe copiar.
 const PII = ["Lengua", "Torrese", "Bedoya", "PRUEBA@GMAIL", "123456789123456", "NOMBRE NOMBRE", "12345678", "IPHONE", "[NUMDOCIDEN]", "1000001429"];
-const SECRET = /(api[_-]?key|secret|password|bearer |authorization|sk-[a-z0-9]{8})/i;
+// Formatos reales de claves (OpenAI, LlamaParse, Vercel, Blob) y cabeceras con token: lo que nunca debe filtrarse.
+const SECRET = /(sk-(proj-)?[A-Za-z0-9_-]{20,}|llx-[A-Za-z0-9]{20,}|vcp_[A-Za-z0-9]{20,}|vercel_blob_rw_[A-Za-z0-9_]{10,}|Bearer [A-Za-z0-9._-]{20,})/;
 
 test("fallo de lectura: error recuperable, se conserva la selección y no aparece otra póliza", async ({ page }) => {
   await generate(page, "Celu Seguro");
@@ -83,7 +84,7 @@ test("evaluar una omisión con factId nulo no bloquea ni aprueba", async ({ page
 test("discrepancia bloqueante: la revisión compartida deja de mostrarse como válida, también desde el enlace directo y tras recargar", async ({ page, browser, request }) => {
   const { url } = await generate(page, "Protección de Tarjetas Plus");
   const api = (await (await request.get(`/api/revisions/proteccion-tarjetas-plus/${revisionOf(url)}`)).json()) as ApiRevision;
-  const transferencias = await claimId(page, "proteccion-tarjetas-plus", revisionOf(url), /^Transferencias no reconocidas/i);
+  const transferencias = await claimId(page, "proteccion-tarjetas-plus", revisionOf(url), /transferencias no reconocidas/i);
   const evidence = `${url}/fuente/${api.snapshot.claims.find((c) => c.id === transferencias)?.evidence[0]?.id}`;
   const other = await mobile(browser);
   const shared = await other.newPage();

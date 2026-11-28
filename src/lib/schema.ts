@@ -55,6 +55,9 @@ export const Claim = z
     dato: z.string().min(1).max(32).nullable().optional(),
     /** ia: propuesto por el modelo y aceptado por las reglas. verificador: discrepancia que detectaron las reglas. */
     origen: z.enum(["ia", "verificador", "lector"]).optional(),
+    /** Solo en pasos: plazo tal como aparece y el hecho desde el que corre, ambos respaldados por la cita. */
+    plazo: z.string().min(1).max(40).nullable().optional(),
+    desde: z.string().min(1).max(80).nullable().optional(),
   })
   .refine((c) => c.status !== "conflict" || c.evidence.length >= 2, "Un conflicto conserva al menos dos fuentes")
   .refine((c) => c.status !== "verified" || c.evidence.length >= 1, "Un hecho verificado exige evidencia")
@@ -102,11 +105,15 @@ export const Snapshot = z
   })
   .refine((s) => new Set(s.claims.map((c) => c.id)).size === s.claims.length, "IDs de afirmación duplicados")
   .refine((s) => {
-    const ids = s.claims.flatMap((c) => c.evidence.map((e) => e.id));
+    const todas = [...s.claims, ...Object.values(s.resumen ?? {}).filter((c): c is Claim => c !== null)];
+    const ids = todas.flatMap((c) => c.evidence.map((e) => e.id));
     return new Set(ids).size === ids.length;
   }, "IDs de evidencia duplicados")
   .refine((s) => s.claims.every((c) => c.evidence.every((e) => e.page <= s.pageCount)), "Cita fuera del rango de páginas");
 export type Snapshot = z.infer<typeof Snapshot>;
+
+/** Todas las afirmaciones que la guía puede mostrar, incluidas las del resumen: cualquier cita emitida debe resolverse aquí. */
+export const afirmaciones = (s: Snapshot): Claim[] => [...s.claims, ...Object.values(s.resumen ?? {}).filter((c): c is Claim => c !== null)];
 
 export const Evaluation = z.object({
   /** null cuando se evalúa una omisión: algo que la guía debió decir y no dice. */

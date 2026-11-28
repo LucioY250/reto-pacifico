@@ -4,7 +4,7 @@ import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { aceptar, cotejar, verificarPropuesta, type Propuesta } from "../../src/lib/modelo.ts";
+import { aceptar, bloquearAlertas, cotejar, verificarPropuesta, type Propuesta } from "../../src/lib/modelo.ts";
 import { joinBlocks, type Page } from "../../src/lib/pdf.ts";
 import type { Claim } from "../../src/lib/schema.ts";
 
@@ -14,7 +14,7 @@ const pagina = (n: number, ...lineas: string[]): Page => {
 };
 const pages = [pagina(1, "SUMA ASEGURADA S/ 3000", "Deducible: 35% restado de la Suma Asegurada.", "Nombre: Jorge Pérez DNI 12345678"), pagina(2, "Vigencia: 21/02/2024", "Prima comercial: XXX")];
 type Hecho = Propuesta["hechos"][number];
-const hecho = (h: Partial<Hecho>): Hecho => ({ seccion: "cubre", etiqueta: "Suma asegurada", texto: "La suma asegurada es S/ 3,000.", dato: "S/ 3,000", critico: true, estado: "verificado", motivo: null, fuentes: [{ bloques: ["p1-b0"], cita: "SUMA ASEGURADA S/ 3000" }], ...h });
+const hecho = (h: Partial<Hecho>): Hecho => ({ seccion: "cubre", etiqueta: "Suma asegurada", texto: "La suma asegurada es S/ 3,000.", dato: "S/ 3,000", critico: true, estado: "verificado", motivo: null, plazo: null, desde: null, fuentes: [{ bloques: ["p1-b0"], cita: "SUMA ASEGURADA S/ 3000" }], ...h });
 const esClaim = (x: ReturnType<typeof aceptar>): x is Claim => "id" in x;
 
 test("acepta una frase cuya cifra está en la cita literal", () => {
@@ -98,10 +98,43 @@ test("sin clave del modelo la generación falla y no guarda ni muestra una guía
 
 test("un dato crítico que no se pudo verificar queda como pendiente, sin su cifra", () => {
   const frase = { texto: "Cubre el robo del equipo.", fuentes: [{ bloques: ["p1-b0"], cita: "SUMA ASEGURADA S/ 3000" }] };
-  const v = verificarPropuesta({ resumen: { cubre: frase, noCubre: frase, queHacer: frase }, hechos: [hecho({ etiqueta: "Suma asegurada", texto: "La suma asegurada es S/ 9,999." }), hecho({ etiqueta: "Dato menor", critico: false, texto: "Algo de S/ 7,777." })] }, pages, "r0000000000");
+  const v = verificarPropuesta({ resumen: { cubre: frase, noCubre: frase }, hechos: [hecho({ etiqueta: "Suma asegurada", texto: "La suma asegurada es S/ 9,999." }), hecho({ etiqueta: "Dato menor", critico: false, texto: "Algo de S/ 7,777." })] }, pages, "r0000000000");
   const pendiente = v.claims.find((c) => c.label === "Suma asegurada");
   assert.equal(pendiente?.status, "missing");
   assert.doesNotMatch(pendiente?.text ?? "", /\d/);
   assert.equal(v.claims.some((c) => c.label === "Dato menor"), false);
   assert.equal(v.descartados.length, 2);
+});
+
+test("un paso publica su plazo y desde cuándo corre solo si la cita los respalda", () => {
+  const p = [pagina(1, "c. Denuncia policial del robo o hurto, efectuada en el plazo máximo de tres (3) días de ocurrido el siniestro.")];
+  const fuentes = [{ bloques: ["p1-b0"], cita: "Denuncia policial del robo o hurto, efectuada en el plazo máximo de tres (3) días de ocurrido el siniestro." }];
+  const bien = aceptar(hecho({ seccion: "que-hacer", texto: "Haz la denuncia policial dentro de 3 días de ocurrido el robo.", dato: null, plazo: "3 días", desde: "desde que ocurre el siniestro", fuentes }), "d", p, "r0000000000");
+  assert.ok(esClaim(bien));
+  assert.equal(bien.plazo, "3 días");
+  assert.equal(bien.desde, "desde que ocurre el siniestro");
+  const mal = aceptar(hecho({ seccion: "que-hacer", texto: "Haz la denuncia policial dentro de 3 días.", dato: null, plazo: "5 días", desde: "desde que te enteras por la prensa", fuentes }), "d", p, "r0000000000");
+  assert.ok(esClaim(mal));
+  assert.equal(mal.plazo, null);
+  assert.equal(mal.desde, null);
+});
+
+test("un dato en alerta no reaparece como cierto en el detalle ni en el resumen", () => {
+  const ps = [pagina(1, "Portada"), pagina(2, "Hora y fecha de inicio: 00:00 horas a partir de la hora del retiro del dinero en efectivo")];
+  const cita = "Hora y fecha de inicio: 00:00 horas a partir de la hora del retiro del dinero en efectivo";
+  const afirma = aceptar(hecho({ seccion: "condiciones", etiqueta: "Inicio", texto: "La cobertura inicia a las 00:00 horas desde el retiro.", dato: null, fuentes: [{ bloques: ["p2-b0"], cita }] }), "inicio", ps, "r0000000000");
+  assert.ok(esClaim(afirma));
+  const alerta: Claim = { ...afirma, id: "vigencia", status: "missing", text: "La vigencia aparece como 00:00.", reason: "Sin completar", origen: "verificador" };
+  const v = bloquearAlertas({ resumen: { cubre: { ...afirma, id: "resumen-cubre" }, "no-cubre": null, "que-hacer": null }, claims: [afirma, alerta], descartados: [] });
+  assert.equal(v.claims.some((c) => c.id === "inicio"), false);
+  assert.equal(v.resumen.cubre, null);
+  assert.ok(v.claims.some((c) => c.id === "vigencia"));
+});
+
+test("un paso no puede añadir una urgencia que la cita no dice", () => {
+  const p = [pagina(1, "1. Presentar la denuncia ante la autoridad policial correspondiente.")];
+  const fuentes = [{ bloques: ["p1-b0"], cita: "Presentar la denuncia ante la autoridad policial correspondiente." }];
+  const inventada = aceptar(hecho({ seccion: "que-hacer", texto: "Presenta de inmediato la denuncia ante la policía.", dato: null, fuentes }), "d", p, "r0000000000");
+  assert.ok(!esClaim(inventada) && inventada.motivo.includes("de inmediato"));
+  assert.ok(esClaim(aceptar(hecho({ seccion: "que-hacer", texto: "Presenta la denuncia ante la policía.", dato: null, fuentes }), "d", p, "r0000000000")));
 });

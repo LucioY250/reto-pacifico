@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { extractPages, PARSER_VERSION, type Page } from "./pdf.ts";
 import { leerDocumento, OCR_VERSION, type LecturaPagina } from "./lectura.ts";
-import { cotejar, leerConModelo, ModeloNoConfigurado, MODELO, PROMPT_VERSION, VERIFICADOR_VERSION, verificarPropuesta } from "./modelo.ts";
+import { bloquearAlertas, cotejar, leerConModelo, ModeloNoConfigurado, MODELO, PROMPT_VERSION, VERIFICADOR_VERSION, verificarPropuesta } from "./modelo.ts";
 import { evaluateSpec, evidenceId, RULES_VERSION } from "./rules.ts";
 import { revisionStatus, SCHEMA_VERSION, Snapshot, type Claim, type CorpusDocument, type RevisionStatus } from "./schema.ts";
 import { SPECS } from "./specs/index.ts";
@@ -157,7 +157,7 @@ export async function generate(documentId: string): Promise<Generation> {
       try {
         // Si ninguna página tiene texto, no se llama al modelo: no hay nada que redactar con respaldo.
         lectura = leido.pages.every((p) => p.blocks.length === 0)
-          ? { propuesta: { resumen: { cubre: { texto: "-", fuentes: [] }, noCubre: { texto: "-", fuentes: [] }, queHacer: { texto: "-", fuentes: [] } }, hechos: [] }, tokensEntrada: 0, tokensSalida: 0, costoUsd: 0, segundos: 0, modelo: "no llamado" }
+          ? { propuesta: { resumen: { cubre: { texto: "-", fuentes: [] }, noCubre: { texto: "-", fuentes: [] } }, hechos: [] }, tokensEntrada: 0, tokensSalida: 0, costoUsd: 0, segundos: 0, modelo: "no llamado" }
           : await leerConModelo(doc.sha256, leido.pages);
       } catch (e) {
         if (e instanceof ModeloNoConfigurado) throw new GenerationError("not_configured", "La lectura con IA no está configurada en este despliegue.");
@@ -168,8 +168,8 @@ export async function generate(documentId: string): Promise<Generation> {
       // Un PDF idéntico a una muestra del catálogo (misma huella) se coteja con su referencia, aunque se haya adjuntado.
       const referencia = SPECS[doc.id] ? doc : (await listDocuments()).find((d) => d.origen === "corpus" && d.sha256 === doc.sha256 && SPECS[d.id]);
       if (referencia) v = cotejar(v, buildSnapshot(referencia, pages).claims, revisionOf(key));
-      const { claims, descartados, resumen } = v;
-      claims.push(...paginasSinLeer(leido.lectura), ...camposSinCompletar(leido.pages, claims, revisionOf(key)));
+      v.claims.push(...paginasSinLeer(leido.lectura), ...camposSinCompletar(leido.pages, v.claims, revisionOf(key)));
+      const { claims, descartados, resumen } = bloquearAlertas(v);
       const { tokensEntrada, tokensSalida, costoUsd, segundos, modelo } = lectura;
       snapshot = sellar(doc, pages, key, claims, [], {
         model: modelo,

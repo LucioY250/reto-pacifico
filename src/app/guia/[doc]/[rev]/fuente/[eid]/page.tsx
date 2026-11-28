@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { RevisionNoDisponible } from "@/components/Bloqueada";
 import { Etiqueta, Icono, Marca } from "@/components/ui";
+import { afirmaciones } from "@/lib/schema.ts";
 import { currentRevision, guideHref, loadRevision, pdfHref } from "@/lib/view.ts";
 
 export const dynamic = "force-dynamic";
@@ -12,7 +13,7 @@ export default async function Page({ params }: { params: Promise<{ doc: string; 
   const { doc, rev, eid } = await params;
   const r = await loadRevision(doc, rev);
   if (!r) notFound();
-  const claim = r.snapshot.claims.find((c) => c.evidence.some((e) => e.id === eid));
+  const claim = afirmaciones(r.snapshot).find((c) => c.evidence.some((e) => e.id === eid));
   const e = claim?.evidence.find((x) => x.id === eid);
   if (!claim || !e) notFound();
   if (r.status !== "demo") return <RevisionNoDisponible r={r} vigente={await currentRevision(doc)} />;
@@ -36,14 +37,13 @@ export default async function Page({ params }: { params: Promise<{ doc: string; 
             {fuente}, página {e.page}
           </h2>
           <blockquote data-quote>{e.quote}</blockquote>
-          <a className="sr" href={pdfHref(r.doc, e.page)} tabIndex={-1} aria-hidden="true">
-            p. {e.page}
-          </a>
         </section>
         <div className="fila-botones">
-          <a className="btn" href={pdfHref(r.doc, e.page)}>
-            Abrir el PDF en la página {e.page}
-          </a>
+          {pdfHref(r.doc, e.page) && (
+            <a className="btn" href={pdfHref(r.doc, e.page) ?? undefined}>
+              Abrir el PDF en la página {e.page}
+            </a>
+          )}
           {claim.evidence.length > 1 &&
             claim.evidence.map((x) => (
               <a key={x.id} className="cita" href={`${guideHref(doc, rev)}/fuente/${x.id}`} aria-current={x.id === eid ? "true" : undefined} aria-label={`p. ${x.page}: fuente en la página ${x.page}`}>

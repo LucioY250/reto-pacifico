@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { fail, failFrom } from "@/lib/http.ts";
 import { extractPages } from "@/lib/pdf.ts";
-import { isReadOnly, listDocuments, saveUpload } from "@/lib/store.ts";
+import { cargasHabilitadas, isReadOnly, listDocuments, saveUpload } from "@/lib/store.ts";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -34,8 +34,9 @@ const titulo = (nombre: string) =>
     .trim()
     .slice(0, 60) || "PDF adjuntado";
 
-/** Adjuntar un PDF de prueba: se valida en el servidor y se guarda en privado. No se publica ni se lista. */
+/** Adjuntar un PDF de prueba: se valida en el servidor y se guarda en privado. El binario nunca se sirve ni se lista. */
 export async function POST(request: Request) {
+  if (!cargasHabilitadas()) return fail(403, "uploads_disabled", "La carga de PDF está deshabilitada en esta demo. Elige una póliza del catálogo.");
   if (isReadOnly()) return fail(503, "read_only", "Este despliegue no puede guardar archivos adjuntos.");
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
   if (!limitar(ip)) return fail(429, "rate_limited", "Llegaste al límite de PDF adjuntados por hora. Intenta más tarde.");

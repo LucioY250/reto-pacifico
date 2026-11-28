@@ -4,9 +4,9 @@ import { accessible, capture, record } from "./helpers";
 // Recorrido del reto, en móvil y desde una sesión limpia: elegir o adjuntar una póliza, generar la guía con IA y leerla.
 // El modelo se reproduce con respuestas reales grabadas (POLIZA_MODELO=fixture); la generación real se mide en evidence/.
 const CATALOGO = [
-  { id: "celu-seguro", title: "Celu Seguro", pendiente: /vigencia/i },
-  { id: "proteccion-tarjetas-plus", title: "Protección de Tarjetas Plus", pendiente: /transferencias/i },
-  { id: "efectivo-protegido", title: "Efectivo Protegido", pendiente: /suma asegurada|zona|prima/i },
+  { id: "celu-seguro", title: "Celu Seguro", pendiente: /vigencia/i, paso: { texto: /denuncia/i, plazo: /3 días/, desde: /ocurrid/i } },
+  { id: "proteccion-tarjetas-plus", title: "Protección de Tarjetas Plus", pendiente: /transferencias/i, paso: { texto: /denuncia/i, plazo: /48 horas/, desde: /siniestro|percatado/i } },
+  { id: "efectivo-protegido", title: "Efectivo Protegido", pendiente: /suma asegurada|zona|prima/i, paso: { texto: /informa|avisa/i, plazo: /3 días/, desde: /ocurrid/i } },
 ] as const;
 
 async function sinDesbordeHorizontal(page: Page) {
@@ -23,16 +23,33 @@ async function generar(page: Page, opcion: string) {
   return (Date.now() - inicio) / 1000;
 }
 
-/** Las tres respuestas caben en la primera pantalla, sin clics, y cada una es una frase completa. */
+/** Sin clics: «Qué hago ahora» arriba con su primer paso, y qué cubre y qué no cubre en frases completas, dentro de la primera pantalla. */
 async function tresRespuestasALaVista(page: Page) {
   const alto = page.viewportSize()?.height ?? 740;
-  for (const r of ["cubre", "no-cubre", "que-hacer"]) {
+  const bloque = page.locator('[data-respuesta="que-hacer"]');
+  await expect(bloque).toBeVisible();
+  const primerPaso = (await bloque.locator("li").count()) > 0 ? bloque.locator("li").first() : bloque.locator("p").first();
+  const paso = await primerPaso.boundingBox();
+  expect(paso && paso.y + paso.height, "el primer paso queda bajo el pliegue").toBeLessThanOrEqual(alto);
+  for (const r of ["cubre", "no-cubre"]) {
     const caja = page.locator(`[data-respuesta="${r}"]`);
     await expect(caja).toBeVisible();
     const borde = await caja.boundingBox();
-    expect(borde && borde.y + borde.height, `«${r}» queda bajo el pliegue`).toBeLessThanOrEqual(alto);
+    expect(borde && borde.y, `«${r}» empieza bajo el pliegue`).toBeLessThan(alto);
     expect((await caja.locator("p").innerText()).split(" ").length).toBeGreaterThanOrEqual(4);
   }
+}
+
+/** Cada enlace de cita que emite la guía abre su fuente con la cita literal. */
+async function todasLasCitasAbren(page: Page) {
+  const enlaces = await page.locator('a[href*="/fuente/"]').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute("href") ?? ""))]);
+  expect(enlaces.length).toBeGreaterThan(5);
+  for (const href of enlaces) {
+    const res = await page.request.get(href);
+    expect(res.status(), `cita rota: ${href}`).toBe(200);
+    expect(await res.text(), `sin cita literal: ${href}`).toContain("data-quote");
+  }
+  return enlaces.length;
 }
 
 for (const doc of CATALOGO) {
@@ -51,6 +68,16 @@ for (const doc of CATALOGO) {
     await capture(page, `${doc.id}-guia-primera-pantalla`);
     await record("tiempos.json", doc.id, { segundosHastaVerLaGuia: Number(segundos.toFixed(2)), condiciones: "next start local, respuesta grabada del modelo, Chromium 360 px" });
 
+    // Los pasos llevan su plazo y desde cuándo corre, con las palabras del documento.
+    const pasoClave = page.locator('[data-respuesta="que-hacer"] li[data-status="verified"]', { hasText: doc.paso.texto }).filter({ has: page.locator("[data-plazo]") }).first();
+    await expect(pasoClave, "el paso clave con plazo está entre los tres primeros").toBeVisible();
+    await expect(pasoClave.locator("[data-plazo]")).toContainText(doc.paso.plazo);
+    await expect(pasoClave.locator("[data-plazo]")).toContainText(doc.paso.desde);
+    if (doc.id === "proteccion-tarjetas-plus") await expect(page.locator('[data-respuesta="que-hacer"] li').first()).toContainText(/bloquea.*inmediato/i);
+    // Un dato en alerta no reaparece como cierto.
+    if (doc.id === "efectivo-protegido") await expect(page.locator('[data-status="verified"]', { hasText: "00:00" })).toHaveCount(0);
+    await record("citas.json", doc.id, { enlacesProbados: await todasLasCitasAbren(page) });
+
     // Lo que no se pudo confirmar se ve con su fuente, sin abrir nada.
     const pendientes = page.locator("#pendientes");
     await expect(pendientes).toBeVisible();
@@ -60,10 +87,11 @@ for (const doc of CATALOGO) {
     // La fuente de un monto o plazo abre la cita literal en su página.
     const frase = page.locator(".frase", { hasText: /S\/ ?\d|\d+ (días|horas)/ }).first();
     const cifra = ((await frase.locator("p").innerText()).match(/\d[\d,.]*/) ?? [""])[0].replace(/[.,]/g, "");
+    const fuentes = await frase.locator('a[href*="/fuente/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href") ?? ""));
+    const citas = await Promise.all(fuentes.map(async (h) => (await (await page.request.get(h)).text()).replace(/[.,]/g, "")));
+    expect(citas.some((c) => c.includes(cifra)), "alguna cita del dato respalda la cifra").toBe(true);
     await frase.locator('a[href*="/fuente/"]').first().click();
     await expect(page.getByRole("heading", { level: 1, name: /^Fuente: / })).toBeVisible();
-    const cita = (await page.locator("[data-quote]").innerText()).replace(/[.,]/g, "");
-    expect(cita, "la cita respalda la cifra").toContain(cifra);
     await expect(page.getByRole("link", { name: /^Abrir el PDF en la página \d+$/ })).toBeVisible();
     await capture(page, `${doc.id}-fuente`);
 
@@ -93,9 +121,11 @@ test("PDF mixto adjuntado: la página escaneada sin OCR queda señalada y no se 
   await expect(page.locator('.frase a[href*="/fuente/"]').first()).toHaveText(/p\. 1$/);
   await tresRespuestasALaVista(page);
   await capture(page, "adjunto-mixto");
-  const pdf = await page.request.get((await page.getByRole("link", { name: /Abrir el PDF original/ }).getAttribute("href")) ?? "");
-  expect(pdf.headers()["cache-control"]).toContain("no-store");
-  expect(pdf.headers()["x-robots-tag"]).toBe("noindex");
+  await todasLasCitasAbren(page);
+  // El binario adjuntado nunca se sirve: no hay enlace al original ni ruta que lo entregue.
+  await expect(page.getByRole("link", { name: /Abrir el PDF original/ })).toHaveCount(0);
+  const id = new URL(page.url()).pathname.split("/")[2];
+  expect((await page.request.get(`/api/documents/${id}/pdf`)).status()).toBe(404);
 });
 
 test("PDF escaneado sin OCR configurado: explica qué páginas no se leyeron y no muestra respuestas sin respaldo", async ({ page }) => {

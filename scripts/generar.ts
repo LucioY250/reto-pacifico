@@ -1,14 +1,17 @@
-// Prepara y versiona las revisiones de las tres muestras: `pnpm generar`.
-import { generate } from "../src/lib/pipeline.ts";
-import { listDocuments, readSnapshot } from "../src/lib/store.ts";
+// Regenera la guía de referencia escrita con reglas (la usa el verificador y las pruebas): `pnpm generar`.
+// No es el resultado de «Generar guía», que siempre pasa por el modelo.
+import { extractPages } from "../src/lib/pdf.ts";
+import { buildSnapshot } from "../src/lib/pipeline.ts";
+import { listDocuments, readPdf, readSnapshot, writeSnapshot } from "../src/lib/store.ts";
 
-let failed = false;
-for (const doc of await listDocuments()) {
-  const g = await generate(doc.id);
-  const s = await readSnapshot(doc.id, g.revision);
-  const count = (status: string) => s?.claims.filter((c) => c.status === status).length ?? 0;
-  console.log(`${doc.id} ${g.revision} estado=${g.status} reutilizada=${g.reused} verificados=${count("verified")} pendientes=${count("missing")} conflictos=${count("conflict")} ms=${JSON.stringify(g.timings)}`);
-  for (const b of s?.blocking ?? []) console.log(`  BLOQUEO ${b}`);
-  failed ||= g.status === "blocked";
+let bloqueada = false;
+for (const doc of (await listDocuments()).filter((d) => d.origen === "corpus")) {
+  const s = buildSnapshot(doc, await extractPages(await readPdf(doc)));
+  const previa = await readSnapshot(doc.id, s.revision);
+  if (!previa) await writeSnapshot(s);
+  const n = (st: string) => s.claims.filter((c) => c.status === st).length;
+  console.log(`${doc.id} ${s.revision} ${previa ? "ya existía" : "nueva"} verificados=${n("verified")} pendientes=${n("missing")} conflictos=${n("conflict")}`);
+  for (const b of s.blocking) console.log(`  BLOQUEO ${b}`);
+  bloqueada ||= s.blocking.length > 0;
 }
-process.exit(failed ? 1 : 0);
+process.exit(bloqueada ? 1 : 0);

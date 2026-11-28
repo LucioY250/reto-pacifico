@@ -12,7 +12,7 @@ const PASOS = ["Leyendo cada página (texto, OCR o tabla)", "Redactando la guía
 const ADJUNTO = "adjunto";
 
 /** Recorrido principal: elegir una póliza pública, generar su guía con IA y abrirla. */
-export function Inicio({ documents }: { documents: Doc[] }) {
+export function Inicio({ documents, cargas }: { documents: Doc[]; cargas: boolean }) {
   const router = useRouter();
   const [elegido, setElegido] = useState("");
   const [fase, setFase] = useState<Fase>({ tipo: "inicial" });
@@ -82,6 +82,7 @@ export function Inicio({ documents }: { documents: Doc[] }) {
                   </span>
                 </label>
               ))}
+              {cargas && (
               <label className="opcion">
                 <input type="radio" name="documentId" value={ADJUNTO} checked={elegido === ADJUNTO} onChange={() => setElegido(ADJUNTO)} disabled={fase.tipo === "generando"} />
                 <span>
@@ -91,6 +92,7 @@ export function Inicio({ documents }: { documents: Doc[] }) {
                   </span>
                 </span>
               </label>
+              )}
             </div>
             {elegido === ADJUNTO && (
               <div className="adjunto">

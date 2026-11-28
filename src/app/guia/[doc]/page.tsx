@@ -15,9 +15,11 @@ export default async function Page({ params }: { params: Promise<{ doc: string }
   return (
     <PaginaAviso titulo={`Aún no hay una guía disponible de ${doc.title}`}>
       <p>No hay una revisión que se pueda compartir en este momento.</p>
-      <p>
-        <a href={pdfHref(doc)}>Abrir el PDF original</a>
-      </p>
+      {pdfHref(doc) && (
+        <p>
+          <a href={pdfHref(doc) ?? undefined}>Abrir el PDF original</a>
+        </p>
+      )}
     </PaginaAviso>
   );
 }

@@ -24,5 +24,6 @@ export async function currentRevision(documentId: string): Promise<string | null
   return null;
 }
 
-export const pdfHref = (doc: CorpusDocument, page?: number) => `${doc.origen === "carga" ? `/api/documents/${doc.id}/pdf` : `/polizas/${doc.file}`}${page ? `#page=${page}` : ""}`;
+/** Solo las muestras públicas del catálogo tienen enlace al original: un PDF adjuntado nunca se sirve. */
+export const pdfHref = (doc: CorpusDocument, page?: number): string | null => (doc.origen === "carga" ? null : `/polizas/${doc.file}${page ? `#page=${page}` : ""}`);
 export const guideHref = (documentId: string, revision: string) => `/guia/${documentId}/${revision}`;
