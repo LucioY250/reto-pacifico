@@ -1,0 +1,204 @@
+{
+  "_origen": "Respuesta real de gpt-5.4-mini-2026-03-17 grabada el 2026-11-28",
+  "resumen": {
+    "cubre": {
+      "texto": "Cubre robo violento de la bicicleta y daños por accidente de tránsito, con deducible según cobertura y carencia de 15 días desde la vigencia.",
+      "fuentes": [
+        {
+          "bloques": [
+            "p1-o3",
+            "p1-o5",
+            "p1-o6"
+          ],
+          "cita": "Condiciones particulares. Moneda: soles. Prima mensual: S/ 15.00. Periodo de carencia: 15 días desde el inicio de vigencia. Cobertura | Suma asegurada | Deducible"
+        }
+      ]
+    },
+    "noCubre": {
+      "texto": "No cubre robo sin candado en la vía pública ni daños ocurridos durante competencias deportivas.",
+      "fuentes": [
+        {
+          "bloques": [
+            "p2-o1"
+          ],
+          "cita": "No se cubre: a) el robo de la bicicleta dejada sin candado en la vía pública; b) los daños ocurridos durante competencias deportivas."
+        }
+      ]
+    }
+  },
+  "hechos": [
+    {
+      "seccion": "cubre",
+      "etiqueta": "Robo violento de bicicleta",
+      "texto": "Cubre el robo de tu bicicleta con violencia hasta S/ 2,500, con deducible de 10%.",
+      "dato": "S/ 2,500",
+      "critico": true,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": null,
+      "desde": null,
+      "fuentes": [
+        {
+          "bloques": [
+            "p1-o5"
+          ],
+          "cita": "Robo de la bicicleta con violencia | S/ 2,500 | 10%"
+        }
+      ]
+    },
+    {
+      "seccion": "cubre",
+      "etiqueta": "Daños por accidente",
+      "texto": "Cubre daños por accidente de tránsito hasta S/ 800, sin deducible.",
+      "dato": "S/ 800",
+      "critico": true,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": null,
+      "desde": null,
+      "fuentes": [
+        {
+          "bloques": [
+            "p1-o6"
+          ],
+          "cita": "Daños por accidente de tránsito | S/ 800 | Sin deducible"
+        }
+      ]
+    },
+    {
+      "seccion": "no-cubre",
+      "etiqueta": "Robo sin candado",
+      "texto": "No cubre el robo de la bicicleta dejada sin candado en la vía pública.",
+      "dato": null,
+      "critico": true,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": null,
+      "desde": null,
+      "fuentes": [
+        {
+          "bloques": [
+            "p2-o1"
+          ],
+          "cita": "No se cubre: a) el robo de la bicicleta dejada sin candado en la vía pública;"
+        }
+      ]
+    },
+    {
+      "seccion": "no-cubre",
+      "etiqueta": "Competencias deportivas",
+      "texto": "No cubre los daños ocurridos durante competencias deportivas.",
+      "dato": null,
+      "critico": true,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": null,
+      "desde": null,
+      "fuentes": [
+        {
+          "bloques": [
+            "p2-o1"
+          ],
+          "cita": "b) los daños ocurridos durante competencias deportivas."
+        }
+      ]
+    },
+    {
+      "seccion": "condiciones",
+      "etiqueta": "Prima y carencia",
+      "texto": "La moneda es soles, la prima mensual es S/ 15.00 y hay carencia de 15 días desde el inicio de vigencia.",
+      "dato": "S/ 15.00",
+      "critico": true,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": null,
+      "desde": null,
+      "fuentes": [
+        {
+          "bloques": [
+            "p1-o3"
+          ],
+          "cita": "Moneda: soles. Prima mensual: S/ 15.00. Periodo de carencia: 15 días desde el inicio de vigencia."
+        }
+      ]
+    },
+    {
+      "seccion": "condiciones",
+      "etiqueta": "Deducibles",
+      "texto": "El robo violento tiene deducible de 10% y los daños por accidente no tienen deducible.",
+      "dato": "10%",
+      "critico": true,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": null,
+      "desde": null,
+      "fuentes": [
+        {
+          "bloques": [
+            "p1-o5",
+            "p1-o6"
+          ],
+          "cita": "Robo de la bicicleta con violencia | S/ 2,500 | 10%; Daños por accidente de tránsito | S/ 800 | Sin deducible"
+        }
+      ]
+    },
+    {
+      "seccion": "que-hacer",
+      "etiqueta": "Denuncia policial",
+      "texto": "Presenta la denuncia policial por el robo.",
+      "dato": null,
+      "critico": true,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": "48 horas",
+      "desde": "de ocurrido el robo",
+      "fuentes": [
+        {
+          "bloques": [
+            "p2-o2"
+          ],
+          "cita": "El asegurado deberá presentar la denuncia policial dentro de las 48 horas de ocurrido el robo"
+        }
+      ]
+    },
+    {
+      "seccion": "que-hacer",
+      "etiqueta": "Aviso a aseguradora",
+      "texto": "Avisa a la aseguradora sobre el siniestro.",
+      "dato": null,
+      "critico": true,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": "5 días",
+      "desde": "desde que tome conocimiento del hecho",
+      "fuentes": [
+        {
+          "bloques": [
+            "p2-o2"
+          ],
+          "cita": "y avisar a la aseguradora dentro de los 5 días desde que tome conocimiento del hecho."
+        }
+      ]
+    },
+    {
+      "seccion": "detalle",
+      "etiqueta": "Tipo de documento",
+      "texto": "Esta póliza es un ejemplo sintético.",
+      "dato": null,
+      "critico": false,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": null,
+      "desde": null,
+      "fuentes": [
+        {
+          "bloques": [
+            "p1-o1",
+            "p1-o2"
+          ],
+          "cita": "(EJEMPLO SINTÉTICO)\nSEGURO BICI SEGURA (EJEMPLO SINTÉTICO)"
+        }
+      ]
+    }
+  ]
+}

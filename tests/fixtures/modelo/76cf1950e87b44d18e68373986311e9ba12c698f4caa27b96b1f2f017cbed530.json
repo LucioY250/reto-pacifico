@@ -2,30 +2,29 @@
   "_origen": "Respuesta real de gpt-5.4-mini-2026-03-17 grabada el 2026-11-28",
   "resumen": {
     "cubre": {
-      "texto": "En este ejemplo sintético, cubre robo con violencia hasta S/ 2,500 y daños por accidente de tránsito hasta S/ 800, con carencia de 15 días.",
+      "texto": "Cubre el robo de tu bicicleta con violencia y los daños por accidente de tránsito, con suma asegurada y deducible según cobertura.",
       "fuentes": [
         {
           "bloques": [
-            "p1-b3",
-            "p1-b4",
             "p1-b6",
             "p1-b7",
+            "p1-b8",
             "p1-b9",
-            "p1-b10"
+            "p1-b10",
+            "p1-b11"
           ],
-          "cita": "Cobertura Suma asegurada Robo de la bicicleta con violencia S/ 2,500 Daños por accidente de tránsito S/ 800"
+          "cita": "Robo de la bicicleta con violencia S/ 2,500 10% Daños por accidente de tránsito S/ 800 Sin deducible"
         }
       ]
     },
     "noCubre": {
-      "texto": "No se indican exclusiones en el texto proporcionado.",
+      "texto": "No cubre el robo si dejas la bicicleta sin candado en la vía pública ni los daños ocurridos en competencias deportivas.",
       "fuentes": [
         {
           "bloques": [
-            "p1-b3",
-            "p1-b11"
+            "p2-o1"
           ],
-          "cita": "Cobertura Suma asegurada Deducible Robo de la bicicleta con violencia S/ 2,500 10% Daños por accidente de tránsito S/ 800 Sin deducible"
+          "cita": "No se cubre: a) el robo de la bicicleta dejada sin candado en la vía pública; b) los daños ocurridos durante competencias deportivas."
         }
       ]
     }
@@ -34,7 +33,7 @@
     {
       "seccion": "cubre",
       "etiqueta": "Robo con violencia",
-      "texto": "Cubre el robo de la bicicleta con violencia hasta S/ 2,500.",
+      "texto": "Cubre el robo de tu bicicleta con violencia hasta S/ 2,500, con deducible de 10%.",
       "dato": "S/ 2,500",
       "critico": true,
       "estado": "verificado",
@@ -45,16 +44,17 @@
         {
           "bloques": [
             "p1-b6",
-            "p1-b7"
+            "p1-b7",
+            "p1-b8"
           ],
-          "cita": "Robo de la bicicleta con violencia S/ 2,500"
+          "cita": "Robo de la bicicleta con violencia S/ 2,500 10%"
         }
       ]
     },
     {
       "seccion": "cubre",
       "etiqueta": "Daños por accidente",
-      "texto": "Cubre daños por accidente de tránsito hasta S/ 800 sin deducible.",
+      "texto": "Cubre los daños por accidente de tránsito hasta S/ 800, sin deducible.",
       "dato": "S/ 800",
       "critico": true,
       "estado": "verificado",
@@ -73,9 +73,47 @@
       ]
     },
     {
+      "seccion": "no-cubre",
+      "etiqueta": "Robo sin candado",
+      "texto": "No cubre el robo de tu bicicleta si la dejas sin candado en la vía pública.",
+      "dato": null,
+      "critico": true,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": null,
+      "desde": null,
+      "fuentes": [
+        {
+          "bloques": [
+            "p2-o1"
+          ],
+          "cita": "No se cubre: a) el robo de la bicicleta dejada sin candado en la vía pública;"
+        }
+      ]
+    },
+    {
+      "seccion": "no-cubre",
+      "etiqueta": "Daños en competencias",
+      "texto": "No cubre los daños ocurridos durante competencias deportivas.",
+      "dato": null,
+      "critico": true,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": null,
+      "desde": null,
+      "fuentes": [
+        {
+          "bloques": [
+            "p2-o1"
+          ],
+          "cita": "b) los daños ocurridos durante competencias deportivas."
+        }
+      ]
+    },
+    {
       "seccion": "condiciones",
       "etiqueta": "Prima y moneda",
-      "texto": "La prima mensual es S/ 15.00 y la moneda es soles.",
+      "texto": "Pagas una prima mensual de S/ 15.00 en soles.",
       "dato": "S/ 15.00",
       "critico": true,
       "estado": "verificado",
@@ -94,7 +132,7 @@
     {
       "seccion": "condiciones",
       "etiqueta": "Carencia",
-      "texto": "Aplica un periodo de carencia de 15 días desde el inicio de vigencia.",
+      "texto": "La cobertura empieza después de 15 días de carencia desde el inicio de vigencia.",
       "dato": "15 días",
       "critico": true,
       "estado": "verificado",
@@ -108,6 +146,44 @@
             "p1-b2"
           ],
           "cita": "Periodo de carencia: 15 días desde el inicio de vigencia."
+        }
+      ]
+    },
+    {
+      "seccion": "que-hacer",
+      "etiqueta": "Denuncia policial",
+      "texto": "Presenta la denuncia policial por el robo ante la autoridad competente.",
+      "dato": null,
+      "critico": true,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": "48 horas",
+      "desde": "de ocurrido el robo",
+      "fuentes": [
+        {
+          "bloques": [
+            "p2-o2"
+          ],
+          "cita": "presentar la denuncia policial dentro de las 48 horas de ocurrido el robo"
+        }
+      ]
+    },
+    {
+      "seccion": "que-hacer",
+      "etiqueta": "Aviso a aseguradora",
+      "texto": "Avisa a la aseguradora sobre el robo.",
+      "dato": null,
+      "critico": true,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": "5 días",
+      "desde": "que tome conocimiento del hecho",
+      "fuentes": [
+        {
+          "bloques": [
+            "p2-o2"
+          ],
+          "cita": "avisar a la aseguradora dentro de los 5 días desde que tome conocimiento del hecho."
         }
       ]
     },
@@ -127,26 +203,6 @@
             "p1-b0"
           ],
           "cita": "SEGURO BICI SEGURA (EJEMPLO SINTÉTICO)"
-        }
-      ]
-    },
-    {
-      "seccion": "no-cubre",
-      "etiqueta": "Sin exclusiones indicadas",
-      "texto": "No se indican exclusiones en el texto proporcionado.",
-      "dato": null,
-      "critico": false,
-      "estado": "falta",
-      "motivo": "El documento no incluye una sección de exclusiones.",
-      "plazo": null,
-      "desde": null,
-      "fuentes": [
-        {
-          "bloques": [
-            "p1-b3",
-            "p1-b11"
-          ],
-          "cita": "Cobertura Suma asegurada Deducible Robo de la bicicleta con violencia S/ 2,500 10% Daños por accidente de tránsito S/ 800 Sin deducible"
         }
       ]
     }
