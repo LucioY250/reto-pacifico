@@ -413,3 +413,21 @@ Lo que no escala es escribir a mano 30 a 40 especificaciones por documento. Para
 Lo que quitaría del plan para una demo: PostgreSQL, cola y respuesta 202. Con generación de menos de medio segundo no aportan nada todavía.
 
 Las licencias y capacidades de la tabla se tomaron de la documentación pública de cada proyecto el 27/11/2026. Ninguna de estas herramientas se ejecutó sobre el corpus.
+
+## Lecciones de los datos sin confirmar (28/11/2026)
+
+Se revisaron los 23 datos sin confirmar de las tres guías en producción, uno por uno:
+
+| Causa | Cuántos | Qué se hizo |
+| - | - | - |
+| La póliza se contradice (vigencias de Celu; causas y cancelación de Tarjetas) | 6 | Correcto: siguen sin confirmar y Legal los revisa en Gestión |
+| Campos de la plantilla sin completar (Efectivo, prima de Tarjetas) | 9 | Correcto |
+| El mismo campo vacío, señalado por el modelo y por la referencia | 2 | Queda solo el de la referencia |
+| «DNI» como documento pedido, tomado por dato personal | 1 | El patrón exige un número |
+| «un evento por año» no respaldaba la cifra 1 | 1 | Los números en palabras cuentan |
+| Citas que unen trozos separados del PDF | 2 | Se parten en trozos literales; cada uno debe estar en el PDF |
+| El juez detecta que una frase cambia un dato | 1 | Correcto |
+
+Con la configuración de producción, Celu pasó de 4 a 2 datos sin confirmar (las dos contradicciones reales) y de 17 a 22 datos confirmados; Efectivo, de 12 a 9. Las citas rechazadas se guardan en el registro para diagnosticar las siguientes.
+
+Límite observado: justo después de generar, una cita puede responder 404 durante unos segundos mientras Runtime Cache propaga la guía. Las lecturas vacías se reintentan durante 2 s; una base de datos en el piloto lo elimina.
