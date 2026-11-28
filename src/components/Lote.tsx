@@ -33,8 +33,7 @@ export function Lote({ id, inicial }: { id: string; inicial: FilaLote[] }) {
         </div>
         <ul className="opciones" aria-live="polite">
           {filas.map((f) => (
-            <li key={f.i} className="opcion" data-trabajo={f.i} data-estado={f.estado} style={{ cursor: "default" }}>
-              <span />
+            <li key={f.i} className="opcion" data-trabajo={f.i} data-estado={f.estado} style={{ cursor: "default", gridTemplateColumns: "minmax(0, 1fr)" }}>
               <span>
                 <strong>{f.nombre}</strong>{" "}
                 <Etiqueta tono={f.estado === "lista" ? "cubierto" : f.estado === "revision" ? "pendiente" : "contexto"}>{ROTULO[f.estado]}</Etiqueta>
