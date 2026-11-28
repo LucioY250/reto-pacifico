@@ -1,15 +1,15 @@
 flowchart LR
   F["Frase<br/>de la IA"]:::ia --> Q1{"¿Cita literal<br/>y cifras exactas?"}:::paso
-  Q1 -- "sí" --> Q2{"¿Fiel a<br/>la póliza?"}:::paso
+  Q1 -- "sí" --> Q2{"¿Fiel a la póliza?<br/>segundo lector<br/>gpt-6.1-sol"}:::paso
   Q1 -- "no" --> NO["No pudimos<br/>confirmar"]:::alerta
   Q2 -- "sí" --> OK["Confirmado<br/>con su cita"]:::control
   Q2 -- "le falta<br/>una condición" --> NOTA["Confirmado + condición<br/>copiada del PDF"]:::control
   Q2 -- "contradice<br/>o cambia cifras" --> NO
-  classDef doc fill:#f4f7f9,stroke:#8a979e,color:#2f373c,stroke-width:2px
-  classDef paso fill:#e8f9ff,stroke:#0099cc,color:#004c66,stroke-width:2px
-  classDef ia fill:#0099cc,stroke:#0099cc,color:#ffffff,stroke-width:2px
-  classDef control fill:#14654a,stroke:#14654a,color:#ffffff,stroke-width:2px
-  classDef guia fill:#e02667,stroke:#e02667,color:#ffffff,stroke-width:2px
-  classDef alerta fill:#fff2d8,stroke:#6f4900,color:#6f4900,stroke-width:2px
-  classDef persona fill:#ffffff,stroke:#2f373c,color:#2f373c,stroke-width:2px
-  classDef dato fill:#f4f7f9,stroke:#0080aa,color:#004c66,stroke-width:2px
+  classDef doc fill:#ffffff,stroke:#c5ced3,color:#2f373c,stroke-width:1.5px
+  classDef paso fill:#ffffff,stroke:#c5ced3,color:#2f373c,stroke-width:1.5px
+  classDef ia fill:#ffffff,stroke:#0099cc,color:#00779f,stroke-width:2.5px
+  classDef control fill:#ffffff,stroke:#c5ced3,color:#2f373c,stroke-width:1.5px
+  classDef guia fill:#ffffff,stroke:#2f373c,color:#2f373c,stroke-width:2.5px
+  classDef alerta fill:#ffffff,stroke:#8a979e,color:#5b6970,stroke-width:1.5px,stroke-dasharray:6 4
+  classDef persona fill:#ffffff,stroke:#c5ced3,color:#2f373c,stroke-width:1.5px
+  classDef dato fill:#ffffff,stroke:#c5ced3,color:#2f373c,stroke-width:1.5px
