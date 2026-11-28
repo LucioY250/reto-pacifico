@@ -11,7 +11,7 @@ Documentos de partida: [PRD](docs/PRD.md), [arquitectura y ADR](docs/ADR.md), [g
 | Recorrido del reto: elegir o adjuntar → generar con IA → leer la guía | Hecho y probado (E2E en móvil desde sesión limpia) |
 | Generación real con IA | Hecha: ver [Evidencia de generación real](#evidencia-de-generación-real) |
 | OCR por página (LlamaParse) | Hecho y probado con el servicio real (ver `evidence/lectura-real.md`) |
-| Despliegue en Vercel (E01) | **https://poliza-clara-seven.vercel.app**: abre sin cuenta; Blob privado y claves como secretos del servidor. Adjuntar PDF está **desactivado** en producción |
+| Despliegue en Vercel (E01) | **https://poliza-clara-seven.vercel.app**: abre sin cuenta; claves como secretos del servidor; guías nuevas en Runtime Cache (Blob quedó suspendido por cuota). Adjuntar PDF está **desactivado** en producción |
 | Repositorio | https://github.com/LucioY250/reto-pacifico (privado) |
 | Propuesta de hasta 10 láminas (E04) | Fuera de este repositorio |
 
@@ -25,7 +25,8 @@ Requiere Node.js 22.18 o superior y pnpm. Las claves van solo en el servidor, en
 | `POLIZA_MODELO_IA` | Modelo a usar (por defecto `gpt-5.4-mini-2026-03-17`) | Usa el valor por defecto |
 | `LLAMA_CLOUD_API_KEY` | OCR en español y tablas con estructura (LlamaParse) | Las páginas escaneadas quedan como «no se pudo leer»; las tablas se leen con texto nativo y control de filas |
 | `POLIZA_OCR_TIER` | Nivel de LlamaParse para OCR (por defecto `cost_effective`) | Usa el valor por defecto |
-| `BLOB_READ_WRITE_TOKEN` | Guardar revisiones, eventos y PDF adjuntos en Vercel Blob privado | En Vercel solo se leen las revisiones versionadas |
+| `BLOB_READ_WRITE_TOKEN` | Guardar revisiones, eventos y PDF adjuntos en Vercel Blob privado | En Vercel se guardan en Runtime Cache |
+| `POLIZA_BLOB` | `no` ignora Blob aunque el almacén siga conectado (Vercel reinyecta su token) | Usa Blob si hay token |
 | `POLIZA_CARGAS` | `si` muestra «Adjuntar PDF de prueba» y acepta adjuntos | Sin la opción; `POST /api/documents` responde 403. Así está en producción |
 
 ```bash
@@ -41,6 +42,7 @@ pnpm exec playwright install chromium   # la primera vez, antes de los E2E
 | `pnpm grabar-respuestas` | Llama al modelo real con las tres pólizas y los PDF sintéticos y graba sus respuestas para las pruebas |
 | `pnpm comparar-modelos gpt-6-luna gpt-5.4-mini-2026-03-17` | Compara modelos con las mismas reglas y escribe `evidence/comparacion-modelos.json` |
 | `pnpm generar` | Regenera la guía de referencia escrita con reglas (la usa el verificador, no es el resultado de «Generar guía») |
+| `pnpm smoke <url> <póliza>` | Recorrido del evaluador contra un despliegue: genera, abre cada cita y busca datos personales. CI lo corre cada 6 horas contra producción |
 | `node scripts/pdf-sinteticos.ts` | Regenera los PDF sintéticos de prueba (escaneado y mixto) |
 
 Las pruebas E2E reproducen respuestas reales grabadas del modelo (`POLIZA_MODELO=fixture`): no gastan ni dependen de la red.
@@ -178,24 +180,34 @@ Ninguno llegó a la guía.
 
 ## Recorrido en producción
 
-El 28/11/2026, sobre https://poliza-clara-seven.vercel.app, en Chromium a 360 × 740 px y desde una sesión limpia sin cuenta, con `gpt-5.4-mini-2026-03-17`:
+**Incidente del 28/11/2026.** «Generar guía» respondía 500. Se reprodujo contra el despliegue y localmente con su token: `Vercel Blob: Failed to fetch blob: 403 Forbidden`, porque el almacén quedó suspendido por cuota del plan gratuito. Los registros solo decían `Error`; ahora incluyen el mensaje. La causa probable de la cuota: cada visita a una guía o cita listaba y leía todos los eventos guardados, uno por objeto. Con Runtime Cache los eventos son una sola entrada.
 
-| Póliza | Guía | Lectura | Modelo | Costo | Verificadas / pendientes / descartadas | Citas probadas |
-| - | - | - | - | - | - | - |
-| Celu Seguro (copia anonimizada) | [`r6723e3a9b9`](https://poliza-clara-seven.vercel.app/guia/celu-seguro/r6723e3a9b9) | p. 2 como tabla (LlamaParse), resto texto nativo | 11,3 s | USD 0,030 | 18 / 8 / 7 | 30, ninguna rota |
-| Protección de Tarjetas Plus | [`r3c1a80e938`](https://poliza-clara-seven.vercel.app/guia/proteccion-tarjetas-plus/r3c1a80e938) | p. 1 como tabla (LlamaParse), resto texto nativo | 12,7 s | USD 0,029 | 23 / 6 / 3 | 32, ninguna rota |
-| Efectivo Protegido | [`raa2d2f7242`](https://poliza-clara-seven.vercel.app/guia/efectivo-protegido/raa2d2f7242) | Texto nativo | 9,1 s | USD 0,020 | 21 / 9 / 0 | 35, ninguna rota |
+Verificación posterior, sobre https://poliza-clara-seven.vercel.app, en Chromium a 360 × 740 px, desde una sesión limpia sin cuenta, con `gpt-5.4-mini-2026-03-17`, prompt 9 y verificador 11:
 
-Hasta ver la guía, con la lectura incluida: 15 a 26 s. Desde otra sesión se reutiliza la misma revisión en menos de 2 s, sin llamar al modelo.
+| Póliza | Guía | Resultado | Hasta ver la guía | Citas probadas | Datos personales |
+| - | - | - | - | - | - |
+| Protección de Tarjetas Plus | [`r3a2b335722`](https://poliza-clara-seven.vercel.app/guia/proteccion-tarjetas-plus/r3a2b335722) | **Generada ahora** con el modelo real (15,3 s de modelo, USD 0,028); 24 verificadas y 5 pendientes | 18,1 s | 34, ninguna rota | Ninguno |
+| Misma póliza, otra sesión | misma revisión | Reutilizada, sin llamar al modelo | 1,7 s | — | — |
 
-Lo que muestra arriba cada guía:
-- **Celu Seguro:** avisar a la aseguradora en 3 días «desde que se tenga conocimiento»; presentar la denuncia policial en 3 días «de ocurrido el siniestro». Son dos plazos distintos y se muestran separados.
-- **Tarjetas:** bloquear de inmediato, denuncia en 48 horas y aviso en 3 días, en ese orden.
-- **Efectivo:** informar en 3 días, denuncia y declaración. La hora de inicio de vigencia («00:00») solo aparece como pendiente.
+Celu Seguro y Efectivo Protegido no se generaron con esta versión: el primer «Generar guía» del evaluador será una generación nueva.
+
+Lo que muestra arriba la guía de Tarjetas: bloquear de inmediato; denuncia policial en 48 horas «posteriores al siniestro…»; aviso en 3 días calendario «desde que tienes conocimiento…». «Bloquear» aparece una sola vez.
+
+**Cotejo independiente contra la póliza.** Una instancia separada del modelo, sin acceso al desarrollo, comparó la guía generada en producción con el texto completo del certificado, en dos pasadas:
+
+| Hallazgo de la primera pasada | Estado |
+| - | - |
+| El resumen decía «S/ 5,000 o S/ 15,000» sin decir a qué cobertura va cada monto, y «retiros no reconocidos» sin «solo por secuestro» | Corregido: el resumen ya no lleva montos y nombra la condición |
+| Plazos de cobertura sin su punto de partida («24 horas» por «24 horas previas al bloqueo») | Corregido: regla del verificador |
+| «Bloquear de inmediato» como verificado y a la vez como paso omitido | Corregido: cotejo entre páginas |
+| La transferencia afirmaba el hurto como causa cubierta, en discrepancia entre p. 1 y p. 6 (segunda pasada) | Corregido: regla de palabra en disputa |
+| Los cinco montos por cobertura | En la segunda pasada, verificados y cada uno en su fila |
+
+Lo que sigue sin resolver se marca como pendiente o falta, nunca como dato cierto: ver [Límites](#límites).
 
 Además:
-- Las revisiones anteriores a estas correcciones están **retiradas**: sus enlaces muestran el aviso y llevan a la vigente.
-- Los adjuntos subidos durante las pruebas se borraron del Blob. El binario adjuntado no tiene ruta que lo sirva (404).
+- Los despliegues anteriores solo abren con sesión de Vercel (302): el PDF original de Celu no es público en ninguna URL.
+- Se revisaron 218 URL públicas (portada, gestión, guías y todas sus citas) en busca de las palabras que se retiraron al anonimizar Celu: ninguna aparece.
 - Las claves no aparecen en el HTML servido.
 
 ## Pruebas automáticas
@@ -203,7 +215,7 @@ Además:
 | Comprobación | Resultado |
 | - | - |
 | `pnpm lint`, `pnpm typecheck`, `pnpm build` | Sin errores |
-| `pnpm test:unit` | 43 de 43 (reglas, verificador de propuestas del modelo, cotejo, bloqueo por alerta, clave ausente) |
+| `pnpm test:unit` | 45 de 45 (reglas, verificador de propuestas del modelo, cotejo, bloqueo por alerta, plazos con su punto de partida, palabra en disputa, clave ausente) |
 | `pnpm test:e2e` | 14 de 14, dos corridas seguidas |
 
 E2E del recorrido, en móvil y desde sesión limpia:
@@ -248,14 +260,25 @@ E2E del recorrido, en móvil y desde sesión limpia:
 | Respuesta escasa del modelo | Un reintento; se guarda la respuesta más completa |
 | Exponer un PDF adjuntado | Adjuntos desactivados en producción; sin ruta que sirva el binario; E2E comprueba el 404 |
 | Datos personales en el PDF servido | Copia anonimizada con redacción real; SHA en el manifiesto |
+| Datos personales escritos en el repositorio | La prueba E2E los busca por huella SHA-256, no en texto plano |
+| Un almacén caído que nadie ve | `pnpm smoke` contra producción cada 6 horas en CI; errores registrados con su mensaje |
+| Un plazo sin su punto de partida («24 horas» por «24 horas previas al bloqueo») | El verificador exige nombrar el hecho al que el documento ancla el plazo; prueba unitaria |
+| El mismo paso como verificado y como omitido | El cotejo compara el texto aunque venga de otra página; prueba unitaria |
+| Montos sueltos en el resumen | El resumen no lleva montos; cada uno va con su cobertura |
+| Una frase que elige un lado de una discrepancia expresada con palabras («hurto») | El cotejo descarta la frase verificada que usa una palabra que una fuente dice y otra no, en el mismo pasaje; prueba unitaria |
 
 ## Límites
 
 - **OCR y tablas con LlamaParse se probaron con el servicio real** (`evidence/lectura-real.md`), pero solo con PDF sintéticos y las tablas del catálogo. En una prueba, la lectura `agentic` cambió una palabra («cambazo»); el verificador compara contra esa lectura, no contra el PDF.
 - **El PDF original de Celu, con datos personales, sigue en el historial de git** del repositorio privado. Purgarlo exige reescribir el historial.
-- **Producción no usa Blob** desde el 28/11/2026: el almacén se suspendió por cuota del plan gratuito. Con `POLIZA_BLOB=no` las tres guías vigentes se sirven desde `data/` y «Generar guía» las reutiliza; generar una revisión nueva en producción requiere reactivar Blob. Las revisiones anteriores, que vivían solo en Blob, responden 404.
+- **Runtime Cache no es durable.** En producción las guías nuevas y sus eventos duran 30 días o hasta que la caché, compartida por los proyectos de la cuenta, las desaloje. Un enlace desalojado responde 404 y volver a generar cuesta unos USD 0,03. Dos eventos simultáneos pueden pisarse. Para un piloto: Blob de pago o una base de datos.
+- **Las revisiones anteriores al incidente**, que vivían solo en Blob, responden 404.
 - **Adjuntar PDF está desactivado en producción.** Para la demo de adjuntos, ejecutar en local con `POLIZA_CARGAS=si`.
 - **El modelo no es determinista.** La misma póliza puede dar más o menos afirmaciones aceptadas entre corridas. La revisión guardada fija el resultado que ve el asegurado.
+- **Lo que el cotejo independiente dejó abierto en Tarjetas:**
+  - Quedan como pendientes, aunque el documento los trae claros: el límite de «un evento por año» (el verificador no lee «un» como 1); la extinción a los 90 días sin pago y el plazo de 30 días para aprobar el siniestro (la marca de agua «Cliente» y la firma cortan la cita).
+  - Son paráfrasis incompletas, sin cifras erróneas: al arrepentimiento le falta «en tanto no haya utilizado ninguna de las coberturas», y a la entrega de documentos, «en original o con certificación notarial».
+  - Algunas exclusiones no entran en la guía de una página.
 - **«Verificado» significa que la cita y sus cifras están literales en la página**, no que la paráfrasis sea fiel. Una frase puede elegir un lado de una contradicción expresada solo con palabras. El verificador cubre las discrepancias conocidas del catálogo, no las de un PDF nuevo.
 - **Datos personales por patrones** (correo, DNI, IMEI, marca y modelo, número de póliza). No reconoce nombres propios.
 - **Límite de adjuntos en memoria** por instancia (5 por hora por IP). Los adjuntos no caducan solos.
