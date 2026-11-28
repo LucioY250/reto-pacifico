@@ -53,7 +53,7 @@ Póliza Clara convierte una póliza de seguro en PDF en una guía de una página
   - datos personales: copia anonimizada y patrones bloqueados;
   - privacidad entre usuarios: lo subido solo lo ve su sesión;
   - caída del proveedor: el 28/11 OpenAI se quedó sin crédito, las guías guardadas siguieron funcionando y las nuevas mostraron un error sin inventar nada;
-  - costo: topes diarios de 30 PDF y USD 3.
+  - costo: topes diarios de 100 PDF y USD 3.
 
 **8. Resultados y cómo medir el éxito.**
 - Medido en el prototipo:

@@ -80,7 +80,7 @@ La línea visual sigue el portal de Pacífico: logotipo oficial, fondo blanco, t
    - **Sesión anónima:** una cookie `httpOnly` con un token al azar; se guarda solo su huella. Cada PDF, guía, cita, revisión y lote queda ligado a ella, y desde otra sesión todo responde 404, también la API y la generación. El mismo PDF subido por dos sesiones son dos documentos.
    - **Subida:** cada archivo viaja en partes de 3 MB, porque Vercel corta el cuerpo de una función en 4,5 MB. El servidor las une y valida: firma `%PDF-`, hasta 10 MB y 40 páginas.
    - **Cola:** cada PDF es un trabajo con estado propio. Corren hasta 2 a la vez por lote y un lote por sesión, después de responder (`after()`). Al terminar uno, se toma el siguiente. Si uno falla, queda en «Requiere revisión» con su motivo y los demás siguen. Si la función de un trabajo muere, la consulta del lote lo detecta y reanuda la cola.
-   - **Topes compartidos:** 30 PDF y USD 3 de modelo al día para todo el despliegue, y 5 lotes por hora por IP.
+   - **Topes compartidos:** 100 PDF y USD 3 de modelo al día para todo el despliegue, y 5 lotes por hora por IP.
    - **Borrado:** todo lo subido caduca a las 24 horas. El binario nunca se sirve y el catálogo público no lo lista.
 
    Los límites son propuestos, no capacidad medida.

@@ -111,7 +111,7 @@ En todos los casos, la guía dice al pie que, ante cualquier diferencia, prevale
 | Datos personales | Copia anonimizada del PDF de Celu; patrones de DNI, IMEI, correo, número de póliza y equipo; ningún binario subido se sirve. Pendiente: detectar nombres propios |
 | Ver lo que subió otra persona | Sesión privada; cada lectura exige la sesión. Probado en producción |
 | Caída de un proveedor o falta de saldo | El 28/11 la cuenta de OpenAI se quedó sin crédito: las guías guardadas siguieron funcionando y las nuevas mostraron el error, sin inventar. Para el piloto: alertas de saldo y un modelo de respaldo |
-| Costo descontrolado | Topes de 30 PDF y USD 3 al día; límite por sesión y por IP |
+| Costo descontrolado | Topes de 100 PDF y USD 3 al día; límite por sesión y por IP |
 | Instrucciones escondidas en el PDF | El texto del documento se trata como datos y la salida tiene un formato fijo |
 | Uso de la marca | Requiere autorización escrita de Pacífico antes de publicar fuera del reto |
 

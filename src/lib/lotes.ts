@@ -7,7 +7,7 @@ import { getDocument, guardarBinario, guardarEstado, leer, leerEstado, readSnaps
 import { revisionStatus } from "./schema.ts";
 
 /** Límites propuestos para la demo, no capacidad medida. */
-export const LIMITES = { archivos: 3, bytes: 10 * 1024 * 1024, parte: 4 * 1024 * 1024, paginas: 40, activosPorLote: 2, cargasPorDia: 30, gastoPorDiaUsd: 3 };
+export const LIMITES = { archivos: 3, bytes: 10 * 1024 * 1024, parte: 4 * 1024 * 1024, paginas: 40, activosPorLote: 2, cargasPorDia: 100, gastoPorDiaUsd: 3 };
 /** Más que la duración máxima de una función: un trabajo «procesando» más viejo que esto murió con su función. */
 const VENCE_MS = 6 * 60 * 1000;
 
