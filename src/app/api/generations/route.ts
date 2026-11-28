@@ -2,6 +2,7 @@ import { z } from "zod";
 import { fail, failFrom } from "@/lib/http.ts";
 import { generate, GenerationError } from "@/lib/pipeline.ts";
 import { DocumentId } from "@/lib/schema.ts";
+import { sesionActual } from "@/lib/sesion.ts";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,7 +16,7 @@ export async function POST(request: Request) {
   const body = Body.safeParse(await request.json().catch(() => null));
   if (!body.success) return fail(400, "invalid_request", "Elige una de las muestras del catálogo.");
   try {
-    return Response.json(await generate(body.data.documentId));
+    return Response.json(await generate(body.data.documentId, await sesionActual()));
   } catch (e) {
     if (e instanceof GenerationError) {
       const status = e.code === "unknown_document" ? 404 : e.code === "unreadable" ? 422 : e.code === "not_configured" ? 503 : e.code === "model_failed" ? 502 : 500;

@@ -92,7 +92,7 @@ test("sin clave del modelo la generación falla y no guarda ni muestra una guía
   delete process.env.OPENAI_API_KEY;
   delete process.env.POLIZA_MODELO;
   const { generate, GenerationError } = await import("../../src/lib/pipeline.ts");
-  await assert.rejects(generate("celu-seguro"), (e: unknown) => e instanceof GenerationError && e.code === "not_configured");
+  await assert.rejects(generate("celu-seguro", null), (e: unknown) => e instanceof GenerationError && e.code === "not_configured");
   const { readEvents } = await import("../../src/lib/store.ts");
   assert.deepEqual(await readEvents(), []);
 });

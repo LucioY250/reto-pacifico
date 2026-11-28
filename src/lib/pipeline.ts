@@ -120,9 +120,9 @@ export type Generation = {
 const ms = (from: number) => Math.round((performance.now() - from) * 10) / 10;
 
 /** Lee el PDF versionado, verifica su huella, extrae, aplica reglas y persiste una revisión inmutable. */
-export async function generate(documentId: string): Promise<Generation> {
+export async function generate(documentId: string, sesion: string | null): Promise<Generation> {
   const t0 = performance.now();
-  const doc = await getDocument(documentId);
+  const doc = await getDocument(documentId, sesion);
   if (!doc) throw new GenerationError("unknown_document", "Esa muestra no está en el catálogo.");
 
   let data: Uint8Array;

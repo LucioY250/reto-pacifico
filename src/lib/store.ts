@@ -14,6 +14,8 @@ interface Capa {
   /** Crea sin sobrescribir. Devuelve false si ya existía. */
   crear(clave: string, datos: Uint8Array | string): Promise<boolean>;
   listar(prefijo: string): Promise<string[]>;
+  /** Escribe sobrescribiendo: solo para estado que cambia (la cola de un lote), nunca para revisiones. */
+  guardar(clave: string, datos: string): Promise<void>;
   agregarEvento(linea: string): Promise<void>;
   leerEventos(): Promise<string[]>;
 }
@@ -59,6 +61,10 @@ class Disco implements Capa {
       throw e;
     }
   }
+  async guardar(clave: string, datos: string) {
+    await mkdir(path.dirname(this.ruta(clave)), { recursive: true });
+    await writeFile(this.ruta(clave), datos);
+  }
   async agregarEvento(linea: string) {
     await mkdir(this.raiz, { recursive: true });
     await appendFile(this.ruta("events.jsonl"), linea + "\n");
@@ -98,6 +104,9 @@ class Blob implements Capa {
     } while (cursor);
     return claves;
   }
+  async guardar(clave: string, datos: string) {
+    await put(PREFIJO_BLOB + clave, datos, { access: "private", addRandomSuffix: false, allowOverwrite: true });
+  }
   async agregarEvento(linea: string) {
     await this.crear(`events/${Date.now().toString().padStart(15, "0")}-${randomBytes(4).toString("hex")}.json`, linea);
   }
@@ -111,6 +120,9 @@ class Blob implements Capa {
 
 const TTL_CACHE = 60 * 60 * 24 * 30;
 const TROZO = 1_500_000;
+/** Lo subido por un visitante (PDF, ficha, guía, lote) se borra solo: caduca a las 24 h, o antes con POLIZA_TTL_CARGAS_MIN. */
+const TTL_CARGAS = () => Number(process.env.POLIZA_TTL_CARGAS_MIN ?? 1440) * 60;
+const ttlDe = (clave: string) => (/carga-|^lotes\/|^subidas\//.test(clave) ? TTL_CARGAS() : TTL_CACHE);
 
 /** Runtime Cache de Vercel: guarda revisiones y eventos sin Blob. No es durable: una entrada puede expirar o desalojarse. */
 class Cache implements Capa {
@@ -135,7 +147,7 @@ class Cache implements Capa {
   }
   async crear(clave: string, datos: Uint8Array | string) {
     if (await this.c.get(clave)) return false;
-    const opciones = { ttl: TTL_CACHE, name: clave };
+    const opciones = { ttl: ttlDe(clave), name: clave };
     if (typeof datos === "string") await this.c.set(clave, datos, opciones);
     else {
       const b64 = Buffer.from(datos).toString("base64");
@@ -143,13 +155,14 @@ class Cache implements Capa {
       for (let i = 0; i < partes; i++) await this.c.set(`${clave}#${i}`, b64.slice(i * TROZO, (i + 1) * TROZO), opciones);
       await this.c.set(clave, { partes }, opciones);
     }
-    const indice = (await this.c.get("indice")) as string[] | null;
-    await this.c.set("indice", [...(indice ?? []), clave], { ttl: TTL_CACHE, name: "indice" });
     return true;
   }
-  // ponytail: índice único con leer-modificar-escribir; dos altas simultáneas pueden pisarse. Basta para la demo.
-  async listar(prefijo: string) {
-    return (((await this.c.get("indice")) as string[] | null) ?? []).filter((c) => c.startsWith(prefijo));
+  // Sin listado: nada en producción necesita recorrer claves. Cada adjunto y cada lote se leen por su clave.
+  async listar() {
+    return [];
+  }
+  async guardar(clave: string, datos: string) {
+    await this.c.set(clave, datos, { ttl: ttlDe(clave), name: clave });
   }
   // ponytail: leer-modificar-escribir sin bloqueo; dos eventos simultáneos pueden pisarse. Basta para la demo.
   async agregarEvento(linea: string) {
@@ -192,7 +205,7 @@ function capas(): { base: Capa | null; trabajo: Capa | null } {
   return { base: null, trabajo: disco };
 }
 
-async function leer(clave: string) {
+export async function leer(clave: string) {
   const { base, trabajo } = capas();
   return (await base?.leer(clave)) ?? (await trabajo?.leer(clave)) ?? null;
 }
@@ -217,22 +230,45 @@ export function contentHashOf(body: Omit<Snapshot, "contentHash">): string {
 
 /* Documentos */
 
+/** El catálogo público. Los PDF subidos nunca se listan. */
 export async function listDocuments(): Promise<CorpusDocument[]> {
   const raw = await readFile(path.join(/*turbopackIgnore: true*/ process.cwd(), "corpus", "manifest.json"), "utf8");
-  const corpus = Manifest.parse(JSON.parse(raw)).documents;
-  const { base, trabajo } = capas();
-  const claves = new Set([...((await base?.listar("uploads/")) ?? []), ...((await trabajo?.listar("uploads/")) ?? [])].filter((c) => c.endsWith(".json")));
-  const cargas = (await Promise.all([...claves].map((c) => leer(c)))).flatMap((d) => (d ? [CorpusDocument.parse(JSON.parse(new TextDecoder().decode(d)))] : []));
-  return [...corpus, ...cargas.sort((a, b) => b.id.localeCompare(a.id))];
+  return Manifest.parse(JSON.parse(raw)).documents;
 }
 
-export async function getDocument(id: string): Promise<CorpusDocument | null> {
-  // Un adjunto se lee de su propia ficha, que no cambia: el índice se reescribe y una lectura recién hecha puede verlo viejo.
+/**
+ * Un documento del catálogo, o un PDF subido solo para la sesión que lo subió: desde otra sesión no existe.
+ * `sesion` es obligatoria a propósito: cada llamada decide quién está leyendo.
+ */
+export async function getDocument(id: string, sesion: string | null): Promise<CorpusDocument | null> {
   if (/^carga-[0-9a-f]{12}$/.test(id)) {
     const d = await leer(`uploads/${id}.json`);
-    return d ? CorpusDocument.parse(JSON.parse(new TextDecoder().decode(d))) : null;
+    const doc = d ? CorpusDocument.parse(JSON.parse(new TextDecoder().decode(d))) : null;
+    return doc?.sesion && doc.sesion === sesion ? doc : null;
   }
   return (await listDocuments()).find((d) => d.id === id) ?? null;
+}
+
+/** Estado que cambia (la cola de un lote). Se lee y escribe como JSON. */
+export async function leerEstado<T>(clave: string): Promise<T | null> {
+  const d = await leer(clave);
+  return d ? (JSON.parse(new TextDecoder().decode(d)) as T) : null;
+}
+export async function guardarEstado(clave: string, valor: unknown): Promise<void> {
+  const { trabajo } = capas();
+  if (!trabajo) throw new ReadOnlyStoreError();
+  await trabajo.guardar(clave, JSON.stringify(valor));
+}
+/** Gasto en modelos del día para todo el despliegue. ponytail: leer-sumar-escribir sin bloqueo, es aproximado. */
+const claveGasto = () => `lotes/gasto-${new Date().toISOString().slice(0, 10)}.json`;
+export async function gastoDeHoy(): Promise<number> {
+  return (await leerEstado<number>(claveGasto())) ?? 0;
+}
+export async function sumarGasto(usd: number): Promise<void> {
+  if (usd > 0) await guardarEstado(claveGasto(), Math.round(((await gastoDeHoy()) + usd) * 10000) / 10000);
+}
+export async function guardarBinario(clave: string, datos: Uint8Array): Promise<void> {
+  await crear(clave, datos);
 }
 
 export async function readPdf(doc: CorpusDocument): Promise<Uint8Array> {

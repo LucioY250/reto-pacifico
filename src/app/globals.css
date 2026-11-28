@@ -111,6 +111,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .etiqueta.cubierto { color: var(--cubierto); background: var(--cubierto-fondo); border-color: var(--cubierto); }
 .etiqueta.excluido { color: var(--excluido); background: var(--excluido-fondo); border-color: var(--excluido); }
 .etiqueta.pendiente { color: var(--pendiente); background: var(--pendiente-fondo); border-color: var(--pendiente); }
+.etiqueta.contexto { color: var(--texto-2); background: var(--suave); border-color: var(--linea); }
 button.etiqueta { cursor: pointer; min-height: 1.625rem; }
 button.etiqueta:hover { filter: brightness(0.97); }
 

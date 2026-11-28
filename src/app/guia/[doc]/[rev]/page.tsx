@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { RevisionNoDisponible } from "@/components/Bloqueada";
 import { Guia } from "@/components/Guia";
 import { currentRevision, guideHref, loadRevision, pdfHref } from "@/lib/view.ts";
+import { sesionActual } from "@/lib/sesion.ts";
 
 export const dynamic = "force-dynamic";
 
@@ -10,16 +11,16 @@ type Params = { params: Promise<{ doc: string; rev: string }>; searchParams: Pro
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { doc, rev } = await params;
-  const r = await loadRevision(doc, rev);
+  const r = await loadRevision(doc, rev, await sesionActual());
   return { title: r ? `Guía de ${r.doc.title}` : "Enlace no disponible" };
 }
 
 export default async function Page({ params, searchParams }: Params) {
   const { doc, rev } = await params;
   const q = await searchParams;
-  const r = await loadRevision(doc, rev);
+  const r = await loadRevision(doc, rev, await sesionActual());
   if (!r) notFound();
-  if (r.status !== "demo") return <RevisionNoDisponible r={r} vigente={await currentRevision(doc)} />;
+  if (r.status !== "demo") return <RevisionNoDisponible r={r} vigente={await currentRevision(doc, await sesionActual())} />;
   const generadaEl = r.events.find((e) => e.type === "generated")?.at ?? null;
   const segundos = Number(q.s);
 

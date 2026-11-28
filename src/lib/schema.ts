@@ -19,6 +19,8 @@ export const CorpusDocument = z.object({
   /** corpus: muestra versionada con reglas propias. carga: PDF subido, leído con el modelo. */
   origen: z.enum(["corpus", "carga"]).default("corpus"),
   sourceNote: z.string().min(1),
+  /** Huella de la sesión que subió el PDF. Solo esa sesión puede leerlo. */
+  sesion: z.string().optional(),
 });
 export type CorpusDocument = z.infer<typeof CorpusDocument>;
 export const Manifest = z.object({ documents: z.array(CorpusDocument).min(1) });

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { accessible, capture, record } from "./helpers";
 
@@ -112,15 +113,63 @@ for (const doc of CATALOGO) {
   });
 }
 
-test("PDF mixto adjuntado: la página escaneada sin OCR queda señalada y no se inventa nada a partir de ella", async ({ page }) => {
+/** Sube archivos como lote desde la portada y espera a que todos terminen. Devuelve la página del lote. */
+async function subirLote(page: Page, archivos: Parameters<ReturnType<Page["getByLabel"]>["setInputFiles"]>[0]) {
   await page.goto("/");
-  await page.getByRole("radio", { name: /^Adjuntar PDF de prueba/ }).check();
-  await page.getByLabel("Archivo PDF").setInputFiles("tests/fixtures/pdf/mixto.pdf");
-  await page.getByRole("button", { name: "Generar guía" }).click();
-  await expect(page.getByText("Confirma que el PDF es público o sintético")).toBeVisible();
-  await page.getByLabel(/Confirmo que es un PDF público o sintético/).check();
-  await page.getByRole("button", { name: "Generar guía" }).click();
-  await page.waitForURL(/\/guia\/carga-[0-9a-f]{12}\//, { timeout: 60_000 });
+  await page.getByRole("radio", { name: /^Subir PDFs/ }).check();
+  await page.getByLabel("Archivos PDF").setInputFiles(archivos);
+  await page.getByLabel(/Confirmo que son PDF públicos o sintéticos/).check();
+  await page.getByRole("button", { name: "Subir y generar guías" }).click();
+  await page.waitForURL(/\/lote\/l[0-9a-f]{16}$/, { timeout: 60_000 });
+  await expect(page.locator('[data-estado="subiendo"], [data-estado="en_cola"], [data-estado="procesando"]')).toHaveCount(0, { timeout: 60_000 });
+  return new URL(page.url()).pathname;
+}
+
+test("subir 3 PDF en una acción: cada uno avanza por su cuenta, uno roto no detiene a los demás y otra sesión no ve nada", async ({ page, browser }) => {
+  await page.goto("/");
+  await page.getByRole("radio", { name: /^Subir PDFs/ }).check();
+  await page.getByRole("button", { name: "Subir y generar guías" }).click();
+  await expect(page.getByText("Elige entre 1 y 3 archivos PDF")).toBeVisible();
+  const pdf = (ruta: string) => ({ name: ruta.split("/").pop()!, mimeType: "application/pdf", buffer: readFileSync(ruta) });
+  const lote = await subirLote(page, [pdf("public/polizas/efectivo-protegido.pdf"), pdf("tests/fixtures/pdf/escaneado.pdf"), { name: "no-es-pdf.pdf", mimeType: "application/pdf", buffer: Buffer.from("no soy un pdf") }]);
+  const fila = (i: number) => page.locator(`[data-trabajo="${i}"]`);
+  await expect(fila(0)).toHaveAttribute("data-estado", "lista");
+  await expect(fila(0)).toContainText("Guía lista");
+  await expect(fila(1)).toHaveAttribute("data-estado", "revision");
+  await expect(fila(1)).toContainText("No se pudo leer: páginas 1, 2");
+  await expect(fila(2)).toHaveAttribute("data-estado", "revision");
+  await expect(fila(2)).toContainText("no es un PDF");
+  await expect(fila(2).getByRole("link", { name: "Abrir guía" })).toHaveCount(0);
+  await accessible(page);
+  await capture(page, "lote");
+
+  // La guía de un PDF subido se abre desde el lote, con sus citas; el binario nunca se sirve.
+  await fila(0).getByRole("link", { name: "Abrir guía" }).click();
+  await expect(page).toHaveTitle(/^Guía de /);
+  const guia = new URL(page.url()).pathname;
+  const fuente = (await page.locator('a[href*="/fuente/"]').first().getAttribute("href")) ?? "";
+  await todasLasCitasAbren(page);
+  await expect(page.getByRole("link", { name: /Abrir el PDF original/ })).toHaveCount(0);
+  const [, , documentId, revision] = guia.split("/");
+
+  // El escaneado sin OCR configurado explica qué no se leyó y no inventa respuestas.
+  await page.goto(lote);
+  await fila(1).getByRole("link", { name: "Abrir guía" }).click();
+  await expect(page.locator("[data-lectura]")).toContainText("No se pudo leer: páginas 1, 2");
+  for (const r of ["cubre", "no-cubre", "que-hacer"]) await expect(page.locator(`[data-respuesta="${r}"]`)).toContainText("No se pudo confirmar");
+
+  // Otra sesión no puede leer el lote, la guía, sus citas ni su revisión, ni generarla.
+  const otra = await (await browser.newContext()).newPage();
+  for (const url of [lote, guia, fuente, `/api/lotes/${lote.split("/")[2]}`, `/api/revisions/${documentId}/${revision}`, `/guia/${documentId}`]) {
+    expect((await otra.request.get(url)).status(), `otra sesión abre ${url}`).toBe(404);
+  }
+  expect((await otra.request.post("/api/generations", { data: { documentId } })).status()).toBe(404);
+  await otra.context().close();
+});
+
+test("PDF mixto subido: la página escaneada sin OCR queda señalada y no se inventa nada a partir de ella", async ({ page }) => {
+  await subirLote(page, "tests/fixtures/pdf/mixto.pdf");
+  await page.locator('[data-trabajo="0"]').getByRole("link", { name: "Abrir guía" }).click();
   await expect(page.locator("[data-lectura]")).toContainText("No se pudo leer: página 2");
   await expect(page.locator("#pendientes")).toContainText("Página 2 sin leer");
   await expect(page.locator(".frase a", { hasText: /p\. 2$/ })).toHaveCount(0);
@@ -128,30 +177,15 @@ test("PDF mixto adjuntado: la página escaneada sin OCR queda señalada y no se 
   await tresRespuestasALaVista(page);
   await capture(page, "adjunto-mixto");
   await todasLasCitasAbren(page, 1);
-  // El binario adjuntado nunca se sirve: no hay enlace al original ni ruta que lo entregue.
-  await expect(page.getByRole("link", { name: /Abrir el PDF original/ })).toHaveCount(0);
-  const id = new URL(page.url()).pathname.split("/")[2];
-  expect((await page.request.get(`/api/documents/${id}/pdf`)).status()).toBe(404);
 });
 
-test("PDF escaneado sin OCR configurado: explica qué páginas no se leyeron y no muestra respuestas sin respaldo", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("radio", { name: /^Adjuntar PDF de prueba/ }).check();
-  await page.getByLabel("Archivo PDF").setInputFiles("tests/fixtures/pdf/escaneado.pdf");
-  await page.getByLabel(/Confirmo que es un PDF público o sintético/).check();
-  await page.getByRole("button", { name: "Generar guía" }).click();
-  await page.waitForURL(/\/guia\/carga-[0-9a-f]{12}\//, { timeout: 60_000 });
-  await expect(page.locator("[data-lectura]")).toContainText("No se pudo leer: páginas 1, 2");
-  for (const r of ["cubre", "no-cubre", "que-hacer"]) await expect(page.locator(`[data-respuesta="${r}"]`)).toContainText("No se pudo confirmar");
-  await expect(page.locator(".frase", { hasText: /S\/ ?\d/ })).toHaveCount(0);
-  await capture(page, "adjunto-escaneado");
-});
-
-test("adjuntar valida el archivo en el servidor y no lista los PDF subidos", async ({ request }) => {
-  const enviar = (nombre: string, cuerpo: Buffer, consentimiento = "si") => request.post("/api/documents", { multipart: { file: { name: nombre, mimeType: "application/pdf", buffer: cuerpo }, consentimiento } });
-  expect((await enviar("falso.pdf", Buffer.from("no soy un pdf"))).status()).toBe(415);
-  expect((await enviar("vacio.pdf", Buffer.alloc(0))).status()).toBe(413);
-  expect((await enviar("ok.pdf", Buffer.from("%PDF-1.4"), "no")).status()).toBe(400);
+test("el lote se valida en el servidor y el catálogo no lista lo subido", async ({ request }) => {
+  const crear = (data: unknown) => request.post("/api/lotes", { data });
+  expect((await crear({ consentimiento: "no", archivos: [{ nombre: "a.pdf", bytes: 10 }] })).status()).toBe(400);
+  expect((await crear({ consentimiento: "si", archivos: Array(4).fill({ nombre: "a.pdf", bytes: 10 }) })).status()).toBe(400);
+  const grande = (await (await crear({ consentimiento: "si", archivos: [{ nombre: "grande.pdf", bytes: 11 * 1024 * 1024 }] })).json()) as { lote: string; trabajos: { estado: string; motivo: string }[] };
+  expect(grande.trabajos[0]).toMatchObject({ estado: "revision", motivo: "Pesa más de 10 MB." });
+  expect((await request.put(`/api/lotes/${grande.lote}/0?parte=0&partes=1`, { data: Buffer.alloc(5 * 1024 * 1024) })).status()).toBe(413);
   const catalogo = (await (await request.get("/api/documents")).json()) as { documents: { id: string }[] };
   expect(catalogo.documents.map((d) => d.id).sort()).toEqual(["celu-seguro", "efectivo-protegido", "proteccion-tarjetas-plus"]);
 });
