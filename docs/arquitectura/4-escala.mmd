@@ -1,0 +1,11 @@
+flowchart LR
+  V["1 versión<br/>de la póliza"]:::doc --> G["1 generación<br/>~30 s · USD 0,07"]:::ia --> S[("Guía<br/>guardada")]:::dato --> M["Miles de lecturas<br/>~1 s · sin IA"]:::guia
+  L["Lotes de<br/>PDF"]:::doc --> Q["Cola"]:::paso --> W["Trabajos<br/>en paralelo"]:::control --> S
+  classDef doc fill:#f4f7f9,stroke:#8a979e,color:#2f373c,stroke-width:2px
+  classDef paso fill:#e8f9ff,stroke:#0099cc,color:#004c66,stroke-width:2px
+  classDef ia fill:#0099cc,stroke:#0099cc,color:#ffffff,stroke-width:2px
+  classDef control fill:#14654a,stroke:#14654a,color:#ffffff,stroke-width:2px
+  classDef guia fill:#e02667,stroke:#e02667,color:#ffffff,stroke-width:2px
+  classDef alerta fill:#fff2d8,stroke:#6f4900,color:#6f4900,stroke-width:2px
+  classDef persona fill:#ffffff,stroke:#2f373c,color:#2f373c,stroke-width:2px
+  classDef dato fill:#f4f7f9,stroke:#0080aa,color:#004c66,stroke-width:2px

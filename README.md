@@ -2,6 +2,8 @@
 
 Prototipo independiente para el reto de Pacífico: convierte una póliza pública en una guía móvil de una página (qué cubre, qué no cubre, condiciones decisivas y qué hacer), con cada afirmación enlazada a su página del PDF. No es un servicio de Pacífico Seguros ni usa su marca.
 
+**Propuesta (E04):** [docs/PROPUESTA.md](docs/PROPUESTA.md), con diagramas para láminas en `docs/arquitectura/` (fuente Mermaid, render con [Pele](https://pele.run): `pnpm diagramas`).
+
 Documentos de partida: [PRD](docs/PRD.md), [arquitectura y ADR](docs/ADR.md), [guía visual](docs/GUIA-VISUAL.md) y [encargo de implementación](docs/PROMPT-IMPLEMENTACION.md).
 
 ## Estado de la entrega
