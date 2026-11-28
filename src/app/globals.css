@@ -308,7 +308,7 @@ textarea { resize: none; }
 .guia-cabeza .chips { display: flex; flex-wrap: wrap; gap: 0.375rem; }
 @media (max-width: 599.98px) { .guia-cabeza .producto { width: 2.75rem; height: 2.75rem; } .guia-cabeza { align-items: start; } }
 @media (min-width: 900px) { .guia-cabeza h1 { font-size: 2.25rem; line-height: 2.625rem; } .guia { padding-block: 2rem 3rem; } }
-.fuentes-linea { display: inline; font-size: 0.8125rem; font-weight: 700; white-space: nowrap; }
+.fuentes-linea { display: inline; font-size: 0.875rem; font-weight: 700; white-space: nowrap; }
 .fuentes-linea a + a { margin-left: 0.5rem; }
 .fuentes-linea a { display: inline; }
 .frases { display: grid; }
@@ -321,7 +321,7 @@ textarea { resize: none; }
 .adjunto input[type="file"] { font: inherit; font-weight: 400; min-height: 44px; }
 .check { display: flex; gap: 0.625rem; align-items: flex-start; font-weight: 400; font-size: 0.875rem; line-height: 1.25rem; }
 .check input { width: 1.25rem; height: 1.25rem; margin: 0; flex: none; }
-.guia-cabeza .estado { font-size: 0.8125rem; line-height: 1.125rem; font-weight: 500; color: var(--pendiente); }
+.guia-cabeza .estado { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; color: var(--pendiente); }
 .generacion { margin-top: -0.5rem; }
 @media (max-width: 599.98px) {
   .guia { gap: 1rem; padding-top: 1rem; }
@@ -354,29 +354,29 @@ textarea { resize: none; }
 .desplegable { border-bottom: 1px solid var(--linea); }
 .desplegable > summary { display: flex; align-items: center; gap: 0.625rem; min-height: 44px; cursor: pointer; list-style: none; }
 .desplegable > summary::-webkit-details-marker { display: none; }
-.desplegable > summary::after { content: ""; width: 0.5rem; height: 0.5rem; margin-left: 0.5rem; border-right: 2px solid var(--texto-2); border-bottom: 2px solid var(--texto-2); transform: rotate(45deg); transition: transform 160ms var(--ease); }
-.desplegable[open] > summary::after { transform: rotate(-135deg); }
-.titulo-desplegable { font-size: 1rem; line-height: 1.375rem; font-weight: 700; color: var(--texto); }
+.desplegable > summary::after { content: ""; flex: none; width: 1.125rem; height: 1.125rem; margin-left: 0.5rem; background: var(--texto-2); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat; transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1); }
+.desplegable[open] > summary::after { transform: rotate(180deg); }
+.titulo-desplegable { font-size: 1.0625rem; line-height: 1.5rem; font-weight: 700; color: var(--texto); }
 .icono-desplegable { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--contexto); color: var(--enlace); flex: none; }
 .desplegable.cubierto .icono-desplegable { background: var(--cubierto-fondo); color: var(--cubierto); }
 .desplegable.excluido .icono-desplegable { background: var(--excluido-fondo); color: var(--excluido); }
 .desplegable.pendiente .icono-desplegable { background: var(--pendiente-fondo); color: var(--pendiente); }
 .desplegable.pendiente .titulo-desplegable { color: var(--pendiente); }
-.cuenta { margin-left: auto; padding: 0 0.5rem; border-radius: 999px; background: var(--suave); color: var(--texto-2); font-size: 0.8125rem; line-height: 1.375rem; font-weight: 700; }
+.cuenta { margin-left: auto; padding: 0 0.5rem; border-radius: 999px; background: var(--suave); color: var(--texto-2); font-size: 0.875rem; line-height: 1.375rem; font-weight: 700; }
 .cuenta + ::after, .desplegable > summary .cuenta { margin-right: 0; }
 .desplegable > summary:not(:has(.cuenta))::after { margin-left: auto; }
 .contenido { display: grid; gap: 0.5rem; padding-bottom: 0.875rem; }
-.contenido > p, .frase p { font-size: 0.9375rem; line-height: 1.375rem; color: var(--texto); }
+.contenido > p, .frase p { font-size: 1.0625rem; line-height: 1.5rem; color: var(--texto); }
 .desplegable.accion .contenido { background: var(--contexto); border-radius: 12px; padding: 0.625rem 0.75rem; margin-bottom: 0.75rem; }
 .pasos-guia { display: grid; gap: 0.5rem; }
-.paso-texto { font-size: 0.9375rem; line-height: 1.375rem; font-weight: 500; color: var(--texto); }
+.paso-texto { font-size: 1.0625rem; line-height: 1.5rem; font-weight: 600; color: var(--texto); }
 .paso-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem 0.5rem; margin-top: 0.125rem; }
-.plazo-linea { font-size: 0.8125rem; line-height: 1.25rem; color: var(--enlace-fuerte); }
+.plazo-linea { font-size: 0.9375rem; line-height: 1.375rem; color: var(--enlace-fuerte); }
 .chip-plazo { display: inline-block; padding: 0 0.5rem; border-radius: 999px; background: var(--base); font-weight: 700; }
 .condicion { display: contents; }
-.condicion summary { cursor: pointer; font-size: 0.8125rem; line-height: 1.25rem; font-weight: 700; color: var(--pendiente); list-style: none; }
+.condicion summary { cursor: pointer; font-size: 0.875rem; line-height: 1.375rem; font-weight: 700; color: var(--pendiente); list-style: none; }
 .condicion summary::-webkit-details-marker { display: none; }
-.condicion[open] p { flex-basis: 100%; font-size: 0.8125rem; line-height: 1.25rem; color: var(--texto-2); }
+.condicion[open] p { flex-basis: 100%; font-size: 0.9375rem; line-height: 1.375rem; color: var(--texto-2); }
 .ficha-lista { display: grid; gap: 0.375rem; }
 .ficha-lista li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0.5rem; font-size: 0.9375rem; line-height: 1.375rem; }
 .ficha-lista .marca { font-weight: 700; text-align: center; }
@@ -387,3 +387,14 @@ textarea { resize: none; }
 .burbuja.whatsapp { background: var(--cubierto-fondo); }
 .burbuja.correo { background: var(--suave); }
 .guia-pie { padding-top: 0.75rem; }
+
+/* Superficies del navegador y un solo movimiento: abrir un desplegable */
+::selection { background: var(--contexto); color: var(--enlace-fuerte); }
+.guia a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.desplegable > summary:focus-visible, .condicion summary:focus-visible { outline: 2px solid var(--cian); outline-offset: 2px; border-radius: 8px; }
+.desplegable > summary:hover .titulo-desplegable { color: var(--enlace-fuerte); }
+.desplegable.pendiente > summary:hover .titulo-desplegable { color: var(--pendiente); }
+@media (prefers-reduced-motion: no-preference) {
+  .desplegable[open] > .contenido { animation: abrir 220ms cubic-bezier(0.16, 1, 0.3, 1); }
+}
+@keyframes abrir { from { opacity: 0; transform: translateY(-4px); } }

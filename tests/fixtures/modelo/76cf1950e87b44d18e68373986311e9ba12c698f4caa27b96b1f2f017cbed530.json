@@ -2,32 +2,32 @@
   "_origen": "Respuesta real de gpt-5.4-mini-2026-03-17 grabada el 2026-11-28",
   "resumen": {
     "cubre": {
-      "texto": "Te cubre el robo violento de la bicicleta y los daños por accidente de tránsito, con carencia inicial y deducible solo en el robo.",
+      "texto": "Cubre robo de la bicicleta con violencia y daños por accidente de tránsito, con límites y deducible.",
       "fuentes": [
         {
           "bloques": [
-            "p1-b1",
             "p1-b3",
             "p1-b4",
             "p1-b5",
             "p1-b6",
+            "p1-b7",
             "p1-b8",
             "p1-b9",
             "p1-b10",
             "p1-b11"
           ],
-          "cita": "Moneda: soles. Prima mensual: S/ 15.00. Periodo de carencia: 15 días desde el inicio de vigencia. Cobertura Suma asegurada Deducible Robo de la bicicleta con violencia S/ 2,500 10% Daños por accidente de tránsito S/ 800 Sin deducible"
+          "cita": "Cobertura Suma asegurada Deducible Robo de la bicicleta con violencia S/ 2,500 10%"
         }
       ]
     },
     "noCubre": {
-      "texto": "No te cubre el robo de la bicicleta sin candado en vía pública ni los daños ocurridos durante competencias deportivas.",
+      "texto": "No cubre robo sin candado en vía pública ni daños durante competencias deportivas.",
       "fuentes": [
         {
           "bloques": [
             "p2-o1"
           ],
-          "cita": "Exclusiones. No se cubre: a) el robo de la bicicleta dejada sin candado en la vía pública; b) los daños ocurridos durante competencias deportivas."
+          "cita": "No se cubre: a) el robo de la bicicleta dejada sin candado en la vía pública; b) los daños ocurridos durante competencias deportivas."
         }
       ]
     }
@@ -35,9 +35,9 @@
   "hechos": [
     {
       "seccion": "cubre",
-      "etiqueta": "Robo violento de la bicicleta",
-      "texto": "Te cubre el robo de la bicicleta con violencia, con suma asegurada de S/ 2,500 y deducible de 10%.",
-      "dato": "S/ 2,500",
+      "etiqueta": "Robo con violencia",
+      "texto": "Te cubre el robo de tu bicicleta con violencia hasta S/ 2,500, con deducible de 10%.",
+      "dato": "S/ 2,500; 10%",
       "critico": true,
       "estado": "verificado",
       "motivo": null,
@@ -61,7 +61,7 @@
     {
       "seccion": "cubre",
       "etiqueta": "Daños por accidente",
-      "texto": "Te cubre los daños por accidente de tránsito de la bicicleta, con suma asegurada de S/ 800 y sin deducible.",
+      "texto": "Te cubren los daños por accidente de tránsito hasta S/ 800, sin deducible.",
       "dato": "S/ 800",
       "critico": true,
       "estado": "verificado",
@@ -84,50 +84,9 @@
       ]
     },
     {
-      "seccion": "cubre",
-      "etiqueta": "Carencia inicial",
-      "texto": "La cobertura empieza después de 15 días de carencia desde el inicio de vigencia.",
-      "dato": "15 días",
-      "critico": true,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": null,
-      "desde": null,
-      "pregunta": "desde-cuando",
-      "fuentes": [
-        {
-          "bloques": [
-            "p1-b1",
-            "p1-b2"
-          ],
-          "cita": "Periodo de carencia: 15 días desde el inicio de vigencia."
-        }
-      ]
-    },
-    {
-      "seccion": "condiciones",
-      "etiqueta": "Prima mensual",
-      "texto": "Pagas una prima mensual de S/ 15.00 en soles.",
-      "dato": "S/ 15.00",
-      "critico": true,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": null,
-      "desde": null,
-      "pregunta": "cuanto-pagas",
-      "fuentes": [
-        {
-          "bloques": [
-            "p1-b1"
-          ],
-          "cita": "Moneda: soles. Prima mensual: S/ 15.00."
-        }
-      ]
-    },
-    {
       "seccion": "no-cubre",
       "etiqueta": "Robo sin candado",
-      "texto": "No te cubre el robo de la bicicleta dejada sin candado en la vía pública.",
+      "texto": "No cubre el robo de la bicicleta dejada sin candado en vía pública.",
       "dato": null,
       "critico": true,
       "estado": "verificado",
@@ -146,8 +105,8 @@
     },
     {
       "seccion": "no-cubre",
-      "etiqueta": "Daños en competencias",
-      "texto": "No te cubre los daños ocurridos durante competencias deportivas.",
+      "etiqueta": "Competencias deportivas",
+      "texto": "No cubre daños ocurridos durante competencias deportivas.",
       "dato": null,
       "critico": true,
       "estado": "verificado",
@@ -165,55 +124,35 @@
       ]
     },
     {
-      "seccion": "que-hacer",
-      "etiqueta": "Presentar denuncia policial",
-      "texto": "Presenta la denuncia policial ante la autoridad competente.",
-      "dato": null,
-      "critico": true,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": "48 horas",
-      "desde": "de ocurrido el robo",
-      "pregunta": "primer-paso",
-      "fuentes": [
-        {
-          "bloques": [
-            "p2-o2"
-          ],
-          "cita": "presentar la denuncia policial dentro de las 48 horas de ocurrido el robo"
-        }
-      ]
-    },
-    {
-      "seccion": "que-hacer",
-      "etiqueta": "Avisar a la aseguradora",
-      "texto": "Avisa a la aseguradora por el siniestro.",
-      "dato": null,
-      "critico": true,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": "5 días",
-      "desde": "desde que tome conocimiento del hecho",
-      "pregunta": "a-quien-avisas",
-      "fuentes": [
-        {
-          "bloques": [
-            "p2-o2"
-          ],
-          "cita": "avisar a la aseguradora dentro de los 5 días desde que tome conocimiento del hecho."
-        }
-      ]
-    },
-    {
-      "seccion": "detalle",
-      "etiqueta": "Vigencia y carencia",
-      "texto": "La póliza aplica con carencia de 15 días desde el inicio de vigencia.",
-      "dato": "15 días",
+      "seccion": "condiciones",
+      "etiqueta": "Prima y moneda",
+      "texto": "La prima mensual es S/ 15.00 y la moneda es soles.",
+      "dato": "S/ 15.00",
       "critico": true,
       "estado": "verificado",
       "motivo": null,
       "plazo": null,
       "desde": null,
+      "pregunta": "cuanto-pagas",
+      "fuentes": [
+        {
+          "bloques": [
+            "p1-b1"
+          ],
+          "cita": "Moneda: soles. Prima mensual: S/ 15.00."
+        }
+      ]
+    },
+    {
+      "seccion": "condiciones",
+      "etiqueta": "Carencia",
+      "texto": "Hay un periodo de carencia de 15 días desde el inicio de vigencia.",
+      "dato": "15 días",
+      "critico": true,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": null,
+      "desde": "el inicio de vigencia",
       "pregunta": "desde-cuando",
       "fuentes": [
         {
@@ -226,86 +165,105 @@
       ]
     },
     {
-      "seccion": "detalle",
-      "etiqueta": "Moneda de la prima",
-      "texto": "La prima se paga en soles.",
-      "dato": "soles",
-      "critico": false,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": null,
-      "desde": null,
-      "pregunta": "cuanto-pagas",
-      "fuentes": [
-        {
-          "bloques": [
-            "p1-b1"
-          ],
-          "cita": "Moneda: soles."
-        }
-      ]
-    },
-    {
-      "seccion": "detalle",
-      "etiqueta": "Forma de prima",
-      "texto": "La prima es mensual.",
-      "dato": "mensual",
-      "critico": false,
-      "estado": "verificado",
-      "motivo": null,
-      "plazo": null,
-      "desde": null,
-      "pregunta": "cuanto-pagas",
-      "fuentes": [
-        {
-          "bloques": [
-            "p1-b1"
-          ],
-          "cita": "Prima mensual: S/ 15.00."
-        }
-      ]
-    },
-    {
-      "seccion": "detalle",
-      "etiqueta": "Documentos",
-      "texto": "No figura qué documentos necesitas.",
+      "seccion": "condiciones",
+      "etiqueta": "Vigencia no precisa",
+      "texto": "La póliza no precisa aquí la fecha de inicio ni el fin de vigencia.",
       "dato": null,
       "critico": false,
       "estado": "falta",
-      "motivo": "La póliza no lista documentos para el siniestro o la solicitud.",
+      "motivo": "No figura la duración total ni la fecha de término de la cobertura.",
       "plazo": null,
       "desde": null,
-      "pregunta": "documents",
+      "pregunta": "desde-cuando",
       "fuentes": [
         {
           "bloques": [
-            "p1-b0",
             "p1-b1",
-            "p2-o1",
+            "p1-b2"
+          ],
+          "cita": "Condiciones particulares. Moneda: soles. Prima mensual: S/ 15.00. Periodo de carencia: 15 días desde el inicio de vigencia."
+        }
+      ]
+    },
+    {
+      "seccion": "que-hacer",
+      "etiqueta": "Denuncia policial",
+      "texto": "Presenta la denuncia policial.",
+      "dato": null,
+      "critico": true,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": "48 horas",
+      "desde": "ocurrido el robo",
+      "pregunta": "primer-paso",
+      "fuentes": [
+        {
+          "bloques": [
             "p2-o2"
           ],
-          "cita": "SEGURO BICI SEGURA (EJEMPLO SINTÉTICO) Condiciones particulares. Moneda: soles. Prima mensual: S/ 15.00."
+          "cita": "El asegurado deberá presentar la denuncia policial dentro de las 48 horas de ocurrido el robo"
+        }
+      ]
+    },
+    {
+      "seccion": "que-hacer",
+      "etiqueta": "Aviso a aseguradora",
+      "texto": "Avisa a la aseguradora.",
+      "dato": null,
+      "critico": true,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": "5 días",
+      "desde": "que tome conocimiento del hecho",
+      "pregunta": "a-quien-avisas",
+      "fuentes": [
+        {
+          "bloques": [
+            "p2-o2"
+          ],
+          "cita": "y avisar a la aseguradora dentro de los 5 días desde que tome conocimiento del hecho."
         }
       ]
     },
     {
       "seccion": "detalle",
-      "etiqueta": "Cancelación o arrepentimiento",
-      "texto": "No figura cómo cancelas o te arrepientes.",
+      "etiqueta": "Documentos exigidos",
+      "texto": "Debes presentar la denuncia policial; no se indican otros documentos.",
+      "dato": null,
+      "critico": true,
+      "estado": "verificado",
+      "motivo": null,
+      "plazo": null,
+      "desde": null,
+      "pregunta": "documentos",
+      "fuentes": [
+        {
+          "bloques": [
+            "p2-o2"
+          ],
+          "cita": "El asegurado deberá presentar la denuncia policial dentro de las 48 horas de ocurrido el robo"
+        }
+      ]
+    },
+    {
+      "seccion": "detalle",
+      "etiqueta": "Cancelación no indicada",
+      "texto": "La póliza no indica cómo cancelar ni cómo arrepentirte.",
       "dato": null,
       "critico": false,
       "estado": "falta",
-      "motivo": "El documento no regula cancelación ni derecho de arrepentimiento.",
+      "motivo": "No aparece el procedimiento de cancelación ni derecho de arrepentimiento.",
       "plazo": null,
       "desde": null,
       "pregunta": "cancelar",
       "fuentes": [
         {
           "bloques": [
-            "p1-b0",
-            "p2-o0"
+            "p1-b1",
+            "p2-o1",
+            "p2-o2"
           ],
-          "cita": "SEGURO BICI SEGURA (EJEMPLO SINTÉTICO) EXCLUSIONES Y PROCEDIMIENTO"
+          "cita": "Condiciones particulares. Moneda: soles. Prima mensual: S/ 15.00. Periodo de carencia: 15 días"
         }
       ]
     }

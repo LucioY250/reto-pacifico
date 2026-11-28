@@ -2,116 +2,144 @@
  "_origen": "Respuesta real de jev-latest grabada el 2026-11-28",
  "veredictos": [
   {
-   "id": "riesgo-cubierto",
+   "id": "robo-asalto-o-hurto-del-equipo",
    "veredicto": "omite_condicion",
-   "grave": false,
-   "falta": "",
-   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+   "grave": true,
+   "falta": "no se encuentre comprendido dentro de las exclusiones de este seguro.",
+   "motivo": "Jev: omite_condicion (confianza 0.89)"
   },
   {
-   "id": "suma-asegurada-e-indemnizacion",
-   "veredicto": "fiel",
-   "grave": false,
+   "id": "indemnizacion-maxima",
+   "veredicto": "omite_condicion",
+   "grave": true,
    "falta": "35% restado de la Suma Asegurada.",
-   "motivo": "Jev: fiel (confianza 0.81)"
-  },
-  {
-   "id": "solo-una-indemnizacion",
-   "veredicto": "omite_condicion",
-   "grave": true,
-   "falta": "siempre que el robo o hurto ocurra después de finalizado el periodo de carencia.",
-   "motivo": "Jev: omite_condicion (confianza 0.95)"
-  },
-  {
-   "id": "exclusiones-principales",
-   "veredicto": "cambia_dato",
-   "grave": true,
-   "falta": "Esta exclusión no alcanza los siniestros que puedan producirse cuando el Equipo Asegurado es transportado por EL ASEGURADO en ocasión de un viaje en alguno de los medios descritos.",
-   "motivo": "Jev: cambia_dato (por la lista de omisiones)"
-  },
-  {
-   "id": "cobertura-limitada-por-deducible",
-   "veredicto": "fiel",
-   "grave": false,
-   "falta": "",
-   "motivo": "Jev: fiel (confianza 0.83)"
-  },
-  {
-   "id": "territorio",
-   "veredicto": "omite_condicion",
-   "grave": true,
-   "falta": "los que hayan sido materia de sentencia judicial ante los tribunales ordinarios de la República del Perú.",
-   "motivo": "Jev: omite_condicion (confianza 0.87)"
-  },
-  {
-   "id": "prima-y-forma-de-pago",
-   "veredicto": "fiel",
-   "grave": false,
-   "falta": "",
-   "motivo": "Jev: fiel (confianza 0.41)"
-  },
-  {
-   "id": "falta-de-pago",
-   "veredicto": "cambia_dato",
-   "grave": true,
-   "falta": "siempre y cuando no se haya convenido un plazo adicional para el pago.",
-   "motivo": "Jev: cambia_dato (por la lista de omisiones)"
-  },
-  {
-   "id": "avisa-el-siniestro",
-   "veredicto": "omite_condicion",
-   "grave": false,
-   "falta": "",
    "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   },
   {
-   "id": "presenta-la-solicitud",
+   "id": "pago-tras-siniestro-consentido",
    "veredicto": "omite_condicion",
-   "grave": true,
-   "falta": "a las oficinas del COMERCIALIZADOR y/o de PACÍFICO SEGUROS y presentar los siguientes documentos en originales o copias legalizadas por notario público o fedatario",
+   "grave": false,
+   "falta": "Consentido el SINIESTRO, PACÍFICO SEGUROS tiene un plazo de treinta (30) días calendario para pagar la indemnización, en caso de pago directo al ASEGURADO.",
    "motivo": "Jev: omite_condicion (confianza 0.69)"
   },
   {
-   "id": "denuncia-policial",
-   "veredicto": "omite_condicion",
+   "id": "perdida-o-extravio",
+   "veredicto": "fiel",
    "grave": false,
-   "falta": "",
-   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+   "falta": "a) Pérdida o extravío del Equipo Asegurado.",
+   "motivo": "Jev: fiel (confianza 0.52)"
   },
   {
-   "id": "pronunciamiento-y-pago",
-   "veredicto": "cambia_dato",
-   "grave": true,
-   "falta": "salvo que haya requerido un plazo adicional para realizar nuevas investigaciones u obtener evidencias relacionadas al SINIESTRO",
-   "motivo": "Jev: cambia_dato (por la lista de omisiones)"
-  },
-  {
-   "id": "arrepentimiento",
-   "veredicto": "cambia_dato",
-   "grave": true,
-   "falta": "w.defaseg.com.pe Artículo 20° DERECHO DE ARREPENTIMIENTO En la oferta de seguros efectuada fuera del local de PACÍFICO SEGUROS o sin que medie la intermediación de un corredor de seguros o de un promotor de seguros o cuando se realice la comercialización a través de mecanismos a distancia",
-   "motivo": "Jev: cambia_dato (por la lista de omisiones)"
-  },
-  {
-   "id": "devolucion-por-arrepentimiento",
-   "veredicto": "omite_condicion",
-   "grave": true,
-   "falta": "podrá hacer uso del derecho de arrepentimiento en tanto no haya utilizado la cobertura otorgada por el contrato de seguro;",
-   "motivo": "Jev: omite_condicion (confianza 0.96)"
-  },
-  {
-   "id": "respuesta-a-reclamos",
-   "veredicto": "omite_condicion",
+   "id": "accesorios-aislados",
+   "veredicto": "fiel",
    "grave": false,
-   "falta": "",
-   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+   "falta": "c) Robo, asalto o hurto de los accesorios en forma aislada del Equipo Asegurado.",
+   "motivo": "Jev: fiel (confianza 0.21)"
   },
   {
-   "id": "prescripcion",
+   "id": "autoridad-o-decomiso",
    "veredicto": "fiel",
    "grave": false,
    "falta": "",
-   "motivo": "Jev: fiel (confianza 0.93)"
+   "motivo": "Jev: fiel (confianza 0.75)"
+  },
+  {
+   "id": "carga-de-terceros",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "Esta exclusión no alcanza los siniestros que puedan producirse cuando el Equipo Asegurado es transportado por EL ASEGURADO en ocasión de un viaje en alguno de los medios descritos.",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+  },
+  {
+   "id": "custodia-no-autorizada",
+   "veredicto": "omite_condicion",
+   "grave": false,
+   "falta": "",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+  },
+  {
+   "id": "tumultos-y-terrorismo",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "Esta exclusión no alcanza los siniestros que puedan producirse cuando el Equipo Asegurado es transportado por EL ASEGURADO en ocasión de un viaje en alguno de los medios descritos.",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+  },
+  {
+   "id": "deducible",
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "35% restado de la Suma Asegurada.",
+   "motivo": "Jev: fiel (confianza 0.41)"
+  },
+  {
+   "id": "avisa-a-la-aseguradora",
+   "veredicto": "omite_condicion",
+   "grave": false,
+   "falta": "",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+  },
+  {
+   "id": "presenta-la-denuncia-policial",
+   "veredicto": "omite_condicion",
+   "grave": false,
+   "falta": "",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+  },
+  {
+   "id": "entrega-tu-solicitud",
+   "veredicto": "omite_condicion",
+   "grave": false,
+   "falta": "incluyendo la documentación e información completa señalada en la Póliza o Certificado de seguro",
+   "motivo": "Jev: omite_condicion (confianza 0.88)"
+  },
+  {
+   "id": "acercate-con-documentos",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "a las oficinas del COMERCIALIZADOR y/o de PACÍFICO SEGUROS y presentar los siguientes documentos en originales o copias legalizadas por notario público o fedatario",
+   "motivo": "Jev: omite_condicion (confianza 0.81)"
+  },
+  {
+   "id": "documentos-requeridos",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "Denuncia policial del robo o hurto, efectuada en el plazo máximo de tres (3) días de ocurrido el siniestro.",
+   "motivo": "Jev: omite_condicion (confianza 0.76)"
+  },
+  {
+   "id": "aviso-extemporaneo",
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "",
+   "motivo": "Jev: fiel (confianza 0.99)"
+  },
+  {
+   "id": "respuesta-de-la-aseguradora",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "salvo que haya requerido un plazo adicional para realizar nuevas investigaciones u obtener evidencias relacionadas al SINIESTRO",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+  },
+  {
+   "id": "arrepentimiento",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "En la oferta de seguros efectuada fuera del local de PACÍFICO SEGUROS o sin que medie la intermediación de un corredor de seguros o de un promotor de seguros o cuando se realice la comercialización a través de mecanismos a distancia",
+   "motivo": "Jev: omite_condicion (confianza 0.92)"
+  },
+  {
+   "id": "resolucion-por-falta-de-pago",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "siempre y cuando no se haya convenido un plazo adicional para el pago.",
+   "motivo": "Jev: omite_condicion (confianza 0.81)"
+  },
+  {
+   "id": "renovacion-automatica",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "la cobertura podrá continuar por un plazo igual y bajo los nuevos términos y condiciones que podría proponer PACÍFICO SEGUROS",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   }
  ]
 }

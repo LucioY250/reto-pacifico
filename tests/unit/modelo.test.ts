@@ -209,3 +209,10 @@ test("«u» solo antes de «o»: una frase con «asalto u hurto» se publica com
   assert.ok(esClaim(r));
   assert.equal(r.text, "Cubre robo, asalto o hurto u otros hechos del equipo.");
 });
+
+test("el disparador de un plazo se acepta aunque cambie la conjugación («percataste» frente a «percatado»)", () => {
+  const p = [pagina(1, "Denuncia Policial en un plazo máximo de 48 horas posteriores al siniestro o de haberse percatado del hecho.")];
+  const r = aceptar(hecho({ seccion: "que-hacer", texto: "Presenta la denuncia policial.", dato: null, plazo: "48 horas", desde: "desde el siniestro o desde que te percataste", fuentes: [{ bloques: ["p1-b0"], cita: "Denuncia Policial en un plazo máximo de 48 horas posteriores al siniestro o de haberse percatado del hecho." }] }), "x", p, "r0000000000");
+  assert.ok(esClaim(r));
+  assert.equal(r.desde, "desde el siniestro o desde que te percataste");
+});

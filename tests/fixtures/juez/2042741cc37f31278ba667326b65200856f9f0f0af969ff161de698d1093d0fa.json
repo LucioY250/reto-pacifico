@@ -6,147 +6,126 @@
    "veredicto": "omite_condicion",
    "grave": false,
    "falta": "",
-   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+   "motivo": "Jev: omite_condicion (confianza 0.91)"
   },
   {
-   "id": "compras-no-reconocidas-por-internet",
+   "id": "compras-por-internet-no-reconocidas",
    "veredicto": "omite_condicion",
    "grave": true,
-   "falta": "(I) robo, hurto, S/ 15,000 Sin deducible pérdida o cambiazo de las tarjetas dentro del territorio nacional;",
-   "motivo": "Jev: omite_condicion (confianza 0.79)"
+   "falta": "(I) robo, hurto, pérdida o cambiazo de las tarjetas dentro del territorio nacional;",
+   "motivo": "Jev: omite_condicion (confianza 0.97)"
   },
   {
-   "id": "transferencias-no-reconocidas",
+   "id": "transferencias-virtuales-no-reconocidas",
    "veredicto": "omite_condicion",
    "grave": true,
    "falta": "Causas cubiertas en transferencias: Las causas cubiertas en transferencias no coinciden entre el certificado y su resumen informativo: el certificado menciona el hurto y el resumen no. No afirmamos si el hurto está cubierto en transferencias: verifica el documento original o consulta a la aseguradora.",
-   "motivo": "Jev: omite_condicion (confianza 0.68)"
+   "motivo": "Jev: omite_condicion (confianza 0.83)"
   },
   {
-   "id": "retiros-atm-no-reconocidos",
-   "veredicto": "fiel",
-   "grave": false,
-   "falta": "(ATM) a consecuencia del uso forzado de sus tarjetas de Crédito o Débito y/o dispositivo asociado a S/ 5,000 Sin deducible su(s) cuenta(s) en los canales virtuales",
-   "motivo": "Jev: fiel (confianza 0.40)"
+   "id": "retiros-atm-por-secuestro",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "emitidas por el BANCO DE CRÉDITO DEL PERÚ como consecuencia de secuestro ocurrido dentro del territorio nacional.",
+   "motivo": "Jev: omite_condicion (confianza 0.67)"
   },
   {
    "id": "robo-de-dinero-retirado",
    "veredicto": "omite_condicion",
    "grave": true,
-   "falta": "IMPORTANTE.- LA SOLICITUD DE COBERTURA PODRÍA ESTAR SUJETA A REQUERIR UNA PRUEBA DE POLÍGRAFO, CONFORME LO INDICADO EN EL CONDICIONADO GENERAL.",
-   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+   "falta": "(ATM) o agente con sus tarjetas emitidas a su favor por el BANCO DE CRÉDTO DEL PERÚ ocurrido dentro del territorio nacional.",
+   "motivo": "Jev: omite_condicion (confianza 0.92)"
   },
   {
-   "id": "clonacion-y-adulteracion",
+   "id": "clonacion-o-adulteracion",
    "veredicto": "fiel",
    "grave": false,
    "falta": "",
-   "motivo": "Jev: fiel (confianza 0.87)"
+   "motivo": "Jev: fiel (confianza 0.80)"
   },
   {
-   "id": "hechos-previos-a-la-contratacion",
+   "id": "uso-fraudulento-por-el-asegurado",
    "veredicto": "fiel",
    "grave": false,
    "falta": "",
-   "motivo": "Jev: fiel (confianza 0.91)"
+   "motivo": "Jev: fiel (confianza 0.41)"
   },
   {
-   "id": "fraude-del-asegurado-o-familiares",
+   "id": "dinero-extraviado-o-hurtado",
    "veredicto": "fiel",
    "grave": false,
    "falta": "",
-   "motivo": "Jev: fiel (confianza 0.35)"
+   "motivo": "Jev: fiel (confianza 0.53)"
   },
   {
-   "id": "fallas-de-la-entidad-emisora",
+   "id": "cargos-e-intereses",
    "veredicto": "fiel",
    "grave": false,
    "falta": "",
-   "motivo": "Jev: fiel (confianza 0.91)"
+   "motivo": "Jev: fiel (confianza 0.93)"
   },
   {
-   "id": "hurto-o-extravio-del-efectivo-retirado",
-   "veredicto": "fiel",
-   "grave": false,
-   "falta": "Hurto o extravío del dinero retirado del Cajero Automático (ATM) y de un Cajero Corresponsal debidamente autorizado.",
-   "motivo": "Jev: fiel (confianza 0.37)"
-  },
-  {
-   "id": "ventana-para-robo",
+   "id": "vigencia-y-renovacion",
    "veredicto": "omite_condicion",
    "grave": true,
-   "falta": "En caso de secuestro, el lapso se contabilizará una vez liberado el ASEGURADO.",
-   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+   "falta": "(30) días calendarios antes al vencimiento.",
+   "motivo": "Jev: omite_condicion (confianza 0.75)"
   },
   {
-   "id": "ventana-para-hurto-perdida-cambiazo",
+   "id": "prima-y-forma-de-pago",
    "veredicto": "omite_condicion",
    "grave": false,
    "falta": "",
    "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   },
   {
-   "id": "plazo-para-fraude-por-internet",
+   "id": "bloquea-tu-tarjeta",
    "veredicto": "omite_condicion",
    "grave": false,
-   "falta": "En caso de secuestro, el lapso se contabilizará una vez liberado el ASEGURADO.",
+   "falta": "y obtener el código de bloqueo correspondiente.",
+   "motivo": "Jev: omite_condicion (confianza 0.79)"
+  },
+  {
+   "id": "avisa-a-la-aseguradora",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "El CONTRATANTE y/o ASEGURADO deberá dar aviso del siniestro a través de la central telefónica de PACÍFICO SEGUROS llamando a la Central de Emergencia y Asistencia al 01 415 1515 o personalmente en las oficinas de PACIFICO SEGUROS y/o de la ENTIDAD DEL SISTEMA FINANCIERO emisora dentro del menor plazo posible como tenga conocimiento de la ocurrencia y dentro de un plazo no mayor de tres",
    "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   },
   {
-   "id": "vigencia-y-pago",
-   "veredicto": "omite_condicion",
-   "grave": false,
-   "falta": "",
-   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
-  },
-  {
-   "id": "bloquea-la-tarjeta",
-   "veredicto": "fiel",
-   "grave": false,
-   "falta": "",
-   "motivo": "Jev: fiel (confianza 0.92)"
-  },
-  {
-   "id": "avisa-el-siniestro",
-   "veredicto": "omite_condicion",
-   "grave": false,
-   "falta": "El CONTRATANTE y/o ASEGURADO deberá dar aviso del siniestro a través de la central telefónica de PACÍFICO SEGUROS y/o del BANCO DE CRÉDITO DEL PERÚ dentro del menor plazo posible como tenga conocimiento de la ocurrencia y dentro de un plazo no mayor de tres",
-   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
-  },
-  {
-   "id": "presenta-denuncia-policial",
-   "veredicto": "fiel",
-   "grave": false,
-   "falta": "sin plazo límite específico",
-   "motivo": "Jev: fiel (confianza 0.71)"
-  },
-  {
-   "id": "entrega-documentos",
+   "id": "presenta-la-denuncia-policial",
    "veredicto": "omite_condicion",
    "grave": true,
    "falta": "Denuncia Policial en original o copia certificada emitida en el distrito donde se produjeron los hechos en un plazo máximo de 48 horas posteriores al siniestro o de haberse percatado del hecho.",
-   "motivo": "Jev: omite_condicion (confianza 0.68)"
+   "motivo": "Jev: omite_condicion (confianza 0.77)"
   },
   {
-   "id": "respuesta-y-pago",
-   "veredicto": "fiel",
-   "grave": false,
-   "falta": "518-4000 Cliente rechazar el siniestro, en caso contrario se dará el siniestro por consentido.",
-   "motivo": "Jev: fiel (confianza 0.56)"
+   "id": "entrega-documentos-de-cobertura",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "Estado de cuenta de los últimos tres (3) meses anteriores al siniestro de la cuenta bancaria o Tarjeta de Crédito o Débito, afectada por el siniestro.",
+   "motivo": "Jev: omite_condicion (confianza 0.88)"
+  },
+  {
+   "id": "canales-para-el-aviso",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "El CONTRATANTE y/o ASEGURADO deberá dar aviso del siniestro a través de la central telefónica de PACÍFICO SEGUROS llamando a la Central de Emergencia y Asistencia al 01 415 1515 o personalmente en las oficinas de PACIFICO SEGUROS y/o de la ENTIDAD DEL SISTEMA FINANCIERO emisora dentro del menor plazo posible como tenga conocimiento de la ocurrencia y dentro de un plazo no mayor de tres",
+   "motivo": "Jev: omite_condicion (confianza 0.91)"
   },
   {
    "id": "arrepentimiento",
    "veredicto": "omite_condicion",
    "grave": true,
-   "falta": "utilizando sistemas de comercialización a distancia",
-   "motivo": "Jev: omite_condicion (confianza 0.97)"
+   "falta": "Si el seguro fuera contratado a través de un comercializador o de la banca seguros",
+   "motivo": "Jev: omite_condicion (confianza 0.96)"
   },
   {
-   "id": "devolucion-de-prima",
-   "veredicto": "omite_condicion",
+   "id": "resolucion-sin-causa",
+   "veredicto": "elige_lado",
    "grave": true,
-   "falta": "según corresponda podrá hacer uso del derecho de arrepentimiento en tanto no haya utilizado ninguna de las coberturas y/o beneficios otorgados por el contrato de seguro;",
-   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+   "falta": "Cancelar el seguro: Puedes cancelar el seguro sin expresar causa, pero el documento no coincide en desde cuándo surte efecto: el certificado dice que desde que la aseguradora recibe tu solicitud y el resumen informativo pide una anticipación no menor de treinta días. No afirmamos cuál aplica.",
+   "motivo": "Jev: elige_lado (confianza 0.76)"
   }
  ]
 }

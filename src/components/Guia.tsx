@@ -28,7 +28,7 @@ function Fuentes({ c, base, fuente }: { c: Claim; base: string; fuente: string }
   if (c.evidence.length === 0) return null;
   return (
     <span className="fuentes-linea">
-      {c.evidence.map((e) => (
+      {c.evidence.filter((e, i, todas) => todas.findIndex((x) => x.page === e.page) === i).map((e) => (
         <a key={e.id} href={`${base}/fuente/${e.id}`} aria-label={`${fuente}, p. ${e.page}. Fuente de «${c.label}», página ${e.page}`}>
           p. {e.page}
         </a>
@@ -115,7 +115,7 @@ function Paso({ c, n, base, fuente }: { c: Claim; n: number; base: string; fuent
   const pendiente = c.status !== "verified";
   return (
     <li className={`paso${pendiente ? " pendiente" : ""}`} data-claim={c.id} data-status={c.status}>
-      <span className="numero">{pendiente ? "!" : n}</span>
+      <span className="numero">{pendiente ? <Icono nombre="pendiente" size={14} /> : n}</span>
       <div>
         {pendiente ? (
           <p>
@@ -172,7 +172,7 @@ export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snap
   const resumen = (sec: "cubre" | "no-cubre") => {
     // Sin resumen confirmado, responde la primera frase confirmada que contesta la pregunta («Cubre…» / «No cubre…»); si no hay, se dice.
     const contesta = sec === "cubre" ? /^cubre\b/i : /^no cubre\b/i;
-    return snapshot.resumen?.[sec] ?? verificados(sec).find((x) => contesta.test(x.text)) ?? null;
+    return snapshot.resumen?.[sec] ?? verificados(sec).find((x) => contesta.test(x.text)) ?? verificados(sec).find((x) => x.critical) ?? null;
   };
   const listas = [
     ...SECCIONES.filter((x) => x.id !== "que-hacer").map((x) => ({ id: x.id, titulo: x.id === "cubre" ? "Todo lo que cubre" : x.id === "no-cubre" ? "Todo lo que no cubre" : x.titulo, lista: verificados(x.id) })),

@@ -2,53 +2,32 @@
  "_origen": "Respuesta real de jev-latest grabada el 2026-11-28",
  "veredictos": [
   {
-   "id": "robo-violento-de-la-bicicleta",
+   "id": "robo-con-violencia",
    "veredicto": "fiel",
    "grave": false,
    "falta": "15 días desde el inicio de vigencia.",
-   "motivo": "Jev: fiel (confianza 0.47)"
+   "motivo": "Jev: fiel (confianza 0.44)"
   },
   {
    "id": "danos-por-accidente",
    "veredicto": "fiel",
    "grave": false,
    "falta": "",
-   "motivo": "Jev: fiel (confianza 0.97)"
+   "motivo": "Jev: fiel (confianza 0.99)"
   },
   {
-   "id": "carencia-inicial",
+   "id": "prima-y-moneda",
    "veredicto": "fiel",
    "grave": false,
    "falta": "",
    "motivo": "Jev: fiel (confianza 0.93)"
   },
   {
-   "id": "prima-mensual",
-   "veredicto": "fiel",
+   "id": "carencia",
+   "veredicto": "omite_condicion",
    "grave": false,
    "falta": "",
-   "motivo": "Jev: fiel (confianza 0.95)"
-  },
-  {
-   "id": "vigencia-y-carencia",
-   "veredicto": "fiel",
-   "grave": false,
-   "falta": "",
-   "motivo": "Jev: fiel (confianza 1.00)"
-  },
-  {
-   "id": "moneda-de-la-prima",
-   "veredicto": "fiel",
-   "grave": false,
-   "falta": "",
-   "motivo": "Jev: fiel (confianza 0.97)"
-  },
-  {
-   "id": "forma-de-prima",
-   "veredicto": "fiel",
-   "grave": false,
-   "falta": "",
-   "motivo": "Jev: fiel (confianza 0.96)"
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   }
  ]
 }
