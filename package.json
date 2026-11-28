@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@vercel/blob": "^2.9.0",
+    "@vercel/functions": "^3.11.4",
     "next": "^16.4.6",
     "openai": "^7.65.0",
     "pdfjs-dist": "^6.5.438",
@@ -41,6 +42,7 @@
     "evidencia": "rm -rf evidence/capturas evidence/tiempos.json evidence/citas.json && POLIZA_EVIDENCE=1 playwright test",
     "verificar-modelo": "node --env-file=.env.local scripts/verificar-modelo.ts",
     "grabar-respuestas": "node --env-file=.env.local scripts/respuestas-modelo.ts grabar",
-    "comparar-modelos": "node --env-file=.env.local scripts/comparar-modelos.ts"
+    "comparar-modelos": "node --env-file=.env.local scripts/comparar-modelos.ts",
+    "smoke": "node scripts/smoke.ts"
   }
 }

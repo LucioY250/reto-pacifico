@@ -161,7 +161,7 @@ export async function generate(documentId: string): Promise<Generation> {
           : await leerConModelo(doc.sha256, leido.pages);
       } catch (e) {
         if (e instanceof ModeloNoConfigurado) throw new GenerationError("not_configured", "La lectura con IA no está configurada en este despliegue.");
-        console.error("modelo", e instanceof Error ? e.name : "error");
+        console.error("modelo", e instanceof Error ? `${e.name}: ${e.message.slice(0, 300)}` : "error");
         throw new GenerationError("model_failed", "La lectura con IA no respondió bien.");
       }
       let v = verificarPropuesta(lectura.propuesta, leido.pages, revisionOf(key));

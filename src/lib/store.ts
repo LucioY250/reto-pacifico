@@ -2,6 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { appendFile, link, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { get, list, put } from "@vercel/blob";
+import { getCache } from "@vercel/functions";
 import { CorpusDocument, Manifest, ReviewEvent, Snapshot } from "./schema.ts";
 
 /**
@@ -108,6 +109,35 @@ class Blob implements Capa {
   }
 }
 
+const TTL_CACHE = 60 * 60 * 24 * 30;
+
+/** Runtime Cache de Vercel: guarda revisiones y eventos sin Blob. No es durable: una entrada puede expirar o desalojarse. */
+class Cache implements Capa {
+  private c = getCache({ namespace: "poliza-clara" });
+  async leer(clave: string) {
+    const v = (await this.c.get(clave)) as string | { b64: string } | null;
+    if (v === null || v === undefined) return null;
+    return typeof v === "string" ? new TextEncoder().encode(v) : new Uint8Array(Buffer.from(v.b64, "base64"));
+  }
+  async crear(clave: string, datos: Uint8Array | string) {
+    if (await this.leer(clave)) return false;
+    await this.c.set(clave, typeof datos === "string" ? datos : { b64: Buffer.from(datos).toString("base64") }, { ttl: TTL_CACHE, name: clave });
+    return true;
+  }
+  // ponytail: sin listado; las cargas están apagadas en producción. Usar Blob o una base si se habilitan.
+  async listar() {
+    return [];
+  }
+  // ponytail: leer-modificar-escribir sin bloqueo; dos eventos simultáneos pueden pisarse. Basta para la demo.
+  async agregarEvento(linea: string) {
+    const eventos = await this.leerEventos();
+    await this.c.set("events", [...eventos, linea], { ttl: TTL_CACHE, name: "events" });
+  }
+  async leerEventos() {
+    return ((await this.c.get("events")) as string[] | null) ?? [];
+  }
+}
+
 const raizRepo = () => path.join(/*turbopackIgnore: true*/ process.cwd(), "data");
 const dataDir = () => process.env.POLIZA_DATA_DIR ?? raizRepo();
 const corpusDir = () => process.env.POLIZA_CORPUS_DIR ?? path.join(/*turbopackIgnore: true*/ process.cwd(), "public", "polizas");
@@ -115,13 +145,15 @@ const corpusDir = () => process.env.POLIZA_CORPUS_DIR ?? path.join(/*turbopackIg
 /** La carga de PDF solo se habilita explícitamente (instalación local y pruebas). En la demo pública está apagada. */
 export const cargasHabilitadas = () => process.env.POLIZA_CARGAS === "si";
 
-/** Sin Blob, en Vercel el disco es de solo lectura: solo se sirven las revisiones versionadas. */
 const conBlob = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN) && process.env.POLIZA_BLOB !== "no";
-export const isReadOnly = () => !conBlob() && (Boolean(process.env.VERCEL) || process.env.POLIZA_READONLY === "1");
+const enCache = () => !conBlob() && Boolean(process.env.VERCEL);
+/** Solo lectura cuando se fuerza en local; en Vercel sin Blob se escribe en Runtime Cache. */
+export const isReadOnly = () => !conBlob() && !enCache() && process.env.POLIZA_READONLY === "1";
 
 function capas(): { base: Capa | null; trabajo: Capa | null } {
   const disco = new Disco(dataDir());
   if (conBlob()) return { base: disco, trabajo: new Blob() };
+  if (enCache()) return { base: disco, trabajo: new Cache() };
   if (isReadOnly()) return { base: disco, trabajo: null };
   return { base: null, trabajo: disco };
 }
