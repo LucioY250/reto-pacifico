@@ -227,6 +227,11 @@ export async function listDocuments(): Promise<CorpusDocument[]> {
 }
 
 export async function getDocument(id: string): Promise<CorpusDocument | null> {
+  // Un adjunto se lee de su propia ficha, que no cambia: el índice se reescribe y una lectura recién hecha puede verlo viejo.
+  if (/^carga-[0-9a-f]{12}$/.test(id)) {
+    const d = await leer(`uploads/${id}.json`);
+    return d ? CorpusDocument.parse(JSON.parse(new TextDecoder().decode(d))) : null;
+  }
   return (await listDocuments()).find((d) => d.id === id) ?? null;
 }
 
