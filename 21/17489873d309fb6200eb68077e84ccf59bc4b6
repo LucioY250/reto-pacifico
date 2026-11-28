@@ -1,0 +1,25 @@
+src/lib/lotes.ts
+  s_e95a7f9b6be024::t_e0925bd9bfff5b 71-72
+evidence/experimento-mini-jev-glosario.json
+  s_e95a7f9b6be024::t_4dc2425ff99868 1-68
+tests/unit/modelo.test.ts
+  s_e95a7f9b6be024::t_e0925bd9bfff5b 205-211
+src/lib/modelo.ts
+  s_e95a7f9b6be024::t_e0925bd9bfff5b 268-269
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2117489873d309fb6200eb68077e84ccf59bc4b6",
+  "prompts": {},
+  "sessions": {
+    "s_e95a7f9b6be024": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5077db31-ba00-43dd-a596-bef4a0b4c842",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    }
+  }
+}
