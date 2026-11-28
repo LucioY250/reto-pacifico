@@ -1,96 +1,145 @@
 {
- "_origen": "Respuesta real de gpt-6.1-sol grabada el 2026-11-28",
+ "_origen": "Respuesta real de jev-latest grabada el 2026-11-28",
  "veredictos": [
   {
-   "id": "riesgo-cubierto",
+   "id": "limite-maximo-de-indemnizacion",
    "veredicto": "fiel",
    "grave": false,
-   "falta": "",
-   "motivo": ""
+   "falta": "35% restado de la Suma Asegurada.",
+   "motivo": "Jev: fiel (confianza 0.45)"
   },
   {
-   "id": "limite-de-indemnizacion",
-   "veredicto": "cambia_dato",
-   "grave": true,
-   "falta": "MONTO DE INDEMNIZACIÓN* S/ 1950",
-   "motivo": "Confunde la suma asegurada con la indemnización efectiva, que descuenta el deducible del 35%."
-  },
-  {
-   "id": "un-solo-pago",
+   "id": "pago-unico-por-siniestro",
    "veredicto": "omite_condicion",
    "grave": true,
    "falta": "siempre que el robo o hurto ocurra después de finalizado el periodo de carencia.",
-   "motivo": "Omite que el siniestro debe ocurrir después de la carencia y que el asegurado debe ser propietario del equipo."
+   "motivo": "Jev: omite_condicion (confianza 0.96)"
   },
   {
-   "id": "exclusiones-principales",
+   "id": "cobertura-en-territorio-peruano",
    "veredicto": "omite_condicion",
    "grave": true,
-   "falta": "a bordo de aeronaves, naves, o cualquier tipo de embarcaciones grandes o menores.",
-   "motivo": "Extiende la exclusión de transporte como carga a cualquier medio, pudiendo desalentar una reclamación cubierta."
+   "falta": "los que hayan sido materia de sentencia judicial ante los tribunales ordinarios de la República del Perú.",
+   "motivo": "Jev: omite_condicion (confianza 0.75)"
   },
   {
-   "id": "prima-y-pago",
+   "id": "propiedad-del-equipo",
+   "veredicto": "omite_condicion",
+   "grave": false,
+   "falta": "",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+  },
+  {
+   "id": "perdida-o-extravio",
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "a) Pérdida o extravío del Equipo Asegurado.",
+   "motivo": "Jev: fiel (confianza 0.60)"
+  },
+  {
+   "id": "accesorios-aislados",
    "veredicto": "fiel",
    "grave": false,
    "falta": "",
-   "motivo": ""
+   "motivo": "Jev: fiel (confianza 0.91)"
   },
   {
-   "id": "avisa-a-la-aseguradora",
+   "id": "confiscacion-o-decomiso",
    "veredicto": "fiel",
    "grave": false,
    "falta": "",
-   "motivo": ""
+   "motivo": "Jev: fiel (confianza 0.77)"
   },
   {
-   "id": "presenta-la-solicitud",
-   "veredicto": "omite_condicion",
-   "grave": true,
-   "falta": "en originales o copias legalizadas por notario público o fedatario, de corresponder",
-   "motivo": "No indica la forma exigida para los documentos; podrían entregarse copias simples que no satisfacen el trámite."
-  },
-  {
-   "id": "denuncia-policial",
-   "veredicto": "omite_condicion",
-   "grave": true,
-   "falta": "en originales o copias legalizadas por notario público o fedatario, de corresponder",
-   "motivo": "Omite la forma documental exigida y confunde el plazo para efectuar la denuncia con el de presentarla."
-  },
-  {
-   "id": "prueba-poligrafica",
+   "id": "carga-en-terceros",
    "veredicto": "fiel",
    "grave": false,
    "falta": "",
-   "motivo": ""
+   "motivo": "Jev: fiel (confianza 0.89)"
   },
   {
-   "id": "pago-del-siniestro",
+   "id": "uso-por-no-autorizados",
    "veredicto": "omite_condicion",
    "grave": false,
-   "falta": "en caso de pago directo al ASEGURADO",
-   "motivo": "Generaliza el plazo de pago, que el pasaje limita al pago directo al asegurado."
+   "falta": "",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   },
   {
-   "id": "pronunciamiento-de-la-aseguradora",
+   "id": "tumulto-vandalismo-y-terrorismo",
    "veredicto": "omite_condicion",
-   "grave": true,
-   "falta": "posteriores a la entrega de la documentación completa por su parte",
-   "motivo": "Omite desde cuándo corre el plazo y presenta cualquier investigación adicional como suficiente para impedir el consentimiento."
+   "grave": false,
+   "falta": "",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   },
   {
-   "id": "renovacion-automatica",
+   "id": "prima-y-forma-de-pago",
    "veredicto": "fiel",
    "grave": false,
    "falta": "",
-   "motivo": ""
+   "motivo": "Jev: fiel (confianza 0.81)"
   },
   {
-   "id": "arrepentimiento",
+   "id": "deducible-del-35",
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "",
+   "motivo": "Jev: fiel (confianza 0.55)"
+  },
+  {
+   "id": "avisa-el-siniestro",
+   "veredicto": "omite_condicion",
+   "grave": false,
+   "falta": "",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+  },
+  {
+   "id": "presenta-la-denuncia-policial",
    "veredicto": "omite_condicion",
    "grave": true,
-   "falta": "fuera del local de PACÍFICO SEGUROS o sin que medie la intermediación de un corredor de seguros",
-   "motivo": "Omite que el derecho depende de cómo se contrató y los canales o formas exigidos para ejercerlo."
+   "falta": "a las oficinas del COMERCIALIZADOR y/o de PACÍFICO SEGUROS y presentar los siguientes documentos en originales o copias legalizadas por notario público o fedatario",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+  },
+  {
+   "id": "entrega-la-solicitud-y-documentos",
+   "veredicto": "omite_condicion",
+   "grave": false,
+   "falta": "",
+   "motivo": "Jev: omite_condicion (confianza 0.71)"
+  },
+  {
+   "id": "someterte-a-prueba-poligrafica",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "según corresponda.",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+  },
+  {
+   "id": "plazo-para-pronunciarse",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "salvo que haya requerido un plazo adicional para realizar nuevas investigaciones u obtener evidencias relacionadas al SINIESTRO",
+   "motivo": "Jev: omite_condicion (confianza 0.64)"
+  },
+  {
+   "id": "pago-de-indemnizacion",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "salvo que haya requerido un plazo adicional para realizar nuevas investigaciones u obtener evidencias relacionadas al SINIESTRO",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+  },
+  {
+   "id": "derecho-de-arrepentimiento",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "(15) días calendarios siguientes a la fecha de recepción de la póliza o la Solicitud-Certificado",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+  },
+  {
+   "id": "devolucion-de-prima-por-arrepentimiento",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "podrá hacer uso del derecho de arrepentimiento en tanto no haya utilizado la cobertura otorgada por el contrato de seguro;",
+   "motivo": "Jev: omite_condicion (confianza 0.96)"
   }
  ]
 }

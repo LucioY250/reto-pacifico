@@ -1,124 +1,152 @@
 {
- "_origen": "Respuesta real de gpt-6.1-sol grabada el 2026-11-28",
+ "_origen": "Respuesta real de jev-latest grabada el 2026-11-28",
  "veredictos": [
   {
-   "id": "compras-no-reconocidas-en-local",
-   "veredicto": "fiel",
-   "grave": false,
-   "falta": "",
-   "motivo": ""
-  },
-  {
-   "id": "compras-no-reconocidas-por-internet",
+   "id": "compras-por-internet-no-reconocidas",
    "veredicto": "omite_condicion",
    "grave": true,
-   "falta": "dentro del territorio nacional",
-   "motivo": "Omite que robo, hurto, pérdida, cambiazo y secuestro deben ocurrir dentro del territorio nacional."
+   "falta": "(I) robo, hurto, S/ 15,000 Sin deducible pérdida o cambiazo de las tarjetas dentro del territorio nacional;",
+   "motivo": "Jev: omite_condicion (confianza 0.77)"
   },
   {
-   "id": "retiros-atm-por-secuestro",
+   "id": "transferencias-virtuales-no-reconocidas",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "pérdida o cambiazo de las tarjetas S/ 15,000 Sin deducible dentro del territorio nacional;",
+   "motivo": "Jev: omite_condicion (confianza 0.76)"
+  },
+  {
+   "id": "retiros-atm-forzados-por-secuestro",
    "veredicto": "fiel",
    "grave": false,
-   "falta": "",
-   "motivo": ""
+   "falta": "IMPORTANTE.- LA SOLICITUD DE COBERTURA PODRÍA ESTAR SUJETA A REQUERIR UNA PRUEBA DE POLÍGRAFO, CONFORME LO INDICADO EN EL CONDICIONADO GENERAL.",
+   "motivo": "Jev: fiel (confianza 0.59)"
   },
   {
    "id": "robo-de-dinero-retirado",
    "veredicto": "fiel",
    "grave": false,
-   "falta": "",
-   "motivo": ""
+   "falta": "IMPORTANTE.- LA SOLICITUD DE COBERTURA PODRÍA ESTAR SUJETA A REQUERIR UNA PRUEBA DE POLÍGRAFO, CONFORME LO INDICADO EN EL CONDICIONADO GENERAL.",
+   "motivo": "Jev: fiel (confianza 0.57)"
   },
   {
-   "id": "clonacion-y-adulteracion",
+   "id": "clonacion-o-adulteracion-de-tarjeta",
    "veredicto": "fiel",
    "grave": false,
    "falta": "",
-   "motivo": ""
+   "motivo": "Jev: fiel (confianza 0.72)"
   },
   {
-   "id": "operaciones-previas-al-seguro",
+   "id": "tarjetas-adicionales-sin-tu-nombre",
    "veredicto": "fiel",
    "grave": false,
    "falta": "",
-   "motivo": ""
+   "motivo": "Jev: fiel (confianza 0.68)"
   },
   {
-   "id": "fraude-del-asegurado-o-allegados",
+   "id": "hechos-anteriores-a-la-contratacion",
    "veredicto": "fiel",
    "grave": false,
    "falta": "",
-   "motivo": ""
+   "motivo": "Jev: fiel (confianza 0.93)"
   },
   {
-   "id": "hurto-de-efectivo-retirado",
+   "id": "reembolsos-y-reversos-de-terceros",
    "veredicto": "fiel",
    "grave": false,
    "falta": "",
-   "motivo": ""
+   "motivo": "Jev: fiel (confianza 0.48)"
   },
   {
-   "id": "ventana-tras-robo",
+   "id": "fraude-del-asegurado-o-familiares",
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "",
+   "motivo": "Jev: fiel (confianza 0.71)"
+  },
+  {
+   "id": "ventana-para-robo",
    "veredicto": "omite_condicion",
    "grave": true,
    "falta": "En caso de secuestro, el lapso se contabilizará una vez liberado el ASEGURADO.",
-   "motivo": "Omite que, en secuestro, el plazo comienza con la liberación, pudiendo hacer desistir de una reclamación cubierta."
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   },
   {
-   "id": "ventana-por-hurto-perdida-y-cambiazo",
-   "veredicto": "fiel",
+   "id": "ventana-para-hurto-perdida-y-cambiazo",
+   "veredicto": "omite_condicion",
    "grave": false,
    "falta": "",
-   "motivo": ""
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   },
   {
-   "id": "fraude-por-internet-y-atm",
+   "id": "ventana-para-fraude-por-internet",
    "veredicto": "omite_condicion",
-   "grave": true,
-   "falta": "En caso de robo de dinero retirado del cajero automático (ATM) o Agente",
-   "motivo": "Omite que el dinero debe retirarse de un cajero automático o agente; aparenta cubrir retiros por cualquier canal."
+   "grave": false,
+   "falta": "En caso de secuestro, el lapso se contabilizará una vez liberado el ASEGURADO.",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+  },
+  {
+   "id": "pago-de-prima",
+   "veredicto": "omite_condicion",
+   "grave": false,
+   "falta": "",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   },
   {
    "id": "bloquea-la-tarjeta",
    "veredicto": "fiel",
    "grave": false,
    "falta": "",
-   "motivo": ""
+   "motivo": "Jev: fiel (confianza 0.88)"
   },
   {
    "id": "da-aviso-del-siniestro",
-   "veredicto": "cambia_dato",
+   "veredicto": "omite_condicion",
    "grave": false,
-   "falta": "deberá dar aviso del siniestro a través de la central telefónica",
-   "motivo": "Añade oficinas como canal de aviso, aunque el pasaje solo indica la central telefónica."
+   "falta": "El CONTRATANTE y/o ASEGURADO deberá dar aviso del siniestro a través de la central telefónica de PACÍFICO SEGUROS y/o del BANCO DE CRÉDITO DEL PERÚ dentro del menor plazo posible como tenga conocimiento de la ocurrencia y dentro de un plazo no mayor de tres",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   },
   {
    "id": "presenta-denuncia-policial",
-   "veredicto": "fiel",
+   "veredicto": "omite_condicion",
    "grave": false,
    "falta": "",
-   "motivo": ""
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   },
   {
-   "id": "entrega-documentos",
+   "id": "entrega-documentos-del-siniestro",
    "veredicto": "omite_condicion",
    "grave": true,
-   "falta": "los siguientes documentos en original o con certificación de reproducción notarial (antes copia legalizada)",
-   "motivo": "Omite la formalidad documental exigida; podría llevar a entregar copias simples para solicitar cobertura."
+   "falta": "Denuncia Policial en original o copia certificada emitida en el distrito donde se produjeron los hechos en un plazo máximo de 48 horas posteriores al siniestro o de haberse percatado del hecho.",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   },
   {
-   "id": "pago-y-cobro-de-prima",
+   "id": "pago-de-indemnizacion",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "Una vez presentada la documentación",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+  },
+  {
+   "id": "renovacion-automatica",
    "veredicto": "fiel",
    "grave": false,
    "falta": "",
-   "motivo": ""
+   "motivo": "Jev: fiel (confianza 0.84)"
   },
   {
    "id": "arrepentimiento",
    "veredicto": "omite_condicion",
    "grave": true,
-   "falta": "Si el seguro fuera contratado a través de un comercializador o de la banca seguros (con excepción de los seguros asociados a",
-   "motivo": "Omite los canales de contratación habilitados y la exclusión de seguros asociados a créditos para ejercer este derecho."
+   "falta": "utilizando sistemas de comercialización a distancia",
+   "motivo": "Jev: omite_condicion (confianza 0.93)"
+  },
+  {
+   "id": "devolucion-de-prima",
+   "veredicto": "omite_condicion",
+   "grave": false,
+   "falta": "el CONTRATANTE y/o ASEGURADO podrá hacer uso del derecho de arrepentimiento en tanto no haya utilizado ninguna de las coberturas y/o beneficios otorgados por el contrato de seguro;",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   }
  ]
 }

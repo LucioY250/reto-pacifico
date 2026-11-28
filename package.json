@@ -47,6 +47,6 @@
     "smoke": "node scripts/smoke.ts",
     "diagramas": "node scripts/diagramas.ts",
     "evaluar-juez": "node --env-file=.env.local scripts/evaluar-juez.ts",
-    "grabar-juez": "POLIZA_JUEZ_GRABAR=si node --env-file=.env.local node_modules/@playwright/test/cli.js test tests/e2e/01-recorrido.spec.ts"
+    "grabar-juez": "POLIZA_JUEZ_GRABAR=si POLIZA_JUEZ_IA=jev-latest node --env-file=.env.local node_modules/@playwright/test/cli.js test tests/e2e/01-recorrido.spec.ts"
   }
 }

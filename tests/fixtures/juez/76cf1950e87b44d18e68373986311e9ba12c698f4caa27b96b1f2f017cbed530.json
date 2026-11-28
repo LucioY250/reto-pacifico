@@ -1,40 +1,33 @@
 {
- "_origen": "Respuesta real de gpt-6.1-sol grabada el 2026-11-28",
+ "_origen": "Respuesta real de jev-latest grabada el 2026-11-28",
  "veredictos": [
   {
    "id": "robo-con-violencia",
-   "veredicto": "omite_condicion",
-   "grave": true,
-   "falta": "Periodo de carencia: 15 días desde el inicio de vigencia.",
-   "motivo": "Omite la carencia; podría hacer creer que el robo está cubierto desde el inicio de vigencia."
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "15 días desde el inicio de vigencia.",
+   "motivo": "Jev: fiel (confianza 0.44)"
   },
   {
    "id": "danos-por-accidente",
-   "veredicto": "omite_condicion",
-   "grave": true,
-   "falta": "Periodo de carencia: 15 días desde el inicio de vigencia.",
-   "motivo": "Omite la carencia; podría hacer creer que los daños están cubiertos desde el inicio de vigencia."
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "15 días desde el inicio de vigencia.",
+   "motivo": "Jev: fiel (confianza 0.43)"
   },
   {
-   "id": "prima-y-moneda",
+   "id": "prima-mensual-y-moneda",
    "veredicto": "fiel",
    "grave": false,
    "falta": "",
-   "motivo": ""
+   "motivo": "Jev: fiel (confianza 0.76)"
   },
   {
    "id": "carencia",
-   "veredicto": "fiel",
+   "veredicto": "omite_condicion",
    "grave": false,
    "falta": "",
-   "motivo": ""
-  },
-  {
-   "id": "ejemplo-sintetico",
-   "veredicto": "fiel",
-   "grave": false,
-   "falta": "",
-   "motivo": ""
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   }
  ]
 }

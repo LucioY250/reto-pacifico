@@ -1,110 +1,110 @@
 {
- "_origen": "Respuesta real de gpt-6.1-sol grabada el 2026-11-28",
+ "_origen": "Respuesta real de jev-latest grabada el 2026-11-28",
  "veredictos": [
   {
-   "id": "cobertura-opcional-de-dinero-en-transito",
+   "id": "hurto-robo-o-asalto-de-efectivo",
    "veredicto": "omite_condicion",
    "grave": true,
-   "falta": "Los siniestros que se hayan producido fuera del horario de cobertura",
-   "motivo": "Omite que el traslado solo está cubierto dentro del horario de cobertura pactado."
+   "falta": "robo y/o asalto del dinero en efectivo que sea de propiedad del contratante y/o asegurado",
+   "motivo": "Jev: omite_condicion (confianza 0.71)"
   },
   {
-   "id": "fuera-del-horario-de-cobertura",
+   "id": "robo-de-objetos-distintos-al-dinero",
    "veredicto": "fiel",
    "grave": false,
    "falta": "",
-   "motivo": ""
+   "motivo": "Jev: fiel (confianza 0.88)"
+  },
+  {
+   "id": "siniestros-fuera-del-horario",
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "",
+   "motivo": "Jev: fiel (confianza 0.81)"
   },
   {
    "id": "participacion-del-asegurado-o-allegados",
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "",
+   "motivo": "Jev: fiel (confianza 0.20)"
+  },
+  {
+   "id": "eventos-de-fuerza-mayor-y-guerra",
    "veredicto": "cambia_dato",
+   "grave": false,
+   "falta": "",
+   "motivo": "Jev: cambia_dato (por la lista de omisiones)"
+  },
+  {
+   "id": "vigencia-desde-el-retiro",
+   "veredicto": "elige_lado",
    "grave": true,
-   "falta": "cualquier persona que no sea considerada como dependiente laboral del ASEGURADO.",
-   "motivo": "Invierte la exclusión: el pasaje menciona personas que no son dependientes laborales, no a los dependientes."
+   "falta": "Vigencia: La vigencia se cuenta desde la hora del retiro que figura en el voucher, pero en este modelo las horas de inicio y de fin aparecen como «00:00». No afirmamos cuánto dura. Revísalo en tu certificado o en tus condiciones particulares.",
+   "motivo": "Jev: elige_lado (por la lista de omisiones)"
   },
   {
-   "id": "situaciones-extraordinarias",
-   "veredicto": "fiel",
-   "grave": false,
-   "falta": "",
-   "motivo": ""
-  },
-  {
-   "id": "robo-de-otros-objetos",
-   "veredicto": "fiel",
-   "grave": false,
-   "falta": "",
-   "motivo": ""
-  },
-  {
-   "id": "vigencia-del-seguro",
-   "veredicto": "fiel",
-   "grave": false,
-   "falta": "",
-   "motivo": ""
-  },
-  {
-   "id": "prima-y-falta-de-pago",
+   "id": "suspension-por-falta-de-pago",
    "veredicto": "omite_condicion",
    "grave": true,
    "falta": "siempre y cuando no se haya convenido un plazo adicional para el pago",
-   "motivo": "Omite el plazo adicional pactado, durante el cual el vencimiento no determina la suspensión."
+   "motivo": "Jev: omite_condicion (confianza 0.63)"
   },
   {
    "id": "denuncia-policial",
+   "veredicto": "omite_condicion",
+   "grave": false,
+   "falta": "",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
+  },
+  {
+   "id": "aviso-a-la-aseguradora",
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "El incumplimiento del plazo señalado no constituye causal de rechazo del siniestro",
+   "motivo": "Jev: fiel (confianza 0.33)"
+  },
+  {
+   "id": "declaracion-de-perdida",
    "veredicto": "fiel",
    "grave": false,
    "falta": "",
-   "motivo": ""
+   "motivo": "Jev: fiel (confianza 0.88)"
   },
   {
-   "id": "aviso-al-comercializador-o-a-la-asegurad",
+   "id": "prueba-poligrafica-si-la-piden",
    "veredicto": "omite_condicion",
    "grave": true,
-   "falta": "si el asegurado o beneficiario prueba su falta de culpa",
-   "motivo": "Omite que el retraso justificado no permite rechazar el siniestro; podría llevar a abandonar una reclamación válida."
-  },
-  {
-   "id": "declaracion-detallada-de-la-perdida",
-   "veredicto": "fiel",
-   "grave": false,
-   "falta": "",
-   "motivo": ""
-  },
-  {
-   "id": "prueba-poligrafica-si-te-la-piden",
-   "veredicto": "omite_condicion",
-   "grave": true,
-   "falta": "dentro de los 20 (veinte) días calendario posteriores a la entrega de la documentación requerida en la póliza",
-   "motivo": "Omite el límite temporal para exigir la prueba; podría hacer aceptar un requerimiento tardío que afecte sus derechos."
-  },
-  {
-   "id": "atencion-de-solicitudes-de-copia",
-   "veredicto": "fiel",
-   "grave": false,
-   "falta": "",
-   "motivo": ""
+   "falta": "Dicho requerimiento deberá serle informado dentro de los 20 (veinte) días calendario posteriores a la entrega de la documentación requerida en la póliza.",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   },
   {
    "id": "pago-de-indemnizacion",
    "veredicto": "fiel",
    "grave": false,
    "falta": "",
-   "motivo": ""
+   "motivo": "Jev: fiel (confianza 0.68)"
+  },
+  {
+   "id": "derecho-de-arrepentimiento",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "podrán hacer uso del derecho de arrepentimiento en tanto no haya utilizado ninguna de las coberturas y/o beneficios otorgados por el contrato de seguro;",
+   "motivo": "Jev: omite_condicion (confianza 0.95)"
   },
   {
    "id": "reclamos",
-   "veredicto": "fiel",
+   "veredicto": "omite_condicion",
    "grave": false,
    "falta": "",
-   "motivo": ""
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   },
   {
-   "id": "arrepentimiento",
+   "id": "copia-de-poliza",
    "veredicto": "omite_condicion",
-   "grave": true,
-   "falta": "en tanto no haya utilizado ninguna de las coberturas y/o beneficios otorgados por el contrato de seguro",
-   "motivo": "Omite que el arrepentimiento está condicionado a no haber utilizado las coberturas o beneficios del seguro."
+   "grave": false,
+   "falta": "",
+   "motivo": "Jev: omite_condicion (por la lista de omisiones)"
   }
  ]
 }

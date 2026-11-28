@@ -10,8 +10,8 @@ import type { Page } from "./pdf.ts";
 import type { Claim } from "./schema.ts";
 
 export const JUEZ_VERSION = "2";
-/** Un modelo más capaz que el redactor: lee poco texto por frase y el error que busca es de juicio. */
-export const JUEZ_MODELO = process.env.POLIZA_JUEZ_IA ?? "gpt-6.1-sol";
+/** Jev (TypeSafe), un modelo de decisión: mismo examen que gpt-6.1-sol (6 de 8, sin bajar frases fieles) por una fracción del costo. */
+export const JUEZ_MODELO = process.env.POLIZA_JUEZ_IA ?? "jev-latest";
 
 const VEREDICTOS = ["fiel", "omite_condicion", "cambia_dato", "elige_lado"] as const;
 const Juicio = z.object({ veredictos: z.array(z.object({ id: z.string(), veredicto: z.enum(VEREDICTOS), grave: z.boolean(), falta: z.string(), motivo: z.string() })) });
