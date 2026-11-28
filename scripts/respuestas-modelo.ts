@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { leerDocumento } from "../src/lib/lectura.ts";
 import { extractPages } from "../src/lib/pdf.ts";
+import { fichaDe } from "../src/lib/fichas.ts";
 import { leerConModelo, MODELO, verificarPropuesta, type Propuesta } from "../src/lib/modelo.ts";
 import { buildSnapshot } from "../src/lib/pipeline.ts";
 import { listDocuments, readPdf } from "../src/lib/store.ts";
@@ -16,7 +17,7 @@ for (const doc of (await listDocuments()).filter((d) => d.origen === "corpus")) 
   const pages = await extractPages(await readPdf(doc));
   let propuesta: Propuesta & { _origen?: string };
   if (modo === "grabar") {
-    const l = await leerConModelo(doc.sha256, pages);
+    const l = await leerConModelo(doc.sha256, pages, undefined, fichaDe(doc.id, doc.sha256, await listDocuments()));
     const v = verificarPropuesta(l.propuesta, pages, "r0000000000");
     console.log(`${doc.id}: ${l.modelo} · ${l.tokensEntrada} tokens de entrada, ${l.tokensSalida} de salida · USD ${l.costoUsd} · ${l.segundos} s · ${v.claims.length} aceptados, ${v.descartados.length} descartados`);
     propuesta = { _origen: `Respuesta real de ${l.modelo} grabada el ${new Date().toISOString().slice(0, 10)}`, ...l.propuesta };
@@ -57,7 +58,7 @@ if (modo === "grabar") {
       console.log(`${nombre}: sin páginas legibles; no se llama al modelo.`);
       continue;
     }
-    const l = await leerConModelo(sha, pages);
+    const l = await leerConModelo(sha, pages, undefined, fichaDe("", sha, await listDocuments()));
     console.log(`${nombre}: ${l.modelo} · ${l.tokensEntrada}/${l.tokensSalida} tokens · USD ${l.costoUsd} · ${l.segundos} s`);
     await writeFile(`tests/fixtures/modelo/${sha}.json`, JSON.stringify({ _origen: `Respuesta real de ${l.modelo} grabada el ${new Date().toISOString().slice(0, 10)}`, ...l.propuesta }, null, 2) + "\n");
   }

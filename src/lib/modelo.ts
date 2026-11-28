@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
 import { joinBlocks, type Block, type Page } from "./pdf.ts";
+import type { Ficha } from "./fichas.ts";
 import { evidenceId, PII } from "./rules.ts";
 import type { Claim, Evidence, Section } from "./schema.ts";
 
@@ -12,7 +13,7 @@ import type { Claim, Evidence, Section } from "./schema.ts";
  */
 // gpt-5.4-mini por defecto: en la comparación con gpt-6-luna cubrió más datos críticos (evidence/comparacion-modelos.json).
 export const MODELO = process.env.POLIZA_MODELO_IA ?? "gpt-5.4-mini-2026-03-17";
-export const PROMPT_VERSION = "10";
+export const PROMPT_VERSION = "11";
 /** Versión de las reglas de aceptación de propuestas del modelo. Un cambio crea otra revisión. */
 export const VERIFICADOR_VERSION = "11";
 /** USD por millón de tokens, tarifas publicadas por OpenAI consultadas el 27/11/2026. Sin tarifa conocida, el costo queda en 0. */
@@ -43,6 +44,7 @@ const Propuesta = z.object({
       motivo: z.string().nullable(),
       plazo: z.string().nullable(),
       desde: z.string().nullable(),
+      pregunta: z.string().nullable().optional(),
       fuentes: z.array(Fuente),
     }),
   ),
@@ -71,12 +73,13 @@ const ESQUEMA = {
       items: {
         type: "object",
         additionalProperties: false,
-        required: ["seccion", "etiqueta", "texto", "dato", "critico", "estado", "motivo", "plazo", "desde", "fuentes"],
+        required: ["seccion", "etiqueta", "texto", "dato", "critico", "estado", "motivo", "plazo", "desde", "pregunta", "fuentes"],
         properties: {
           seccion: { type: "string", enum: [...SECCIONES] },
           etiqueta: { type: "string" },
           texto: { type: "string" },
           dato: { type: ["string", "null"] },
+          pregunta: { type: ["string", "null"] },
           critico: { type: "boolean" },
           estado: { type: "string", enum: ["verificado", "falta", "conflicto"] },
           motivo: { type: ["string", "null"] },
@@ -110,7 +113,8 @@ Reglas:
 7. «dato» es la cifra o plazo clave tal como aparece (por ejemplo «Hasta S/ 5,000» o «3 días»), de 32 caracteres como máximo, o null.
 8. «critico» es true si el dato cambia si estás cubierto, cuánto recibes o qué debes hacer y cuándo.
 9. No copies datos personales (nombres, documentos de identidad, correos, teléfonos de personas, números de póliza o de tarjeta) ni en «texto» ni en «cita».
-10. «etiqueta» es un título corto, de 60 caracteres como máximo.`;
+10. «etiqueta» es un título corto, de 60 caracteres como máximo.
+11. Si recibes una FICHA DEL PRODUCTO, cada una de sus preguntas debe quedar respondida por al menos un hecho, con el «id» de la pregunta en «pregunta». Si el documento no la responde, crea un hecho con estado «falta» que lo diga. En los demás hechos, «pregunta» es null.`;
 
 function entrada(pages: Page[]): string {
   return pages.map((p) => `## Página ${p.page}\n` + p.blocks.map((b) => `[${b.id}] ${b.text}`).join("\n")).join("\n\n");
@@ -121,17 +125,17 @@ export type Lectura = { propuesta: Propuesta; tokensEntrada: number; tokensSalid
 export class ModeloNoConfigurado extends Error {}
 
 /** Llama al modelo (o a la respuesta grabada en pruebas) y valida la forma de la respuesta. La clave solo vive en el servidor. */
-export async function leerConModelo(sha256: string, pages: Page[], modelo = MODELO): Promise<Lectura> {
+export async function leerConModelo(sha256: string, pages: Page[], modelo = MODELO, ficha: Ficha | null = null): Promise<Lectura> {
   const t0 = performance.now();
   if (process.env.POLIZA_MODELO === "fixture") {
     const raw = await readFile(path.join(/*turbopackIgnore: true*/ process.cwd(), "tests", "fixtures", "modelo", `${sha256}.json`), "utf8");
     return { propuesta: Propuesta.parse(JSON.parse(raw)), tokensEntrada: 0, tokensSalida: 0, costoUsd: 0, segundos: 0, modelo: "respuesta-grabada" };
   }
   if (!process.env.OPENAI_API_KEY) throw new ModeloNoConfigurado("Falta OPENAI_API_KEY.");
-  const primera = await llamar(pages, modelo);
+  const primera = await llamar(pages, modelo, ficha);
   if (completa(primera.propuesta)) return { ...primera, segundos: Math.round((performance.now() - t0) / 100) / 10 };
   // Respuesta escasa (pocas afirmaciones o sin cobertura, exclusiones o pasos): un solo reintento y se guarda la más completa.
-  const segunda = await llamar(pages, modelo);
+  const segunda = await llamar(pages, modelo, ficha);
   const mejor = segunda.propuesta.hechos.length > primera.propuesta.hechos.length ? segunda : primera;
   return {
     ...mejor,
@@ -144,12 +148,12 @@ export async function leerConModelo(sha256: string, pages: Page[], modelo = MODE
 
 const completa = (p: Propuesta) => p.hechos.length >= 8 && (["cubre", "no-cubre", "que-hacer"] as const).every((s) => p.hechos.some((h) => h.seccion === s));
 
-async function llamar(pages: Page[], modelo: string): Promise<Lectura> {
+async function llamar(pages: Page[], modelo: string, ficha: Ficha | null): Promise<Lectura> {
   const client = new OpenAI();
   const respuesta = await client.responses.create({
     model: modelo,
     instructions: INSTRUCCIONES,
-    input: entrada(pages),
+    input: (ficha ? `FICHA DEL PRODUCTO («${ficha.nombre}»):\n${ficha.preguntas.map((p) => `- ${p.id}: ${p.texto}`).join("\n")}\n\n` : "") + entrada(pages),
     text: { format: { type: "json_schema", name: "guia_poliza", schema: ESQUEMA, strict: true } },
     reasoning: { effort: "low" },
     // No dejar el texto de la póliza guardado en el proveedor.
@@ -300,6 +304,7 @@ export function aceptar(h: Hecho, id: string, pages: Page[], revision: string): 
     dato,
     plazo,
     desde,
+    pregunta: h.pregunta ?? null,
     origen: "ia",
     evidence: evidencia.map((e, i) => ({ id: evidenceId(revision, id, i), ...e })),
   };
@@ -374,7 +379,7 @@ export function verificarPropuesta(propuesta: Propuesta, pages: Page[], revision
       // Un dato crítico que no se pudo verificar no desaparece: queda como pendiente, sin afirmar su valor.
       if (h.critico) {
         const titulo = /\d/.test(r.etiqueta) ? "este dato" : `«${r.etiqueta}»`;
-        claims.push({ id, section: h.seccion as Section, label: r.etiqueta, critical: true, status: "missing", text: `No se pudo confirmar ${titulo} con una cita del documento. Revísalo en el PDF original.`, reason: r.motivo, dato: null, plazo: null, desde: null, origen: "ia", evidence: [] });
+        claims.push({ id, section: h.seccion as Section, label: r.etiqueta, critical: true, status: "missing", text: `No se pudo confirmar ${titulo} con una cita del documento. Revísalo en el PDF original.`, reason: r.motivo, dato: null, plazo: null, desde: null, pregunta: h.pregunta ?? null, origen: "ia", evidence: [] });
       }
     }
   }

@@ -212,6 +212,36 @@ export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snap
           </section>
         )}
 
+        {snapshot.ficha && (
+          <section className="ficha" aria-labelledby="t-ficha" data-ficha={snapshot.ficha.tipo}>
+            <h2 id="t-ficha">
+              Ficha estándar · {snapshot.ficha.nombre}
+              <span className="nota"> · ejemplo para la demo, no oficial</span>
+            </h2>
+            <ul>
+              {snapshot.ficha.preguntas.map((p) => {
+                const c = [...claims, ...Object.values(snapshot.resumen ?? {})].find((x) => x?.id === p.claimId) ?? null;
+                const e = c?.evidence[0];
+                return (
+                  <li key={p.id} data-pregunta={p.id} data-estado={p.estado}>
+                    <span className={`marca ${p.estado}`} aria-hidden="true">
+                      {p.estado === "respondida" ? "✓" : "!"}
+                    </span>
+                    <span>
+                      {p.texto}{" "}
+                      {p.estado === "respondida" ? (
+                        e && <a href={`${base}/fuente/${e.id}`}>p. {e.page}</a>
+                      ) : (
+                        <span className="nota">{p.estado === "pendiente" ? "No pudimos confirmarlo" : "La guía no encontró la respuesta en la póliza"}</span>
+                      )}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+
         {pendientes.length > 0 && (
           <section className="pendientes" aria-labelledby="t-pendientes" id="pendientes">
             <h2 id="t-pendientes">

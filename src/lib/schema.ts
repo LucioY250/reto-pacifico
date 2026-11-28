@@ -62,6 +62,8 @@ export const Claim = z
     desde: z.string().min(1).max(80).nullable().optional(),
     /** Condición del documento que la frase calla, copiada literal del PDF por el segundo lector. Solo en hechos verificados. */
     condicion: z.object({ texto: z.string().min(8).max(160), pagina: z.number().int().positive() }).nullable().optional(),
+    /** Pregunta de la ficha estándar del producto que responde esta afirmación. */
+    pregunta: z.string().nullable().optional(),
   })
   .refine((c) => c.status !== "conflict" || c.evidence.length >= 2, "Un conflicto conserva al menos dos fuentes")
   .refine((c) => c.status !== "verified" || c.evidence.length >= 1, "Un hecho verificado exige evidencia")
@@ -102,6 +104,14 @@ export const Snapshot = z
       .optional(),
     /** Las tres respuestas de la primera pantalla. Nulo si la frase del modelo no pasó la verificación. */
     resumen: z.object({ cubre: Claim.nullable(), "no-cubre": Claim.nullable(), "que-hacer": Claim.nullable() }).optional(),
+    /** Ficha estándar del tipo de producto: cada pregunta respondida con su afirmación, pendiente o sin respuesta. */
+    ficha: z
+      .object({
+        tipo: z.string(),
+        nombre: z.string(),
+        preguntas: z.array(z.object({ id: z.string(), texto: z.string(), estado: z.enum(["respondida", "pendiente", "sin-respuesta"]), claimId: z.string().nullable() })),
+      })
+      .optional(),
     claims: z.array(Claim).min(1),
     /** Fallos de integridad detectados al generar. Si hay alguno, la revisión nace bloqueada. */
     blocking: z.array(z.string()),

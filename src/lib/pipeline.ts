@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { extractPages, PARSER_VERSION, type Page } from "./pdf.ts";
 import { leerDocumento, OCR_VERSION, type LecturaPagina } from "./lectura.ts";
 import { bloquearAlertas, cotejar, leerConModelo, ModeloNoConfigurado, MODELO, PROMPT_VERSION, VERIFICADOR_VERSION, verificarPropuesta } from "./modelo.ts";
+import { FICHA_VERSION, fichaDe, type Ficha } from "./fichas.ts";
 import { aplicarJuicio, fraseDe, JUEZ_MODELO, JUEZ_VERSION, juzgar, pasajes } from "./juez.ts";
 import { REPARAR_VERSION, reparar, repararActivo } from "./reparar.ts";
 import { evaluateSpec, evidenceId, RULES_VERSION } from "./rules.ts";
@@ -24,13 +25,13 @@ export class GenerationError extends Error {
 
 /** Idempotencia: huella del PDF + versiones de esquema, lector, reglas y plantilla, y del modelo y prompt si se usan. */
 export function analysisKey(pdfSha256: string, modelo: string | null = null): string {
-  const lectura = modelo ? `ocr=${OCR_VERSION()}|modelo=${modelo}|prompt=${PROMPT_VERSION}|verificador=${VERIFICADOR_VERSION}|juez=${JUEZ_MODELO}-${JUEZ_VERSION}${repararActivo() ? `|reparar=${REPARAR_VERSION}` : ""}` : "modelo=ninguno";
+  const lectura = modelo ? `ocr=${OCR_VERSION()}|modelo=${modelo}|prompt=${PROMPT_VERSION}|verificador=${VERIFICADOR_VERSION}|ficha=${FICHA_VERSION}|juez=${JUEZ_MODELO}-${JUEZ_VERSION}${repararActivo() ? `|reparar=${REPARAR_VERSION}` : ""}` : "modelo=ninguno";
   return `${pdfSha256}|esquema=${SCHEMA_VERSION}|lector=${PARSER_VERSION}|reglas=${RULES_VERSION}|plantilla=${TEMPLATE_VERSION}|${lectura}`;
 }
 
 const modeloEnUso = () => (process.env.POLIZA_MODELO === "fixture" ? "respuesta-grabada" : MODELO);
 
-function sellar(doc: CorpusDocument, pages: Page[], key: string, claims: Claim[], blocking: string[], extra: Pick<Snapshot, "extraccion" | "resumen" | "lectura"> & { model: string | null }): Snapshot {
+function sellar(doc: CorpusDocument, pages: Page[], key: string, claims: Claim[], blocking: string[], extra: Pick<Snapshot, "extraccion" | "resumen" | "lectura" | "ficha"> & { model: string | null }): Snapshot {
   if (pages.length !== doc.pageCount) blocking.push(`El PDF tiene ${pages.length} páginas y el registro declara ${doc.pageCount}.`);
   if (claims.length === 0) blocking.push("No quedó ningún hecho verificable.");
   const body: Omit<Snapshot, "contentHash"> = {
@@ -43,6 +44,7 @@ function sellar(doc: CorpusDocument, pages: Page[], key: string, claims: Claim[]
     analysisKey: key,
     ...(extra.extraccion ? { extraccion: extra.extraccion } : {}),
     ...(extra.resumen ? { resumen: extra.resumen } : {}),
+    ...(extra.ficha ? { ficha: extra.ficha } : {}),
     ...(extra.lectura ? { lectura: extra.lectura } : {}),
     claims,
     blocking,
@@ -120,6 +122,19 @@ export type Generation = {
 
 const ms = (from: number) => Math.round((performance.now() - from) * 10) / 10;
 
+/** Cada pregunta de la ficha: respondida por una afirmación verificada, pendiente con su cita, o sin respuesta (nunca se omite en silencio). */
+function estadoFicha(ficha: Ficha, claims: Claim[]): NonNullable<Snapshot["ficha"]> {
+  return {
+    tipo: ficha.tipo,
+    nombre: ficha.nombre,
+    preguntas: ficha.preguntas.map((p) => {
+      const propias = claims.filter((c) => c.pregunta === p.id);
+      const c = propias.find((x) => x.status === "verified") ?? propias.find((x) => x.evidence.length > 0) ?? propias[0];
+      return { id: p.id, texto: p.texto, estado: !c ? "sin-respuesta" : c.status === "verified" ? "respondida" : "pendiente", claimId: c?.id ?? null };
+    }),
+  };
+}
+
 /** Lee el PDF versionado, verifica su huella, extrae, aplica reglas y persiste una revisión inmutable. */
 export async function generate(documentId: string, sesion: string | null): Promise<Generation> {
   const t0 = performance.now();
@@ -155,12 +170,13 @@ export async function generate(documentId: string, sesion: string | null): Promi
       if (isReadOnly()) throw new GenerationError("not_persisted", "Este despliegue no puede guardar análisis nuevos.");
       // Cada página por su ruta: texto nativo, OCR o tabla con estructura. Las que no se pudieron leer quedan vacías.
       const leido = await leerDocumento(data, pages, doc.file);
+      const ficha = fichaDe(doc.id, doc.sha256, await listDocuments());
       let lectura;
       try {
         // Si ninguna página tiene texto, no se llama al modelo: no hay nada que redactar con respaldo.
         lectura = leido.pages.every((p) => p.blocks.length === 0)
           ? { propuesta: { resumen: { cubre: { texto: "-", fuentes: [] }, noCubre: { texto: "-", fuentes: [] } }, hechos: [] }, tokensEntrada: 0, tokensSalida: 0, costoUsd: 0, segundos: 0, modelo: "no llamado" }
-          : await leerConModelo(doc.sha256, leido.pages);
+          : await leerConModelo(doc.sha256, leido.pages, undefined, ficha);
       } catch (e) {
         if (e instanceof ModeloNoConfigurado) throw new GenerationError("not_configured", "La lectura con IA no está configurada en este despliegue.");
         console.error("modelo", e instanceof Error ? `${e.name}: ${e.message.slice(0, 300)}` : "error");
@@ -203,6 +219,7 @@ export async function generate(documentId: string, sesion: string | null): Promi
       snapshot = sellar(doc, pages, key, claims, [], {
         model: modelo,
         resumen,
+        ficha: estadoFicha(ficha, claims),
         lectura: leido.lectura,
         extraccion: { modelo, prompt: PROMPT_VERSION, tokensEntrada, tokensSalida, costoUsd, segundos, descartados },
       });

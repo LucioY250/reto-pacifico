@@ -81,6 +81,11 @@ for (const doc of CATALOGO) {
       await expect(pasoClave.locator("q")).toContainText(doc.paso.plazo.source.replace(/\\/g, "").split(" ")[0]!);
     }
     if (doc.id === "proteccion-tarjetas-plus") await expect(page.locator('[data-respuesta="que-hacer"] li').first()).toContainText(/bloquea.*inmediato/i);
+    // La ficha estándar del tipo de producto: cada pregunta queda respondida con su cita o marcada, nunca omitida en silencio.
+    const ficha = page.locator("[data-ficha] li");
+    expect(await ficha.count()).toBeGreaterThanOrEqual(8);
+    for (const estado of await ficha.evaluateAll((ls) => ls.map((l) => l.getAttribute("data-estado")))) expect(["respondida", "pendiente", "sin-respuesta"]).toContain(estado);
+    await expect(page.locator('[data-ficha] li[data-estado="respondida"] a[href*="/fuente/"]').first()).toBeVisible();
     // Un dato en alerta no reaparece como cierto.
     if (doc.id === "efectivo-protegido") await expect(page.locator('[data-status="verified"]', { hasText: "00:00" })).toHaveCount(0);
     await record("citas.json", doc.id, { enlacesProbados: await todasLasCitasAbren(page) });
