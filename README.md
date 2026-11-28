@@ -4,7 +4,9 @@ Una póliza en PDF se convierte en una guía de una página para el celular: **q
 
 **[Demo](https://poliza-clara-seven.vercel.app)** · [Propuesta](docs/PROPUESTA.md) · [Evidencia y detalle técnico](docs/EVIDENCIA.md)
 
-<img src="docs/capturas/guia-celular.png" alt="Guía de Celu Seguro en el celular" width="300">
+<img src="docs/capturas/demo.gif" alt="Demo: elegir una póliza, leer su guía, abrir una cita y subir dos PDF a la vez" width="300">
+
+*Demo en producción: elegir una póliza, leer su guía, abrir una cita en su página y subir dos PDF a la vez. La espera de la generación va acelerada.*
 
 ## Cómo funciona
 
@@ -25,6 +27,10 @@ Una póliza en PDF se convierte en una guía de una página para el celular: **q
 ## Cómo se decide cada dato
 
 ![Cómo se decide cada dato](docs/arquitectura/3-cada-dato.png)
+
+## Por qué escala
+
+![Por qué escala](docs/arquitectura/4-escala.png)
 
 ## Resultados medidos
 
