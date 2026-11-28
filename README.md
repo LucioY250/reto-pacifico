@@ -11,7 +11,7 @@ Documentos de partida: [PRD](docs/PRD.md), [arquitectura y ADR](docs/ADR.md), [g
 | Recorrido del reto: elegir o adjuntar → generar con IA → leer la guía | Hecho y probado (E2E en móvil desde sesión limpia) |
 | Generación real con IA | Hecha: ver [Evidencia de generación real](#evidencia-de-generación-real) |
 | OCR por página (LlamaParse) | Hecho y probado con el servicio real (ver `evidence/lectura-real.md`) |
-| Despliegue en Vercel (E01) | **https://poliza-clara-seven.vercel.app**: abre sin cuenta; claves como secretos del servidor; guías nuevas en Runtime Cache (Blob quedó suspendido por cuota). Adjuntar PDF está **desactivado** en producción |
+| Despliegue en Vercel (E01) | **https://poliza-clara-seven.vercel.app**: abre sin cuenta; claves como secretos del servidor; guías nuevas en Runtime Cache (Blob quedó suspendido por cuota). Adjuntar PDF está **activo** en producción, con tope diario |
 | Repositorio | https://github.com/LucioY250/reto-pacifico (privado) |
 | Propuesta de hasta 10 láminas (E04) | Fuera de este repositorio |
 
@@ -27,7 +27,7 @@ Requiere Node.js 22.18 o superior y pnpm. Las claves van solo en el servidor, en
 | `POLIZA_OCR_TIER` | Nivel de LlamaParse para OCR (por defecto `cost_effective`) | Usa el valor por defecto |
 | `BLOB_READ_WRITE_TOKEN` | Guardar revisiones, eventos y PDF adjuntos en Vercel Blob privado | En Vercel se guardan en Runtime Cache |
 | `POLIZA_BLOB` | `no` ignora Blob aunque el almacén siga conectado (Vercel reinyecta su token) | Usa Blob si hay token |
-| `POLIZA_CARGAS` | `si` muestra «Adjuntar PDF de prueba» y acepta adjuntos | Sin la opción; `POST /api/documents` responde 403. Así está en producción |
+| `POLIZA_CARGAS` | `si` muestra «Adjuntar PDF de prueba» y acepta adjuntos. Activo en producción | Sin la opción; `POST /api/documents` responde 403 |
 
 ```bash
 pnpm install
@@ -297,7 +297,13 @@ E2E del recorrido, en móvil y desde sesión limpia:
 - **El segundo lector es otro modelo.** Suma unos 12 s y USD 0,03–0,04 por guía, y la guía completa queda en unos 30 s. Su examen tiene 41 frases de una sola póliza, rotuladas por otro modelo. Antes de un piloto: un examen rotulado por personas, con las tres pólizas.
 - **Runtime Cache no es durable.** En producción las guías nuevas y sus eventos duran 30 días o hasta que la caché, compartida por los proyectos de la cuenta, las desaloje. Un enlace desalojado responde 404 y volver a generar cuesta unos USD 0,03. Dos eventos simultáneos pueden pisarse. Para un piloto: Blob de pago o una base de datos.
 - **Las revisiones anteriores al incidente**, que vivían solo en Blob, responden 404.
-- **Adjuntar PDF está desactivado en producción.** Para la demo de adjuntos, ejecutar en local con `POLIZA_CARGAS=si`.
+- **Adjuntar PDF está activo en producción**, con estos límites:
+  - 5 cargas por hora por IP, en memoria de cada instancia, y 30 al día para todo el despliegue;
+  - el binario no se sirve ni se lista;
+  - **la guía de un adjunto se abre con su enlace, sin sesión**: el revisor lo señaló, y un enlace privado por sesión queda para el piloto;
+  - el PDF y su guía viven en Runtime Cache, que no es permanente.
+
+  Se probó en producción el 28/11/2026 con dos PDF sintéticos nunca vistos: el mixto (página 2 leída con OCR real) y el escaneado (páginas 1 y 2 con OCR). Ambos generaron su guía en 17 a 20 s y sus 20 citas abrieron. El binario respondió 404, el catálogo no los listó y retirar una guía desde Gestión mostró el aviso de retirada.
 - **El modelo no es determinista.** La misma póliza puede dar más o menos afirmaciones aceptadas entre corridas. La revisión guardada fija el resultado que ve el asegurado.
 - **Lo que el cotejo independiente dejó abierto en Tarjetas:**
   - Quedan como pendientes, aunque el documento los trae claros: el límite de «un evento por año» (el verificador no lee «un» como 1); la extinción a los 90 días sin pago y el plazo de 30 días para aprobar el siniestro (la marca de agua «Cliente» y la firma cortan la cita).
