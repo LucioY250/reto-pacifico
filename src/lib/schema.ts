@@ -54,10 +54,12 @@ export const Claim = z
     // Opcional para que las revisiones anteriores a este campo conserven su huella.
     dato: z.string().min(1).max(32).nullable().optional(),
     /** ia: propuesto por el modelo y aceptado por las reglas. verificador: discrepancia que detectaron las reglas. */
-    origen: z.enum(["ia", "verificador", "lector"]).optional(),
+    origen: z.enum(["ia", "verificador", "lector", "juez"]).optional(),
     /** Solo en pasos: plazo tal como aparece y el hecho desde el que corre, ambos respaldados por la cita. */
     plazo: z.string().min(1).max(40).nullable().optional(),
     desde: z.string().min(1).max(80).nullable().optional(),
+    /** Condición del documento que la frase calla, copiada literal del PDF por el segundo lector. Solo en hechos verificados. */
+    condicion: z.object({ texto: z.string().min(8).max(160), pagina: z.number().int().positive() }).nullable().optional(),
   })
   .refine((c) => c.status !== "conflict" || c.evidence.length >= 2, "Un conflicto conserva al menos dos fuentes")
   .refine((c) => c.status !== "verified" || c.evidence.length >= 1, "Un hecho verificado exige evidencia")

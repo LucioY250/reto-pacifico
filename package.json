@@ -43,6 +43,8 @@
     "verificar-modelo": "node --env-file=.env.local scripts/verificar-modelo.ts",
     "grabar-respuestas": "node --env-file=.env.local scripts/respuestas-modelo.ts grabar",
     "comparar-modelos": "node --env-file=.env.local scripts/comparar-modelos.ts",
-    "smoke": "node scripts/smoke.ts"
+    "smoke": "node scripts/smoke.ts",
+    "evaluar-juez": "node --env-file=.env.local scripts/evaluar-juez.ts",
+    "grabar-juez": "POLIZA_JUEZ_GRABAR=si node --env-file=.env.local node_modules/@playwright/test/cli.js test tests/e2e/01-recorrido.spec.ts"
   }
 }

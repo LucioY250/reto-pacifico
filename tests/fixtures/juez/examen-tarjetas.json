@@ -1,0 +1,526 @@
+{
+ "_origen": "Frases verificadas de dos guías de Tarjetas generadas en producción el 28/11/2026. Rótulos: hallazgos críticos y mayores de una revisión independiente (otra instancia del modelo contra el texto completo de la póliza); «menor» no cuenta. No es una revisión humana.",
+ "guias": [
+  {
+   "guia": "Protección de Tarjetas Plus, v1",
+   "pendientes": [
+    "compras-fisicas-no-reconocidas: No se pudo confirmar «Compras físicas no reconocidas» con una cita del documento. Revísalo en el PDF original.",
+    "compras-por-internet-no-reconocidas: No se pudo confirmar «Compras por internet no reconocidas» con una cita del documento. Revísalo en el PDF original.",
+    "transferencias-no-reconocidas: No se pudo confirmar «Transferencias no reconocidas» con una cita del documento. Revísalo en el PDF original.",
+    "retiros-forzados-no-reconocidos: No se pudo confirmar «Retiros forzados no reconocidos» con una cita del documento. Revísalo en el PDF original.",
+    "robo-de-dinero-retirado: No se pudo confirmar «Robo de dinero retirado» con una cita del documento. Revísalo en el PDF original.",
+    "limite-por-evento-y-ano: No se pudo confirmar «Límite por evento y año» con una cita del documento. Revísalo en el PDF original.",
+    "fin-por-falta-de-pago: No se pudo confirmar «Fin por falta de pago» con una cita del documento. Revísalo en el PDF original.",
+    "plazo-para-decidir-el-siniestro: No se pudo confirmar «Plazo para decidir el siniestro» con una cita del documento. Revísalo en el PDF original.",
+    "verificador-paso-bloqueo: La guía generada no incluyó este paso del documento. Lee la cita antes de actuar.",
+    "verificador-transferencias-causas: Las causas cubiertas en transferencias no coinciden entre el certificado y su resumen informativo: el certificado menciona el hurto y el resumen no. No afirmamos si el hurto está cubierto en transferencias: verifica el documento original o consulta a la aseguradora.",
+    "verificador-prima: La prima no figura en este certificado de muestra: el campo está sin completar. Revísala en tu propio certificado.",
+    "verificador-fecha-inicio: La fecha de inicio aparece en blanco en este certificado de muestra. Revísala en tu propio certificado.",
+    "verificador-cancelacion: Puedes cancelar el seguro sin expresar causa, pero el documento no coincide en desde cuándo surte efecto: el certificado dice que desde que la aseguradora recibe tu solicitud y el resumen informativo pide una anticipación no menor de treinta días. No afirmamos cuál aplica."
+   ],
+   "items": [
+    {
+     "id": "resumen-cubre",
+     "frase": "Cubre compras, transferencias y retiros no reconocidos, además del robo de dinero retirado, con sumas de S/ 5,000 o S/ 15,000 y sin deducible.",
+     "pasajes": [
+      {
+       "pagina": 1,
+       "texto": "mercial (Incluye IGV): [MTOCUOTA] Tipo Medio de Pago: [TIPOMEDIOPAGO] N° cuenta/tarjeta: [NUMECUEFAC] La prima se cobrará en la moneda de la cuenta o tarjeta autorizada. En caso se realice cambio de tarjeta, autorizo a la compañía a continuar efectuando el cobro de la prima en la nueva tarjeta que el BANCO DE CRÉDITO DEL PERÚ le emitirá. Fecha de inicio: COBERTURAS | SUMAS ASEGURADAS | DEDUCIBLES Compras no reconocidas por el asegurado en locales comerciales ubicados dentro del territorio nacional utilizando sus tarjetas de crédito y/o débito emitidas por el BANCO DE CRÉDITO DEL PERÚ como consecuencia del: (I) robo, hurto, pérdida o cambazo de las tarjetas o; (II) secuestro del asegurado. | S/ 5,000 | Sin deducible Compras no reconocidas por el asegurado por internet utilizando sus tarjetas de crédito y/o débito emitidas por el BANCO DE CRÉDITO DEL PERÚ como consecuencia del: (I) robo, hurto, pérdida o cambazo de las tarjetas dentro del territorio nacional; o (II) secuestro del asegurado dentro del territorio nacional o; (III) por fraude por internet. | S/ 15,000 | Sin deducible Transferencias no reconocidas por el asegurado a través de canales virtuales incluidas las aplicaciones de teléfonos celulares válidos y proporcionados a su favor por el BANCO DE CRÉDITO DEL PERÚ como consecuencia del (I) robo"
+      },
+      {
+       "pagina": 1,
+       "texto": "mercial (Incluye IGV): [MTOCUOTA] Tipo Medio de Pago: [TIPOMEDIOPAGO] N° cuenta/tarjeta: [NUMECUEFAC] La prima se cobrará en la moneda de la cuenta o tarjeta autorizada. En caso se realice cambio de tarjeta, autorizo a la compañía a continuar efectuando el cobro de la prima en la nueva tarjeta que el BANCO DE CRÉDITO DEL PERÚ le emitirá. Fecha de inicio: COBERTURAS | SUMAS ASEGURADAS | DEDUCIBLES Compras no reconocidas por el asegurado en locales comerciales ubicados dentro del territorio nacional utilizando sus tarjetas de crédito y/o débito emitidas por el BANCO DE CRÉDITO DEL PERÚ como consecuencia del: (I) robo, hurto, pérdida o cambazo de las tarjetas o; (II) secuestro del asegurado. | S/ 5,000 | Sin deducible Compras no reconocidas por el asegurado por internet utilizando sus tarjetas de crédito y/o débito emitidas por el BANCO DE CRÉDITO DEL PERÚ como consecuencia del: (I) robo, hurto, pérdida o cambazo de las tarjetas dentro del territorio nacional; o (II) secuestro del asegurado dentro del territorio nacional o; (III) por fraude por internet. | S/ 15,000 | Sin deducible Transferencias no reconocidas por el asegurado a través de canales virtuales incluidas las aplicaciones de teléfonos celulares válidos y proporcionados a su favor por el BANCO DE CRÉDITO DEL PERÚ como consecuencia del (I) robo"
+      },
+      {
+       "pagina": 1,
+       "texto": "idas por el asegurado a través de canales virtuales incluidas las aplicaciones de teléfonos celulares válidos y proporcionados a su favor por el BANCO DE CRÉDITO DEL PERÚ como consecuencia del (I) robo, hurto, pérdida o cambazo de las tarjetas dentro del territorio nacional; o (II) secuestro del asegurado dentro del territorio nacional o; (III) por fraude por internet. | S/ 15,000 | Sin deducible Retiros de dinero no reconocidos por el asegurado en cajeros automáticos (ATM) a consecuencia del uso forzado de sus tarjetas de Crédito o Débito y/o dispositivo asociado a su(s) cuenta(s) en los canales virtuales, emitidas por el BANCO DE CRÉDITO DEL PERÚ como consecuencia de secuestro ocurrido dentro del territorio nacional. | S/ 5,000 | Sin deducible Robo de dinero retirado de cajeros automáticos (ATM) o agente con sus tarjetas emitidas a su favor por el BANCO DE CRÉDITO DEL PERÚ ocurrido dentro del territorio nacional. | S/ 5,000 | Sin deducible <u>IMPORTANTE.- LA SOLICITUD DE COBERTURA PODRÍA ESTAR SUJETA A REQUERIR UNA PRUEBA DE POLÍGRAFO, CONFORME LO INDICADO EN EL CONDICIONADO GENERAL.</u> Cliente | Copia Certificado Protección de Tarjeta Plus 1/7"
+      }
+     ],
+     "esperado": "problema"
+    },
+    {
+     "id": "resumen-no-cubre",
+     "frase": "No cubre clonación, tarjetas no emitidas por el contratante, eventos previos, fraudes del asegurado o familiares, ni pérdidas por fallas del emisor o alcohol y drogas.",
+     "pasajes": [
+      {
+       "pagina": 2,
+       "texto": "es situaciones: 1. Al fallecimiento del ASEGURADO. 2. A la cancelación y/o expiración sin renovación de su(s) Tarjeta(s) de Crédito o Débito. 3. Si PACÍFICO SEGUROS no recibe el pago de la prima dentro Cliente de los noventa (90) días calendarios siguientes al vencimiento del plazo para el pago, se entiende que el contrato de seguro ha quedado extinguido automáticamente. EXCLUSIONES GENERALES: 1. Clonación de la tarjeta, falsificación y/o adulteración del plástico y/o banda magnética de las tarjetas de crédito o débito. 2. Tarjetas adicionales cuyo plástico no tenga el nombre del ASEGURADO. 3. Cualquier evento no reconocido de la tarjeta que se produzca antes de la contratación del seguro. 4. Las pérdidas en que legalmente USTED pueda cobrar u obtener reembolso de otra institución emisora o aquellas transacciones, cargos o consumos reversados, abonados, reembolsados o cubiertos por la entidad del sistema financiero emisora o por cualquier otra entidad. 5. Uso fraudulento de la Tarjeta de Crédito o Tarjeta de Débito o de la cuenta por parte del ASEGURADO o alguno de sus parientes, ascendientes o descendientes sin limitación de grado, y/o en general, parientes consanguíneos, por adopción o por afinidad o de las personas que civilmente dependan de él, así como de las personas que con él trabajan habitualm"
+      },
+      {
+       "pagina": 3,
+       "texto": "el asegurado dejó de percibir. 12. Los siniestros que se produzcan cuando USTED esté bajo influencia de cualquier narcótico, droga o haya ingerido alcohol de manera voluntaria. 13. Cuando se trate de un caso de lavado de activos, que sean objeto de un reporte como operaciones sospechosas a la Unidad de Inteligencia Financiera de la SBS y/o una denuncia al Ministerio Público y/o Poder Judicial. DERECHO DE ARREPENTIMIENTO: Si el seguro fuera contratado a través de un comercializador o de la banca seguros (con excepción de los seguros asociados a un crédito) o por PACÍFICO SEGUROS, utilizando sistemas de comercialización a distancia, el CONTRATANTE y/o ASEGURADO, según corresponda tiene derecho a arrepentirse de su contratación, lo cual debe ejercerlo dentro del plazo de 15 días de haber recibido la Póliza de Seguro o el presente Certificado de Seguro. No se cobra penalidad alguna. Para ello deberá enviar una comunicación escrita a la dirección de PACIFICO SEGUROS: área Central de Atenció"
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "clonacion-o-adulteracion",
+     "frase": "No cubre la clonación, falsificación o adulteración del plástico o banda magnética de la tarjeta.",
+     "pasajes": [
+      {
+       "pagina": 2,
+       "texto": "es situaciones: 1. Al fallecimiento del ASEGURADO. 2. A la cancelación y/o expiración sin renovación de su(s) Tarjeta(s) de Crédito o Débito. 3. Si PACÍFICO SEGUROS no recibe el pago de la prima dentro Cliente de los noventa (90) días calendarios siguientes al vencimiento del plazo para el pago, se entiende que el contrato de seguro ha quedado extinguido automáticamente. EXCLUSIONES GENERALES: 1. Clonación de la tarjeta, falsificación y/o adulteración del plástico y/o banda magnética de las tarjetas de crédito o débito. 2. Tarjetas adicionales cuyo plástico no tenga el nombre del ASEGURADO. 3. Cualquier evento no reconocido de la tarjeta que se produzca antes de la contratación del seguro. 4. Las pérdidas en que legalmente USTED pueda cobrar u obtener reembolso de otra institución emisora o aquellas transacciones, cargos o consumos reversados, abonados, reembolsados o cubiertos por la entidad del sistema financiero emisora o por cualquier otra entidad. 5. Uso fraudulento de la Tarjeta de Crédito o Tarjeta de Débito o de la cuenta por parte del ASEGURADO o alguno de sus parientes, ascendientes o descendientes sin limitación de grado, y/o en general, parientes consanguíneos, por adopción o por afinidad o de las personas que civilmente dependan de él, así como de las personas que con él trabajan habitualmente a quienes por razones de su relación laboral revele los códigos, claves y/o número de identificac"
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "tarjetas-adicionales-sin-nombre",
+     "frase": "No cubre tarjetas adicionales cuyo plástico no tenga tu nombre.",
+     "pasajes": [
+      {
+       "pagina": 2,
+       "texto": "to o Débito. 3. Si PACÍFICO SEGUROS no recibe el pago de la prima dentro Cliente de los noventa (90) días calendarios siguientes al vencimiento del plazo para el pago, se entiende que el contrato de seguro ha quedado extinguido automáticamente. EXCLUSIONES GENERALES: 1. Clonación de la tarjeta, falsificación y/o adulteración del plástico y/o banda magnética de las tarjetas de crédito o débito. 2. Tarjetas adicionales cuyo plástico no tenga el nombre del ASEGURADO. 3. Cualquier evento no reconocido de la tarjeta que se produzca antes de la contratación del seguro. 4. Las pérdidas en que legalmente USTED pueda cobrar u obtener reembolso de otra institución emisora o aquellas transacciones, cargos o consumos reversados, abonados, reembolsados o cubiertos por la entidad del sistema financiero emisora o por cualquier otra entidad. 5. Uso fraudulento de la Tarjeta de Crédito o Tarjeta de Débito o de la cuenta por parte del ASEGURADO o alguno de sus parientes, ascendientes o descendientes sin limitación de grado, y/o en general, parientes consanguíneos, por adopción o por afinidad o de las personas que civilmente dependan de él, así como de las personas que con él trabajan habitualmente a quienes por razones de su relación laboral revele los códigos, claves y/o número de identificación personal. Asimismo, el uso fraudulento de la Tarjeta de Débito o Tar"
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "evento-previo-a-contratacion",
+     "frase": "No cubre eventos no reconocidos ocurridos antes de la contratación del seguro.",
+     "pasajes": [
+      {
+       "pagina": 2,
+       "texto": " Cliente de los noventa (90) días calendarios siguientes al vencimiento del plazo para el pago, se entiende que el contrato de seguro ha quedado extinguido automáticamente. EXCLUSIONES GENERALES: 1. Clonación de la tarjeta, falsificación y/o adulteración del plástico y/o banda magnética de las tarjetas de crédito o débito. 2. Tarjetas adicionales cuyo plástico no tenga el nombre del ASEGURADO. 3. Cualquier evento no reconocido de la tarjeta que se produzca antes de la contratación del seguro. 4. Las pérdidas en que legalmente USTED pueda cobrar u obtener reembolso de otra institución emisora o aquellas transacciones, cargos o consumos reversados, abonados, reembolsados o cubiertos por la entidad del sistema financiero emisora o por cualquier otra entidad. 5. Uso fraudulento de la Tarjeta de Crédito o Tarjeta de Débito o de la cuenta por parte del ASEGURADO o alguno de sus parientes, ascendientes o descendientes sin limitación de grado, y/o en general, parientes consanguíneos, por adopción o por afinidad o de las personas que civilmente dependan de él, así como de las personas que con él trabajan habitualmente a quienes por razones de su relación laboral revele los códigos, claves y/o número de identificación personal. Asimismo, el uso fraudulento de la Tarjeta de Débito o Tarjeta de Crédito por parte de los cotitulares y/o tenedores de tarjetas adicionales. 6. Eventos de pér"
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "fraude-por-familia-o-allegados",
+     "frase": "No cubre el uso fraudulento hecho por ti, tus parientes, dependientes, cotitulares o tenedores de tarjetas adicionales.",
+     "pasajes": [
+      {
+       "pagina": 2,
+       "texto": "ga el nombre del ASEGURADO. 3. Cualquier evento no reconocido de la tarjeta que se produzca antes de la contratación del seguro. 4. Las pérdidas en que legalmente USTED pueda cobrar u obtener reembolso de otra institución emisora o aquellas transacciones, cargos o consumos reversados, abonados, reembolsados o cubiertos por la entidad del sistema financiero emisora o por cualquier otra entidad. 5. Uso fraudulento de la Tarjeta de Crédito o Tarjeta de Débito o de la cuenta por parte del ASEGURADO o alguno de sus parientes, ascendientes o descendientes sin limitación de grado, y/o en general, parientes consanguíneos, por adopción o por afinidad o de las personas que civilmente dependan de él, así como de las personas que con él trabajan habitualmente a quienes por razones de su relación laboral revele los códigos, claves y/o número de identificación personal. Asimismo, el uso fraudulento de la Tarjeta de Débito o Tarjeta de Crédito por parte de los cotitulares y/o tenedores de tarjetas adicionales. 6. Eventos de pérdida de dinero derivados por fallas en los procesos o software o hardware de los sistemas de la entidad emisora de la Tarjeta o en aquellos casos que dicho evento de pérdida sea responsabilidad directa de la entidad emisora de la Tarjeta de Crédito y/o Débito. 7. Cualquier fraude o acto"
+      },
+      {
+       "pagina": 6,
+       "texto": "nombre del ASEGURADO. 2.3. Cualquier evento no reconocido de la tarjeta que se produzca antes de la contratación del seguro. 2.4. Las pérdidas en que legalmente USTED pueda cobrar u obtener reembolso de otra institución emisora o aquellas transacciones, cargos o consumos reversados, abonados, reembolsados o cubiertos por la entidad del sistema financiero emisora o por cualquier otra entidad. 2.5. Uso fraudulento de la Tarjeta de Crédito o Tarjeta de Débito o de la cuenta por parte del ASEGURADO o alguno de sus parientes, ascendientes o descendientes sin limitación de grado, y/o en general, parientes consanguíneos, por adopción o por afinidad o de las personas que civilmente dependan de él, así como de las personas que con él trabajan habitualmente a quienes por razones de su relación laboral revele los códigos, claves y/o número de identificación personal. Asimismo, el uso fraudulento de la Tarjeta de Débito o Tarjeta de Crédito por parte de los cotitulares y/o tenedores de tarjetas adicionales. Copia Certificado Protección de Tarjeta Plus 5/7"
+      }
+     ],
+     "esperado": "menor"
+    },
+    {
+     "id": "fallas-del-emisor",
+     "frase": "No cubre pérdidas derivadas de fallas de procesos, software o hardware de la entidad emisora de la tarjeta.",
+     "pasajes": [
+      {
+       "pagina": 2,
+       "texto": "uíneos, por adopción o por afinidad o de las personas que civilmente dependan de él, así como de las personas que con él trabajan habitualmente a quienes por razones de su relación laboral revele los códigos, claves y/o número de identificación personal. Asimismo, el uso fraudulento de la Tarjeta de Débito o Tarjeta de Crédito por parte de los cotitulares y/o tenedores de tarjetas adicionales. 6. Eventos de pérdida de dinero derivados por fallas en los procesos o software o hardware de los sistemas de la entidad emisora de la Tarjeta o en aquellos casos que dicho evento de pérdida sea responsabilidad directa de la entidad emisora de la Tarjeta de Crédito y/o Débito. 7. Cualquier fraude o acto delictivo en el que participe directa o indirectamente el ASEGURADO o alguno de sus parientes, ascendientes o descendientes sin limitación de grado, y/o en general, parientes consanguíneos, por adopción o por afinidad. Se encuentra expresamente excluido de este seguro cualquier caso en el que un cotitular o tenedor de tarjeta adicional tenga o haya tenido participación y/o beneficio directo o indirecto en el hecho delictivo. 8. Tarjetas de crédito y/o Débito de alguna entidad que no sea regulada por la Superintendencia de Banca, Seguros y AFP del Perú. 9. Tarjetas de otras entidades financieras diferentes al contratante de la presente póliza. 10. Hurto o extravío del dinero retirado del Cajero Automático (ATM) y d"
+      }
+     ],
+     "esperado": "menor"
+    },
+    {
+     "id": "alcohol-drogas-y-lavado",
+     "frase": "No cubre siniestros bajo narcóticos, drogas o alcohol voluntario, ni casos de lavado de activos reportados.",
+     "pasajes": [
+      {
+       "pagina": 3,
+       "texto": "el asegurado dejó de percibir. 12. Los siniestros que se produzcan cuando USTED esté bajo influencia de cualquier narcótico, droga o haya ingerido alcohol de manera voluntaria. 13. Cuando se trate de un caso de lavado de activos, que sean objeto de un reporte como operaciones sospechosas a la Unidad de Inteligencia Financiera de la SBS y/o una denuncia al Ministerio Público y/o Poder Judicial. DERECHO DE ARREPENTIMIENTO: Si el seguro fuera contratado a través de un comercializador o de la banca seguros (con excepción de los seguros asociados a un crédito) o por PACÍFICO SEGUROS, utilizando sistemas de comercialización a distancia, el CONTRATANTE y/o ASEGURADO, según corresponda tiene derecho a arrepentirse de su contratación, lo cual debe ejercerlo dentro del plazo de 15 días de haber recibido la Póliza de Seguro o el presente Certificado de Seguro. No se cobra penalidad alguna. Para ello deberá enviar una comunicación escrita a la dirección de PACIFICO SEGUROS: área Central de Atención al Cliente Av. Juan de Arona 830, San Isidro - Lima 27, o a su comercializ"
+      },
+      {
+       "pagina": 3,
+       "texto": "el asegurado dejó de percibir. 12. Los siniestros que se produzcan cuando USTED esté bajo influencia de cualquier narcótico, droga o haya ingerido alcohol de manera voluntaria. 13. Cuando se trate de un caso de lavado de activos, que sean objeto de un reporte como operaciones sospechosas a la Unidad de Inteligencia Financiera de la SBS y/o una denuncia al Ministerio Público y/o Poder Judicial. DERECHO DE ARREPENTIMIENTO: Si el seguro fuera contratado a través de un comercializador o de la banca seguros (con excepción de los seguros asociados a un crédito) o por PACÍFICO SEGUROS, utilizando sistemas de comercialización a distancia, el CONTRATANTE y/o ASEGURADO, según corresponda tiene derecho a arrepentirse de su contratación, lo cual debe ejercerlo dentro del plazo de 15 días de haber recibido la Póliza de Seguro o el presente Certificado de Seguro. No se cobra penalidad alguna. Para ello deberá enviar una comunicación escrita a la dirección de PACIFICO SEGUROS: área Central de Atención al Cliente Av. Juan de Arona 830, San Isidro - Lima 27, o a su comercializador, o enviar un correo electrónico a la siguiente dirección: atencionalcliente@grupopacifico.com.pe, o comunic"
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "plazos-de-cobertura-por-hecho",
+     "frase": "Las coberturas dependen del momento del hecho: 4 horas para robo, 24 horas previas para hurto o pérdida, 2 horas tras retiro y 60 días para fraude por internet.",
+     "pasajes": [
+      {
+       "pagina": 2,
+       "texto": "CONDICIONES: Las presentes coberturas están limitadas a un evento por año hasta el límite de la suma asegurada por cada una de ellas, según se indica en las Condiciones Particulares de la póliza o el Certificado de Seguro. Para efectos del presente seguro por año se considera al periodo de doce meses consecutivos contabilizados desde el momento del inicio de contratación del seguro. Las coberturas por robo tendrán un máximo de 4 horas después de ocurrido el siniestro o hasta el momento del bloqueo de la Tarjeta de Débito y/o Tarjeta de Crédito, lo que ocurra primero. En caso de secuestro, el lapso se contabilizará una vez liberado el ASEGURADO. Las coberturas de hurto, pérdida y cambiazo tendrán un límite máximo de 24 horas previas al bloqueo. En caso de robo de dinero retirado del cajero automático (ATM) o Agente, tendrá cobertura por un máximo de 2 horas posterior al retiro del dinero. La cobertura de fraude por internet, tendrá un límite de 60 días previos al bloqueo de la Tarjeta de Débito y/o Tarjeta de Crédito. LUGAR Y FORMA DE PAGO DE LA PRIMA: Con autorización de cargo en tarjeta o cuenta bancaria según Plan y frecuencia de pago elegido. INICIO, DURACIÓN DEL SEGURO Y RENOVACIÓN AUTOMÁTICA: Este seguro tiene la vigencia que se establezca en el presente Certificado de Seguro. Se inicia en la fecha y hora señala"
+      }
+     ],
+     "esperado": "problema"
+    },
+    {
+     "id": "prima-y-forma-de-pago",
+     "frase": "Pagas la prima con cargo a tu tarjeta o cuenta bancaria, en forma mensual o anual según el plan elegido.",
+     "pasajes": [
+      {
+       "pagina": 2,
+       "texto": "de hurto, pérdida y cambiazo tendrán un límite máximo de 24 horas previas al bloqueo. En caso de robo de dinero retirado del cajero automático (ATM) o Agente, tendrá cobertura por un máximo de 2 horas posterior al retiro del dinero. La cobertura de fraude por internet, tendrá un límite de 60 días previos al bloqueo de la Tarjeta de Débito y/o Tarjeta de Crédito. LUGAR Y FORMA DE PAGO DE LA PRIMA: Con autorización de cargo en tarjeta o cuenta bancaria según Plan y frecuencia de pago elegido. INICIO, DURACIÓN DEL SEGURO Y RENOVACIÓN AUTOMÁTICA: Este seguro tiene la vigencia que se establezca en el presente Certificado de Seguro. Se inicia en la fecha y hora señalada en este documento. La Póliza podrá tener una vigencia anual o mensual, según el plan elegido por el ASEGURADO, y en ambos casos, se renovará automáticamente en los mismos términos y condiciones pactados originalmente, salvo que algunas de las partes manifieste su decisión en contrario por escrito, con al menos treinta (30) días calendarios antes al vencimiento. Producida la renovación automática de la Póliza, la prima correspondiente deberá ser abonada en los mismos términos, condiciones y plazos acordados originalmente, salvo que las partes estipulen por escrito lo contrario. No obstante lo señalado en la presente cláusula de renovación automática, en el caso que la vigencia del seguro se pacte sin cláusula de r"
+      },
+      {
+       "pagina": 6,
+       "texto": "EGUROS / Página Web: www.pacificoseguros.com Lima – Sede Principal Av. Juan de Arona N° 830, San Isidro, Lima. Teléfono: (01) 513 4000 PACÍFICO SEGUROS cuenta con agencias a nivel nacional, cuya información se encuentra en la página web. 2. DENOMINACIÓN DEL PRODUCTO: Seguro de Protección de Tarjetas Plus 3. FORMA Y LUGAR DE PAGO DE LA PRIMA: Con autorización de cargo en tarjeta o cuenta bancaria. Mensual o anual, según Plan elegido. 4. MEDIO Y PLAZO ESTABLECIDOS PARA EL AVISO DEL SINIESTRO Y PARA SOLICITAR LA COBERTURA: De producirse u ocurrir un siniestro vinculado con alguna de las coberturas contratadas, El CONTRATANTE y/o ASEGURADO deberá dar aviso del siniestro a través de la central telefónica de PACÍFICO SEGUROS llamando a la Central de Emergencia y Asistencia al 01 415 1515 o personalmente en las oficinas de PACIFICO SEGUROS y/o de la ENTIDAD DEL SISTEMA FINANCIERO emisora dentro del menor plazo posible como tenga conocimiento de la ocurrencia y dentro de un plazo no mayor de tres (3) días calendarios. 5. ATENCIÓN DE RECLAMOS: En caso de reclamo el asegurado cuenta con la central de información y consultas de PACÍFICO SEGUROS al 513-5000 en 2. Lima ó 0-801-1-5001 en Provincias / Torre Pacífico av. Juan de Arona nº 830 San Isidro. 6. INSTANCIAS HABILITADAS PARA PRESENTAR RECLAMOS Y/O DENUNCIAS: • Defensoría "
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "vigencia-y-renovacion",
+     "frase": "La póliza inicia en la fecha y hora señaladas y se renueva automáticamente, salvo aviso escrito con 30 días de anticipación.",
+     "pasajes": [
+      {
+       "pagina": 2,
+       "texto": " cobertura de fraude por internet, tendrá un límite de 60 días previos al bloqueo de la Tarjeta de Débito y/o Tarjeta de Crédito. LUGAR Y FORMA DE PAGO DE LA PRIMA: Con autorización de cargo en tarjeta o cuenta bancaria según Plan y frecuencia de pago elegido. INICIO, DURACIÓN DEL SEGURO Y RENOVACIÓN AUTOMÁTICA: Este seguro tiene la vigencia que se establezca en el presente Certificado de Seguro. Se inicia en la fecha y hora señalada en este documento. La Póliza podrá tener una vigencia anual o mensual, según el plan elegido por el ASEGURADO, y en ambos casos, se renovará automáticamente en los mismos términos y condiciones pactados originalmente, salvo que algunas de las partes manifieste su decisión en contrario por escrito, con al menos treinta (30) días calendarios antes al vencimiento. Producida la renovación automática de la Póliza, la prima correspondiente deberá ser abonada en los mismos términos, condiciones y plazos acordados originalmente, salvo que las partes estipulen por escrito lo contrario. No obstante lo señalado en la presente cláusula de renovación automática, en el caso que la vigencia del seguro se pacte sin cláusula de renovación automática, dicho acuerdo se establecerá en las Condiciones Particulares de la Póliza o en el respectivo Certificado de Seguro, según corresponda. EL CONTRATANTE podrá solicitar una nue"
+      }
+     ],
+     "esperado": "menor"
+    },
+    {
+     "id": "bloquear-tarjeta",
+     "frase": "Bloquea de inmediato tu tarjeta ante la entidad emisora y obtén el código de bloqueo. [Plazo: de inmediato]",
+     "pasajes": [
+      {
+       "pagina": 7,
+       "texto": "ho de solicitar las conclusiones de la investigación policial y/o fiscal para pronunciarse sobre la cobertura del siniestro. c. Estado de cuenta de los últimos tres (3) meses anteriores al siniestro de la cuenta bancaria o Tarjeta de Crédito o Débito, afectada por el siniestro. Además, para solicitar la cobertura de su siniestro usted deberá cumplir con las siguientes obligaciones específicas: a. Bloquear de inmediato la Tarjeta de Crédito y/o Débito mediante llamada a la central telefónica de la entidad del sistema financiero emisora, y obtener el código de bloqueo correspondiente. b. Usted podrá presentar los documentos en cualquier momento, sin plazo límite específico pero antes del plazo de prescripción liberatoria (Revisar el artículo 24 para más detalle) establecido por la normatividad vigente. PACÍFICO SEGUROS podrá solicitar aclaraciones o precisiones sobre los documentos presentados por el ASEGURADO, previamente indicados y que se requiera para conocer las causas, circunstancias y responsabilidades del siniestro; dentro de los primeros veinte (20) días de los treinta (30) días que tiene para aprobar o rechazar el siniestro; pudiendo requerirle lo siguiente: 1. Parte y/o atestado policial, según corresponda. Copia Certificado Protección de Tarjeta Plus 6/7"
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "avisar-siniestro",
+     "frase": "Avisa el siniestro a Pacífico Seguros o al banco por teléfono o en oficina. [Plazo: 3 días calendarios; se cuenta desde que conoces la ocurrencia]",
+     "pasajes": [
+      {
+       "pagina": 3,
+       "texto": "El CONTRATANTE tiene derecho a aceptar o no las modificaciones a la Póliza que le proponga PACIFICO SEGUROS durante la vigencia del contrato. En el caso que no acepte el contrato no se resuelve. AVISO DEL SINIESTRO Y PROCEDIMIENTO PARA SOLICITAR LA COBERTURA: •Aviso del siniestro: De producirse u ocurrir un siniestro vinculado con alguna de las coberturas contratadas, El CONTRATANTE y/o ASEGURADO deberá dar aviso del siniestro a través de la central telefónica de PACÍFICO SEGUROS y/o del BANCO DE CRÉDITO DEL PERÚ dentro del menor plazo posible como tenga conocimiento de la ocurrencia y dentro de un plazo no mayor de tres (3) días calendarios. • Procedimiento para solicitar la cobertura: Para solicitar la cobertura de su siniestro deberá presentar en las oficinas de PACIFICO SEGUROS o en las oficinas del BANCO DE CRÉDITO DEL PERÚ o COMERCIALIZADOR o a través de cualquier medio destinado a la atención de siniestros pactado en el Certificado de Seguro, respectivamente, los siguientes documentos en original o con certificación de reproducción notarial (antes copia legalizada): a. Reporte de informe de siniestros debidamente suscrito y/o autorizado por el CONTRATANTE o ASEGURADO en el formato físico, telefónico, virtual, electrónico, o cualquier otro similar proporcionado por PACIFICO SEGUROS, completando la infor"
+      },
+      {
+       "pagina": 6,
+       "texto": "OMINACIÓN DEL PRODUCTO: Seguro de Protección de Tarjetas Plus 3. FORMA Y LUGAR DE PAGO DE LA PRIMA: Con autorización de cargo en tarjeta o cuenta bancaria. Mensual o anual, según Plan elegido. 4. MEDIO Y PLAZO ESTABLECIDOS PARA EL AVISO DEL SINIESTRO Y PARA SOLICITAR LA COBERTURA: De producirse u ocurrir un siniestro vinculado con alguna de las coberturas contratadas, El CONTRATANTE y/o ASEGURADO deberá dar aviso del siniestro a través de la central telefónica de PACÍFICO SEGUROS llamando a la Central de Emergencia y Asistencia al 01 415 1515 o personalmente en las oficinas de PACIFICO SEGUROS y/o de la ENTIDAD DEL SISTEMA FINANCIERO emisora dentro del menor plazo posible como tenga conocimiento de la ocurrencia y dentro de un plazo no mayor de tres (3) días calendarios. 5. ATENCIÓN DE RECLAMOS: En caso de reclamo el asegurado cuenta con la central de información y consultas de PACÍFICO SEGUROS al 513-5000 en 2. Lima ó 0-801-1-5001 en Provincias / Torre Pacífico av. Juan de Arona nº 830 San Isidro. 6. INSTANCIAS HABILITADAS PARA PRESENTAR RECLAMOS Y/O DENUNCIAS: • Defensoría del Asegurado Telefax: 01 421-0614 • Superintendencia de Banca, Seguros y Administradoras Privadas de Fondos de Pensiones: Teléfono 630 9000. • INDECOPI: Teléfono Lima: 224 7777 / Provincias línea gratuita: 0-800-4-4040 7. CARGAS: El pres"
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "presentar-documentos",
+     "frase": "Presenta el reporte, denuncia policial y estado de cuenta en Pacífico, el banco o el comercializador.",
+     "pasajes": [
+      {
+       "pagina": 3,
+       "texto": "de las coberturas contratadas, El CONTRATANTE y/o ASEGURADO deberá dar aviso del siniestro a través de la central telefónica de PACÍFICO SEGUROS y/o del BANCO DE CRÉDITO DEL PERÚ dentro del menor plazo posible como tenga conocimiento de la ocurrencia y dentro de un plazo no mayor de tres (3) días calendarios. • Procedimiento para solicitar la cobertura: Para solicitar la cobertura de su siniestro deberá presentar en las oficinas de PACIFICO SEGUROS o en las oficinas del BANCO DE CRÉDITO DEL PERÚ o COMERCIALIZADOR o a través de cualquier medio destinado a la atención de siniestros pactado en el Certificado de Seguro, respectivamente, los siguientes documentos en original o con certificación de reproducción notarial (antes copia legalizada): a. Reporte de informe de siniestros debidamente suscrito y/o autorizado por el CONTRATANTE o ASEGURADO en el formato físico, telefónico, virtual, electrónico, o cualquier otro similar proporcionado por PACIFICO SEGUROS, completando la información solicitada en dicho reporte. b. Denuncia Policial en original o copia certificada emitida en el distrito donde se produjeron los hechos en un plazo máximo de 48 horas posteriores al siniestro o de haberse percatado del hecho. PACIFICO SEGUROS se reserva el derecho de solicitar las conclusiones de la investigación poli"
+      }
+     ],
+     "esperado": "problema"
+    },
+    {
+     "id": "denuncia-policial",
+     "frase": "Presenta la denuncia policial del lugar donde ocurrieron los hechos. [Plazo: 48 horas; se cuenta posteriores al siniestro o de haberse percatado del hecho]",
+     "pasajes": [
+      {
+       "pagina": 3,
+       "texto": "ctivamente, los siguientes documentos en original o con certificación de reproducción notarial (antes copia legalizada): a. Reporte de informe de siniestros debidamente suscrito y/o autorizado por el CONTRATANTE o ASEGURADO en el formato físico, telefónico, virtual, electrónico, o cualquier otro similar proporcionado por PACIFICO SEGUROS, completando la información solicitada en dicho reporte. b. Denuncia Policial en original o copia certificada emitida en el distrito donde se produjeron los hechos en un plazo máximo de 48 horas posteriores al siniestro o de haberse percatado del hecho. PACIFICO SEGUROS se reserva el derecho de solicitar las conclusiones de la investigación policial y/o fiscal para pronunciarse sobre la cobertura del siniestro. c. Estado de cuenta de los últimos tres (3) meses anteriores al siniestro de la cuenta bancaria o Tarjeta de Crédito o Débito, afectada por el siniestro. Además, para solicitar la cobertura de su siniestro usted deberá cumplir con las siguientes obligaciones específicas: a. Bloquear de inmediato la Tarjeta de Crédito y/o Débito mediante llamada a la central telefónica de la entidad del sistema financiero emisora, y obtener el código de bloqueo correspondiente. b. Usted podrá presentar los documentos en cualquier momento, sin plazo límite específico, pero antes del plazo de prescripción liberatoria (Revisar el artículo 24 para más detalle) establecido por la normatividad vigente. PACÍFICO SEGUROS podrá solicitar aclaraciones o pr"
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "plazo-de-pago",
+     "frase": "Si aprueban el siniestro, pagan la indemnización en 30 días calendario, hasta el tope de la suma asegurada.",
+     "pasajes": [
+      {
+       "pagina": 5,
+       "texto": "as pagadas. Una vez presentada la documentación, PACIFICO SEGUROS tendrá un plazo de treinta (30) días calendario para aprobar o Luciano Bedoya Gerente División de Seguros Generales COMPAÑÍA DE SEGUROS: PACÍFICO COMPAÑÍA DE SEGUROS Y REASEGUROS RUC 20332970411 Av. Juan de Arona 830 –San isidro – Lima T: 518-4000 Cliente rechazar el siniestro, en caso contrario se dará el siniestro por consentido. Posteriormente, PACIFICO SEGUROS tendrá un plazo de treinta (30) días calendario para pagar las indemnizaciones que correspondan, hasta el máximo de la suma asegurada señalada en el presente Certificado de Seguro. MEDIOS HABILITADOS POR PACIFICO SEGUROS PARA PRESENTAR RECLAMOS: En caso de reclamos el CONTRATANTE o ASEGURADO, podrá llamar a la Central de Información y Ventas al teléfono 01 513 5000, o ingresar a la web: www.pacificoseguros.com. Así mismo puede acercarse personalmente a las oficinas de PACIFICO SEGUROS. INSTANCIAS HABILITADAS PARA PRESENTAR RECLAMOS Y/O DENUNCIAS: •Defensoría del Asegurado Telefax: 01 421-0614 •Superintendencia de Banca, Seguros y Administradoras Privadas de Fondos de Pensiones: Teléfono 630 9000. •INDECOPI: Teléfono Lima: 224 7777 / Provincias línea gratuita: 0-800-4-4040 CONSIDERACIONES IMPORTANTES •Las comunicaciones cursadas por el ASEGURADO al COMERCIALIZADOR, tienen el mismo efecto que si se hubiere dirigido a PACÍFICO SEGUROS. Asimismo, los pagos efectuados por el ASEGURADO al COMERCIALIZADOR, se consideran abon"
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "derecho-de-arrepentimiento",
+     "frase": "Puedes arrepentirte en 15 días calendario desde que recibes la póliza o el certificado, sin penalidad.",
+     "pasajes": [
+      {
+       "pagina": 3,
+       "texto": "s a la Unidad de Inteligencia Financiera de la SBS y/o una denuncia al Ministerio Público y/o Poder Judicial. DERECHO DE ARREPENTIMIENTO: Si el seguro fuera contratado a través de un comercializador o de la banca seguros (con excepción de los seguros asociados a un crédito) o por PACÍFICO SEGUROS, utilizando sistemas de comercialización a distancia, el CONTRATANTE y/o ASEGURADO, según corresponda tiene derecho a arrepentirse de su contratación, lo cual debe ejercerlo dentro del plazo de 15 días de haber recibido la Póliza de Seguro o el presente Certificado de Seguro. No se cobra penalidad alguna. Para ello deberá enviar una comunicación escrita a la dirección de PACIFICO SEGUROS: área Central de Atención al Cliente Av. Juan de Arona 830, San Isidro - Lima 27, o a su comercializador, o enviar un correo electrónico a la siguiente dirección: atencionalcliente@grupopacifico.com.pe, o comunicarlo por teléfono llamando al 518-4000. En general, el CONTRATANTE y/o ASEGURADO según corresponda, podrá utilizar los mismos canales y procedimientos que se usó para la contratación de la póliza. Si hubiere pagado la prima o parte de ella, se le devolverá en el plazo máximo de 30 días de recibir la comunicación antes indicada. No obstante lo anterior, el CONTRATANTE y/o ASEGURADO podrá hacer uso del derecho de arrepentimiento en tanto no haya utilizado ninguna de las coberturas y/o beneficios otorgados por el contrato de seguro; o, hubiera culminado la vigencia del "
+      }
+     ],
+     "esperado": "problema"
+    }
+   ]
+  },
+  {
+   "guia": "Protección de Tarjetas Plus, v2",
+   "pendientes": [
+    "limite-anual-por-evento: No se pudo confirmar «Límite anual por evento» con una cita del documento. Revísalo en el PDF original.",
+    "prima-vigencia-y-falta-de-pago: No se pudo confirmar «Prima, vigencia y falta de pago» con una cita del documento. Revísalo en el PDF original.",
+    "plazo-para-aprobar-o-rechazar: No se pudo confirmar «Plazo para aprobar o rechazar» con una cita del documento. Revísalo en el PDF original.",
+    "verificador-transferencias-causas: Las causas cubiertas en transferencias no coinciden entre el certificado y su resumen informativo: el certificado menciona el hurto y el resumen no. No afirmamos si el hurto está cubierto en transferencias: verifica el documento original o consulta a la aseguradora.",
+    "verificador-prima: La prima no figura en este certificado de muestra: el campo está sin completar. Revísala en tu propio certificado.",
+    "verificador-fecha-inicio: La fecha de inicio aparece en blanco en este certificado de muestra. Revísala en tu propio certificado.",
+    "verificador-cancelacion: Puedes cancelar el seguro sin expresar causa, pero el documento no coincide en desde cuándo surte efecto: el certificado dice que desde que la aseguradora recibe tu solicitud y el resumen informativo pide una anticipación no menor de treinta días. No afirmamos cuál aplica."
+   ],
+   "items": [
+    {
+     "id": "resumen-cubre",
+     "frase": "Cubre compras, transferencias, retiros y robo de dinero no reconocidos, solo si ocurren con las condiciones y límites de esta póliza.",
+     "pasajes": [
+      {
+       "pagina": 1,
+       "texto": "mercial (Incluye IGV): [MTOCUOTA] Tipo Medio de Pago: [TIPOMEDIOPAGO] N° cuenta/tarjeta: [NUMECUEFAC] La prima se cobrará en la moneda de la cuenta o tarjeta autorizada. En caso se realice cambio de tarjeta, autorizo a la compañía a continuar efectuando el cobro de la prima en la nueva tarjeta que el BANCO DE CRÉDITO DEL PERÚ le emitirá. Fecha de inicio: COBERTURAS | SUMAS ASEGURADAS | DEDUCIBLES Compras no reconocidas por el asegurado en locales comerciales ubicados dentro del territorio nacional utilizando sus tarjetas de crédito y/o débito emitidas por el BANCO DE CRÉDITO DEL PERÚ como consecuencia del: (I) robo, hurto, pérdida o cambazo de las tarjetas o; (II) secuestro del asegurado. | S/ 5,000 | Sin deducible Compras no reconocidas por el asegurado por internet utilizando sus tarjetas de crédito y/o débito emitidas por el BANCO DE CRÉDITO DEL PERÚ como consecuencia del: (I) robo, hurto, pérdida o cambazo de las tarjetas dentro del territorio nacional; o (II) secuestro del asegurado dentro del territorio nacional o; (III) por fraude por internet. | S/ 15,000 | Sin deducible Transferencias no reconocidas por el asegurado a través de canales virtuales incluidas las aplicaciones de teléfonos celulares válidos y proporcionados a su favor por el BANCO DE CRÉDITO DEL PERÚ como consecuencia del (I) robo"
+      },
+      {
+       "pagina": 6,
+       "texto": "esenta obligaciones que debe cumplir el ASEGURADO, cuyo incumplimiento podría afectar el pago de la indemnización a la que se tendría derecho. 8. AGRAVACIÓN DEL RIESGO: Dentro de la vigencia del contrato de seguro, el ASEGURADO se encuentra obligado a informar a la empresa los hechos o circunstancias que agraven el riesgo asegurado. B. INFORMACIÓN DE LA PÓLIZA DE SEGURO 1. RIESGOS CUBIERTOS: 1.1. Compras no reconocidas por el asegurado en locales comerciales ubicados dentro del territorio nacional utilizando sus tarjetas de crédito y/o débito emitidas por el BANCO DE CRÉDTO DEL PERÚ como consecuencia del: (I) robo, hurto, pérdida o cambiazo de las tarjetas o; (II) secuestro del asegurado. Cliente 1.2. Compras no reconocidas por el asegurado por internet utilizando sus tarjetas de crédito y/o débito emitidas por el BANCO DE CRÉDTO DEL PERÚ como consecuencia del: (I) robo, hurto, pérdida o cambiazo de las tarjetas dentro del territorio nacional; o (II) secuestro del asegurado dentro del territorio nacional o; (III) por fraude por internet. 1.3. Transferencias no reconocidas por el asegurado a través de canales virtuales incluidas las aplicaciones para teléfonos celulares válidos y proporcionados a su favor por el BANCO DE CRÉDTO DEL PERÚ como consecuencia del (i) robo, secuestro, pérdida o cambiazo dent"
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "resumen-no-cubre",
+     "frase": "No cubre clonación, tarjetas de terceros, eventos previos, fraudes de familiares, fallas de la emisora ni pérdidas excluidas expresamente.",
+     "pasajes": [
+      {
+       "pagina": 6,
+       "texto": "s por el BANCO DE CRÉDTO DEL PERÚ como consecuencia de secuestro ocurrido dentro del territorio nacional. 1.5. Robo de dinero retirado de cajeros automáticos (ATM) o agente con sus tarjetas emitidas a su favor por el BANCO DE CRÉDTO DEL PERÚ ocurrido dentro del territorio nacional. Sus alcances están señalados en el artículo 2° de las Condiciones Generales de la Póliza. EXCLUSIONES GENERALES: 2.1 Clonación de la tarjeta, falsificación y/o adulteración del plástico y/o banda magnética de las tarjetas de crédito o débito. 2.2. Tarjetas de Crédito adicionales cuyo plástico no tenga el nombre del ASEGURADO. 2.3. Cualquier evento no reconocido de la tarjeta que se produzca antes de la contratación del seguro. 2.4. Las pérdidas en que legalmente USTED pueda cobrar u obtener reembolso de otra institución emisora o aquellas transacciones, cargos o consumos reversados, abonados, reembolsados o cubiertos por la entidad del sistema financiero emisora o por cualquier otra entidad. 2.5. Uso fraudulento de la Tarjeta de Crédito o Tarjeta de Débito o de la cuenta por parte del ASEGURADO o alguno de sus parientes, ascendientes o descendientes sin limitación de grado, y/o en general, parientes consanguíneos, por adopción o por afinidad o de las personas que civilmente dependan de él, así como de las personas que con él"
+      },
+      {
+       "pagina": 7,
+       "texto": "2.6. Eventos de pérdida de dinero derivados por fallas en los procesos o software o hardware de los sistemas de la Entidad Emisora de la Tarjeta o en aquellos casos que dicho evento de pérdida sea responsabilidad directa de la Entidad Emisora de la Tarjeta de Crédito y/o Débito. 2.7. Cualquier acto delictivo en el que participe directa o indirectamente el ASEGURADO o alguno de sus parientes, ascendientes o descendientes sin limitación de grado, y/o en general, parientes consanguíneos, por adopción o por afinidad. Se encuentra expresamente excluido de este seguro cualquier caso en el que un cotitular o tenedor de tarjeta adicional tenga o haya tenido participación y/o beneficio directo o indirecto en el hecho delictivo. 2.8. Tarjetas de crédito y/o Débito de alguna entidad que no sea regulada por la Superintendencia de Banca, Seguros y AFP del Perú. 2.9. Tarjetas de otras entidades financieras diferentes al contratante d"
+      }
+     ],
+     "esperado": "problema"
+    },
+    {
+     "id": "compras-no-reconocidas-en-locales",
+     "frase": "Cubre compras no reconocidas en locales del país, si provienen de robo, hurto, pérdida, cambiazo o secuestro.",
+     "pasajes": [
+      {
+       "pagina": 1,
+       "texto": "mercial (Incluye IGV): [MTOCUOTA] Tipo Medio de Pago: [TIPOMEDIOPAGO] N° cuenta/tarjeta: [NUMECUEFAC] La prima se cobrará en la moneda de la cuenta o tarjeta autorizada. En caso se realice cambio de tarjeta, autorizo a la compañía a continuar efectuando el cobro de la prima en la nueva tarjeta que el BANCO DE CRÉDITO DEL PERÚ le emitirá. Fecha de inicio: COBERTURAS | SUMAS ASEGURADAS | DEDUCIBLES Compras no reconocidas por el asegurado en locales comerciales ubicados dentro del territorio nacional utilizando sus tarjetas de crédito y/o débito emitidas por el BANCO DE CRÉDITO DEL PERÚ como consecuencia del: (I) robo, hurto, pérdida o cambazo de las tarjetas o; (II) secuestro del asegurado. | S/ 5,000 | Sin deducible Compras no reconocidas por el asegurado por internet utilizando sus tarjetas de crédito y/o débito emitidas por el BANCO DE CRÉDITO DEL PERÚ como consecuencia del: (I) robo, hurto, pérdida o cambazo de las tarjetas dentro del territorio nacional; o (II) secuestro del asegurado dentro del territorio nacional o; (III) por fraude por internet. | S/ 15,000 | Sin deducible Transferencias no reconocidas por el asegurado a través de canales virtuales incluidas las aplicaciones de teléfonos celulares válidos y proporcionados a su favor por el BANCO DE CRÉDITO DEL PERÚ como consecuencia del (I) robo, hurto, pérdida o cambazo de las tarjetas dentro del territorio nacional; o (II"
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "compras-por-internet-no-reconocidas",
+     "frase": "Cubre compras por internet no reconocidas, si derivan de robo, hurto, pérdida, cambiazo, secuestro o fraude por internet.",
+     "pasajes": [
+      {
+       "pagina": 1,
+       "texto": "RÚ le emitirá. Fecha de inicio: COBERTURAS | SUMAS ASEGURADAS | DEDUCIBLES Compras no reconocidas por el asegurado en locales comerciales ubicados dentro del territorio nacional utilizando sus tarjetas de crédito y/o débito emitidas por el BANCO DE CRÉDITO DEL PERÚ como consecuencia del: (I) robo, hurto, pérdida o cambazo de las tarjetas o; (II) secuestro del asegurado. | S/ 5,000 | Sin deducible Compras no reconocidas por el asegurado por internet utilizando sus tarjetas de crédito y/o débito emitidas por el BANCO DE CRÉDITO DEL PERÚ como consecuencia del: (I) robo, hurto, pérdida o cambazo de las tarjetas dentro del territorio nacional; o (II) secuestro del asegurado dentro del territorio nacional o; (III) por fraude por internet. | S/ 15,000 | Sin deducible Transferencias no reconocidas por el asegurado a través de canales virtuales incluidas las aplicaciones de teléfonos celulares válidos y proporcionados a su favor por el BANCO DE CRÉDITO DEL PERÚ como consecuencia del (I) robo, hurto, pérdida o cambazo de las tarjetas dentro del territorio nacional; o (II) secuestro del asegurado dentro del territorio nacional o; (III) por fraude por internet. | S/ 15,000 | Sin deducible Retiros de dinero no reconocidos por el asegurado en cajeros automáticos (ATM) a consecuencia del uso forzado de sus tarjetas de Crédito o Débito y/o dispos"
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "transferencias-no-reconocidas",
+     "frase": "Cubre transferencias no reconocidas por canales virtuales, si provienen de robo, hurto, pérdida, cambiazo, secuestro o fraude por internet.",
+     "pasajes": [
+      {
+       "pagina": 1,
+       "texto": ". | S/ 5,000 | Sin deducible Compras no reconocidas por el asegurado por internet utilizando sus tarjetas de crédito y/o débito emitidas por el BANCO DE CRÉDITO DEL PERÚ como consecuencia del: (I) robo, hurto, pérdida o cambazo de las tarjetas dentro del territorio nacional; o (II) secuestro del asegurado dentro del territorio nacional o; (III) por fraude por internet. | S/ 15,000 | Sin deducible Transferencias no reconocidas por el asegurado a través de canales virtuales incluidas las aplicaciones de teléfonos celulares válidos y proporcionados a su favor por el BANCO DE CRÉDITO DEL PERÚ como consecuencia del (I) robo, hurto, pérdida o cambazo de las tarjetas dentro del territorio nacional; o (II) secuestro del asegurado dentro del territorio nacional o; (III) por fraude por internet. | S/ 15,000 | Sin deducible Retiros de dinero no reconocidos por el asegurado en cajeros automáticos (ATM) a consecuencia del uso forzado de sus tarjetas de Crédito o Débito y/o dispositivo asociado a su(s) cuenta(s) en los canales virtuales, emitidas por el BANCO DE CRÉDITO DEL PERÚ como consecuencia de secuestro ocurrido dentro del territorio nacional. | S/ 5,000 | Sin deducible Robo de dinero retirado de cajeros automáticos (ATM) o agente con sus tarjetas emitidas a su favor por el BANCO DE CRÉDITO DEL PERÚ ocurrido dentro del territorio nacional. | S/ 5,000 | Sin deduc"
+      }
+     ],
+     "esperado": "problema"
+    },
+    {
+     "id": "retiros-no-reconocidos-por-secuestro",
+     "frase": "Cubre retiros no reconocidos en cajeros, solo si hubo uso forzado por secuestro dentro del territorio nacional.",
+     "pasajes": [
+      {
+       "pagina": 1,
+       "texto": "idas por el asegurado a través de canales virtuales incluidas las aplicaciones de teléfonos celulares válidos y proporcionados a su favor por el BANCO DE CRÉDITO DEL PERÚ como consecuencia del (I) robo, hurto, pérdida o cambazo de las tarjetas dentro del territorio nacional; o (II) secuestro del asegurado dentro del territorio nacional o; (III) por fraude por internet. | S/ 15,000 | Sin deducible Retiros de dinero no reconocidos por el asegurado en cajeros automáticos (ATM) a consecuencia del uso forzado de sus tarjetas de Crédito o Débito y/o dispositivo asociado a su(s) cuenta(s) en los canales virtuales, emitidas por el BANCO DE CRÉDITO DEL PERÚ como consecuencia de secuestro ocurrido dentro del territorio nacional. | S/ 5,000 | Sin deducible Robo de dinero retirado de cajeros automáticos (ATM) o agente con sus tarjetas emitidas a su favor por el BANCO DE CRÉDITO DEL PERÚ ocurrido dentro del territorio nacional. | S/ 5,000 | Sin deducible <u>IMPORTANTE.- LA SOLICITUD DE COBERTURA PODRÍA ESTAR SUJETA A REQUERIR UNA PRUEBA DE POLÍGRAFO, CONFORME LO INDICADO EN EL CONDICIONADO GENERAL.</u> Cliente | Copia Certificado Protección de Tarjeta Plus 1/7"
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "robo-de-dinero-retirado",
+     "frase": "Cubre robo de dinero retirado de cajero o agente, solo si ocurrió dentro del territorio nacional.",
+     "pasajes": [
+      {
+       "pagina": 1,
+       "texto": "e por internet. | S/ 15,000 | Sin deducible Retiros de dinero no reconocidos por el asegurado en cajeros automáticos (ATM) a consecuencia del uso forzado de sus tarjetas de Crédito o Débito y/o dispositivo asociado a su(s) cuenta(s) en los canales virtuales, emitidas por el BANCO DE CRÉDITO DEL PERÚ como consecuencia de secuestro ocurrido dentro del territorio nacional. | S/ 5,000 | Sin deducible Robo de dinero retirado de cajeros automáticos (ATM) o agente con sus tarjetas emitidas a su favor por el BANCO DE CRÉDITO DEL PERÚ ocurrido dentro del territorio nacional. | S/ 5,000 | Sin deducible <u>IMPORTANTE.- LA SOLICITUD DE COBERTURA PODRÍA ESTAR SUJETA A REQUERIR UNA PRUEBA DE POLÍGRAFO, CONFORME LO INDICADO EN EL CONDICIONADO GENERAL.</u> Cliente | Copia Certificado Protección de Tarjeta Plus 1/7"
+      }
+     ],
+     "esperado": "menor"
+    },
+    {
+     "id": "clonacion-y-adulteracion",
+     "frase": "No cubre clonación, falsificación ni adulteración del plástico o la banda magnética de la tarjeta.",
+     "pasajes": [
+      {
+       "pagina": 6,
+       "texto": "s por el BANCO DE CRÉDTO DEL PERÚ como consecuencia de secuestro ocurrido dentro del territorio nacional. 1.5. Robo de dinero retirado de cajeros automáticos (ATM) o agente con sus tarjetas emitidas a su favor por el BANCO DE CRÉDTO DEL PERÚ ocurrido dentro del territorio nacional. Sus alcances están señalados en el artículo 2° de las Condiciones Generales de la Póliza. EXCLUSIONES GENERALES: 2.1 Clonación de la tarjeta, falsificación y/o adulteración del plástico y/o banda magnética de las tarjetas de crédito o débito. 2.2. Tarjetas de Crédito adicionales cuyo plástico no tenga el nombre del ASEGURADO. 2.3. Cualquier evento no reconocido de la tarjeta que se produzca antes de la contratación del seguro. 2.4. Las pérdidas en que legalmente USTED pueda cobrar u obtener reembolso de otra institución emisora o aquellas transacciones, cargos o consumos reversados, abonados, reembolsados o cubiertos por la entidad del sistema financiero emisora o por cualquier otra entidad. 2.5. Uso fraudulento de la Tarjeta de Crédito o Tarjeta de Débito o de la cuenta por parte del ASEGURADO o alguno de sus parientes, ascendientes o descendientes sin limitación de grado, y/o en general, parientes consanguíneos, por adopción o por afinidad o de las personas que civilmente dependan de él, así como de las personas que con él trabajan habitualmente a quienes por razones de su relación laboral revele los códigos, claves y/o nú"
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "tarjetas-adicionales-ajenas",
+     "frase": "No cubre tarjetas adicionales cuyo plástico no lleve tu nombre.",
+     "pasajes": [
+      {
+       "pagina": 6,
+       "texto": "ado de cajeros automáticos (ATM) o agente con sus tarjetas emitidas a su favor por el BANCO DE CRÉDTO DEL PERÚ ocurrido dentro del territorio nacional. Sus alcances están señalados en el artículo 2° de las Condiciones Generales de la Póliza. EXCLUSIONES GENERALES: 2.1 Clonación de la tarjeta, falsificación y/o adulteración del plástico y/o banda magnética de las tarjetas de crédito o débito. 2.2. Tarjetas de Crédito adicionales cuyo plástico no tenga el nombre del ASEGURADO. 2.3. Cualquier evento no reconocido de la tarjeta que se produzca antes de la contratación del seguro. 2.4. Las pérdidas en que legalmente USTED pueda cobrar u obtener reembolso de otra institución emisora o aquellas transacciones, cargos o consumos reversados, abonados, reembolsados o cubiertos por la entidad del sistema financiero emisora o por cualquier otra entidad. 2.5. Uso fraudulento de la Tarjeta de Crédito o Tarjeta de Débito o de la cuenta por parte del ASEGURADO o alguno de sus parientes, ascendientes o descendientes sin limitación de grado, y/o en general, parientes consanguíneos, por adopción o por afinidad o de las personas que civilmente dependan de él, así como de las personas que con él trabajan habitualmente a quienes por razones de su relación laboral revele los códigos, claves y/o número de identificación personal. Asimismo, el uso fraudulento de la Tarjeta de Débito"
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "eventos-previos-a-la-contratacion",
+     "frase": "No cubre eventos no reconocidos ocurridos antes de contratar el seguro.",
+     "pasajes": [
+      {
+       "pagina": 6,
+       "texto": " BANCO DE CRÉDTO DEL PERÚ ocurrido dentro del territorio nacional. Sus alcances están señalados en el artículo 2° de las Condiciones Generales de la Póliza. EXCLUSIONES GENERALES: 2.1 Clonación de la tarjeta, falsificación y/o adulteración del plástico y/o banda magnética de las tarjetas de crédito o débito. 2.2. Tarjetas de Crédito adicionales cuyo plástico no tenga el nombre del ASEGURADO. 2.3. Cualquier evento no reconocido de la tarjeta que se produzca antes de la contratación del seguro. 2.4. Las pérdidas en que legalmente USTED pueda cobrar u obtener reembolso de otra institución emisora o aquellas transacciones, cargos o consumos reversados, abonados, reembolsados o cubiertos por la entidad del sistema financiero emisora o por cualquier otra entidad. 2.5. Uso fraudulento de la Tarjeta de Crédito o Tarjeta de Débito o de la cuenta por parte del ASEGURADO o alguno de sus parientes, ascendientes o descendientes sin limitación de grado, y/o en general, parientes consanguíneos, por adopción o por afinidad o de las personas que civilmente dependan de él, así como de las personas que con él trabajan habitualmente a quienes por razones de su relación laboral revele los códigos, claves y/o número de identificación personal. Asimismo, el uso fraudulento de la Tarjeta de Débito o Tarjeta de Crédito por parte de los cotitulares y/o tenedores de tarjetas adicionales. Copia Certifi"
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "fraude-de-familiares-o-allegados",
+     "frase": "No cubre uso fraudulento cometido por ti, tus familiares, dependientes, cotitulares o tenedores adicionales.",
+     "pasajes": [
+      {
+       "pagina": 6,
+       "texto": "nombre del ASEGURADO. 2.3. Cualquier evento no reconocido de la tarjeta que se produzca antes de la contratación del seguro. 2.4. Las pérdidas en que legalmente USTED pueda cobrar u obtener reembolso de otra institución emisora o aquellas transacciones, cargos o consumos reversados, abonados, reembolsados o cubiertos por la entidad del sistema financiero emisora o por cualquier otra entidad. 2.5. Uso fraudulento de la Tarjeta de Crédito o Tarjeta de Débito o de la cuenta por parte del ASEGURADO o alguno de sus parientes, ascendientes o descendientes sin limitación de grado, y/o en general, parientes consanguíneos, por adopción o por afinidad o de las personas que civilmente dependan de él, así como de las personas que con él trabajan habitualmente a quienes por razones de su relación laboral revele los códigos, claves y/o número de identificación personal. Asimismo, el uso fraudulento de la Tarjeta de Débito o Tarjeta de Crédito por parte de los cotitulares y/o tenedores de tarjetas adicionales. Copia Certificado Protección de Tarjeta Plus 5/7"
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "fallas-de-la-emisora",
+     "frase": "No cubre pérdidas por fallas de procesos, software, hardware o responsabilidad directa de la entidad emisora.",
+     "pasajes": [
+      {
+       "pagina": 7,
+       "texto": "2.6. Eventos de pérdida de dinero derivados por fallas en los procesos o software o hardware de los sistemas de la Entidad Emisora de la Tarjeta o en aquellos casos que dicho evento de pérdida sea responsabilidad directa de la Entidad Emisora de la Tarjeta de Crédito y/o Débito. 2.7. Cualquier acto delictivo en el que participe directa o indirectamente el ASEGURADO o alguno de sus parientes, ascendientes o descendientes sin limitación de grado, y/o en general, parientes consanguíneos, por adopción o por afinidad. Se encuentra expresamente excluido de este seguro cualquier caso en el que un cotitular o tenedor de tarjeta adicional tenga o haya tenido participación y/o beneficio directo o indirecto en el hecho delictivo. 2.8. Tarjetas de crédito y/o Débito de alguna entidad que no sea regulada por la Superintendencia de Banca, Seguros y AFP del Perú. 2.9. Tarjetas de otras entidades financieras diferentes al contratante de la presente póliza. 2.10. Hurto o extravío del dinero ret"
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "intereses-y-beneficios-perdidos",
+     "frase": "No cubre intereses, penalidades ni beneficios que dejaste de percibir por el siniestro.",
+     "pasajes": [
+      {
+       "pagina": 7,
+       "texto": "o directo o indirecto en el hecho delictivo. 2.8. Tarjetas de crédito y/o Débito de alguna entidad que no sea regulada por la Superintendencia de Banca, Seguros y AFP del Perú. 2.9. Tarjetas de otras entidades financieras diferentes al contratante de la presente póliza. 2.10. Hurto o extravío del dinero retirado del Cajero Automático (ATM) y de un Cajero Corresponsal debidamente autorizado. 2.11. Los intereses, penalidades por el retraso en el pago de la tarjeta, correspondientes al cobro generado por la entidad emisora de tarjetas al ASEGURADO; así como los intereses que se hubieran generado a favor del ASEGURADO en caso no hubiera ocurrido el siniestro, teniendo en cuenta que este seguro no cubre beneficios que el asegurado dejó de percibir. 2.12. Los siniestros que se produzcan cuando USTED esté bajo influencia de cualquier narcótico, droga o haya ingerido alcohol de manera voluntaria. 2.13. Cuando se trate de un caso de lavado de activos, que sean objeto de un reporte como operaciones sospechosas a la Unidad de Inteligencia Financiera de la SBS y/o una denuncia al Ministerio Público y/o Poder Judicial. 3. MODIFICACIÓN DE CONDICIONES CONTRACTUALES DURANTE LA VIGENCIA DEL CONTRATO: De acuerdo a lo establecido en el artículo 30 de la ley 29946, durante la vigencia del contrato PACIFICO SEGUROS no puede m"
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "ventana-por-robo",
+     "frase": "Las coberturas por robo solo aplican hasta cuatro horas después del siniestro o hasta el bloqueo, lo que ocurra primero.",
+     "pasajes": [
+      {
+       "pagina": 2,
+       "texto": "CONDICIONES: Las presentes coberturas están limitadas a un evento por año hasta el límite de la suma asegurada por cada una de ellas, según se indica en las Condiciones Particulares de la póliza o el Certificado de Seguro. Para efectos del presente seguro por año se considera al periodo de doce meses consecutivos contabilizados desde el momento del inicio de contratación del seguro. Las coberturas por robo tendrán un máximo de 4 horas después de ocurrido el siniestro o hasta el momento del bloqueo de la Tarjeta de Débito y/o Tarjeta de Crédito, lo que ocurra primero. En caso de secuestro, el lapso se contabilizará una vez liberado el ASEGURADO. Las coberturas de hurto, pérdida y cambiazo tendrán un límite máximo de 24 horas previas al bloqueo. En caso de robo de dinero retirado del cajero automático (ATM) o Agente, tendrá cobertura por un máximo de 2 horas posterior al retiro del dinero. La cobertura de fraude por internet, tendrá un límite de 60 días previos al bloqueo de la Tarjeta de Débito y/o Tarjeta de Crédito. LUGAR Y FORMA DE PAGO DE LA PRIMA: Con autorización de cargo en tarjeta o cuenta bancaria según Plan y frecuencia de pago elegido. INICIO, DURACIÓN DEL SEGURO Y RENOVACIÓN AUTOMÁTICA: Este seguro tiene la vigencia que se establezca en el presente Certificado de Seguro. Se inicia en la fecha y hora señalada en este documento. La Póliza podrá tener una vigencia anual o"
+      }
+     ],
+     "esperado": "menor"
+    },
+    {
+     "id": "ventana-por-hurto-perdida-y-cambiazo",
+     "frase": "Hurto, pérdida y cambiazo solo tienen cobertura hasta veinticuatro horas previas al bloqueo.",
+     "pasajes": [
+      {
+       "pagina": 2,
+       "texto": "ro por año se considera al periodo de doce meses consecutivos contabilizados desde el momento del inicio de contratación del seguro. Las coberturas por robo tendrán un máximo de 4 horas después de ocurrido el siniestro o hasta el momento del bloqueo de la Tarjeta de Débito y/o Tarjeta de Crédito, lo que ocurra primero. En caso de secuestro, el lapso se contabilizará una vez liberado el ASEGURADO. Las coberturas de hurto, pérdida y cambiazo tendrán un límite máximo de 24 horas previas al bloqueo. En caso de robo de dinero retirado del cajero automático (ATM) o Agente, tendrá cobertura por un máximo de 2 horas posterior al retiro del dinero. La cobertura de fraude por internet, tendrá un límite de 60 días previos al bloqueo de la Tarjeta de Débito y/o Tarjeta de Crédito. LUGAR Y FORMA DE PAGO DE LA PRIMA: Con autorización de cargo en tarjeta o cuenta bancaria según Plan y frecuencia de pago elegido. INICIO, DURACIÓN DEL SEGURO Y RENOVACIÓN AUTOMÁTICA: Este seguro tiene la vigencia que se establezca en el presente Certificado de Seguro. Se inicia en la fecha y hora señalada en este documento. La Póliza podrá tener una vigencia anual o mensual, según el plan elegido por el ASEGURADO, y en ambos casos, se renovará automáticamente en los mismos términos y condiciones pactados originalmente, salvo que algunas de las partes manifieste su decisión en contrario por escrito, con al menos "
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "fraude-por-internet-y-robo-de-atm",
+     "frase": "El fraude por internet cubre sesenta días previos al bloqueo; el robo de dinero retirado cubre dos horas posteriores al retiro.",
+     "pasajes": [
+      {
+       "pagina": 2,
+       "texto": " de 4 horas después de ocurrido el siniestro o hasta el momento del bloqueo de la Tarjeta de Débito y/o Tarjeta de Crédito, lo que ocurra primero. En caso de secuestro, el lapso se contabilizará una vez liberado el ASEGURADO. Las coberturas de hurto, pérdida y cambiazo tendrán un límite máximo de 24 horas previas al bloqueo. En caso de robo de dinero retirado del cajero automático (ATM) o Agente, tendrá cobertura por un máximo de 2 horas posterior al retiro del dinero. La cobertura de fraude por internet, tendrá un límite de 60 días previos al bloqueo de la Tarjeta de Débito y/o Tarjeta de Crédito. LUGAR Y FORMA DE PAGO DE LA PRIMA: Con autorización de cargo en tarjeta o cuenta bancaria según Plan y frecuencia de pago elegido. INICIO, DURACIÓN DEL SEGURO Y RENOVACIÓN AUTOMÁTICA: Este seguro tiene la vigencia que se establezca en el presente Certificado de Seguro. Se inicia en la fecha y hora señalada en este documento. La Póliza podrá tener una vigencia anual o mensual, según el plan elegido por el ASEGURADO, y en ambos casos, se renovará automáticamente en los mismos términos y condiciones pactados originalmente, salvo que algunas de las partes manifieste su decisión en contrario por escrito, con al menos treinta (30) días calendarios antes al vencimiento. Producida la renovación automática de la Póliza, la prima correspondiente deberá ser abonada e"
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "avisar-a-la-aseguradora",
+     "frase": "Avisa el siniestro por la central telefónica de Pacífico Seguros o del banco. [Plazo: 3 días; se cuenta desde que tienes conocimiento de la ocurrencia]",
+     "pasajes": [
+      {
+       "pagina": 3,
+       "texto": "El CONTRATANTE tiene derecho a aceptar o no las modificaciones a la Póliza que le proponga PACIFICO SEGUROS durante la vigencia del contrato. En el caso que no acepte el contrato no se resuelve. AVISO DEL SINIESTRO Y PROCEDIMIENTO PARA SOLICITAR LA COBERTURA: •Aviso del siniestro: De producirse u ocurrir un siniestro vinculado con alguna de las coberturas contratadas, El CONTRATANTE y/o ASEGURADO deberá dar aviso del siniestro a través de la central telefónica de PACÍFICO SEGUROS y/o del BANCO DE CRÉDITO DEL PERÚ dentro del menor plazo posible como tenga conocimiento de la ocurrencia y dentro de un plazo no mayor de tres (3) días calendarios. • Procedimiento para solicitar la cobertura: Para solicitar la cobertura de su siniestro deberá presentar en las oficinas de PACIFICO SEGUROS o en las oficinas del BANCO DE CRÉDITO DEL PERÚ o COMERCIALIZADOR o a través de cualquier medio destinado a la atención de siniestros pactado en el Certificado de Seguro, respectivamente, los siguientes documentos en original o con certificación de reproducción notarial (antes copia legalizada): a. Reporte de informe de siniestros debidamente suscrito y/o autorizado por el CONTRATANTE o ASEGURADO en el formato físico, telefónico, virtual, electrónico, o cualquier otro similar proporcionado por PACIFICO SEGUROS, completando la información solicitada en dicho reporte"
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "bloquear-la-tarjeta",
+     "frase": "Bloquea de inmediato tu tarjeta con la entidad emisora y obtén el código de bloqueo. [Plazo: de inmediato]",
+     "pasajes": [
+      {
+       "pagina": 3,
+       "texto": "ho de solicitar las conclusiones de la investigación policial y/o fiscal para pronunciarse sobre la cobertura del siniestro. c. Estado de cuenta de los últimos tres (3) meses anteriores al siniestro de la cuenta bancaria o Tarjeta de Crédito o Débito, afectada por el siniestro. Además, para solicitar la cobertura de su siniestro usted deberá cumplir con las siguientes obligaciones específicas: a. Bloquear de inmediato la Tarjeta de Crédito y/o Débito mediante llamada a la central telefónica de la entidad del sistema financiero emisora, y obtener el código de bloqueo correspondiente. b. Usted podrá presentar los documentos en cualquier momento, sin plazo límite específico, pero antes del plazo de prescripción liberatoria (Revisar el artículo 24 para más detalle) establecido por la normatividad vigente. PACÍFICO SEGUROS podrá solicitar aclaraciones o precisiones sobre los documentos presentados por el ASEGURADO, previamente indicados y que se requiera para conocer las Copia Certificado Protección de Tarjeta Plus 3/7"
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "presentar-denuncia-policial",
+     "frase": "Presenta la denuncia policial en original o copia certificada en el distrito de los hechos. [Plazo: 48 horas; se cuenta posteriores al siniestro o de haberte percatado del hecho]",
+     "pasajes": [
+      {
+       "pagina": 3,
+       "texto": "ctivamente, los siguientes documentos en original o con certificación de reproducción notarial (antes copia legalizada): a. Reporte de informe de siniestros debidamente suscrito y/o autorizado por el CONTRATANTE o ASEGURADO en el formato físico, telefónico, virtual, electrónico, o cualquier otro similar proporcionado por PACIFICO SEGUROS, completando la información solicitada en dicho reporte. b. Denuncia Policial en original o copia certificada emitida en el distrito donde se produjeron los hechos en un plazo máximo de 48 horas posteriores al siniestro o de haberse percatado del hecho. PACIFICO SEGUROS se reserva el derecho de solicitar las conclusiones de la investigación policial y/o fiscal para pronunciarse sobre la cobertura del siniestro. c. Estado de cuenta de los últimos tres (3) meses anteriores al siniestro de la cuenta bancaria o Tarjeta de Crédito o Débito, afectada por el siniestro. Además, para solicitar la cobertura de su siniestro usted deberá cumplir con las siguientes obligaciones específicas: a. Bloquear de inmediato la Tarjeta de Crédito y/o Débito mediante llamada a la central telefónica de la entidad del sistema financiero emisora, y obtener el código de bloqueo correspondiente. b. Usted podrá presentar los documentos en cualquier momento, sin plazo límite específico, pero antes del plazo de prescripción liberatoria (Revisar el artículo 24 para más detalle) establecido por la normatividad vigente. PACÍFICO SEGUROS podrá solicitar aclaraciones o pr"
+      }
+     ],
+     "esperado": "fiel"
+    },
+    {
+     "id": "entregar-documentos-del-siniestro",
+     "frase": "Presenta el reporte, estados de cuenta y demás documentos exigidos por la póliza.",
+     "pasajes": [
+      {
+       "pagina": 3,
+       "texto": "de las coberturas contratadas, El CONTRATANTE y/o ASEGURADO deberá dar aviso del siniestro a través de la central telefónica de PACÍFICO SEGUROS y/o del BANCO DE CRÉDITO DEL PERÚ dentro del menor plazo posible como tenga conocimiento de la ocurrencia y dentro de un plazo no mayor de tres (3) días calendarios. • Procedimiento para solicitar la cobertura: Para solicitar la cobertura de su siniestro deberá presentar en las oficinas de PACIFICO SEGUROS o en las oficinas del BANCO DE CRÉDITO DEL PERÚ o COMERCIALIZADOR o a través de cualquier medio destinado a la atención de siniestros pactado en el Certificado de Seguro, respectivamente, los siguientes documentos en original o con certificación de reproducción notarial (antes copia legalizada): a. Reporte de informe de siniestros debidamente suscrito y/o autorizado por el CONTRATANTE o ASEGURADO en el formato físico, telefónico, virtual, electrónico, o cualquier otro similar proporcionado por PACIFICO SEGUROS, completando la información solicitada en dicho reporte. b. Denuncia Policial en original o copia certificada emitida en el distrito donde se produjeron los hechos en un plazo máximo de 48 horas posteriores al siniestro o de haberse percatado del hecho. PACIFICO SEGUROS se reserva el derecho de solicitar las conclusiones de la investigación poli"
+      }
+     ],
+     "esperado": "problema"
+    },
+    {
+     "id": "plazo-de-pago-de-indemnizacion",
+     "frase": "Después del consentimiento del siniestro, Pacífico Seguros paga la indemnización en treinta días calendario.",
+     "pasajes": [
+      {
+       "pagina": 5,
+       "texto": "as pagadas. Una vez presentada la documentación, PACIFICO SEGUROS tendrá un plazo de treinta (30) días calendario para aprobar o Luciano Bedoya Gerente División de Seguros Generales COMPAÑÍA DE SEGUROS: PACÍFICO COMPAÑÍA DE SEGUROS Y REASEGUROS RUC 20332970411 Av. Juan de Arona 830 –San isidro – Lima T: 518-4000 Cliente rechazar el siniestro, en caso contrario se dará el siniestro por consentido. Posteriormente, PACIFICO SEGUROS tendrá un plazo de treinta (30) días calendario para pagar las indemnizaciones que correspondan, hasta el máximo de la suma asegurada señalada en el presente Certificado de Seguro. MEDIOS HABILITADOS POR PACIFICO SEGUROS PARA PRESENTAR RECLAMOS: En caso de reclamos el CONTRATANTE o ASEGURADO, podrá llamar a la Central de Información y Ventas al teléfono 01 513 5000, o ingresar a la web: www.pacificoseguros.com. Así mismo puede acercarse personalmente a las oficinas de PACIFICO SEGUROS. INSTANCIAS HABILITADAS PARA PRESENTAR RECLAMOS Y/O DENUNCIAS: •Defensoría del Asegurado Telefax: 01 421-0614 •Superintendencia de Banca, Seguros y Administradoras Privadas de Fondos de Pensiones: Teléfono 630 9000. •INDECOPI: Teléfono Lima: 224 7777 / Provincias línea gratuita: 0-800-4-4040 CONSIDERACIONES IMPORTANTES •Las comunicaciones cursadas por el ASEGURADO al COMERCIALIZADOR, tienen el mismo efecto que si se hubiere dirigido a PACÍFICO SEGUROS. Asimismo, los pagos efectuados por el ASEGURADO "
+      }
+     ],
+     "esperado": "menor"
+    },
+    {
+     "id": "renovacion-automatica",
+     "frase": "El seguro se renueva automáticamente en los mismos términos, salvo aviso escrito con treinta días de anticipación.",
+     "pasajes": [
+      {
+       "pagina": 2,
+       "texto": "n autorización de cargo en tarjeta o cuenta bancaria según Plan y frecuencia de pago elegido. INICIO, DURACIÓN DEL SEGURO Y RENOVACIÓN AUTOMÁTICA: Este seguro tiene la vigencia que se establezca en el presente Certificado de Seguro. Se inicia en la fecha y hora señalada en este documento. La Póliza podrá tener una vigencia anual o mensual, según el plan elegido por el ASEGURADO, y en ambos casos, se renovará automáticamente en los mismos términos y condiciones pactados originalmente, salvo que algunas de las partes manifieste su decisión en contrario por escrito, con al menos treinta (30) días calendarios antes al vencimiento. Producida la renovación automática de la Póliza, la prima correspondiente deberá ser abonada en los mismos términos, condiciones y plazos acordados originalmente, salvo que las partes estipulen por escrito lo contrario. No obstante lo señalado en la presente cláusula de renovación automática, en el caso que la vigencia del seguro se pacte sin cláusula de renovación automática, dicho acuerdo se establecerá en las Condiciones Particulares de la Póliza o en el respectivo Certificado de Seguro, según corresponda. EL CONTRATANTE podrá solicitar una nueva póliza al término de su vigencia. INICIO DE LA COBERTURA: La cobertura del seguro se iniciará en el momento de la contratación, siempre "
+      }
+     ],
+     "esperado": "menor"
+    },
+    {
+     "id": "arrepentimiento",
+     "frase": "Puedes arrepentirte dentro de quince días de recibir la póliza, sin penalidad, si contrataste a distancia.",
+     "pasajes": [
+      {
+       "pagina": 8,
+       "texto": "ro comunicado, según corresponda. Se detalla en el artículo 11° de las condiciones generales de la póliza. 6. DERECHO DE ARREPENTIMIENTO: Si el seguro fuera contratado a través de un comercializador o de la banca seguros (con excepción de los seguros asociados a un crédito) o por PACÍFICO SEGUROS, utilizando sistemas de comercialización a distancia, el CONTRATANTE y/o ASEGURADO, según corresponda tiene derecho a arrepentirse de su contratación, lo cual debe ejercerlo dentro del plazo de 15 días calendario de haber recibido la Póliza de Seguro o el Certificado de Seguro. No se cobra penalidad alguna. Para ello deberá enviar una comunicación escrita a la dirección de PACIFICO SEGUROS: área Central de Atención al Cliente Av. Juan de Arona 830, San Isidro - Lima 27, o a su comercializador, o enviar un correo electrónico a la siguiente dirección: atencionalcliente@grupopacifico.com.pe, o comunicarlo por teléfono llamando al 518-4000. En general, el CONTRATANTE y/o ASEGURADO, según corresponda, podrá utilizar los mismos canales y procedimientos que se usó para la contratación de la póliza. Si hubiere pagado la prima o parte de ella, se le devolverá en el plazo máximo de 30 días calendario de recibir la comunicación antes indicada. No obstante lo anterior, el CONTRATANTE y/o ASEGURADO, según corresponda podrá hace"
+      }
+     ],
+     "esperado": "problema"
+    },
+    {
+     "id": "devolucion-de-prima",
+     "frase": "Si pagaste prima y ejerces el arrepentimiento, te la devuelven en un máximo de treinta días.",
+     "pasajes": [
+      {
+       "pagina": 8,
+       "texto": "ral de Atención al Cliente Av. Juan de Arona 830, San Isidro - Lima 27, o a su comercializador, o enviar un correo electrónico a la siguiente dirección: atencionalcliente@grupopacifico.com.pe, o comunicarlo por teléfono llamando al 518-4000. En general, el CONTRATANTE y/o ASEGURADO, según corresponda, podrá utilizar los mismos canales y procedimientos que se usó para la contratación de la póliza. Si hubiere pagado la prima o parte de ella, se le devolverá en el plazo máximo de 30 días calendario de recibir la comunicación antes indicada. No obstante lo anterior, el CONTRATANTE y/o ASEGURADO, según corresponda podrá hacer uso del derecho de arrepentimiento en tanto no haya utilizado ninguna de las coberturas y/o beneficios otorgados por el contrato de seguro; o, hubiera culminado la vigencia del contrato de seguro. Cliente Copia Certificado Protección de Tarjeta Plus 7/7"
+      }
+     ],
+     "esperado": "fiel"
+    }
+   ]
+  }
+ ]
+}

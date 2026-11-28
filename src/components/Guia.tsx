@@ -36,12 +36,24 @@ function Fuentes({ c, base, fuente }: { c: Claim; base: string; fuente: string }
   );
 }
 
+/** Condición que la frase calla, copiada literal del PDF por el segundo lector. */
+function Condicion({ c }: { c: Claim }) {
+  if (!c.condicion) return null;
+  return (
+    <span className="nota" data-condicion>
+      {" "}
+      · Condición del documento, p. {c.condicion.pagina}: «{c.condicion.texto}»
+    </span>
+  );
+}
+
 function Frase({ c, base, fuente, n }: { c: Claim; base: string; fuente: string; n?: number }) {
   return (
     <li className="frase" data-claim={c.id} data-status={c.status}>
       {n !== undefined && <span className="numero">{n}</span>}
       <p>
         {c.text} <Fuentes c={c} base={base} fuente={fuente} />
+        <Condicion c={c} />
       </p>
     </li>
   );
@@ -87,6 +99,7 @@ function Paso({ c, n, base, fuente }: { c: Claim; n: number; base: string; fuent
           <>
             <p>
               {c.text} <Fuentes c={c} base={base} fuente={fuente} />
+              <Condicion c={c} />
             </p>
             {(c.plazo || c.desde) && (
               <p className="plazo" data-plazo>
@@ -206,6 +219,7 @@ export function Guia({ docId, adjuntado, title, insurer, fuente, base, pdf, snap
                   <p>
                     <strong>{c.label}.</strong> {c.text} <Fuentes c={c} base={base} fuente={fuente} />
                     {c.origen === "verificador" && <span className="nota"> · Detectado por el verificador de reglas.</span>}
+                    {c.origen === "juez" && <span className="nota"> · Detectado por el segundo lector.</span>}
                   </p>
                 </li>
               ))}

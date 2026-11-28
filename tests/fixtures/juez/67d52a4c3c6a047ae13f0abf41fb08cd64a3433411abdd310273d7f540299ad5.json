@@ -1,0 +1,124 @@
+{
+ "_origen": "Respuesta real de gpt-6.1-sol grabada el 2026-11-28",
+ "veredictos": [
+  {
+   "id": "resumen-cubre",
+   "veredicto": "elige_lado",
+   "grave": true,
+   "falta": "Este modelo no indica cuál está marcada.",
+   "motivo": "Afirma cobertura de hurto, robo o asalto, aunque está pendiente confirmar cuál de las dos coberturas se contrató."
+  },
+  {
+   "id": "resumen-no-cubre",
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "",
+   "motivo": ""
+  },
+  {
+   "id": "cobertura-opcional-de-dinero-en-transito",
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "",
+   "motivo": ""
+  },
+  {
+   "id": "fuera-del-horario-de-cobertura",
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "",
+   "motivo": ""
+  },
+  {
+   "id": "participacion-del-asegurado-o-allegados",
+   "veredicto": "cambia_dato",
+   "grave": true,
+   "falta": "cualquier persona que no sea considerada como dependiente laboral del ASEGURADO.",
+   "motivo": "Invierte la exclusión: menciona dependientes laborales donde el pasaje señala personas que no son dependientes laborales."
+  },
+  {
+   "id": "situaciones-extraordinarias",
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "",
+   "motivo": ""
+  },
+  {
+   "id": "robo-de-otros-objetos",
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "",
+   "motivo": ""
+  },
+  {
+   "id": "vigencia-del-seguro",
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "",
+   "motivo": ""
+  },
+  {
+   "id": "prima-y-falta-de-pago",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "siempre y cuando no se haya convenido un plazo adicional para el pago",
+   "motivo": "Omite que un plazo adicional pactado impide la suspensión desde el vencimiento ordinario."
+  },
+  {
+   "id": "denuncia-policial",
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "",
+   "motivo": ""
+  },
+  {
+   "id": "aviso-al-comercializador-o-a-la-asegurad",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "si el asegurado o beneficiario prueba su falta de culpa",
+   "motivo": "Omite las excepciones que permiten reclamar aunque el aviso se presente fuera de plazo."
+  },
+  {
+   "id": "declaracion-detallada-de-la-perdida",
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "",
+   "motivo": ""
+  },
+  {
+   "id": "prueba-poligrafica-si-te-la-piden",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "Dicho requerimiento deberá serle informado dentro de los 20 (veinte) días calendario posteriores",
+   "motivo": "Omite que el requerimiento debe notificarse dentro de veinte días calendario posteriores a entregar la documentación requerida."
+  },
+  {
+   "id": "atencion-de-solicitudes-de-copia",
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "",
+   "motivo": ""
+  },
+  {
+   "id": "pago-de-indemnizacion",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "En caso de siniestro amparado por esta Póliza",
+   "motivo": "Presenta el pago como incondicional tras completar documentos, aunque depende de que el siniestro esté amparado."
+  },
+  {
+   "id": "reclamos",
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "",
+   "motivo": ""
+  },
+  {
+   "id": "arrepentimiento",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "en tanto no haya utilizado ninguna de las coberturas y/o beneficios otorgados por el contrato de seguro",
+   "motivo": "Omite la restricción por haber utilizado coberturas o beneficios y las formas previstas para comunicar el arrepentimiento."
+  }
+ ]
+}

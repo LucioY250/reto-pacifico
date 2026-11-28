@@ -36,7 +36,7 @@ async function tresRespuestasALaVista(page: Page) {
     await expect(caja).toBeVisible();
     const borde = await caja.boundingBox();
     expect(borde && borde.y, `«${r}» empieza bajo el pliegue`).toBeLessThan(alto);
-    expect((await caja.locator("p").innerText()).split(" ").length).toBeGreaterThanOrEqual(4);
+    expect((await caja.locator("p").first().innerText()).split(" ").length).toBeGreaterThanOrEqual(4);
   }
 }
 

@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { extractPages, PARSER_VERSION, type Page } from "./pdf.ts";
 import { leerDocumento, OCR_VERSION, type LecturaPagina } from "./lectura.ts";
 import { bloquearAlertas, cotejar, leerConModelo, ModeloNoConfigurado, MODELO, PROMPT_VERSION, VERIFICADOR_VERSION, verificarPropuesta } from "./modelo.ts";
+import { aplicarJuicio, fraseDe, JUEZ_MODELO, JUEZ_VERSION, juzgar, pasajes } from "./juez.ts";
 import { evaluateSpec, evidenceId, RULES_VERSION } from "./rules.ts";
 import { revisionStatus, SCHEMA_VERSION, Snapshot, type Claim, type CorpusDocument, type RevisionStatus } from "./schema.ts";
 import { SPECS } from "./specs/index.ts";
@@ -22,7 +23,7 @@ export class GenerationError extends Error {
 
 /** Idempotencia: huella del PDF + versiones de esquema, lector, reglas y plantilla, y del modelo y prompt si se usan. */
 export function analysisKey(pdfSha256: string, modelo: string | null = null): string {
-  const lectura = modelo ? `ocr=${OCR_VERSION()}|modelo=${modelo}|prompt=${PROMPT_VERSION}|verificador=${VERIFICADOR_VERSION}` : "modelo=ninguno";
+  const lectura = modelo ? `ocr=${OCR_VERSION()}|modelo=${modelo}|prompt=${PROMPT_VERSION}|verificador=${VERIFICADOR_VERSION}|juez=${JUEZ_MODELO}-${JUEZ_VERSION}` : "modelo=ninguno";
   return `${pdfSha256}|esquema=${SCHEMA_VERSION}|lector=${PARSER_VERSION}|reglas=${RULES_VERSION}|plantilla=${TEMPLATE_VERSION}|${lectura}`;
 }
 
@@ -169,8 +170,26 @@ export async function generate(documentId: string): Promise<Generation> {
       const referencia = SPECS[doc.id] ? doc : (await listDocuments()).find((d) => d.origen === "corpus" && d.sha256 === doc.sha256 && SPECS[d.id]);
       if (referencia) v = cotejar(v, buildSnapshot(referencia, pages).claims, revisionOf(key));
       v.claims.push(...paginasSinLeer(leido.lectura), ...camposSinCompletar(leido.pages, v.claims, revisionOf(key)));
+      // Segundo lector: cada frase verificada contra su pasaje. Si falla, no se publica una guía sin esa revisión.
+      const t3 = performance.now();
+      const verificadas = [...Object.values(v.resumen), ...v.claims].filter((c): c is Claim => Boolean(c) && c!.status === "verified");
+      const items = verificadas.map((c) => ({ id: c.id, frase: fraseDe(c), pasajes: pasajes(c, leido.pages) }));
+      let juicio;
+      try {
+        juicio = await juzgar(doc.sha256, items, v.claims.filter((c) => c.status !== "verified").map((c) => `${c.label}: ${c.text}`));
+      } catch (e) {
+        console.error("juez", e instanceof Error ? `${e.name}: ${e.message.slice(0, 300)}` : "error");
+        throw new GenerationError("model_failed", "La segunda lectura con IA no respondió bien.");
+      }
+      v = aplicarJuicio(v, juicio.juicio, items);
       const { claims, descartados, resumen } = bloquearAlertas(v);
-      const { tokensEntrada, tokensSalida, costoUsd, segundos, modelo } = lectura;
+      const { tokensEntrada, tokensSalida, costoUsd, segundos, modelo } = {
+        ...lectura,
+        tokensEntrada: lectura.tokensEntrada + juicio.tokensEntrada,
+        tokensSalida: lectura.tokensSalida + juicio.tokensSalida,
+        costoUsd: Math.round((lectura.costoUsd + juicio.costoUsd) * 10000) / 10000,
+        segundos: Math.round((lectura.segundos + (performance.now() - t3) / 1000) * 10) / 10,
+      };
       snapshot = sellar(doc, pages, key, claims, [], {
         model: modelo,
         resumen,

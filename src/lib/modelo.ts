@@ -19,8 +19,10 @@ export const VERIFICADOR_VERSION = "11";
 const PRECIOS: Record<string, { entrada: number; salida: number }> = {
   "gpt-6-luna": { entrada: 0.1, salida: 0.5 },
   "gpt-5.4-mini-2026-03-17": { entrada: 0.75, salida: 4.5 },
+  // Consultada el 28/11/2026.
+  "gpt-6.1-sol": { entrada: 2, salida: 10 },
 };
-const precioDe = (modelo: string) => PRECIOS[modelo] ?? Object.entries(PRECIOS).find(([k]) => modelo.startsWith(k))?.[1];
+export const precioDe = (modelo: string) => PRECIOS[modelo] ?? Object.entries(PRECIOS).find(([k]) => modelo.startsWith(k))?.[1];
 
 const SECCIONES = ["cubre", "no-cubre", "condiciones", "que-hacer", "detalle"] as const;
 const Fuente = z.object({ bloques: z.array(z.string()), cita: z.string() });

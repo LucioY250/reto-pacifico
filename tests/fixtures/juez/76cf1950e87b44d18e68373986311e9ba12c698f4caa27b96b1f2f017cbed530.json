@@ -1,0 +1,47 @@
+{
+ "_origen": "Respuesta real de gpt-6.1-sol grabada el 2026-11-28",
+ "veredictos": [
+  {
+   "id": "resumen-cubre",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "Periodo de carencia: 15 días desde el inicio de vigencia.",
+   "motivo": "Omite la carencia, por lo que podría entenderse que la cobertura comienza desde el inicio de vigencia."
+  },
+  {
+   "id": "robo-con-violencia",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "Periodo de carencia: 15 días desde el inicio de vigencia.",
+   "motivo": "Omite la carencia que condiciona desde cuándo está cubierto el robo con violencia."
+  },
+  {
+   "id": "danos-por-accidente",
+   "veredicto": "omite_condicion",
+   "grave": true,
+   "falta": "Periodo de carencia: 15 días desde el inicio de vigencia.",
+   "motivo": "Omite la carencia que condiciona desde cuándo están cubiertos los daños por accidente de tránsito."
+  },
+  {
+   "id": "prima-y-moneda",
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "",
+   "motivo": ""
+  },
+  {
+   "id": "carencia",
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "",
+   "motivo": ""
+  },
+  {
+   "id": "ejemplo-sintetico",
+   "veredicto": "fiel",
+   "grave": false,
+   "falta": "",
+   "motivo": ""
+  }
+ ]
+}
