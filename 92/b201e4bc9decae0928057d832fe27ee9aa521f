@@ -1,0 +1,25 @@
+data/events.jsonl
+  s_e95a7f9b6be024::t_4a576e462a4c9f 18-20
+data/revisions/celu-seguro/r6723e3a9b9.json
+  s_e95a7f9b6be024::t_4a576e462a4c9f 1-939
+data/revisions/efectivo-protegido/raa2d2f7242.json
+  s_e95a7f9b6be024::t_4a576e462a4c9f 1-1040
+data/revisions/proteccion-tarjetas-plus/r3c1a80e938.json
+  s_e95a7f9b6be024::t_4a576e462a4c9f 1-1039
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "92b201e4bc9decae0928057d832fe27ee9aa521f",
+  "prompts": {},
+  "sessions": {
+    "s_e95a7f9b6be024": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5077db31-ba00-43dd-a596-bef4a0b4c842",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lucio <lucioyen1@gmail.com>"
+    }
+  }
+}
