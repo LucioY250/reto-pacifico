@@ -1,0 +1,55 @@
+{
+  "fecha": "2026-11-28T22:09:01.985Z",
+  "redactor": "gpt-5.4-mini-2026-03-17",
+  "juez": "jev-latest",
+  "reparar": false,
+  "filas": [
+    {
+      "documento": "celu-seguro",
+      "criticos": "9/11",
+      "omitidos": [
+        "Riesgo cubierto",
+        "Prima mensual"
+      ],
+      "verificadas": 17,
+      "pendientes": 8,
+      "conNotaLiteral": 2,
+      "reparadas": 0,
+      "palabrasPorFrase": 9.7,
+      "fernandezHuerta": 67,
+      "costoUsd": 0.0352,
+      "segundos": 20.8
+    },
+    {
+      "documento": "proteccion-tarjetas-plus",
+      "criticos": "16/20",
+      "omitidos": [
+        "Transferencias no reconocidas",
+        "Tarjetas de otras entidades",
+        "Intereses y penalidades",
+        "Cuándo termina la cobertura"
+      ],
+      "verificadas": 19,
+      "pendientes": 8,
+      "conNotaLiteral": 4,
+      "reparadas": 0,
+      "palabrasPorFrase": 11.5,
+      "fernandezHuerta": 63,
+      "costoUsd": 0.0282,
+      "segundos": 15.8
+    },
+    {
+      "documento": "efectivo-protegido",
+      "criticos": "7/7",
+      "omitidos": [],
+      "verificadas": 18,
+      "pendientes": 10,
+      "conNotaLiteral": 6,
+      "reparadas": 0,
+      "palabrasPorFrase": 10.8,
+      "fernandezHuerta": 69,
+      "costoUsd": 0.026,
+      "segundos": 17.4
+    }
+  ]
+}

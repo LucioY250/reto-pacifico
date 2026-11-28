@@ -99,7 +99,7 @@ export const Snapshot = z
         tokensSalida: z.number().int().nonnegative(),
         costoUsd: z.number().nonnegative(),
         segundos: z.number().nonnegative(),
-        descartados: z.array(z.object({ etiqueta: z.string(), motivo: z.string() })),
+        descartados: z.array(z.object({ etiqueta: z.string(), motivo: z.string(), cita: z.string().optional() })),
       })
       .optional(),
     /** Las tres respuestas de la primera pantalla. Nulo si la frase del modelo no pasó la verificación. */

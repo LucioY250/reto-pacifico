@@ -15,7 +15,7 @@ import type { Claim, Evidence, Section } from "./schema.ts";
 export const MODELO = process.env.POLIZA_MODELO_IA ?? "gpt-5.4-mini-2026-03-17";
 export const PROMPT_VERSION = "12";
 /** Versión de las reglas de aceptación de propuestas del modelo. Un cambio crea otra revisión. */
-export const VERIFICADOR_VERSION = "13";
+export const VERIFICADOR_VERSION = "15";
 /** USD por millón de tokens, tarifas publicadas por OpenAI consultadas el 27/11/2026. Sin tarifa conocida, el costo queda en 0. */
 const PRECIOS: Record<string, { entrada: number; salida: number }> = {
   "gpt-6-luna": { entrada: 0.1, salida: 0.5 },
@@ -173,6 +173,9 @@ async function llamar(pages: Page[], modelo: string, ficha: Ficha | null): Promi
 const normalizar = (s: string) => s.normalize("NFC").replace(/\s+/g, " ").trim();
 /** Cifras como secuencias de dígitos: «S/ 3,000» y «3000» son la misma cifra. */
 const cifras = (s: string) => (s.match(/\d[\d.,]*\d|\d/g) ?? []).map((n) => n.replace(/[.,]/g, ""));
+/** Números escritos en palabras en la póliza («un evento por año», «treinta días»): cuentan como respaldo de la cifra. */
+const EN_PALABRAS: Record<string, string> = { un: "1", uno: "1", una: "1", dos: "2", tres: "3", cuatro: "4", cinco: "5", seis: "6", siete: "7", ocho: "8", nueve: "9", diez: "10", doce: "12", quince: "15", veinte: "20", treinta: "30", sesenta: "60", noventa: "90" };
+const cifrasEnPalabras = (s: string) => (s.toLowerCase().match(/\p{L}+/gu) ?? []).flatMap((w) => (EN_PALABRAS[w] ? [EN_PALABRAS[w]] : []));
 const CON_VALOR = /S\/ ?\d|\d{1,2}\/\d{1,2}\/\d{2,4}/;
 
 const slug = (s: string) =>
@@ -185,6 +188,23 @@ const slug = (s: string) =>
     .slice(0, 40) || "hecho";
 
 type Hecho = Propuesta["hechos"][number];
+
+/**
+ * El modelo a veces une en una cita trozos que en el PDF están separados (dos renglones, ítems «a)… c)…» de una lista).
+ * Si el fragmento no está tal cual, se parte en los trozos más largos que sí están, cortando entre palabras.
+ * Cada trozo sigue debiendo ser literal; si alguno no aparece, la cita no se acepta.
+ */
+function partir(frag: string, pages: Page[]): string[] {
+  const textos = pages.map((p) => normalizar(p.text));
+  const esta = (t: string) => textos.some((x) => x.includes(t));
+  if (esta(frag)) return [frag];
+  for (let k = frag.lastIndexOf(" "); k >= 12; k = frag.lastIndexOf(" ", k - 1)) {
+    const cabeza = frag.slice(0, k).trim();
+    const resto = frag.slice(k).trim();
+    if (esta(cabeza) && (resto.length >= 12 || /\d/.test(resto))) return [cabeza, ...partir(resto, pages)];
+  }
+  return [frag];
+}
 
 /**
  * Ubica una cita en el PDF. Debe estar literal en una página de los bloques citados: en el orden de la página,
@@ -200,7 +220,8 @@ function localizar(f: { bloques: string[]; cita: string }, pages: Page[], bloque
     .split(/\s*(?:\.\.\.|…)\s*/)
     .flatMap((x) => x.split(/(?<=[.;])\s+(?=[A-ZÁÉÍÓÚÑ(¿«"])/))
     .map(normalizar)
-    .filter((x) => x.length >= 12 || (/\d/.test(x) && x.length >= 3));
+    .filter((x) => x.length >= 12 || (/\d/.test(x) && x.length >= 3))
+    .flatMap((x) => partir(x, pages));
   if (fragmentos.length === 0) return "cita vacía o demasiado corta";
   const porPagina = new Map<number, Block[]>();
   for (const b of conocidos) porPagina.set(b.page, [...(porPagina.get(b.page) ?? []), b]);
@@ -244,7 +265,8 @@ function localizar(f: { bloques: string[]; cita: string }, pages: Page[], bloque
   if (hallados.size < fragmentos.length) return porPagina.size === 0 ? "la cita no aparece en el documento" : `la cita no aparece tal cual en la página ${[...porPagina.keys()].join(", ")}`;
   return evidencia;
 }
-export type Descartado = { etiqueta: string; motivo: string };
+/** Lo que no pasó, con su motivo; si la cita no se encontró, la cita tal como la escribió el modelo, para diagnosticar. */
+export type Descartado = { etiqueta: string; motivo: string; cita?: string };
 
 /**
  * Reglas de aceptación: cada cita debe existir literal en sus bloques y en una sola página,
@@ -267,13 +289,13 @@ export function aceptar(h: Hecho, id: string, pages: Page[], revision: string): 
       else evidencia.push(e);
     }
   }
-  if (evidencia.length === 0) return { etiqueta, motivo: `Sin cita verificable (${[...new Set(motivos)].join("; ") || "sin fuentes"}).` };
+  if (evidencia.length === 0) return { etiqueta, motivo: `Sin cita verificable (${[...new Set(motivos)].join("; ") || "sin fuentes"}).`, cita: h.fuentes[0]?.cita.slice(0, 300) };
 
   // «u» solo va antes de «o» u «ho»: «asalto o hurto», no «asalto u hurto».
   const texto = normalizar(h.texto).replace(/\b([Uu])\s+(?!h?[oó])(?=\p{L})/gu, (_, u: string) => (u === "U" ? "O " : "o ")).slice(0, 600);
   const pendiente = h.estado !== "verificado";
   const dato = !pendiente && h.dato && normalizar(h.dato).length <= 32 ? normalizar(h.dato) : null;
-  const respaldo = new Set(evidencia.flatMap((e) => cifras(e.quote)));
+  const respaldo = new Set(evidencia.flatMap((e) => [...cifras(e.quote), ...cifrasEnPalabras(e.quote)]));
   const sinRespaldo = [...cifras(texto), ...cifras(dato ?? "")].filter((n) => !respaldo.has(n));
   if (sinRespaldo.length > 0) return { etiqueta, motivo: `Cifra sin respaldo en las citas: ${[...new Set(sinRespaldo)].join(", ")}.` };
   if (pendiente && CON_VALOR.test(texto)) return { etiqueta, motivo: "Un dato pendiente no puede afirmar un monto ni una fecha." };
@@ -511,6 +533,18 @@ export function cotejar(v: Verificada, reglas: Claim[], revision: string): Verif
     if (cubierta) continue;
     const id = `verificador-${a.id}`;
     claims.push({ ...a, id, origen: "verificador", evidence: a.evidence.map((e, i) => ({ ...e, id: evidenceId(revision, id, i) })) });
+  }
+  // Un campo vacío que la referencia ya señala no se repite: se quita el pendiente equivalente del modelo (misma sección y una palabra clave del rótulo).
+  const clave = (t: string) => new Set(normalizarLibre(t).split(/[^a-zñ]+/).filter((w) => w.length >= 5));
+  const deReferencia = claims.filter((c) => c.origen === "verificador" && c.status === "missing");
+  for (let i = claims.length - 1; i >= 0; i--) {
+    const c = claims[i]!;
+    if (c.origen !== "ia" || c.status !== "missing") continue;
+    const igual = deReferencia.find((r) => r.section === c.section && [...clave(c.label)].some((w) => clave(r.label).has(w)));
+    if (igual) {
+      descartados.push({ etiqueta: c.label, motivo: `Duplica el pendiente de la referencia «${igual.label}».` });
+      claims.splice(i, 1);
+    }
   }
   return { resumen, claims, descartados };
 }

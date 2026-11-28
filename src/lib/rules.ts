@@ -43,7 +43,7 @@ const VALIDATORS: [RegExp, RegExp][] = [
 ];
 
 /** Datos identificatorios que nunca deben salir del PDF hacia la guía. */
-export const PII = [/[\w.+-]+@(?!grupopacifico)[\w-]+\.[\w.]+/i, /\bDNI\b/i, /\bIMEI\b/i, /\b(Marca|Modelo):\s*\S/i, /Señor\(a\)/i, /P[óo]liza N[°º] ?\d/i, /NOMBRE NOMBRE/];
+export const PII = [/[\w.+-]+@(?!grupopacifico)[\w-]+\.[\w.]+/i, /\bDNI\b\s*(?:N[°º.]?\s*)?:?\s*\d{6,}/i, /\bIMEI\b\s*:?\s*\d{8,}/i, /\b(Marca|Modelo):\s*\S/i, /Señor\(a\)/i, /P[óo]liza N[°º] ?\d/i, /NOMBRE NOMBRE/];
 
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
 

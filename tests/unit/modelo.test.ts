@@ -223,3 +223,29 @@ test("un plazo largo se muestra como etiqueta corta, o no se muestra", () => {
   assert.equal(plazoCorto("inmediatamente después de ocurrido el hecho"), "de inmediato");
   assert.equal(plazoCorto("dentro del menor plazo posible según corresponda"), null);
 });
+
+test("lecciones de los pendientes: «DNI» como documento no es dato personal y «un» respalda la cifra 1", () => {
+  const p = [pagina(1, "Presentar copia del DNI del asegurado y la denuncia policial.", "Las coberturas están limitadas a un evento por año.")];
+  const dni = aceptar(hecho({ seccion: "que-hacer", texto: "Presenta copia de tu DNI y la denuncia.", dato: null, fuentes: [{ bloques: ["p1-b0"], cita: "Presentar copia del DNI del asegurado y la denuncia policial." }] }), "dni", p, "r0000000000");
+  assert.ok(esClaim(dni), "pedir el DNI no es copiar un DNI");
+  const uno = aceptar(hecho({ seccion: "condiciones", texto: "Te cubren 1 evento por año.", dato: null, fuentes: [{ bloques: ["p1-b1"], cita: "Las coberturas están limitadas a un evento por año." }] }), "uno", p, "r0000000000");
+  assert.ok(esClaim(uno) && uno.status === "verified");
+});
+
+test("un campo vacío que la referencia ya señala no se repite como pendiente del modelo", () => {
+  const ev = (quote: string) => [{ id: "e0000000001", page: 2, printedLabel: null, blockIds: ["p2-b0"], quote }];
+  const delModelo: Claim = { id: "prima-no-visible", section: "condiciones", label: "Prima no visible", critical: true, status: "missing", text: "La prima no figura.", reason: "El documento muestra XXX.", evidence: ev("Prima: XXX"), origen: "ia" };
+  const referencia: Claim = { id: "prima", section: "condiciones", label: "Prima comercial", critical: true, status: "missing", text: "La prima comercial no figura.", reason: "Campo sin completar.", evidence: ev("Prima comercial (incluye IGV): XXX") };
+  const v = cotejar({ resumen: { cubre: null, "no-cubre": null, "que-hacer": null }, claims: [delModelo], descartados: [] }, [referencia], "r0000000000");
+  assert.deepEqual(v.claims.map((c) => c.label), ["Prima comercial"]);
+});
+
+test("una cita que une trozos separados del PDF se acepta si cada trozo es literal; uno inventado no", () => {
+  const p = [pagina(1, "Zona de Cobertura: NACIONAL (PERÚ)", "Moneda: soles"), pagina(2, "Esta Póliza sólo es exigible por siniestros ocurridos dentro del territorio peruano.")];
+  const unida = "Zona de Cobertura: NACIONAL (PERÚ) Esta Póliza sólo es exigible por siniestros ocurridos dentro del territorio peruano";
+  const ok = aceptar(hecho({ seccion: "condiciones", texto: "Solo te cubre en el Perú.", dato: null, fuentes: [{ bloques: [], cita: unida }] }), "zona", p, "r0000000000");
+  assert.ok(esClaim(ok) && ok.status === "verified");
+  assert.deepEqual(ok.evidence.map((e) => e.page).sort(), [1, 2]);
+  const inventada = aceptar(hecho({ seccion: "condiciones", texto: "Solo te cubre en el Perú.", dato: null, fuentes: [{ bloques: [], cita: "Zona de Cobertura: NACIONAL (PERÚ) y también en el extranjero por viajes cortos" }] }), "zona", p, "r0000000000");
+  assert.ok(!esClaim(inventada));
+});
