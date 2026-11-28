@@ -115,7 +115,12 @@ const TTL_CACHE = 60 * 60 * 24 * 30;
 class Cache implements Capa {
   private c = getCache({ namespace: "poliza-clara" });
   async leer(clave: string) {
-    const v = (await this.c.get(clave)) as string | { b64: string } | null;
+    // Justo después de guardar, otra función puede no ver aún la entrada: se reintenta dos veces antes de darla por ausente.
+    let v = (await this.c.get(clave)) as string | { b64: string } | null;
+    for (let i = 0; i < 2 && (v === null || v === undefined); i++) {
+      await new Promise((r) => setTimeout(r, 400));
+      v = (await this.c.get(clave)) as string | { b64: string } | null;
+    }
     if (v === null || v === undefined) return null;
     return typeof v === "string" ? new TextEncoder().encode(v) : new Uint8Array(Buffer.from(v.b64, "base64"));
   }
